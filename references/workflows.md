@@ -4,6 +4,7 @@ Ulazi prema potrebi su PROJECT, ENV, PROJECT_TYPE, PLATFORM, REPO_PATH, TARGET_U
 
 | Režim | Opseg i rezultat |
 |---|---|
+| SELF_TEST | Iz korena instalacije pokreni python scripts/self_test.py. Prijavi verziju, broj testova, ograničenja ili neuspeh. Bez projekta i njegove dokumentacije. |
 | GUIDANCE | Odgovori na konkretno pitanje na osnovu pravila. Bez artefakata. |
 | QUICK | Odaberi osnovne dokaze o pristupu, izdanju, privatnosti i oporavku. Navedi ograničen obim. |
 | FULL | Uključi sve primenljive profile. Organizuj rad po komponentama, usaglasi zajedničke odgovornosti i proveri pokrivenost. |

@@ -16,6 +16,18 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 - Poređenje sa odobrenom osnovom, regresije, istek izuzetaka i potvrda ispravki.
 - Lokalni izveštaji, pokrivenost i odluka za CI. Pregled ne izvršava ciljnu aplikaciju i ne šalje podatke mrežom.
 
+## 1.1.0-dev · SELF_TEST
+
+Razvojna verzija. Posle instalacije zavisnosti pokreni `python scripts/self_test.py` ili pozovi `$mb-security-audit SELF_TEST`. Provera koristi interne profile, šeme, dokumentaciju i sintetičke podatke. Uspeh potvrđuje rad paketa u ovom okruženju.
+
+Za automatski izbor profila i primer sa rokom dokaza od 90 dana pokreni sledeću komandu.
+
+```sh
+python scripts/plan.py --project shop --env staging --revision v2 --scope "Magento modul i tema" --metadata assets/metadata.json --max-age-days 90 --out ../mb-v2
+```
+
+Pre ocene odobri obim. Za provere sa rokom unesi observed_on. Ako želiš usaglašavanje izdanja dodaj --expected-commit sa punim Git identifikatorom i u registar upiši deployed_commit iz odobrenog zapisa. Za nastavak i migraciju pogledaj [ugovor verzije 1.1](references/upgrade.md).
+
 ## Tehnologije
 
 Python, jsonschema, JSON Schema, Markdown, HTML, JSON i SARIF 2.1.0. [Primer GitHub Actions procesa](ci/github-actions.yml) zahteva posebno pripremljen privatni runner.
@@ -45,7 +57,7 @@ U PowerShellu aktiviraj okruženje sa `.\.venv\Scripts\Activate.ps1`, a na Linux
 
 ```sh
 python -m pip install -r requirements.txt
-python scripts/test_report.py
+python scripts/self_test.py
 ```
 
 ## Upotreba

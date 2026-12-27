@@ -75,6 +75,20 @@
       "type": "string",
       "pattern": "\\S",
       "maxLength": 1600
+    },
+    "expected_commit": {
+      "type": "string",
+      "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"
+    },
+    "max_age_days": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "catalog": {
+      "const": "1.1"
     }
   }
 }
