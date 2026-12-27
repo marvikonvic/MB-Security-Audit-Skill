@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WM60+0SDSla2WSe4ypsoJdEvcPZVTWEdOtDiv2oyf6E='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>MB Security Audit</title>
+<style>:root{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--ink:#14253c;--muted:#52647b;--line:#dce3ec;--accent:#006859;--tint:#e2f6ef;--red:#ad2640;--rose:#ffe8ec;--gold:#895000;--sand:#fff1d5;--blue:#3756c2;--hover:#f7faff}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101822;--panel:#192536;--ink:#edf5ff;--muted:#b5c4d6;--line:#3a4b60;--accent:#65e3c4;--tint:#153f3c;--red:#ff9daf;--rose:#502735;--gold:#ffd187;--sand:#503919;--blue:#9ab3ff;--hover:#202f43}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wrap{width:min(1400px,94%);margin:auto}.flex,.tools,.brand,nav,#controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.flex{justify-content:space-between}
+header{background:var(--panel);border-bottom:1px solid var(--line);padding:15px 0}.brand{font-size:17px;font-weight:700;letter-spacing:-.3px}.brand svg{width:26px;color:var(--accent)}#logo{max-height:36px;max-width:140px}.version{font:12px monospace;color:var(--muted)}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);padding:8px 12px;border-radius:8px;max-width:100%;min-height:38px}
+button,select,summary{cursor:pointer}button{font-weight:600}button:hover,select:hover{background:var(--hover);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.primary,.primary:hover{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+.heading{margin:30px 0 22px}.eyebrow{font-size:11px;color:var(--accent);font-weight:750;letter-spacing:2px;text-transform:uppercase}h1,h2,p{margin:0}h1{font-size:clamp(26px,3vw,36px);letter-spacing:-1px}h2{font-size:16px;letter-spacing:-.3px}#context,#message,#help,footer,.muted,small{color:var(--muted)}.pill{display:inline-block;border-radius:6px;padding:4px 9px;font-weight:700;font-size:12px;background:var(--bg);white-space:nowrap}.bad{color:var(--red);background:var(--rose)}.warn{color:var(--gold);background:var(--sand)}.good{color:var(--accent);background:var(--tint)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+section:not(.grid),details,article{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;box-shadow:0 2px 4px #10294903}
+article{position:relative}article strong{font-size:32px;line-height:1.35;display:block;letter-spacing:-1px}article b{color:var(--muted);font-size:13px}article span{position:absolute;right:18px;top:17px;border-radius:10px;padding:8px}article svg{display:block;width:20px;height:20px}
+.charts{grid-template-columns:1fr 1.35fr 1fr}.charts section{min-height:244px}#components{max-height:205px;overflow:auto;margin-top:12px;padding:0 5px 4px 0}
+.bar{height:7px;background:var(--line);border-radius:6px;margin:6px 0 13px;overflow:hidden}.bar i{display:block;height:100%;background:#149789;border-radius:6px}
+#severityChart{display:flex;align-items:center;justify-content:space-evenly;gap:14px;margin-top:27px;flex-wrap:wrap}.ring{width:130px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}.ring b{background:var(--panel);width:74%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;font-size:29px;text-align:center}.ring small{font-size:12px;font-weight:400}
+.legend{flex:1;min-width:110px}.legend div{padding:4px 0}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+#compare{font-size:12px;padding:4px 8px;min-height:32px}#trend svg{width:100%;height:139px;display:block}#trend small{display:block}#trend .flex{margin:12px 0 3px;font-size:13px}#trend button{font-size:12px;padding:4px 8px}
+.register{padding:0!important;overflow:hidden}.tabs{border-bottom:1px solid var(--line);padding:10px 18px}nav{gap:4px}nav button{border-color:transparent;color:var(--muted)}nav button[aria-pressed=true]{background:var(--tint);color:var(--accent)}#controls{padding:18px 20px 12px}#search{flex:1;min-width:min(200px,100%)}#message,#help{padding:0 20px 14px;font-size:13px}#help:not(:empty){padding-top:14px}
+.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;max-width:440px}th{background:var(--bg);color:var(--muted);font-size:12px;white-space:nowrap}td:first-child{min-width:110px}td:nth-child(2){min-width:180px}td small{display:block;margin-top:4px;font-size:12px}tbody tr:hover{background:var(--hover)}td input,td select{min-width:140px}
+td button,th button{background:transparent;border:0;padding:0;min-height:24px;text-align:left;color:var(--accent)}th button{color:var(--muted)}.expanded td{background:var(--hover);padding:16px 24px}dl{display:grid;grid-template-columns:minmax(90px,165px) minmax(0,1fr);gap:8px;margin:0}dd{margin:0;white-space:pre-wrap}dt{font-weight:600}
+details{margin-top:14px}summary{font-weight:650}details[open]>summary{margin-bottom:12px}footer{text-align:center;padding:25px 0;font-size:12px}
+@media(max-width:1120px){.charts{grid-template-columns:1fr 1fr}.charts section:last-child{grid-column:1/-1}.charts section{min-height:0}.grid{gap:10px}}
+@media(max-width:760px){.wrap{width:94%}.grid{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}article,section:not(.grid),details{padding:14px}article span{display:none}article strong{font-size:24px}header .tools{gap:6px}#controls>*{flex:1 1 135px}#controls input{flex-basis:100%}.heading{margin:18px 0}th,td{padding:10px}.tabs{padding:10px}nav button{padding:6px 8px}.brand{font-size:15px}}
+@media print{
+@page{size:A4 landscape;margin:11mm}
+:root,:root[data-theme=dark]{color-scheme:light;--ink:black;--muted:#364150;--panel:white;--line:#bcc5d0;--bg:white;--accent:#005a50;--blue:#334455}
+*{print-color-adjust:exact}body{font-size:10pt}.wrap{width:100%}.tools,#controls,#csv,#compare,#help,nav button[aria-pressed=false]{display:none!important}.scroll,#components,.register{overflow:visible!important;max-height:none}.charts{grid-template-columns:1fr 1fr 1fr}.charts section:last-child{grid-column:auto}article,section:not(.grid),details{box-shadow:none;padding:10px}.heading{margin:8px 0}
+tr,article{break-inside:avoid}table{table-layout:fixed}th,td,th button,.pill{font-size:9pt;white-space:normal;padding:4px;min-width:0!important}td input,td select{display:none}#results button{color:black}summary{break-after:avoid}h1{font-size:20pt}
+}
+@media screen{.printValue{display:none}}
+@media print{details:not([open]){display:none}#trend svg{height:90px}.charts section{min-height:0}.charts section:last-child{grid-column:auto}.printValue{display:block}#components{overflow:visible}#message{font-size:9pt}}
+@media print{
+:root,:root[data-theme=dark]{--red:#92213a;--rose:#ffe8ec;--gold:#754100;--sand:#fff1d5;--tint:#def4ed}
+.register{break-before:page}.tabs,#message,summary{break-after:avoid}table{overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap flex">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="m9 17 5 5 9-10"/></svg><img hidden id="logo" alt=""><span id="org"></span><span class="version">v1.4.0</span></div>
+<div class="tools"><button id="language"></button><button id="theme"></button><button id="print" class="primary"></button></div>
+</div></header>
+<main class="wrap">
+<noscript>Uključi JavaScript ili otvori FINAL-REPORT.md. Enable JavaScript or open FINAL-REPORT.md.</noscript>
+<div class="flex heading"><div><div id="kicker" class="eyebrow"></div><h1 id="project"></h1><div id="context"></div></div>
+<div id="verdict"></div></div>
+<section id="metrics" class="grid"></section>
+<div class="charts grid">
+<section><h2 id="severityTitle"></h2><div id="severityChart"></div></section>
+<section><div class="flex"><h2 id="trendTitle"></h2><select id="compare"></select></div><div id="trend"></div></section>
+<section><h2 id="componentsTitle"></h2><div id="components" tabindex="0" role="region" aria-labelledby="componentsTitle"></div></section>
+</div>
+<section class="register">
+<div class="flex tabs"><nav id="tabs"></nav><button id="csv"></button></div>
+<div id="controls">
+<input type="search" id="search" autocomplete="off">
+<select id="status"></select><select id="level"></select><select id="component"></select><select id="due"></select>
+<button id="reset"></button>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<div class="scroll" role="region" id="results" tabindex="0"></div>
+<div id="help"></div>
+</section>
+<details id="history"><summary></summary><div class="scroll"></div></details>
+<details id="matrix"><summary></summary><div class="scroll"></div></details>
+<details id="about"><summary></summary><div></div></details>
+<footer>MB Security Audit · <span id="note"></span></footer>
+</main>
+<script type="application/json" id="data">{"result":{"trend":{"Critical":{"before":0,"after":0,"delta":0},"High":{"before":2,"after":2,"delta":0},"Medium":{"before":4,"after":3,"delta":-1},"Low":{"before":0,"after":0,"delta":0},"Informational":{"before":0,"after":0,"delta":0}},"plan":{"project":"Atlas-Commerce","env":"staging","revision":"v2.5","mode":"COMPLIANCE","scope":"Synthetic commerce review","catalog":"1.2","controls":["AUTH.20","AUTH.15","AUTH.13","MAG.10","MAG.13","MAG.11","CI.06","CI.08","CI.09","BACKUP.03","BACKUP.01","BACKUP.04","DEP.01","DEP.07","DEP.06","REST.03","REST.05","REST.01"],"required":["AUTH.20"],"standard":"NIST,GDPR","base_ref":"v2.4","mapping_version":"1.3.0"},"input":{"project":"Atlas-Commerce","env":"staging","revision":"v2.5","run_date":"2026-12-27","rows":[{"id":"AUTH.20","title":"Revizija administratorskih prava","status":"FAIL","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record AUTH.20 \u003cexample\u003e [REDACTED]","owner":"Platform","confidence":"High","effort":"2h","severity":"High","deadline":"2026-12-25","impact":"Review required","fix":"Prilo\u017eiti potvrdu vlasnika","retest":"Confirm new record","standard":"NIST@2.0:PR.AA-05"},{"id":"AUTH.15","title":"Potvrda druge prijave","status":"FAIL","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record AUTH.15 \u003cexample\u003e [REDACTED]","owner":"Operations","confidence":"High","effort":"2h","severity":"High","deadline":"2026-12-30","impact":"Review required","fix":"Prilo\u017eiti potvrdu vlasnika","retest":"Confirm new record","standard":"NIST@2.0:PR.AA-03"},{"id":"AUTH.13","title":"Rok trajanja sesije","status":"FAIL","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record AUTH.13 \u003cexample\u003e [REDACTED]","owner":"Security","confidence":"High","effort":"2h","severity":"Medium","deadline":"2027-01-04","impact":"Review required","fix":"Prilo\u017eiti potvrdu vlasnika","retest":"Confirm new record","standard":"UNMAPPED"},{"id":"MAG.10","title":"Raspodela integracionih privilegija","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record MAG.10 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"UNMAPPED"},{"id":"MAG.13","title":"Registar modula","status":"WARN","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record MAG.13 \u003cexample\u003e [REDACTED]","owner":"Operations","confidence":"High","effort":"2h","severity":"Low","deadline":"2027-01-14","impact":"Review required","fix":"Prilo\u017eiti potvrdu vlasnika","retest":"Confirm new record","standard":"NIST@2.0:ID.AM-02"},{"id":"MAG.11","title":"Privatni podaci u ke\u0161u","status":"MANUAL","verification":"UNVERIFIED","review":"NOT_REVIEWED","evidence":"Demo record MAG.11 \u003cexample\u003e [REDACTED]","standard":"UNMAPPED"},{"id":"CI.06","title":"Potvrda verzije izdanja","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record CI.06 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"UNMAPPED"},{"id":"CI.08","title":"Evidencija odobrenja","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record CI.08 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"NIST@2.0:PR.PS-01"},{"id":"CI.09","title":"Izolacija izvr\u0161ilaca","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record CI.09 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"UNMAPPED"},{"id":"BACKUP.03","title":"Ve\u017eba oporavka podataka","status":"WARN","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record BACKUP.03 \u003cexample\u003e [REDACTED]","owner":"Platform","confidence":"High","effort":"2h","severity":"Low","deadline":"2027-02-08","impact":"Review required","fix":"Prilo\u017eiti potvrdu vlasnika","retest":"Confirm new record","standard":"NIST@2.0:PR.DS-11, GDPR@EU 2016/679:32(1)(c), GDPR@EU 2016/679:32(1)(d)"},{"id":"BACKUP.01","title":"Kopije baze","status":"MANUAL","verification":"UNVERIFIED","review":"NOT_REVIEWED","evidence":"Demo record BACKUP.01 \u003cexample\u003e [REDACTED]","standard":"NIST@2.0:PR.DS-11"},{"id":"BACKUP.04","title":"Rok oporavka","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record BACKUP.04 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"GDPR@EU 2016/679:32(1)(c)"},{"id":"DEP.01","title":"Plan odr\u017eavanja paketa","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record DEP.01 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"UNMAPPED"},{"id":"DEP.07","title":"Provera podr\u0161ke","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record DEP.07 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"NIST@2.0:PR.PS-02"},{"id":"DEP.06","title":"Razvojne zavisnosti","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record DEP.06 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"UNMAPPED"},{"id":"REST.03","title":"Dozvole klijenata","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record REST.03 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"UNMAPPED"},{"id":"REST.05","title":"Ugovor odgovora","status":"MANUAL","verification":"UNVERIFIED","review":"NOT_REVIEWED","evidence":"Demo record REST.05 \u003cexample\u003e [REDACTED]","standard":"UNMAPPED"},{"id":"REST.01","title":"Evidencija verzija","status":"PASS","verification":"POLICY_VERIFIED","review":"NOT_REVIEWED","evidence":"Demo record REST.01 \u003cexample\u003e [REDACTED]","retest_evidence":"Synthetic record","standard":"UNMAPPED"}],"tools":"MB 1.4.0","limits":"Synthetic evidence","stop":"NONE"},"coverage":{"planned":18,"evaluated":15,"applicable":18,"percent":83.33,"counts":{"FAIL":3,"PASS":10,"WARN":2,"MANUAL":3}},"completion":"PARTIAL","gate":"REVIEW","changes":{"AUTH.20":"EXISTING","AUTH.15":"EXISTING","AUTH.13":"EXISTING","MAG.10":"FIXED","MAG.13":"UNVERIFIED","MAG.11":"UNVERIFIED"},"decisions":{"AUTH.15":"ACCEPTED"},"compliance":{"version":"1.3.0","notice":"Izbor referenci MB 1.3.0. Statusi opisuju lokalne dokaze. Nema potvrde uskla\u0111enosti, sertifikacije ili ukupnog procenta standarda.","frameworks":{"NIST":{"name":"NIST CSF","edition":"2.0","kind":"outcome","url":"https://doi.org/10.6028/NIST.CSWP.29","items":[{"id":"ID.AM-02","topic":"Inventar softvera","controls":["MAG.13","SUPPLY.05","HYVA.01","EMAIL.01"],"status":"REVIEW","missing":["SUPPLY.05","HYVA.01","EMAIL.01"],"records":[{"id":"MAG.13","status":"WARN","evidence":"Demo record MAG.13 \u003cexample\u003e [REDACTED]","decision":null}]},{"id":"PR.AA-03","topic":"Potvrda identiteta","controls":["AUTH.01","AUTH.15"],"status":"EXCEPTION","missing":["AUTH.01"],"records":[{"id":"AUTH.15","status":"FAIL","evidence":"Demo record AUTH.15 \u003cexample\u003e [REDACTED]","decision":"ACCEPTED"}]},{"id":"PR.AA-05","topic":"Pregled prava","controls":["AUTH.20","DB.01","WP.06","QUEUE.01","REDIS.01","SEARCH.01","S3.02","WOO.01","AI.05"],"status":"FINDING","missing":["DB.01","WP.06","QUEUE.01","REDIS.01","SEARCH.01","S3.02","WOO.01","AI.05"],"records":[{"id":"AUTH.20","status":"FAIL","evidence":"Demo record AUTH.20 \u003cexample\u003e [REDACTED]","decision":null}]},{"id":"PR.AT-01","topic":"Op\u0161ta obuka","controls":[],"status":"UNMAPPED","missing":[],"records":[]},{"id":"PR.DS-01","topic":"Podaci u mirovanju","controls":["APP.29"],"status":"OUT_OF_SCOPE","missing":["APP.29"],"records":[]},{"id":"PR.DS-02","topic":"Podaci u prenosu","controls":["WEB.02","CF.02","DB.04","WEB.01"],"status":"OUT_OF_SCOPE","missing":["WEB.02","CF.02","DB.04","WEB.01"],"records":[]},{"id":"PR.DS-11","topic":"Kopije i provera","controls":["BACKUP.01","BACKUP.02","BACKUP.03"],"status":"REVIEW","missing":["BACKUP.02"],"records":[{"id":"BACKUP.01","status":"MANUAL","evidence":"Demo record BACKUP.01 \u003cexample\u003e [REDACTED]","decision":null},{"id":"BACKUP.03","status":"WARN","evidence":"Demo record BACKUP.03 \u003cexample\u003e [REDACTED]","decision":null}]},{"id":"PR.PS-01","topic":"Upravljanje konfiguracijom","controls":["CI.01","CI.08","APACHE.02","LAMINAS.01","CPANEL.04","CF.04"],"status":"REVIEW","missing":["CI.01","APACHE.02","LAMINAS.01","CPANEL.04","CF.04"],"records":[{"id":"CI.08","status":"PASS","evidence":"Demo record CI.08 \u003cexample\u003e [REDACTED]","decision":null}]},{"id":"PR.PS-02","topic":"Odr\u017eavanje softvera","controls":["DEP.07","LINUX.01","WP.01","MAG.17"],"status":"REVIEW","missing":["LINUX.01","WP.01","MAG.17"],"records":[{"id":"DEP.07","status":"PASS","evidence":"Demo record DEP.07 \u003cexample\u003e [REDACTED]","decision":null}]},{"id":"PR.PS-04","topic":"Evidencija doga\u0111aja","controls":["WEB.12","MAG.16","CF.04"],"status":"OUT_OF_SCOPE","missing":["WEB.12","MAG.16","CF.04"],"records":[]},{"id":"RC.RP-03","topic":"Provera integriteta pre obnove","controls":[],"status":"UNMAPPED","missing":[],"records":[]}],"counts":{"REVIEW":4,"EXCEPTION":1,"FINDING":1,"UNMAPPED":2,"OUT_OF_SCOPE":3}},"GDPR":{"name":"GDPR","edition":"EU 2016/679","kind":"regulation","url":"https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng","items":[{"id":"5(1)(b)","topic":"Svrha obrade","controls":["PRIV.01","AI.02","ADOBE.07"],"status":"OUT_OF_SCOPE","missing":["PRIV.01","AI.02","ADOBE.07"],"records":[]},{"id":"5(1)(c)","topic":"Minimizacija","controls":["APP.14","APP.15","MEX.07","LAR.11"],"status":"OUT_OF_SCOPE","missing":["APP.14","APP.15","MEX.07","LAR.11"],"records":[]},{"id":"5(1)(e)","topic":"Rokovi","controls":["PRIV.02","MEX.08"],"status":"OUT_OF_SCOPE","missing":["PRIV.02","MEX.08"],"records":[]},{"id":"5(1)(f)","topic":"Poverljivost","controls":["PRIV.04","APP.29","WOO.03"],"status":"OUT_OF_SCOPE","missing":["PRIV.04","APP.29","WOO.03"],"records":[]},{"id":"17","topic":"Brisanje","controls":["PRIV.03","SAAS.07"],"status":"OUT_OF_SCOPE","missing":["PRIV.03","SAAS.07"],"records":[]},{"id":"20","topic":"Prenosivost","controls":["PRIV.03"],"status":"OUT_OF_SCOPE","missing":["PRIV.03"],"records":[]},{"id":"25(2)","topic":"Podrazumevani obim","controls":["APP.15","PRIV.04","AI.03"],"status":"OUT_OF_SCOPE","missing":["APP.15","PRIV.04","AI.03"],"records":[]},{"id":"30(1)","topic":"Evidencija obrade","controls":["PRIV.01","PRIV.02"],"status":"OUT_OF_SCOPE","missing":["PRIV.01","PRIV.02"],"records":[]},{"id":"32(1)(a)","topic":"Pseudonimizacija i za\u0161tita","controls":["APP.29"],"status":"OUT_OF_SCOPE","missing":["APP.29"],"records":[]},{"id":"32(1)(c)","topic":"Obnova","controls":["BACKUP.03","BACKUP.04","SAAS.06"],"status":"REVIEW","missing":["SAAS.06"],"records":[{"id":"BACKUP.03","status":"WARN","evidence":"Demo record BACKUP.03 \u003cexample\u003e [REDACTED]","decision":null},{"id":"BACKUP.04","status":"PASS","evidence":"Demo record BACKUP.04 \u003cexample\u003e [REDACTED]","decision":null}]},{"id":"32(1)(d)","topic":"Periodi\u010dne provere","controls":["BACKUP.03"],"status":"REVIEW","missing":[],"records":[{"id":"BACKUP.03","status":"WARN","evidence":"Demo record BACKUP.03 \u003cexample\u003e [REDACTED]","decision":null}]},{"id":"33(5)","topic":"Evidencija incidenata","controls":["PRIV.06"],"status":"OUT_OF_SCOPE","missing":["PRIV.06"],"records":[]},{"id":"35(1)","topic":"Procena uticaja","controls":[],"status":"UNMAPPED","missing":[],"records":[]}],"counts":{"OUT_OF_SCOPE":10,"REVIEW":2,"UNMAPPED":1}}},"controls":{"AUTH.13":{"title":"Postoje apsolutni rok i rok neaktivnosti sesije","category":"Identitet i pristup","required":false,"environment":"staging","suggested_severity":"High","evidence_type":"POLICY","evidence":"Matrica uloga, redigovana politika sesije i zapis testova identiteta","max_age_days":null,"references":"UNMAPPED"},"AUTH.15":{"title":"Privilegovani nalozi imaju obavezan MFA","category":"Identitet i pristup","required":false,"environment":"staging","suggested_severity":"High","evidence_type":"POLICY","evidence":"Matrica uloga, redigovana politika sesije i zapis testova identiteta","max_age_days":null,"references":"NIST@2.0:PR.AA-03"},"AUTH.20":{"title":"Administratorske privilegije su minimalne i periodi\u010dno odobrene","category":"Identitet i pristup","required":true,"environment":"staging","suggested_severity":"High","evidence_type":"POLICY","evidence":"Matrica uloga, redigovana politika sesije i zapis testova identiteta","max_age_days":null,"references":"NIST@2.0:PR.AA-05"},"BACKUP.01":{"title":"Automatske kopije obuhvataju bazu i potrebne fajlove","category":"Backup i oporavak","required":false,"environment":"staging","suggested_severity":"High","evidence_type":"OPERATIONAL_RECORD","evidence":"Izve\u0161taj o kopijama i zaseban zapis ve\u017ebe povra\u0107aja","max_age_days":null,"references":"NIST@2.0:PR.DS-11"},"BACKUP.03":{"title":"Vra\u0107anje je potvr\u0111eno zapisom uspe\u0161ne izolovane ve\u017ebe","category":"Backup i oporavak","required":false,"environment":"staging","suggested_severity":"High","evidence_type":"OPERATIONAL_RECORD","evidence":"Izve\u0161taj o kopijama i zaseban zapis ve\u017ebe povra\u0107aja","max_age_days":null,"references":"NIST@2.0:PR.DS-11, GDPR@EU 2016/679:32(1)(c), GDPR@EU 2016/679:32(1)(d)"},"BACKUP.04":{"title":"Ostvareni RPO i RTO odgovaraju ciljevima vlasnika","category":"Backup i oporavak","required":false,"environment":"staging","suggested_severity":"High","evidence_type":"OPERATIONAL_RECORD","evidence":"Izve\u0161taj o kopijama i zaseban zapis ve\u017ebe povra\u0107aja","max_age_days":null,"references":"GDPR@EU 2016/679:32(1)(c)"},"CI.06":{"title":"Paket za distribuciju sadr\u017ei samo predvi\u0111ene fajlove","category":"GitHub i CI/CD","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Odabrana politika za\u0161ti\u0107ene grane, izve\u0161taj procesa i manifest izdanja","max_age_days":null,"references":"UNMAPPED"},"CI.08":{"title":"Produkcioni deployment ima kontrolisano odobrenje","category":"GitHub i CI/CD","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Odabrana politika za\u0161ti\u0107ene grane, izve\u0161taj procesa i manifest izdanja","max_age_days":null,"references":"NIST@2.0:PR.PS-01"},"CI.09":{"title":"Privatni runneri odvojeni su od produkcije","category":"GitHub i CI/CD","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Odabrana politika za\u0161ti\u0107ene grane, izve\u0161taj procesa i manifest izdanja","max_age_days":null,"references":"UNMAPPED"},"DEP.01":{"title":"Direktne produkcione zavisnosti imaju ocenu rizika i plan a\u017euriranja","category":"Zavisnosti","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Potpisana evidencija izdanja, SBOM i postoje\u0107i izve\u0161taji upravljanja paketima","max_age_days":null,"references":"UNMAPPED"},"DEP.06":{"title":"Razvojne zavisnosti odvojene su od produkcionog paketa","category":"Zavisnosti","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Potpisana evidencija izdanja, SBOM i postoje\u0107i izve\u0161taji upravljanja paketima","max_age_days":null,"references":"UNMAPPED"},"DEP.07":{"title":"Verzije okru\u017eenja imaju evidentiran rok podr\u0161ke","category":"Zavisnosti","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Potpisana evidencija izdanja, SBOM i postoje\u0107i izve\u0161taji upravljanja paketima","max_age_days":null,"references":"NIST@2.0:PR.PS-02"},"MAG.10":{"title":"Integracije imaju minimalan ACL","category":"Magento 2 instalacija","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Redigovan zapis deploymenta, verzija, inventar modula i potvrda operatera","max_age_days":null,"references":"UNMAPPED"},"MAG.11":{"title":"FPC i Varnish odvajaju privatne podatke","category":"Magento 2 instalacija","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Redigovan zapis deploymenta, verzija, inventar modula i potvrda operatera","max_age_days":null,"references":"UNMAPPED"},"MAG.13":{"title":"Postoji inventar nezavisnih modula i verzija","category":"Magento 2 instalacija","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"RELEASE_RECORD","evidence":"Redigovan zapis deploymenta, verzija, inventar modula i potvrda operatera","max_age_days":null,"references":"NIST@2.0:ID.AM-02"},"REST.01":{"title":"Objavljena specifikacija odgovara odobrenoj verziji servisa","category":"REST API","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"TEST_RECORD","evidence":"Verzija OpenAPI dokumenta i izdanje","max_age_days":null,"references":"UNMAPPED"},"REST.03":{"title":"Svaka operacija ima opisane potrebne dozvole klijenta","category":"REST API","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"TEST_RECORD","evidence":"Matrica operacija i opsega","max_age_days":null,"references":"UNMAPPED"},"REST.05":{"title":"Podr\u017eani tipovi sadr\u017eaja i odgovori na gre\u0161ke imaju odobrene primere","category":"REST API","required":false,"environment":"staging","suggested_severity":"Medium","evidence_type":"TEST_RECORD","evidence":"Rezultat ugovornih testova","max_age_days":null,"references":"UNMAPPED"}},"unmapped_controls":["AUTH.13","CI.06","CI.09","DEP.01","DEP.06","MAG.10","MAG.11","REST.01","REST.03","REST.05"]}},"baseline":[{"id":"AUTH.20","severity":"High","revision":"v2.5","state":"OPEN","history":[{"revision":"v2.1","severity":"High","state":"OPEN"},{"revision":"v2.2","severity":"High","state":"OPEN"},{"revision":"v2.3","severity":"High","state":"OPEN"},{"revision":"v2.4","severity":"High","state":"OPEN"},{"revision":"v2.5","severity":"High","state":"OPEN"}]},{"id":"AUTH.15","severity":"High","revision":"v2.5","state":"OPEN","history":[{"revision":"v2.1","severity":"High","state":"OPEN"},{"revision":"v2.2","severity":"High","state":"OPEN"},{"revision":"v2.3","severity":"High","state":"OPEN"},{"revision":"v2.4","severity":"High","state":"OPEN"},{"revision":"v2.5","severity":"High","state":"OPEN"}]},{"id":"AUTH.13","severity":"Medium","revision":"v2.5","state":"OPEN","history":[{"revision":"v2.1","severity":"Medium","state":"OPEN"},{"revision":"v2.2","severity":"Medium","state":"OPEN"},{"revision":"v2.3","severity":"Medium","state":"OPEN"},{"revision":"v2.4","severity":"Medium","state":"OPEN"},{"revision":"v2.5","severity":"Medium","state":"OPEN"}]},{"id":"MAG.10","severity":"Medium","revision":"v2.5","state":"FIXED","history":[{"revision":"v2.1","severity":"Medium","state":"OPEN"},{"revision":"v2.2","severity":"Medium","state":"OPEN"},{"revision":"v2.3","severity":"Medium","state":"OPEN"},{"revision":"v2.4","severity":"Medium","state":"OPEN"},{"revision":"v2.5","severity":"Medium","state":"FIXED"}]},{"id":"MAG.13","severity":"Medium","revision":"v2.4","state":"OPEN","history":[{"revision":"v2.1","severity":"Medium","state":"OPEN"},{"revision":"v2.2","severity":"Medium","state":"OPEN"},{"revision":"v2.3","severity":"Medium","state":"OPEN"},{"revision":"v2.4","severity":"Medium","state":"OPEN"}]},{"id":"MAG.11","severity":"Medium","revision":"v2.3","state":"OPEN","history":[{"revision":"v2.1","severity":"Medium","state":"OPEN"},{"revision":"v2.2","severity":"Medium","state":"OPEN"},{"revision":"v2.3","severity":"Medium","state":"OPEN"}]},{"id":"CI.06","severity":"Medium","revision":"v2.4","state":"FIXED","history":[{"revision":"v2.1","severity":"Medium","state":"OPEN"},{"revision":"v2.2","severity":"Medium","state":"OPEN"},{"revision":"v2.3","severity":"Medium","state":"OPEN"},{"revision":"v2.4","severity":"Medium","state":"FIXED"}]},{"id":"CI.08","severity":"Medium","revision":"v2.4","state":"FIXED","history":[{"revision":"v2.1","severity":"Medium","state":"OPEN"},{"revision":"v2.2","severity":"Medium","state":"FIXED"},{"revision":"v2.3","severity":"Medium","state":"OPEN"},{"revision":"v2.4","severity":"Medium","state":"FIXED"}]},{"id":"CI.09","severity":"Medium","revision":"v2.2","state":"FIXED","history":[{"revision":"v2.1","severity":"Medium","state":"OPEN"},{"revision":"v2.2","severity":"Medium","state":"FIXED"}]}],"accepted":[{"id":"AUTH.15","revision":"v2.5","owner":"Operations","ticket":"OPS-42","approved":"2026-12-27","expires":"2027-01-03","reason":"Scheduled change","compensation":"Manual review"}],"timeline":[{"revision":"v2.1","date":"2026-11-29","comparable":true,"failed":9,"warned":1,"coverage":88.89,"count":18,"gate":"BLOCK"},{"revision":"v2.2","date":"2026-12-06","comparable":true,"failed":7,"warned":1,"coverage":88.89,"count":18,"gate":"REVIEW"},{"revision":"v2.3","date":"2026-12-13","comparable":true,"failed":8,"warned":1,"coverage":88.89,"count":18,"gate":"REVIEW"},{"revision":"v2.4","date":"2026-12-20","comparable":true,"failed":5,"warned":1,"coverage":83.33,"count":18,"gate":"REVIEW"},{"revision":"v2.5","date":"2026-12-27","comparable":true,"failed":3,"warned":2,"coverage":83.33,"count":18,"gate":"REVIEW"}],"organization":"Atlas Group","language":"sr","theme":"light","version":"1.4.0","logo":""}</script>
+<script>"use strict";
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId("data").textContent);
+const {result, timeline} = data;
+const {plan, input, coverage, decisions, changes} = result;
+const rows = input.rows;
+const levels = ["Critical", "High", "Medium", "Low", "Informational"];
+const colors = ["#bb244c", "#ef6844", "#eab03d", "#219c90", "#7192c1"];
+const draft = new Map();
+const accepted = new Map(data.accepted.map(item => [item.id, item]));
+const current = timeline.at(-1);
+let language = data.language, theme = data.theme, tab = "all";
+let compared = Math.max(0, timeline.length - 2);
+let sortKey = "", ascending = true, visible = [];
+let expanded = new Set();
+const t = (sr,en) => language === "sr" ? sr : en;
+const severity = key => t(["Kritična","Visoka","Srednja","Niska","Informativna"][levels.indexOf(key)], key) || "—";
+const component = row => row.component || row.id.split(".")[0];
+const deadline = row => accepted.get(row.id)?.expires || draft.get(row.id)?.deadline || row.deadline || "";
+const actionable = row => ["FAIL","WARN"].includes(row.status) && !Object.hasOwn(decisions,row.id);
+const state = row => draft.get(row.id)?.state || "todo";
+const owner = row => draft.get(row.id)?.owner || accepted.get(row.id)?.owner || row.owner || "";
+const tone = code => ["BLOCK","FAIL","Critical","High"].includes(code) ? "bad" :
+    ["ALLOW","PASS","Low"].includes(code) ? "good" : "warn";
+const pct = value => value == null ? "N/A" : value.toLocaleString(language,{maximumFractionDigits:2})+"%";
+
+function el(tag,text,cls) {
+    const node = document.createElement(tag);
+    if (text != null) node.textContent = text;
+    if (cls) node.className = cls;
+    return node;
+}
+function text(id,value) { byId(id).textContent = value; }
+function pill(value,code=value) { return el("span",value,"pill "+tone(code)); }
+function button(label,click) {
+    const node=el("button",label);
+    node.type="button";
+    node.onclick=click;
+    return node;
+}
+function options(node,items,label,value=node.value) {
+    node.setAttribute("aria-label",label);
+    node.replaceChildren(...items.map(([key,name]) => new Option(name,key)));
+    node.value = items.some(item=>item[0]===value) ? value : items[0]?.[0] || "";
+}
+function svgNode(name,attrs) {
+    const node=document.createElementNS("http://www.w3.org/2000/svg",name);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    return node;
+}
+function dueCode(row) {
+    const value=deadline(row);
+    if (!value) return "none";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value) || !Number.isFinite(Date.parse(value)) ||
+        new Date(value).toISOString().slice(0,10)!==value) return "unknown";
+    const days=(Date.parse(value)-Date.parse(input.run_date))/86400000;
+    return days<0 || (accepted.has(row.id) && days===0) ? "late" : days<=14 ? "soon" : "later";
+}
+function dueLabels() {
+    return {late:t("Istekao rok","Overdue"),soon:t("Do 14 dana","Within 14 days"),
+        later:t("Kasnije","Later"),none:t("Bez roka","No date"),unknown:t("Proveri datum","Check date")};
+}
+function stateLabels() {
+    return {todo:t("Planirano","Planned"),doing:t("U radu","In progress"),verify:t("Za proveru","Ready for review")};
+}
+function metrics() {
+    const totals=coverage.counts;
+    const items=[
+        [t("Pokrivenost","Coverage"),pct(coverage.percent),coverage.evaluated+" / "+coverage.applicable+" "+t("primenljivih","applicable"),"good","M4 12l5 5L20 6"],
+        [t("Odstupanja","Failed controls"),totals.FAIL||0,t("Uključuje izuzetke","Includes exceptions"),"bad","M12 3 2 21h20L12 3M12 9v5m0 3v1"],
+        [t("Preporuke","Recommendations"),totals.WARN||0,t("Za unapređenje","For improvement"),"warn","M12 8v5m0 3v1M12 2a10 10 0 1 0 .01 0"],
+        [t("Prihvaćeni rizici","Accepted risks"),accepted.size,t("Na datum pregleda","At assessment"),"good","M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6"]
+    ];
+    byId("metrics").replaceChildren(...items.map(([name,value,hint,cls,path])=>{
+        const node=el("article"), icon=el("span",null,cls);
+        const svg=svgNode("svg",{viewBox:"0 0 24 24","aria-hidden":true,fill:"none",stroke:"currentColor","stroke-width":2});
+        svg.append(svgNode("path",{d:path}));
+        icon.append(svg);
+        node.append(el("b",name),icon,el("strong",value),el("small",hint));
+        return node;
+    }));
+}
+function charts() {
+    text("severityTitle",t("Ozbiljnost nalaza","Finding severity"));
+    const issues=rows.filter(row=>["FAIL","WARN"].includes(row.status));
+    const ring=el("div",null,"ring"), legend=el("div",null,"legend");
+    const center=el("b",issues.length);
+    center.append(el("small",t("nalaza","findings")));
+    ring.append(center);
+    let edge=0;
+    const slices=levels.map((level,i)=>{
+        const n=issues.filter(row=>row.severity===level).length;
+        const dot=el("span",null,"dot"), line=el("div",null,"flex"), label=el("span",severity(level));
+        dot.style.background=colors[i];
+        label.prepend(dot);
+        line.append(label,el("b",n));
+        legend.append(line);
+        const start=edge;
+        edge+=360*n/(issues.length||1);
+        return colors[i]+" "+start+"deg "+edge+"deg";
+    });
+    ring.style.background=issues.length ? "conic-gradient("+slices.join(",")+")" : "var(--line)";
+    byId("severityChart").replaceChildren(ring,legend);
+    text("componentsTitle",t("Pokrivenost po komponenti","Coverage by component"));
+    const groups=new Map();
+    for (const row of rows) {
+        const key=component(row);
+        const group=groups.get(key)||{done:0,total:0};
+        if(row.status!=="N/A") group.total++;
+        if(["PASS","FAIL","WARN"].includes(row.status)) group.done++;
+        groups.set(key,group);
+    }
+    const list=byId("components");
+    list.replaceChildren();
+    for (const [name,{done,total}] of groups) {
+        const line=el("div",null,"flex"),bar=el("div",null,"bar"),fill=el("i");
+        line.append(el("b",name),el("span",done+"/"+total+" · "+pct(total?100*done/total:null),"muted"));
+        fill.style.width=100*done/(total||1)+"%";
+        bar.append(fill);
+        list.append(line,bar);
+    }
+    drawTrend();
+}
+function drawTrend() {
+    text("trendTitle",t("Trend izdanja","Release trend"));
+    const selector=byId("compare"), area=byId("trend");
+    const past=timeline.slice(0,-1);
+    selector.hidden=!past.length;
+    options(selector,past.map((p,i)=>[String(i),p.revision]),t("Uporedi sa","Compare with"),String(compared));
+    area.replaceChildren();
+    if(!past.length) {
+        area.append(el("p",t("Bez ranijih izveštaja. Za trend dodaj --history final.json.","No previous reports. Add --history final.json to show a trend."),"muted"));
+        const table=makeTable([t("Ozbiljnost","Severity"),t("Pre","Before"),t("Sada","Now")]);
+        for(const [key,val] of Object.entries(result.trend)) addRow(table,[severity(key),val.before??"—",val.after]);
+        area.append(table,el("small",t("Otvoreni zapisi iz osnove","Open baseline records")));
+        return;
+    }
+    const old=timeline[compared];
+    const line=el("div",null,"flex");
+    line.append(el("b",t("Odstupanja","Failures")+"  "+old.failed+" → "+current.failed),
+        el("span",pct(old.coverage)+" → "+pct(current.coverage),"muted"));
+    area.append(line);
+    const svg=svgNode("svg",{viewBox:"0 0 380 138","aria-hidden":"true"});
+    const maximum=Math.max(1,...timeline.map(p=>p.failed));
+    const points=timeline.map((p,i)=>[20+340*i/past.length,106-81*p.failed/maximum]);
+    for(const y of [25,52,79,106]) svg.append(svgNode("line",{x1:12,y1:y,x2:368,y2:y,stroke:"var(--line)"}));
+    const coords=points.map(pair=>pair.join(",")).join(" ");
+    svg.append(svgNode("polygon",{points:"20,106 "+coords+" 360,106",fill:"var(--accent)",opacity:0.09}),
+        svgNode("polyline",{points:coords,fill:"none",stroke:"var(--accent)","stroke-width":3}));
+    points.forEach(([x,y],i)=>{
+        const point=svgNode("circle",{cx:x,cy:y,r:i===compared?6:4,fill:"var(--accent)"});
+        const title=svgNode("title",{});
+        title.textContent=timeline[i].revision+" · "+timeline[i].failed;
+        point.append(title);
+        svg.append(point);
+        if(points.length<9 || i===0 || i===past.length) {
+            const label=svgNode("text",{x,y:y-10,fill:"var(--ink)","text-anchor":"middle","font-size":12});
+            label.textContent=timeline[i].failed;
+            svg.append(label);
+        }
+    });
+    area.append(svg,el("small",old.revision+" → "+current.revision+" · "+t("Preporuke","Warnings")+" "+old.warned+" → "+current.warned));
+    if(timeline.some(p=>!p.comparable)) area.append(el("small",t("Obim se razlikuje između izdanja.","Release scopes differ.")));
+}
+function makeTable(labels) {
+    const table=el("table"),head=table.createTHead().insertRow();
+    for (const label of labels) {
+        const th=el("th"); th.scope="col"; th.append(label); head.append(th);
+    }
+    table.createTBody();
+    return table;
+}
+function addRow(table,items) {
+    const row=table.tBodies[0].insertRow();
+    for(const item of items) row.insertCell().append(item??"—");
+    return row;
+}
+
+function tabNames() {
+    return {all:t("Sve kontrole","All controls"),issues:t("Nalazi","Findings"),
+        risk:t("Prihvaćeni rizici","Accepted risks"),fix:t("Plan ispravki","Remediation plan")};
+}
+function tabRows(key) {
+    return rows.filter(row=>key==="all" || (key==="issues" && ["FAIL","WARN"].includes(row.status))
+        || (key==="risk" && accepted.has(row.id)) || (key==="fix" && actionable(row)));
+}
+function showTabs() {
+    const nav=byId("tabs");
+    nav.setAttribute("aria-label",t("Izbor prikaza","View selection"));
+    nav.replaceChildren(...Object.entries(tabNames()).map(([key,label])=>{
+        const b=button(label+" · "+tabRows(key).length,()=>{
+            tab=key; clearFilters(); showTabs(); byId("tab-"+key).focus();
+        });
+        b.id="tab-"+key;
+        b.setAttribute("aria-pressed",String(tab===key));
+        return b;
+    }));
+}
+function clearFilters() {
+    for(const id of ["status","level","component","due","search"]) byId(id).value="";
+    sortKey=""; ascending=true; expanded.clear(); refresh();
+}
+function filters() {
+    const search=byId("search");
+    search.placeholder=t("Pretraži ID, nalaz ili vlasnika…","Search ID, finding or owner…");
+    search.setAttribute("aria-label",search.placeholder);
+    const distinct=values=>Array.from(new Set(values)).sort().map(v=>[v,v]);
+    const menu=(id,name,values)=>options(byId(id),[["",name],...values],name);
+    menu("status",t("Svi statusi","All statuses"),distinct(rows.map(row=>row.status)));
+    menu("level",t("Sve ozbiljnosti","All severities"),levels.map(v=>[v,severity(v)]));
+    menu("component",t("Sve komponente","All components"),distinct(rows.map(component)));
+    menu("due",t("Svi rokovi","All deadlines"),Object.entries(dueLabels()));
+    text("reset",t("Poništi","Reset"));
+}
+function maskOwner(value) {
+    const sensitive = /@|\b(?:authorization|cookie|set-cookie|password|passwd|secret|token|api[_-]?key|access[_-]?token)["']?\s*[:=]|\bbearer\s+|\b(?:gh[pousr]_|github_pat_|sk_live_|AKIA)[A-Za-z0-9_-]{8,}/i;
+    return sensitive.test(value) ? "[REDACTED]" : value;
+}
+function editField(row,key,label) {
+    const field=el(key==="state"?"select":"input");
+    field.setAttribute("aria-label",label+" "+row.id);
+    if(key==="state") options(field,Object.entries(stateLabels()),label+" "+row.id,state(row));
+    else {
+        field.type=key==="deadline"?"date":"text";
+        field.maxLength=100;
+        field.value=key==="deadline"?deadline(row):owner(row);
+    }
+    const output=el("span",null,"printValue");
+    function mirror(){ output.textContent=key==="state"?stateLabels()[state(row)]:(key==="owner"?owner(row):field.value)||"—"; }
+    mirror();
+    field.oninput=()=>{
+        const change=draft.get(row.id)||{};
+        if(key==="deadline" && !field.value) delete change[key];
+        else change[key]=key==="owner"?maskOwner(field.value):field.value;
+        draft.set(row.id,change);
+        mirror();
+    };
+    field.onchange=()=>{
+        if (key==="owner") field.value=owner(row);
+        if (key==="deadline" || sortKey===key || byId("search").value) {
+            refresh();
+            document.getElementById(key+"-"+row.id)?.focus();
+        }
+    };
+    field.id=key+"-"+row.id;
+    const box=el("div");
+    box.append(field,output);
+    return box;
+}
+function columns() {
+    const names={id:"ID",title:t("Kontrola / nalaz","Control / finding"),severity:t("Ozbiljnost","Severity"),
+        status:"Status",owner:t("Vlasnik","Owner"),deadline:tab==="risk"?t("Važi do","Expires"):t("Rok","Deadline"),
+        fix:t("Ispravka","Remediation"),reason:t("Razlog","Reason"),state:t("Radni status","Draft status")};
+    const keys=["id","title","severity",tab==="fix"?"fix":tab==="risk"?"reason":"status","owner","deadline"];
+    if(tab==="fix") keys.push("state");
+    return keys.map(k=>[k,names[k]]);
+}
+function value(row,key) {
+    const risk=accepted.get(row.id);
+    if(key==="owner") return owner(row);
+    if(key==="deadline") return deadline(row);
+    if(key==="state") return stateLabels()[state(row)];
+    if(key==="reason") return risk?.reason;
+    if(key==="title") return row.title||row.evidence;
+    return row[key]||"";
+}
+function detail(row) {
+    const dl=el("dl");
+    const fields={evidence:t("Dokaz","Evidence"),verification:t("Potvrda","Verification"),review:t("Druga ocena","Review"),
+        review_note:t("Beleška","Review note"),confidence:t("Pouzdanost","Confidence"),impact:t("Uticaj","Impact"),
+        fix:t("Ispravka","Remediation"),effort:t("Procena","Effort"),retest:t("Ponovna provera","Retest"),
+        retest_evidence:t("Potvrda ispravke","Retest evidence"),location:t("Lokacija","Location"),observed_on:t("Datum dokaza","Observed"),
+        condition:t("Uslov","Condition"),standard:"Standard",deadline:t("Izvorni rok","Original deadline"),owner:t("Izvorni vlasnik","Original owner"),
+        ticket:t("Tiket","Ticket"),reason:t("Razlog","Reason"),approved:t("Odobreno","Approved"),
+        compensation:t("Kompenzacija","Compensation"),expires:t("Važi do","Expires")};
+    const record={...row,...accepted.get(row.id)};
+    for(const [k,label] of Object.entries(fields)) if(record[k]) dl.append(el("dt",label),el("dd",record[k]));
+    if(Object.hasOwn(decisions,row.id)) dl.append(el("dt",t("Odluka","Decision")),el("dd",decisions[row.id]));
+    return dl;
+}
+function cell(row,key,label) {
+    if(tab==="fix"&&["state","owner","deadline"].includes(key)) return editField(row,key,label);
+    if(key==="id") {
+        const open=expanded.has(row.id);
+        const b=button((open?"− ":"+ ")+row.id,()=>{
+            if(open) expanded.delete(row.id); else expanded.add(row.id);
+            refresh(); byId("row-"+row.id).focus();
+        });
+        b.id="row-"+row.id; b.setAttribute("aria-expanded",String(open)); return b;
+    }
+    if(key==="status") return pill(row.status);
+    if(key==="severity"&&row.severity) return pill(severity(row.severity),row.severity);
+    const box=el("div",value(row,key)||"—");
+    if(key==="title") box.append(el("small",[component(row),Object.hasOwn(changes,row.id)?changes[row.id]:"",
+        Object.hasOwn(decisions,row.id)?decisions[row.id]:""].filter(Boolean).join(" · ")));
+    if(key==="deadline"&&deadline(row)) box.append(el("small",dueLabels()[dueCode(row)]));
+    return box;
+}
+function filteredRows() {
+    const query=byId("search").value.trim().toLowerCase();
+    const matches=(id,val)=>!byId(id).value || byId(id).value===val;
+    const filtered=tabRows(tab).filter(row=>matches("status",row.status)&&matches("level",row.severity)
+        &&matches("component",component(row))&&matches("due",dueCode(row))
+        &&(!query||[...Object.values(row),...Object.values(accepted.get(row.id)||{}),owner(row),component(row)]
+            .join(" ").toLowerCase().includes(query)));
+    if(sortKey) filtered.sort((a,b)=>{
+        const order=k=>k?levels.indexOf(k):levels.length;
+        const left=value(a,sortKey),right=value(b,sortKey);
+        return (ascending?1:-1)*(sortKey==="severity"?order(left)-order(right):left.localeCompare(right,language,{numeric:true}));
+    });
+    return filtered;
+}
+function refresh() {
+    visible=filteredRows();
+    const defs=columns();
+    const table=makeTable(defs.map(([key,label])=>{
+        const b=button(label+(key===sortKey?(ascending?" ↑":" ↓"):" ↕"),()=>{
+            ascending=sortKey!==key||!ascending; sortKey=key; refresh(); byId("sort-"+key).focus();
+        });
+        b.id="sort-"+key;
+        return b;
+    }));
+    for(const [i,[key]] of defs.entries()) if(key===sortKey)
+        table.tHead.rows[0].cells[i].setAttribute("aria-sort",ascending?"ascending":"descending");
+    for(const row of visible) {
+        const cells=defs.map(([key,label])=>cell(row,key,label));
+        addRow(table,cells);
+        if(expanded.has(row.id)) {
+            const extra=addRow(table,[detail(row)]); extra.className="expanded"; extra.cells[0].colSpan=defs.length;
+        }
+    }
+    const results=byId("results");
+    results.setAttribute("aria-label",tabNames()[tab]);
+    results.replaceChildren(table);
+    text("message",t("Prikazano","Showing")+" "+visible.length+" / "+tabRows(tab).length+" · "+
+        t("Rokovi na dan","Deadlines as of")+" "+input.run_date+" · "+t("Otvori ID za detalje","Open an ID for details"));
+    byId("csv").disabled=!visible.length;
+    text("help",tab==="fix"?t("Radna kopija u memoriji. Izvezi CSV pre zatvaranja. Izmene ne menjaju CI.",
+        "Draft in memory. Export CSV before closing. Edits do not change CI."):"");
+}
+function csvCell(value) {
+    let s=String(value??"").replace(/[\r\n]+/g," ");
+    if(/^[\s\u0000-\u001f\ufeff]*[=+\-@＝＋－＠]/u.test(s)||/^[\t\r\n]/.test(s)) s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+}
+function exportCsv() {
+    const defs=columns();
+    const extra=["component","evidence","decision","ticket","compensation","retest","deadline_status"];
+    const lines=[[...defs.map(d=>d[1]),...extra]];
+    for(const row of visible) {
+        const risk=accepted.get(row.id);
+        lines.push([...defs.map(([k])=>value(row,k)),component(row),row.evidence,
+            Object.hasOwn(decisions,row.id)?decisions[row.id]:"",risk?.ticket,risk?.compensation,row.retest,dueCode(row)]);
+    }
+    const csv=lines.map(line=>line.map(csvCell).join(",")).join("\r\n");
+    const url=URL.createObjectURL(new Blob(["\ufeff",csv],{type:"text/csv;charset=utf-8"}));
+    const link=el("a");
+    link.href=url; link.download="mb-"+tab+".csv";
+    link.click(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+
+function panel(id,title,...children) {
+    const section=byId(id);
+    section.querySelector("summary").textContent=title;
+    section.querySelector("div").replaceChildren(...children);
+}
+function supportingTables() {
+    const historyTable=makeTable([t("Izdanje","Release"),t("Datum","Date"),t("Kontrole","Controls"),
+        t("Obuhvat","Coverage"),"FAIL","WARN","CI"]);
+    for(const point of timeline) addRow(historyTable,[point.revision,point.date,point.count,pct(point.coverage),
+        point.failed,point.warned,point.gate]);
+    const log=makeTable(["ID",t("Promena","Change"),t("Istorija zapisa","Record history")]);
+    for(const record of data.baseline) {
+        const trail=record.history.map(e=>e.revision+" · "+severity(e.severity)+" "+e.state).join(" → ");
+        addRow(log,[record.id,Object.hasOwn(changes,record.id)?changes[record.id]:"—",trail]);
+    }
+    panel("history",t("Istorija i poređenje izdanja","Release history and comparison"),historyTable,log);
+    const matrix=result.compliance;
+    byId("matrix").hidden=!matrix;
+    if(matrix) {
+        const table=makeTable(["Standard",t("Referenca","Reference"),"Status",t("Dokazi","Evidence"),t("Van plana","Outside plan")]);
+        for(const section of Object.values(matrix.frameworks)) {
+            for(const item of section.items) {
+                const evidence=item.records.map(r=>r.id+" · "+r.status+" "+(r.decision||"")+" "+r.evidence).join(" / ");
+                addRow(table,[section.name+" "+section.edition,item.id+" "+(item.level||"")+" "+item.topic,
+                    item.status,evidence,item.missing.join(", ")]);
+            }
+        }
+        panel("matrix",t("Usklađenost","Compliance"),
+            el("p",t(matrix.notice,"Evidence mapping only. No certification or overall compliance score.")),table,
+            el("p",t("Bez mapiranja","Unmapped")+" · "+(matrix.unmapped_controls.join(", ")||"—")));
+    }
+    panel("about",t("Obim i ograničenja","Scope and limitations"),el("p",plan.scope),el("p",input.limits),el("p",input.tools),
+        el("p",t("Grafikoni prikazuju ceo plan. PDF koristi trenutni prikaz i otvorene odeljke. CSV sadrži filtrirane redove. Proveri radne izmene pre deljenja.",
+        "Charts use the full plan. PDF uses the current view and open sections. CSV exports filtered rows. Review edits before sharing.")));
+}
+function render() {
+    document.documentElement.lang=t("sr-Latn","en");
+    document.documentElement.dataset.theme=theme;
+    document.title=plan.project+" · MB Security Audit";
+    text("org",data.organization||"MB Security Audit");
+    if(data.logo) {
+        byId("logo").src=data.logo;
+        byId("logo").hidden=false;
+        document.querySelector(".brand svg").style.display="none";
+    }
+    text("kicker",t("Bezbednosni pregled","Security review")+"   /   "+plan.mode);
+    text("project",plan.project);
+    text("context",[plan.env,plan.revision,input.run_date,result.completion].join("   ·   "));
+    byId("verdict").replaceChildren(pill("CI  ·  "+result.gate,result.gate));
+    text("theme",theme==="light"?t("◐  Tamna","◐  Dark"):t("◑  Svetla","◑  Light"));
+    text("language",t("English","Srpski"));
+    text("print",t("Štampa / PDF","Print / PDF"));
+    text("csv",t("↓  Izvezi CSV","↓  Export CSV"));
+    text("note",t("Lokalni izveštaj · Bez mrežnih zahteva","Local report · No network requests"));
+    metrics(); charts(); showTabs(); filters(); refresh(); supportingTables();
+}
+byId("language").onclick=()=>{ language=t("en","sr"); render(); };
+byId("theme").onclick=()=>{ theme=theme==="light"?"dark":"light"; render(); };
+byId("compare").onchange=event=>{ compared=Number(event.target.value); drawTrend(); };
+byId("print").onclick=()=>window.print();
+byId("csv").onclick=exportCsv;
+byId("reset").onclick=clearFilters;
+byId("search").oninput=refresh;
+for(const key of ["status","level","component","due"]) byId(key).onchange=refresh;
+render();</script>
+</body></html>

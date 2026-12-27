@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>MB Security Audit</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap flex">
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="m9 17 5 5 9-10"/></svg><img hidden id="logo" alt=""><span id="org"></span><span class="version">v1.4.0</span></div>
+<div class="tools"><button id="language"></button><button id="theme"></button><button id="print" class="primary"></button></div>
+</div></header>
+<main class="wrap">
+<noscript>Uključi JavaScript ili otvori FINAL-REPORT.md. Enable JavaScript or open FINAL-REPORT.md.</noscript>
+<div class="flex heading"><div><div id="kicker" class="eyebrow"></div><h1 id="project"></h1><div id="context"></div></div>
+<div id="verdict"></div></div>
+<section id="metrics" class="grid"></section>
+<div class="charts grid">
+<section><h2 id="severityTitle"></h2><div id="severityChart"></div></section>
+<section><div class="flex"><h2 id="trendTitle"></h2><select id="compare"></select></div><div id="trend"></div></section>
+<section><h2 id="componentsTitle"></h2><div id="components" tabindex="0" role="region" aria-labelledby="componentsTitle"></div></section>
+</div>
+<section class="register">
+<div class="flex tabs"><nav id="tabs"></nav><button id="csv"></button></div>
+<div id="controls">
+<input type="search" id="search" autocomplete="off">
+<select id="status"></select><select id="level"></select><select id="component"></select><select id="due"></select>
+<button id="reset"></button>
+</div>
+<div id="message" role="status" aria-live="polite"></div>
+<div class="scroll" role="region" id="results" tabindex="0"></div>
+<div id="help"></div>
+</section>
+<details id="history"><summary></summary><div class="scroll"></div></details>
+<details id="matrix"><summary></summary><div class="scroll"></div></details>
+<details id="about"><summary></summary><div></div></details>
+<footer>MB Security Audit · <span id="note"></span></footer>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>@@SCRIPT@@</script>
+</body></html>

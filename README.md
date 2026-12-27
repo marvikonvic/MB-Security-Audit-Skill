@@ -1,9 +1,9 @@
 # MB Security Audit Skill
 
 [![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![Verzija 1.3.0](https://img.shields.io/badge/release-v1.3.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.3.0)
+[![Verzija 1.4.0](https://img.shields.io/badge/release-v1.4.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.4.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![110 testova](https://img.shields.io/badge/SELF__TEST-110_testova-08776c)
+![130 testova](https://img.shields.io/badge/SELF__TEST-130_testova-08776c)
 
 Lokalni pregled bezbednosnih kontrola za PHP aplikacije, ekstenzije i infrastrukturu. Iz odobrenih dokaza pravi registar, prati promene između izdanja i predlaže odluku za CI.
 
@@ -11,7 +11,7 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ## Sadržaj
 
-[Ključne funkcije](#ključne-funkcije) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
+[Ključne funkcije](#ključne-funkcije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
 
 ## Ključne funkcije
 
@@ -20,6 +20,20 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 - [Pravila ocenjivanja](references/decisions.md) odvajaju ozbiljnost od pouzdanosti i prate status nezavisne provere.
 - Poređenje sa odobrenom osnovom, regresije, istek izuzetaka i potvrda ispravki.
 - Lokalni izveštaji, pokrivenost i odluka za CI. Pregled ne izvršava ciljnu aplikaciju i ne šalje podatke mrežom.
+
+## Dashboard
+
+Preuzmi [interaktivni primer](docs/examples/dashboard.html) i otvori ga lokalno. Jedan HTML fajl sadrži oba jezika, obe teme i sve potrebne resurse. Primer koristi pet sintetičkih izdanja.
+
+| Srpski · svetla tema | English · dark theme |
+|---|---|
+| ![Srpski prikaz sa grafikonima](docs/images/dashboard.png) | ![English dashboard in dark mode](docs/images/dashboard-dark.png) |
+
+```sh
+python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-dashboard --organization "Atlas Group" --language sr --theme light
+```
+
+Za logotip dodaj --logo sa lokalnim PNG ili JPEG fajlom. Pomoću --history možeš uključiti prethodne final.json izveštaje. Pretraži i sortiraj registar, pregledaj rokove i prihvaćene rizike, pa izvezi filtrirani CSV ili upotrebi Štampa / PDF. Izmene plana čuvaju se samo do zatvaranja ili osvežavanja stranice. [Uputstvo za dashboard](references/dashboard.md) opisuje poređenje, pristupačnost, privatnost i oba izvoza.
 
 ## Compliance
 
@@ -124,7 +138,7 @@ Primer poziva u sesiji sa instaliranim skillom
 
 ## Izveštaji i CI
 
-[GitHub CI](.github/workflows/ci.yml) proverava sam paket za PR prema main i nakon svakog ažuriranja main. Pokreće SELF_TEST i proverava izlaze sintetičkog primera na Linuxu (Python 3.11–3.14) i Windowsu (3.13). CI proverava SHA-256 pre instalacije zaključanih paketa i za zavisnosti aplikacije primenjuje prag od sedam dana od objave. Odluka o dostavljenim dokazima računa se odvojeno kroz report.py.
+[GitHub CI](.github/workflows/ci.yml) proverava sam paket za PR prema main i nakon svakog ažuriranja main. Pokreće SELF_TEST i proverava izlaze sintetičkog primera na Linuxu (Python 3.11–3.14) i Windowsu (3.13). Dodatni Chrome test proverava interakcije, rad bez mreže, CSV, PDF i izabrane WCAG 2.1 A/AA kriterijume. CI proverava SHA-256 pre instalacije zaključanih paketa i za zavisnosti aplikacije primenjuje prag od sedam dana od objave. Odluka o dostavljenim dokazima računa se odvojeno kroz report.py.
 
 Otvori `report.html` ili `FINAL-REPORT.md`. Datoteka `final.json` sadrži puni registar. Sačuvaj prethodni `baseline.json` tek nakon odobrenja vlasnika. Za poređenje navedi base_ref u planu i dodaj `--baseline` sa odgovarajućom putanjom. Pokrivenost opisuje količinu završenog rada. Ne predstavlja ocenu bezbednosti.
 
@@ -150,9 +164,9 @@ Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišlj
 ## Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v1.3.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.3.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v1.4.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.4.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
-4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.2 ne poznaje nova polja planova COMPLIANCE.
+4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 
 ## FAQ
 

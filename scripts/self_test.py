@@ -64,9 +64,11 @@ def main():
     check_catalog(ROOT)
     check_docs(ROOT)
     check_schemas(ROOT)
+    template = (ROOT / "templates/dashboard/index.html").read_text("utf8")
+    check("v" + VERSION in template, "Dashboard version mismatch")
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 110 and not result.skipped,"Incomplete tests")
+    check(result.wasSuccessful() and result.testsRun >= 130 and not result.skipped,"Incomplete tests")
     print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
 
 

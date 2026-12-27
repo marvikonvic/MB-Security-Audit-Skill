@@ -3,7 +3,7 @@
   "env": "staging",
   "revision": "release-2",
   "run_date": "2026-12-27",
-  "tools": "Sintetički primer, MB 1.3.0",
+  "tools": "Sintetički primer, MB 1.4.0",
   "limits": "Bez pristupa okruženju",
   "stop": "NONE",
   "rows": [

@@ -34,10 +34,12 @@ Ukupno 305 kontrola u 41 profilu. [Izbor profila](references/catalog.md#izbor-pr
 
 ## 1.4.0 · Offline HTML dashboard
 
-- [ ] Svetla i tamna tema, logo i naziv organizacije, engleski i srpski jezik, bez CDN-a.
-- [ ] Grafikoni ozbiljnosti, istorijski trendovi, pokrivenost po komponentama i poređenje izdanja.
-- [ ] Pretraga i filteri nalaza, prihvaćeni rizici, rokovi i interaktivni plan ispravki.
-- [ ] PDF i CSV izvoz uz proveru redakcije i pristupačnosti.
+[Upotreba i ograničenja](references/dashboard.md)
+
+- [x] Svetla i tamna tema, logo i naziv organizacije, engleski i srpski jezik, bez CDN-a.
+- [x] Grafikoni ozbiljnosti, istorijski trendovi, pokrivenost po komponentama i poređenje izdanja.
+- [x] Pretraga i filteri nalaza, prihvaćeni rizici, rokovi i interaktivni plan ispravki.
+- [x] PDF i CSV izvoz uz proveru redakcije i pristupačnosti.
 
 ## 1.5.0 · Integracije
 
