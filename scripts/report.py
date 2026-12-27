@@ -8,6 +8,9 @@ from pathlib import Path
 import sys
 from jsonschema import Draft202012Validator
 
+from reliability import (VERSION, CATALOG, check_evidence, group_issues, migrate,
+                         redact, update_history)
+
 ROOT = Path(__file__).resolve().parents[1]
 RANK = ["Critical", "High", "Medium", "Low", "Informational"]
 DONE = {"PASS", "WARN", "FAIL"}
@@ -27,10 +30,12 @@ def unique(pairs):
 
 
 def validate(name, data):
+    if name == "baseline" and isinstance(data, dict) and data.get("version") == 1:
+        name = "baseline-v1"
     schema = json.loads((ROOT / "schemas" / (name + ".schema.json")).read_text("utf-8-sig"))
     error = next(Draft202012Validator(schema).iter_errors(data), None)
     if error:
-        raise ValueError(f"Invalid {name} at {error.json_path} ({error.validator})")
+        raise ValueError(f"Invalid {name} ({error.validator})")
     return data
 
 
@@ -47,6 +52,7 @@ def index(rows):
 def evaluate(plan, data, base=None, exceptions=None):
     validate("plan", plan)
     validate("input", data)
+    check_evidence(plan, data)
     required = set(plan["required"])
     rows = index(data["rows"])
     require(required <= set(rows) == set(plan["controls"]), "Plan and rows differ")
@@ -62,6 +68,7 @@ def evaluate(plan, data, base=None, exceptions=None):
         require(base, "Approved baseline required")
     if base is not None:
         validate("baseline", base)
+        base = migrate(base)
         require(plan.get("base_ref") == base["revision"], "Wrong baseline revision")
     if exceptions is not None:
         validate("exceptions", exceptions)
@@ -70,6 +77,7 @@ def evaluate(plan, data, base=None, exceptions=None):
             require(all(plan[k] == other[k] for k in ("project", "env")), "Scope mismatch")
     require(data["revision"] == plan["revision"], "Revision mismatch")
     records = index(base["records"]) if base else {}
+    old_records = records.copy()
     previous = Counter(r["severity"] for r in records.values() if r["state"] == "OPEN")
     decisions = {}
     if exceptions:
@@ -158,8 +166,9 @@ def evaluate(plan, data, base=None, exceptions=None):
                      "delta": current[level] - previous[level] if base else None} for level in RANK}
     result = validate("report", dict(trend=trend, plan=plan, input=data, coverage=coverage, completion=state,
                                      gate=gate, changes=changes, decisions=decisions))
+    update_history(records, old_records)
     snapshot = validate("baseline", dict(project=plan["project"], env=plan["env"], revision=plan["revision"],
-                                        version=1, records=list(records.values())))
+                                        version=2, catalog=CATALOG, records=list(records.values())))
     return result, snapshot
 
 
@@ -168,9 +177,13 @@ def clean(value):
 
 
 def write_reports(out, result, snapshot, exceptions):
+    result, snapshot, exceptions = redact([result, snapshot, exceptions])
+    validate("report", result)
+    validate("baseline", snapshot)
     plan, data, cov = result["plan"], result["input"], result["coverage"]
     rows = data["rows"]
     issues = sorted((r for r in rows if r["status"] in {"FAIL","WARN"}), key=lambda r: RANK.index(r["severity"]))
+    issues = group_issues(issues, result["decisions"])
     summary = [f"# MB Security Audit · {plan['project']} / {plan['env']} / {plan['revision']}",
                f"{data['run_date']} · {plan['mode']} · {result['completion']} · CI {result['gate']}",
                clean(plan["scope"]), clean(data["limits"]),
@@ -199,6 +212,10 @@ def write_reports(out, result, snapshot, exceptions):
     table = ["## Registar", "| ID | Status | Dokaz | Potvrda | Druga ocena |", "|---|---|---|---|---|"]
     for r in rows:
         table.append("| " + " | ".join(clean(r[k]) for k in ("id","status","evidence","verification","review")) + " |")
+    changes.append("## Istorija po reviziji")
+    for record in snapshot["records"]:
+        trail = " → ".join(f"{e['revision']} {e['severity']} {e['state']}" for e in record["history"])
+        changes.append(f"- {record['id']} · {trail}")
     if not gaps:
         gaps.append("Nema otvorenih pitanja u izabranom obimu.")
     if summary[-1] == "## Prioriteti":
@@ -216,11 +233,11 @@ def write_reports(out, result, snapshot, exceptions):
     for name, lines in [("EXECUTIVE-SUMMARY",summary),("FINAL-REPORT",full),("CHANGE-SUMMARY",changes),
                         ("REMEDIATION-PLAN",fixes),("RETEST-REPORT",tests)]:
         save(name + ".md", "\n\n".join(lines))
-    sarif = {"version":"2.1.0","runs":[{"tool":{"driver":{"name":"MB Security Audit","version":"1.0.0"}},
+    sarif = {"version":"2.1.0","runs":[{"tool":{"driver":{"name":"MB Security Audit","version":VERSION}},
              "results":[{"ruleId":r["id"],"level":"error" if r["severity"] in RANK[:2] else "warning",
                          "message":{"text":r["title"]},"properties":{"status":r["status"],"decision":result["decisions"].get(r["id"],"OPEN")}} for r in issues]}]}
     meta = {k:v for k,v in data.items() if k != "rows"}
-    meta.update(skill="1.0.0", plan=plan, gate=result["gate"], completion=result["completion"])
+    meta.update(skill=VERSION, plan=plan, gate=result["gate"], completion=result["completion"])
     for name, value in [("final.json",result),("baseline.json",snapshot),("coverage.json",cov),
                         ("findings.json",issues),("run-metadata.json",meta),("results.sarif",sarif),
                         ("accepted-risks.json",exceptions.get("accepted",[])),("false-positives.json",exceptions.get("false_positives",[]))]:
@@ -266,5 +283,3 @@ if __name__ == "__main__":
     except (ValueError,OSError) as error:
         print(str(error) if type(error) is ValueError else "File or JSON error. Use a new output directory.", file=sys.stderr)
         sys.exit(3)
-
-

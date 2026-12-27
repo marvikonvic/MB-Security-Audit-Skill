@@ -4,16 +4,16 @@ Početno stanje 1.0.0 obuhvata 200 kontrola, 26 profila, 10 režima i 18 testova
 
 ## 1.1.0 · Pouzdanost i SELF_TEST
 
-- [ ] Izbor profila po odobrenim metapodacima projekta, uz ručni izbor.
-- [ ] Starost i validnost dokaza, prag po kontroli, datum i razlog odbijanja.
-- [ ] Poređenje očekivanog Git commita sa evidencijom deploymenta.
-- [ ] Objedinjavanje istog nalaza kroz više profila bez gubitka kontrola.
-- [ ] Automatsko maskiranje poverljivih podataka u svim izlaznim formatima i sintetički testovi.
-- [ ] Istorija ozbiljnosti i potvrđenih promena po stabilnom ID.
-- [ ] Nastavak prekinutog rada uz isti projekat, okruženje, plan, politiku i reviziju.
-- [ ] Verzija kataloga i migracija stare osnove bez menjanja originala.
-- [ ] SELF_TEST proverava duplirane ID, interne veze, JSON šeme, učitavanje svih profila, kompatibilnost osnove, pokrivenost, CI za nepotpune rezultate, redakciju i usaglašenost dokumentacije sa kodom.
-- [ ] Najmanje 50 smislenih testova, uključujući neuspešne scenarije i regresije.
+- [x] Izbor profila po odobrenim metapodacima projekta, uz ručni izbor.
+- [x] Starost i validnost dokaza, prag po kontroli, datum i razlog odbijanja.
+- [x] Poređenje očekivanog Git commita sa evidencijom deploymenta.
+- [x] Objedinjavanje istog nalaza kroz više profila bez gubitka kontrola.
+- [x] Automatsko maskiranje poverljivih podataka u svim izlaznim formatima i sintetički testovi.
+- [x] Istorija ozbiljnosti i potvrđenih promena po stabilnom ID.
+- [x] Nastavak prekinutog rada uz isti projekat, okruženje, plan, politiku i reviziju.
+- [x] Verzija kataloga i migracija stare osnove bez menjanja originala.
+- [x] SELF_TEST proverava duplirane ID, interne veze, JSON šeme, učitavanje svih profila, kompatibilnost osnove, pokrivenost, CI za nepotpune rezultate, redakciju i usaglašenost dokumentacije sa kodom.
+- [x] Najmanje 50 smislenih testova, uključujući neuspešne scenarije i regresije.
 
 ## 1.2.0 · Novi profili
 

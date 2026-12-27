@@ -1,0 +1,5 @@
+{
+  "platform": "magento2-extension",
+  "deployed": false,
+  "services": ["HYVA"]
+}
