@@ -3,7 +3,7 @@ from copy import deepcopy
 from datetime import date
 import re
 
-VERSION = "1.1.0-dev"
+VERSION = "1.1.0"
 CATALOG = "1.1"
 COMMON = ["AUTH", "APP", "DEP", "SEC", "PRIV", "CI"]
 PLATFORMS = {

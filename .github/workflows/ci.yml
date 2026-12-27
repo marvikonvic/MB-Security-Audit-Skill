@@ -1,0 +1,58 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  self-test:
+    name: SELF_TEST / ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+        include:
+          - os: windows-latest
+            python: "3.13"
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip check
+      - name: Check profiles, documentation, schemas and synthetic tests
+        run: python scripts/self_test.py
+      - name: Verify demo policy result and report files
+        shell: python
+        run: |
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as work:
+              out = Path(work) / "report"
+              result = subprocess.run([sys.executable, "scripts/report.py", "--plan", "assets/plan.json",
+                                       "--input", "assets/input.json", "--out", str(out), "--ci"])
+              data = json.loads((out / "final.json").read_text(encoding="utf-8"))
+              if (result.returncode, data["completion"], data["gate"]) != (1, "PARTIAL", "BLOCK"):
+                  raise SystemExit("Unexpected decision for the synthetic case")
+              for filename in ["report.html", "results.sarif", "FINAL-REPORT.md", "baseline.json"]:
+                  if not (out / filename).stat().st_size:
+                      raise SystemExit("Empty output: " + filename)

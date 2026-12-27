@@ -2,7 +2,7 @@
 
 Početno stanje 1.0.0 obuhvata 200 kontrola, 26 profila, 10 režima i 18 testova. Cilj je 300–350 kontrola, više od 40 profila i 12 režima, uz proveru kvaliteta svake nove kontrole. Redosled je predlog razvoja. Objavljena izdanja prati [changelog](CHANGELOG.md).
 
-## 1.1.0 · Pouzdanost i SELF_TEST (razvojna grana, bez izdanja)
+## 1.1.0 · Pouzdanost i SELF_TEST
 
 - [x] Izbor profila po odobrenim metapodacima projekta, uz ručni izbor.
 - [x] Starost i validnost dokaza, prag po kontroli, datum i razlog odbijanja.

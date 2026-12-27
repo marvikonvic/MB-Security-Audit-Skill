@@ -1,4 +1,4 @@
-# 1.1.0-dev · u razvoju
+# 1.1.0
 
 SELF_TEST, odabir po metapodacima, rok dokaza, potvrda deploymenta, objedinjavanje nalaza, redakcija izvoza, istorija, nastavak i migracija. [Detalji](references/upgrade.md).
 

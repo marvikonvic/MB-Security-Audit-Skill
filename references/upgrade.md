@@ -1,4 +1,4 @@
-# Prelazak na 1.1.0-dev
+# Prelazak na 1.1.0
 
 Nove opcije su dobrovoljne. Planovi bez njih zadržavaju prethodna pravila. Ne koristi stvarne tajne u registru. Katalog 1.1 zadržava ID verzije 1.0.
 

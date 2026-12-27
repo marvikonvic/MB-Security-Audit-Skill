@@ -1,12 +1,17 @@
 # MB Security Audit Skill
 
+[![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
+[![Verzija 1.1.0](https://img.shields.io/badge/release-v1.1.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.1.0)
+![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
+![56 testova](https://img.shields.io/badge/SELF__TEST-56_testova-08776c)
+
 Lokalni pregled bezbednosnih kontrola za PHP aplikacije, ekstenzije i infrastrukturu. Iz odobrenih dokaza pravi registar, prati promene između izdanja i predlaže odluku za CI.
 
 Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill). MB prilagođava metodologiju radu sa prethodno prikupljenim dokazima. [Originalna Cloudflare MIT licenca](licenses/Cloudflare-MIT.txt) sačuvana je u repozitorijumu.
 
 ## Sadržaj
 
-[Ključne funkcije](#ključne-funkcije) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
+[Ključne funkcije](#ključne-funkcije) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
 
 ## Ključne funkcije
 
@@ -16,9 +21,9 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 - Poređenje sa odobrenom osnovom, regresije, istek izuzetaka i potvrda ispravki.
 - Lokalni izveštaji, pokrivenost i odluka za CI. Pregled ne izvršava ciljnu aplikaciju i ne šalje podatke mrežom.
 
-## 1.1.0-dev · SELF_TEST
+## SELF_TEST
 
-Razvojna verzija. Posle instalacije zavisnosti pokreni `python scripts/self_test.py` ili pozovi `$mb-security-audit SELF_TEST`. Provera koristi interne profile, šeme, dokumentaciju i sintetičke podatke. Uspeh potvrđuje rad paketa u ovom okruženju.
+Posle instalacije zavisnosti pokreni `python scripts/self_test.py` ili pozovi `$mb-security-audit SELF_TEST`. Provera koristi interne profile, šeme, dokumentaciju i sintetičke podatke. Uspeh potvrđuje rad paketa u ovom okruženju.
 
 Za automatski izbor profila i primer sa rokom dokaza od 90 dana pokreni sledeću komandu.
 
@@ -27,6 +32,17 @@ python scripts/plan.py --project shop --env staging --revision v2 --scope "Magen
 ```
 
 Pre ocene odobri obim. Za provere sa rokom unesi observed_on. Ako želiš usaglašavanje izdanja dodaj --expected-commit sa punim Git identifikatorom i u registar upiši deployed_commit iz odobrenog zapisa. Za nastavak i migraciju pogledaj [ugovor verzije 1.1](references/upgrade.md).
+
+## Poređenje
+
+| Tema | [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill#readme) | MB Security Audit Skill |
+|---|---|---|
+| Ulaz | Izvorni kod, izmene i model pretnji | Odobren plan, redigovani dokazi i prethodni rezultati |
+| Organizacija | Pregled delova repozitorijuma i izmena | Profili platformi, komponenti i poslovnih kontrola |
+| Kontinuitet | Prethodni nalazi i pregled izmena | Verzije osnove, istorija ozbiljnosti, rokovi dokaza i potvrde ispravki |
+| Rezultati | Izveštaj o nalazima i ograničenjima pregleda | Registar kontrola, pokrivenost, plan ispravki i odluke ALLOW, REVIEW ili BLOCK |
+
+Izaberi MB kada je potrebno dokumentovati koje uslove ispunjava konkretno izdanje na osnovu već prikupljenih dokaza. Formati osnove nisu predviđeni za direktnu razmenu između projekata.
 
 ## Tehnologije
 
@@ -81,6 +97,8 @@ Primer poziva u sesiji sa instaliranim skillom
 
 ## Izveštaji i CI
 
+[GitHub CI](.github/workflows/ci.yml) proverava sam paket za PR prema main i nakon svakog ažuriranja main. Pokreće SELF_TEST i proverava izlaze sintetičkog primera na Linuxu (Python 3.11–3.14) i Windowsu (3.13). Odluka o dostavljenim dokazima računa se odvojeno kroz report.py.
+
 Otvori `report.html` ili `FINAL-REPORT.md`. Datoteka `final.json` sadrži puni registar. Sačuvaj prethodni `baseline.json` tek nakon odobrenja vlasnika. Za poređenje navedi base_ref u planu i dodaj `--baseline` sa odgovarajućom putanjom. Pokrivenost opisuje količinu završenog rada. Ne predstavlja ocenu bezbednosti.
 
 | Izlaz uz --ci | Tumačenje |
@@ -91,6 +109,35 @@ Otvori `report.html` ili `FINAL-REPORT.md`. Datoteka `final.json` sadrži puni r
 | Greška bez odluke | Obrada nije završena. Proveri argumente, ulazne šeme i izlazni direktorijum |
 
 Bez --ci uspešno pisanje vraća 0 čak i kada je odluka BLOCK.
+
+## Primeri izveštaja
+
+Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišljene zapise i po tri kontrole. Za ceo prikaz preuzmi HTML i otvori ga lokalno.
+
+| Magento 2 · REVIEW | Laravel · ALLOW |
+|---|---|
+| [![Magento · dve od tri kontrole](docs/images/magento.png)](docs/examples/magento.md) | [![Laravel · tri potvrđene kontrole](docs/images/laravel.png)](docs/examples/laravel.md) |
+| [Markdown](docs/examples/magento.md) · [HTML](docs/examples/magento.html) | [Markdown](docs/examples/laravel.md) · [HTML](docs/examples/laravel.html) |
+| Nedostaje potvrda kompatibilnosti sa PHP 8.4. | Za sve tri planirane kontrole postoji dokaz. |
+
+## Nadogradnja
+
+1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
+2. Preuzmi [paket v1.1.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.1.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+3. U novom pregledu koristi prethodni baseline v1 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja prvog snimka v2.
+4. Zameni instalaciju tek nakon provere. Za povratak koristi prethodnu kopiju i njenu osnovu v1. Verzija 1.0 ne učitava format v2.
+
+## FAQ
+
+**Zašto test prolazi kada demo prijavi BLOCK?** Primer namerno sadrži propuštenu obaveznu vežbu oporavka. CI proverava da odluka ostane BLOCK.
+
+**Kako otkloniti grešku pri pisanju izveštaja?** Izaberi novu putanju za --out. Prethodni izveštaj ostaje sačuvan.
+
+**Šta ako nedostaje jsonschema?** Aktiviraj isto virtuelno okruženje za instalaciju i izvršavanje, pa pokreni `python -m pip install -r requirements.txt` i `python -m pip check`.
+
+**Kako postupiti ako je dokaz istekao?** Priloži aktuelan dokaz ili zabeleži MANUAL sa razlogom. Zadrži odobreni prag važenja.
+
+**Da li automatska redakcija pokriva sve podatke?** Prepoznaje ograničen skup obrazaca. Pregledaj ulaz i svaki izlaz pre deljenja.
 
 ## Privatnost
 
