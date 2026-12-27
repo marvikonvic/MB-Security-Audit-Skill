@@ -1,0 +1,5 @@
+{
+  "platform": "adobe-commerce",
+  "services": ["HYVA", "HYVAC", "ERP", "PAY", "REST", "GQL", "EMAIL", "S3", "SUPPLY"],
+  "deployed": true
+}

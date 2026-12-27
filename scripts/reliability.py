@@ -3,10 +3,14 @@ from copy import deepcopy
 from datetime import date
 import re
 
-VERSION = "1.1.0"
-CATALOG = "1.1"
+from catalog import SPECIALIZED
+
+VERSION = "1.2.0"
+CATALOG = "1.2"
+SUPPORTED_CATALOGS = {"1.1", CATALOG}
 COMMON = ["AUTH", "APP", "DEP", "SEC", "PRIV", "CI"]
 PLATFORMS = {
+    **SPECIALIZED,
     "php": [],
     "magento2": ["MEX", "MAG", "EC"],
     "magento2-extension": ["MEX"],
@@ -30,6 +34,8 @@ def select_profiles(meta, available):
     selected = COMMON + PLATFORMS[platform] + services
     if deployed:
         selected.append("WEB")
+    if not set(selected).issubset(available):
+        raise ValueError("Required profile is missing")
     return list(dict.fromkeys(selected))
 
 
@@ -55,14 +61,15 @@ def check_evidence(plan, data):
 
 
 def migrate(base):
-    """Version 1.0 and 1.1 have identical control IDs."""
+    """Preserve the original 200 control IDs and history across additive catalog changes."""
     copy = deepcopy(base)
     if copy["version"] == 1:
         copy.update(version=2, catalog=CATALOG)
         for record in copy["records"]:
             record["history"] = [event(record)]
-    if copy.get("catalog") != CATALOG or copy["version"] != 2:
+    if copy.get("catalog") not in SUPPORTED_CATALOGS or copy["version"] != 2:
         raise ValueError("Unsupported baseline catalog")
+    copy["catalog"] = CATALOG
     for record in copy["records"]:
         if record["history"][-1] != event(record):
             raise ValueError("History differs from current record")

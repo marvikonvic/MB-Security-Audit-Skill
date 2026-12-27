@@ -4,6 +4,7 @@ import re
 import sys
 import unittest
 from jsonschema import Draft202012Validator
+from catalog import CONTROL_COUNT, PROFILE_COUNT, NEW_CODES, load_controls
 from reliability import VERSION
 from report import ROOT, read, unique
 
@@ -17,17 +18,18 @@ def check_catalog(root):
     ids = set()
     profiles = sorted((root/"profiles").glob("*.md"))
     catalog = (root/"references/catalog.md").read_text("utf-8")
+    check(NEW_CODES <= {p.stem for p in profiles}, "Missing specialized profile")
+    criteria = set()
     for path in profiles:
-        lines = path.read_text("utf-8").splitlines()
-        entries = [line for line in lines if line.startswith("| ") and not line.startswith("| ID ")]
-        check(entries, f"Empty profile {path.name}")
-        for line in entries:
-            found = re.fullmatch(r"\| ([A-Z]+\.\d+) \| ([^|]+) \|",line)
-            check(found and found[1].startswith(path.stem+"."), f"Malformed control in {path.name}")
-            check(found[1] not in ids, f"Duplicate control in {path.name}")
-            ids.add(found[1])
+        entries = load_controls(path)
+        check(ids.isdisjoint(entries), f"Duplicate control in {path.name}")
+        ids.update(entries)
+        for criterion in entries.values():
+            normalized = " ".join(criterion.casefold().split())
+            check(normalized not in criteria, f"Duplicate criterion in {path.name}")
+            criteria.add(normalized)
         check(f"../profiles/{path.name}) ({len(entries)})" in catalog, f"Catalog mismatch {path.name}")
-    check(len(profiles)==26 and len(ids)==200,"Unexpected profile or control count")
+    check(len(profiles) == PROFILE_COUNT and len(ids) == CONTROL_COUNT,"Unexpected profile or control count")
     return ids
 
 
@@ -42,7 +44,7 @@ def check_docs(root):
     for name in ("SKILL.md","README.md"):
         content=(root/name).read_text("utf8")
         check(VERSION in content and "SELF_TEST" in content, f"Version or mode missing in {name}")
-    check("200 kontrola u 26 profila" in (root/"README.md").read_text("utf8"), "README count mismatch")
+    check(f"{CONTROL_COUNT} kontrola u {PROFILE_COUNT} profilu" in (root/"README.md").read_text("utf8"), "README count mismatch")
 
 
 def check_schemas(root):
@@ -64,8 +66,8 @@ def main():
     check_schemas(ROOT)
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 50 and not result.skipped,"Incomplete tests")
-    print("SELF_TEST PASS",VERSION,"26 profiles, 200 controls,",result.testsRun,"tests")
+    check(result.wasSuccessful() and result.testsRun >= 79 and not result.skipped,"Incomplete tests")
+    print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
 
 
 if __name__ == "__main__":

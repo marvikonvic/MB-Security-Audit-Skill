@@ -1,0 +1,50 @@
+"""Read control tables consistently for planning and package checks."""
+from pathlib import Path
+import re
+
+SPECIALIZED = {
+    "magento-marketplace": ["MEX", "MARKET"],
+    "erp-integration": ["ERP"],
+    "saas": ["SAAS"],
+    "payment-gateway": ["EC", "PAY"],
+    "adobe-commerce": ["MEX", "MAG", "EC", "ADOBE"],
+    "hyva-checkout": ["MEX", "HYVA", "EC", "HYVAC"],
+    "symfony": ["SYMFONY"],
+    "laminas": ["LAMINAS"],
+    "rest-api": ["REST"],
+    "graphql": ["GQL"],
+    "email": ["EMAIL"],
+    "object-storage": ["S3"],
+    "cpanel": ["CPANEL"],
+    "supply-chain": ["SUPPLY"],
+    "ai-application": ["AI"],
+}
+NEW_CODES = {codes[-1] for codes in SPECIALIZED.values()}
+PROFILE_COUNT = 41
+CONTROL_COUNT = 305
+
+
+def load_controls(path: Path):
+    """Return ordered IDs and criteria. New profiles also require per-row evidence."""
+    code = path.stem
+    text = path.read_text("utf-8")
+    specialized = code in NEW_CODES
+    if specialized:
+        for label in ("Vlasnik kriterijuma", "Primenljivost"):
+            if not any(line.startswith(f"**{label}** — ") and line.split("—", 1)[1].strip()
+                       for line in text.splitlines()):
+                raise ValueError(f"Missing {label} in {code}")
+    controls = {}
+    for line in text.splitlines():
+        if not line.startswith("| ") or line.startswith("| ID "):
+            continue
+        fields = [field.strip() for field in line.strip("|").split("|")]
+        if len(fields) != (3 if specialized else 2) or not all(fields):
+            raise ValueError(f"Invalid control or missing evidence in {code}")
+        key, criterion = fields[:2]
+        if not re.fullmatch(rf"{re.escape(code)}\.\d{{2}}", key) or key in controls:
+            raise ValueError(f"Invalid or duplicate control in {code}")
+        controls[key] = criterion
+    if not controls or (specialized and len(controls) != 7):
+        raise ValueError(f"Incomplete control table in {code}")
+    return controls
