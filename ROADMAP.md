@@ -1,0 +1,47 @@
+# Roadmap
+
+Početno stanje 1.0.0 obuhvata 200 kontrola, 26 profila, 10 režima i 18 testova. Cilj je 300–350 kontrola, više od 40 profila i 12 režima, uz proveru kvaliteta svake nove kontrole. Redosled je predlog razvoja. Objavljena izdanja prati [changelog](CHANGELOG.md).
+
+## 1.1.0 · Pouzdanost i SELF_TEST
+
+- [ ] Izbor profila po odobrenim metapodacima projekta, uz ručni izbor.
+- [ ] Starost i validnost dokaza, prag po kontroli, datum i razlog odbijanja.
+- [ ] Poređenje očekivanog Git commita sa evidencijom deploymenta.
+- [ ] Objedinjavanje istog nalaza kroz više profila bez gubitka kontrola.
+- [ ] Automatsko maskiranje poverljivih podataka u svim izlaznim formatima i sintetički testovi.
+- [ ] Istorija ozbiljnosti i potvrđenih promena po stabilnom ID.
+- [ ] Nastavak prekinutog rada uz isti projekat, okruženje, plan, politiku i reviziju.
+- [ ] Verzija kataloga i migracija stare osnove bez menjanja originala.
+- [ ] SELF_TEST proverava duplirane ID, interne veze, JSON šeme, učitavanje svih profila, kompatibilnost osnove, pokrivenost, CI za nepotpune rezultate, redakciju i usaglašenost dokumentacije sa kodom.
+- [ ] Najmanje 50 smislenih testova, uključujući neuspešne scenarije i regresije.
+
+## 1.2.0 · Novi profili
+
+- [ ] Prvi prioritet imaju Magento Marketplace, ERP Integration, SaaS i Payment Gateway.
+- [ ] Adobe Commerce, Hyvä Checkout, Symfony i Laminas.
+- [ ] REST API, GraphQL, Email (SPF, DKIM, DMARC), Object Storage (S3 i kompatibilni servisi), cPanel, Supply Chain i AI Application (privatnost, dozvole, podaci).
+- [ ] Svaki profil ima vlasnika kriterijuma, primenljivost, dokaze, jedinstvene ID i testove bez dupliranja odgovornosti.
+
+## 1.3.0 · Usklađenost
+
+- [ ] Proveriti mapiranja prema tačnim izdanjima OWASP ASVS, OWASP Top 10, OWASP API Security Top 10, CWE, CIS Benchmarks, PCI DSS, GDPR, ISO 27001 i NIST Cybersecurity Framework.
+- [ ] Metapodaci po kontroli obuhvataju naziv, kategoriju, obaveznost, okruženje, ozbiljnost, vrstu i rok dokaza, izdanje i oznaku zahteva.
+- [ ] Evidentirati nepokrivene zahteve i izuzetke. Mapiranje ne potvrđuje sertifikaciju.
+
+## 1.4.0 · Offline HTML dashboard
+
+- [ ] Svetla i tamna tema, logo i naziv organizacije, engleski i srpski jezik, bez CDN-a.
+- [ ] Grafikoni ozbiljnosti, istorijski trendovi, pokrivenost po komponentama i poređenje izdanja.
+- [ ] Pretraga i filteri nalaza, prihvaćeni rizici, rokovi i interaktivni plan ispravki.
+- [ ] PDF i CSV izvoz uz proveru redakcije i pristupačnosti.
+
+## 1.5.0 · Integracije
+
+- [ ] Potvrditi ugovore za uvoz postojećih rezultata mage-review, mb-magento-marketplace-audit, magento2-performance-audit, magento2-linter i hyva-module-compatibility.
+- [ ] Dodati php-testing, wp-security-review i devops-warden.
+- [ ] Očuvati izvor, verziju, datum i ograničenja. Objediniti duplikate i posebno prikazati neslaganja. Svaki adapter dobija sintetičku probu kompatibilnosti.
+
+## 1.6.0 · RELEASE_REVIEW
+
+- [ ] Pregledati dokaze o kontrolama, zavisnostima, kvalitetu koda, testovima, dokumentaciji, Marketplace kriterijumima, backupu, rollbacku i deploymentu.
+- [ ] Prikazati odluku, razloge, odgovorna lica i uslove za ručno odobrenje. Ne objavljivati izdanje automatski.
