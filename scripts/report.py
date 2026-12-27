@@ -9,6 +9,7 @@ import sys
 from jsonschema import Draft202012Validator
 
 import compliance
+import dashboard
 from reliability import (VERSION, CATALOG, check_evidence, group_issues, migrate,
                          redact, update_history)
 
@@ -182,7 +183,7 @@ def clean(value):
     return escape(" ".join(str(value).split()), quote=False).replace("|", "&#124;").replace("[", "&#91;")
 
 
-def write_reports(out, result, snapshot, exceptions):
+def write_reports(out, result, snapshot, exceptions, **preferences):
     result, snapshot, exceptions = redact([result, snapshot, exceptions])
     validate("report", result)
     validate("baseline", snapshot)
@@ -236,6 +237,7 @@ def write_reports(out, result, snapshot, exceptions):
     if appendix:
         summary.append(matrix["notice"])
         full.extend(appendix)
+    page = dashboard.build(result, snapshot, exceptions, **preferences)
     out.mkdir(parents=True, exist_ok=False)
 
     def save(name, value):
@@ -256,23 +258,7 @@ def write_reports(out, result, snapshot, exceptions):
                         ("findings.json",issues),("run-metadata.json",meta),("results.sarif",sarif),
                         ("accepted-risks.json",exceptions.get("accepted",[])),("false-positives.json",exceptions.get("false_positives",[]))]:
         save(name,json.dumps(value,ensure_ascii=False,indent=2))
-    html = """<!doctype html><html lang="sr-Latn"><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-    <title>MB Security Audit</title><style>body{margin:auto;max-width:1100px;padding:4%;font:16px/1.55 system-ui;color:#15344a}
-    h1{border-top:6px solid #00857c;padding-top:20px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc}
-    th{background:#15344a;color:white}table{width:100%}section{overflow:auto}h2{color:#006c66}</style><body>"""
-    for line in summary + ["## Otvorena pitanja"] + gaps + details + changes + fixes + tests + appendix:
-        tag = "h1" if line.startswith("# ") else "h2" if line.startswith("##") else "p"
-        html += f"<{tag}>" + line.lstrip("# ") + f"</{tag}>"
-    for r in rows:
-        for field in ("condition", "standard", "review_note"):
-            if field in r:
-                html += "<p>" + r["id"] + " · " + clean(r[field]) + "</p>"
-    html += "<section><table><tr><th>ID</th><th>Status</th><th>Dokaz</th><th>Potvrda</th><th>Ocena</th></tr>"
-    for row in table[3:]:
-        html += "<tr>" + "".join("<td>" + field + "</td>" for field in row.strip("|").split("|")) + "</tr>"
-    save("report.html",html + "</table></section></body></html>")
+    save("report.html", page)
 
 
 def main():
@@ -280,13 +266,20 @@ def main():
     for opt in ("plan","input","out","baseline","exceptions"):
         parser.add_argument("--"+opt, required=opt in ("plan","input","out"),type=Path)
     parser.add_argument("--ci",action="store_true")
+    parser.add_argument("--history", type=Path, action="append", default=[])
+    parser.add_argument("--organization", default="")
+    parser.add_argument("--logo", type=Path)
+    parser.add_argument("--language", choices=("sr", "en"), default="sr")
+    parser.add_argument("--theme", choices=("light", "dark"), default="light")
     args = parser.parse_args()
     plan = read("plan",args.plan)
     data = read("input",args.input)
     base = read("baseline",args.baseline) if args.baseline else None
     exceptions = read("exceptions",args.exceptions) if args.exceptions else None
     result, snapshot = evaluate(plan,data,base,exceptions)
-    write_reports(args.out,result,snapshot,exceptions or {})
+    previous = [read("report", path) for path in args.history]
+    write_reports(args.out, result, snapshot, exceptions or {}, history=previous,
+                  organization=args.organization, logo=args.logo, language=args.language, theme=args.theme)
     print(result["completion"],result["gate"])
     return {"ALLOW":0,"REVIEW":2,"BLOCK":1}[result["gate"]] if args.ci else 0
 

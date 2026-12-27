@@ -1,3 +1,10 @@
+# 1.4.0
+
+- [Offline dashboard](references/dashboard.md) za srpski i engleski, teme, logotip i naziv organizacije.
+- Grafikoni kontrola, pregled rokova i izuzetaka, poređenje izdanja i radni plan bez izmene ocene.
+- CSV izvoz filtriranog prikaza i prilagođena štampa za PDF.
+- 130 Python testova i zasebna provera u Chrome-u sa sintetičkim podacima.
+
 # 1.3.0
 
 - COMPLIANCE ima izbor devet izvora i njihovih izdanja, pojedinačno ili zajedno. [Obim](references/compliance.md) pokriva 157 referenci i 355 lokalnih veza.

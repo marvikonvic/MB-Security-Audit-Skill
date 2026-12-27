@@ -10,6 +10,32 @@ permissions:
   contents: read
 
 jobs:
+  dashboard:
+    name: Offline dashboard / Chrome
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Install locked test dependencies
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r ci/requirements-pip.txt
+          python -m pip install --require-hashes --only-binary=:all: --uploaded-prior-to P7D -r requirements.txt
+          npm ci --prefix ci/browser --ignore-scripts --no-audit --no-fund
+      - name: Check standalone report, accessibility, filters and exports
+        run: |
+          python ci/browser/fixture.py "$RUNNER_TEMP/dashboard"
+          node ci/browser/test.cjs "$RUNNER_TEMP/dashboard"
   self-test:
     name: SELF_TEST / ${{ matrix.os }} / Python ${{ matrix.python }}
     runs-on: ${{ matrix.os }}
