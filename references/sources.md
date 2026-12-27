@@ -1,0 +1,9 @@
+# Poreklo i primena
+
+Osnova je korisnički security-audit-agent.md sa kontrolama iz [VibeDoctor](https://vibedoctor.io/blog/website-security-checklist) i [Shakir](https://www.shakirc.com/downloads/27-Point-Pre-Launch-Security-Checklist-for-Vibe-Coders.pdf). Lokalna pravila, numeracija, tekst i program su zasebna implementacija.
+
+Iz [Cloudflare security-audit-skill](https://github.com/cloudflare/security-audit-skill) preuzeti su koncepti registara, modela pretnji, razdvajanja pregleda izmena od punog pregleda, nezavisne ocene i praćenja otvorenih pitanja. Relevantni dokumenti u skills/security-audit su THREAT-MODEL.md, UNIT-REVIEW.md, DIFF-REVIEW.md i VALIDATION-AND-REPORTING.md. Paket ne učitava upstream skripte.
+
+Za formalno mapiranje zabeleži tačnu verziju standarda i oznaku zahteva iz odobrenog primerka. Nema automatske potvrde usklađenosti. Koristi [ASVS](https://owasp.org/www-project-application-security-verification-standard/) za kriterijume, [OWASP Top 10](https://owasp.org/www-project-top-ten/) i [API](https://owasp.org/www-project-api-security/) za kategorije, [Cheat Sheets](https://cheatsheetseries.owasp.org/) za implementaciju i [CIS](https://www.cisecurity.org/cis-benchmarks) za platforme. Za verzije koristi dostavljene izvode iz [Adobe biltena](https://helpx.adobe.com/security.html), [WordPress smernica](https://developer.wordpress.org/advanced-administration/security/hardening/) i [Laravel dokumentacije](https://laravel.com/docs). Evidentiraj datum izvora. Lokalna kopija ne potvrđuje trenutno stanje podrške.
+
+U inventaru postojećih dokaza možeš zabeležiti verziju, datum, obim i ograničenja redigovanih izveštaja Composer/npm audit, Gitleaks, Trivy, Semgrep, PHPCS, Plugin Check, PHPStan/Larastan, TLS i HTTP potvrda. Standard formatiranja ne dokazuje bezbednost. Jedan HTTP odgovor ne predstavlja sve rute.

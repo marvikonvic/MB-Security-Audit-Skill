@@ -1,0 +1,140 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "project",
+    "env",
+    "accepted",
+    "false_positives"
+  ],
+  "properties": {
+    "project": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+      "maxLength": 1600
+    },
+    "env": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+      "maxLength": 1600
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision",
+          "owner",
+          "reason",
+          "ticket",
+          "approved",
+          "expires",
+          "compensation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+            "maxLength": 1600
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+            "maxLength": 1600
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "ticket": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "approved": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "expires": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "compensation": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          }
+        }
+      }
+    },
+    "false_positives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision",
+          "owner",
+          "reason",
+          "ticket",
+          "approved",
+          "expires",
+          "compensation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+            "maxLength": 1600
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_.-]{1,100}$",
+            "maxLength": 1600
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "ticket": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "approved": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "expires": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "compensation": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          }
+        }
+      }
+    }
+  }
+}

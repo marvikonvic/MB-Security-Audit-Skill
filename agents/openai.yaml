@@ -1,0 +1,4 @@
+interface:
+  display_name: "MB Security Audit"
+  short_description: "Kontrole, dokazi, poređenje i praćenje ispravki"
+  default_prompt: "Koristi $mb-security-audit za pregled dostavljenih dokaza i prikaži pokrivenost, rizike i plan ispravki."

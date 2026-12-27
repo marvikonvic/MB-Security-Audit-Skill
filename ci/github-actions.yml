@@ -1,0 +1,20 @@
+# Manual example for an isolated, trusted reporting runner.
+# Provision the installed skill, Python and curated inputs read-only before use.
+name: MB evidence policy
+on: workflow_dispatch
+permissions: {}
+jobs:
+  decision:
+    runs-on: [self-hosted, mb-evidence]
+    timeout-minutes: 5
+    steps:
+      - name: Evaluate approved evidence locally
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          folder=$(mktemp -d "$RUNNER_TEMP/mb-report.XXXXXXXX")
+          /opt/mb-env/bin/python -I /opt/mb-security-audit/scripts/report.py \
+            --plan /mnt/approved/plan.json --input /mnt/approved/input.json \
+            --baseline /mnt/approved/baseline.json --exceptions /mnt/approved/exceptions.json \
+            --out "$folder/result" --ci

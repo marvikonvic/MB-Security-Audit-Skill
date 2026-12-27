@@ -1,0 +1,41 @@
+{
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "run_date": "2026-12-27",
+  "tools": "Sintetički primer, MB 1.0.0",
+  "limits": "Bez pristupa okruženju",
+  "stop": "NONE",
+  "rows": [
+    {
+      "id": "BACKUP.01",
+      "status": "PASS",
+      "evidence": "Dnevni zapis A, release-2, 27.12.",
+      "verification": "TEST_VERIFIED",
+      "review": "NOT_REVIEWED"
+    },
+    {
+      "id": "BACKUP.02",
+      "status": "MANUAL",
+      "evidence": "Operater treba da potvrdi izdvojeno skladište.",
+      "verification": "UNVERIFIED",
+      "review": "NOT_REVIEWED"
+    },
+    {
+      "id": "BACKUP.03",
+      "status": "FAIL",
+      "title": "Propuštena vežba oporavka",
+      "severity": "High",
+      "confidence": "High",
+      "evidence": "Zapis vlasnika B, 27.12. potvrđuje propušteni obavezni rok.",
+      "verification": "POLICY_VERIFIED",
+      "review": "CONFIRMED",
+      "review_note": "Zapis druge procene C, tim za kontinuitet",
+      "impact": "Vreme povraćaja ostaje nepotvrđeno.",
+      "fix": "Zakazati izolovanu vežbu.",
+      "retest": "Priložiti odobren zapis uspešnog vraćanja.",
+      "owner": "Operacije",
+      "effort": "1 dan"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "mode": "QUICK",
+  "scope": "Primer evidencije oporavka",
+  "controls": [
+    "BACKUP.01",
+    "BACKUP.02",
+    "BACKUP.03"
+  ],
+  "required": [
+    "BACKUP.01",
+    "BACKUP.03"
+  ]
+}

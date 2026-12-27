@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+.security-audit/
+reports/
+private/
+*.sarif
+baseline.json
+exceptions.json
+input.json
+plan.json
+!assets/*.json
+*.log
+*.zip
+.pytest_cache/

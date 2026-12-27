@@ -1,0 +1,31 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "planned",
+    "evaluated",
+    "applicable",
+    "percent",
+    "counts"
+  ],
+  "properties": {
+    "planned": {
+      "type": "integer"
+    },
+    "evaluated": {
+      "type": "integer"
+    },
+    "applicable": {
+      "type": "integer"
+    },
+    "percent": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "counts": {
+      "type": "object"
+    }
+  }
+}
