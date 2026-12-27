@@ -1,3 +1,10 @@
+# 1.3.0
+
+- COMPLIANCE ima izbor devet izvora i njihovih izdanja, pojedinačno ili zajedno. [Obim](references/compliance.md) pokriva 157 referenci i 355 lokalnih veza.
+- Dodati su metapodaci kontrola, prikaz praznina i izuzetaka, izvozi u JSON i Markdown i odeljak u HTML izveštaju.
+- Katalog kontrola i obračun CI odluke ostaju kompatibilni sa 1.2. Prethodni ručni planovi se ne tumače automatski.
+- SELF_TEST uključuje 110 testova i proveru šeme matrice.
+
 # 1.2.0
 
 - Dodato je 15 [specijalizovanih profila](references/catalog.md) sa 105 kontrola, vlasnicima, uslovima primene i primerima dokaza.

@@ -3,6 +3,7 @@ import argparse
 from datetime import date
 import json
 from catalog import load_controls
+from compliance import prepare
 from report import ROOT, validate, unique
 from reliability import VERSION, CATALOG, select_profiles
 from pathlib import Path
@@ -15,6 +16,7 @@ source.add_argument("--profiles",nargs="+")
 source.add_argument("--metadata",type=Path)
 parser.add_argument("--expected-commit")
 parser.add_argument("--max-age-days",type=int)
+parser.add_argument("--reference", action="append", default=[])
 parser.add_argument("--mode",default="FULL")
 parser.add_argument("--required",nargs="*",default=[])
 for name in ("base_ref","pr","standard"):
@@ -44,6 +46,15 @@ if args.max_age_days is not None:
     plan["max_age_days"] = dict.fromkeys(ids,args.max_age_days)
 rows = [dict(id=key,status="SKIPPED",evidence="Pregled nije započet.",verification="UNVERIFIED",
              review="NOT_REVIEWED") for key in ids]
+if args.mode == "COMPLIANCE":
+    if not args.standard:
+        parser.error("COMPLIANCE requires --standard")
+    try:
+        prepare(plan, rows, args.reference)
+    except ValueError as error:
+        parser.error(str(error))
+elif args.reference:
+    parser.error("--reference requires COMPLIANCE")
 data = dict(meta,run_date=date.today().isoformat(),tools="MB "+VERSION,limits=args.scope,stop="INTERRUPTED",rows=rows)
 validate("plan",plan)
 validate("input",data)

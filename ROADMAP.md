@@ -26,9 +26,11 @@ Ukupno 305 kontrola u 41 profilu. [Izbor profila](references/catalog.md#izbor-pr
 
 ## 1.3.0 · Usklađenost
 
-- [ ] Proveriti mapiranja prema tačnim izdanjima OWASP ASVS, OWASP Top 10, OWASP API Security Top 10, CWE, CIS Benchmarks, PCI DSS, GDPR, ISO 27001 i NIST Cybersecurity Framework.
-- [ ] Metapodaci po kontroli obuhvataju naziv, kategoriju, obaveznost, okruženje, ozbiljnost, vrstu i rok dokaza, izdanje i oznaku zahteva.
-- [ ] Evidentirati nepokrivene zahteve i izuzetke. Mapiranje ne potvrđuje sertifikaciju.
+[Obim i ograničenja](references/compliance.md) — 157 odabranih referenci, 355 veza, CIS profil za Docker.
+
+- [x] Proveriti mapiranja prema tačnim izdanjima OWASP ASVS, OWASP Top 10, OWASP API Security Top 10, CWE, CIS Benchmarks, PCI DSS, GDPR, ISO 27001 i NIST Cybersecurity Framework.
+- [x] Metapodaci po kontroli obuhvataju naziv, kategoriju, obaveznost, okruženje, ozbiljnost, vrstu i rok dokaza, izdanje i oznaku zahteva.
+- [x] Evidentirati nepokrivene zahteve i izuzetke. Mapiranje ne potvrđuje sertifikaciju.
 
 ## 1.4.0 · Offline HTML dashboard
 

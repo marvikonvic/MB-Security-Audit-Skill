@@ -92,6 +92,27 @@
         "1.1",
         "1.2"
       ]
+    },
+    "mapping_version": {
+      "const": "1.3.0"
+    },
+    "additional_references": {
+      "type": "array",
+      "maxItems": 500,
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]+:[A-Za-z0-9.()_:-]{1,64}$"
+      }
     }
+  },
+  "dependentRequired": {
+    "additional_references": [
+      "mapping_version"
+    ],
+    "mapping_version": [
+      "standard"
+    ]
   }
 }

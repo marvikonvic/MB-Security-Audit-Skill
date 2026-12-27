@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 from jsonschema import Draft202012Validator
 
+import compliance
 from reliability import (VERSION, CATALOG, check_evidence, group_issues, migrate,
                          redact, update_history)
 
@@ -62,6 +63,8 @@ def evaluate(plan, data, base=None, exceptions=None):
     if plan["mode"] == "PR_REVIEW":
         require(plan["revision"] != plan["base_ref"], "PR base must differ from head")
         require(required and plan.get("pr"), "PR needs required controls and PR ID")
+    if "mapping_version" in plan:
+        require(plan["mode"] == "COMPLIANCE", "Invalid mapping mode")
     if plan["mode"] == "COMPLIANCE":
         require(plan.get("standard") and all("standard" in r for r in rows.values()), "Missing mapping")
     if plan["mode"] in {"INCREMENTAL", "RETEST"}:
@@ -164,8 +167,11 @@ def evaluate(plan, data, base=None, exceptions=None):
     current = Counter(r["severity"] for r in records.values() if r["state"] == "OPEN")
     trend = {level: {"before": previous[level] if base else None, "after": current[level],
                      "delta": current[level] - previous[level] if base else None} for level in RANK}
-    result = validate("report", dict(trend=trend, plan=plan, input=data, coverage=coverage, completion=state,
-                                     gate=gate, changes=changes, decisions=decisions))
+    result = dict(trend=trend, plan=plan, input=data, coverage=coverage, completion=state,
+                  gate=gate, changes=changes, decisions=decisions)
+    if "mapping_version" in plan:
+        result["compliance"] = compliance.assess(plan, rows, decisions)
+    validate("report", result)
     update_history(records, old_records)
     snapshot = validate("baseline", dict(project=plan["project"], env=plan["env"], revision=plan["revision"],
                                         version=2, catalog=CATALOG, records=list(records.values())))
@@ -225,11 +231,19 @@ def write_reports(out, result, snapshot, exceptions):
     full = summary + ["## Otvorena pitanja"] + gaps + details + changes + ["\n".join(table)]
     full += [f"- {r['id']} · {clean(r['review_note'])}" for r in rows if "review_note" in r]
     full += [f"- {r['id']} · {clean(r[k])}" for r in rows for k in ("condition","standard") if k in r]
+    matrix = result.get("compliance")
+    appendix = compliance.render(matrix, clean) if matrix else []
+    if appendix:
+        summary.append(matrix["notice"])
+        full.extend(appendix)
     out.mkdir(parents=True, exist_ok=False)
 
     def save(name, value):
         (out / name).write_text(value + "\n", encoding="utf-8")
 
+    if matrix:
+        save("compliance.json", json.dumps(matrix, ensure_ascii=False, indent=2))
+        save("COMPLIANCE.md", "\n\n".join(appendix))
     for name, lines in [("EXECUTIVE-SUMMARY",summary),("FINAL-REPORT",full),("CHANGE-SUMMARY",changes),
                         ("REMEDIATION-PLAN",fixes),("RETEST-REPORT",tests)]:
         save(name + ".md", "\n\n".join(lines))
@@ -248,7 +262,7 @@ def write_reports(out, result, snapshot, exceptions):
     <title>MB Security Audit</title><style>body{margin:auto;max-width:1100px;padding:4%;font:16px/1.55 system-ui;color:#15344a}
     h1{border-top:6px solid #00857c;padding-top:20px}th,td{text-align:left;padding:10px;border-bottom:1px solid #ccc}
     th{background:#15344a;color:white}table{width:100%}section{overflow:auto}h2{color:#006c66}</style><body>"""
-    for line in summary + ["## Otvorena pitanja"] + gaps + details + changes + fixes + tests:
+    for line in summary + ["## Otvorena pitanja"] + gaps + details + changes + fixes + tests + appendix:
         tag = "h1" if line.startswith("# ") else "h2" if line.startswith("##") else "p"
         html += f"<{tag}>" + line.lstrip("# ") + f"</{tag}>"
     for r in rows:

@@ -1,0 +1,166 @@
+{
+  "APACHE": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "CF": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "CPANEL": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "DB": {
+    "type": "CONFIGURATION",
+    "severity": "High"
+  },
+  "DOCKER": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "LINUX": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "NGINX": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "QUEUE": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "REDIS": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "S3": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "SEARCH": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "VARNISH": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "WEB": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "WP": {
+    "type": "CONFIGURATION",
+    "severity": "Medium"
+  },
+  "APP": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "EC": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "HYVA": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "HYVAC": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "LAMINAS": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "LAR": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "MEX": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "REST": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "GQL": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "SYMFONY": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "WPL": {
+    "type": "TEST_RECORD",
+    "severity": "Medium"
+  },
+  "CI": {
+    "type": "RELEASE_RECORD",
+    "severity": "Medium"
+  },
+  "DEP": {
+    "type": "RELEASE_RECORD",
+    "severity": "Medium"
+  },
+  "MAG": {
+    "type": "RELEASE_RECORD",
+    "severity": "Medium"
+  },
+  "MARKET": {
+    "type": "RELEASE_RECORD",
+    "severity": "Medium"
+  },
+  "SUPPLY": {
+    "type": "RELEASE_RECORD",
+    "severity": "Medium"
+  },
+  "AUTH": {
+    "type": "POLICY",
+    "severity": "High"
+  },
+  "PRIV": {
+    "type": "POLICY",
+    "severity": "High"
+  },
+  "SEC": {
+    "type": "POLICY",
+    "severity": "High"
+  },
+  "AI": {
+    "type": "POLICY",
+    "severity": "Medium"
+  },
+  "SAAS": {
+    "type": "POLICY",
+    "severity": "High"
+  },
+  "ADOBE": {
+    "type": "OPERATIONAL_RECORD",
+    "severity": "Medium"
+  },
+  "BACKUP": {
+    "type": "OPERATIONAL_RECORD",
+    "severity": "High"
+  },
+  "EMAIL": {
+    "type": "OPERATIONAL_RECORD",
+    "severity": "Medium"
+  },
+  "ERP": {
+    "type": "OPERATIONAL_RECORD",
+    "severity": "Medium"
+  },
+  "PAY": {
+    "type": "OPERATIONAL_RECORD",
+    "severity": "High"
+  },
+  "WOO": {
+    "type": "OPERATIONAL_RECORD",
+    "severity": "Medium"
+  }
+}
