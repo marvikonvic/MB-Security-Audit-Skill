@@ -1,4 +1,8 @@
-# Prelazak na 1.2.0
+# Prelazak na 1.3.0
+
+Katalog kontrola ostaje 1.2 sa 305 oznaka i 41 profilom. [Registar veza](compliance.md) ima zasebnu verziju 1.3.0. Raniji planovi sa ručnim oznakama ostaju čitljivi. Za novu matricu generiši novi plan i odobri eventualni prenos dokaza. Prethodna verzija ne učitava planove sa mapping_version. Sačuvaj prethodni plan i instalaciju za povratak. SELF_TEST obuhvata 110 testova.
+
+## Prelazak na 1.2.0
 
 Novi planovi i snimci koriste katalog 1.2. Svih 200 prethodnih oznaka je sačuvano. Postojeći izbori platformi zadržavaju raniji obim. Za 105 dodatnih kontrola odaberi [nove profile](catalog.md#izbor-preko-metapodataka) i potvrdi proširenje plana.
 

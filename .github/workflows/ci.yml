@@ -57,6 +57,29 @@ jobs:
               ids = plan["controls"]
               if len(profiles) != 41 or len(ids) != 305 or len(set(ids)) != 305 or "S3.07" not in ids:
                   raise SystemExit("Invalid combined profile selection")
+      - name: Verify all nine frameworks and report exports
+        shell: python
+        run: |
+          import json
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+          with tempfile.TemporaryDirectory() as work:
+              plan = Path(work) / "plan"
+              out = Path(work) / "out"
+              profiles = sorted(p.stem for p in Path("profiles").glob("*.md"))
+              subprocess.run([sys.executable, "scripts/plan.py", "--project", "demo", "--env", "staging",
+                              "--revision", "v3", "--scope", "all", "--profiles", *profiles,
+                              "--mode", "COMPLIANCE", "--standard", "ALL", "--out", str(plan)], check=True)
+              subprocess.run([sys.executable, "scripts/report.py", "--plan", str(plan / "plan.json"),
+                              "--input", str(plan / "input.json"), "--out", str(out)], check=True)
+              matrix = json.loads((out / "compliance.json").read_text(encoding="utf-8"))
+              items = sum(len(f["items"]) for f in matrix["frameworks"].values())
+              if (len(matrix["frameworks"]), len(matrix["controls"]), items) != (9, 305, 157):
+                  raise SystemExit("Unexpected crosswalk size")
+              if not (out / "COMPLIANCE.md").stat().st_size:
+                  raise SystemExit("Missing compliance report")
       - name: Verify demo policy result and report files
         shell: python
         run: |

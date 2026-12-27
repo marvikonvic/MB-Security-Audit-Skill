@@ -12,7 +12,7 @@ Ulazi prema potrebi su PROJECT, ENV, PROJECT_TYPE, PLATFORM, REPO_PATH, TARGET_U
 | PR_REVIEW | DIFF uz PR identifikator, pouzdan plan iz ciljne grane i odluku CI. Ne šalji komentar i ne spajaj grane. |
 | INCREMENTAL | Koristi poslednju odobrenu osnovu i evidenciju promena. Osveži dokaze za promenjene komponente i zavisne odgovornosti. Ostatak ostaje bez nove potvrde. |
 | RETEST | Poveži prethodni ID sa potvrdom ispravke i novim rezultatom za istu kontrolu. Razdvoji ispravljen kod od dokaza primene na okruženju. |
-| COMPLIANCE | Navedi standard, izdanje, nivo, zahtev, lokalni ID, dokaz i odstupanje. Nepokrivene zahteve prikaži eksplicitno. |
+| COMPLIANCE | Koristi [registar izvora](compliance.md). Navedi izdanje, nivo, zahtev, lokalni ID, dokaz i odstupanje. Nepokrivene zahteve prikaži eksplicitno. |
 | THREAT_MODEL | Popuni šablon sa vlasnikom. Odvoji pretpostavke i potvrđene poslovne uslove. |
 | REPORT_ONLY | Preračunaj postojeći redigovani zapis, sačuvaj originalni režim, datum i obim. Bez novog ocenjivanja. |
 

@@ -54,7 +54,7 @@ def check_schemas(root):
         Draft202012Validator.check_schema(value)
         schemas[path.name.split(".")[0]] = value
     check(schemas["finding"] == schemas["input"]["properties"]["rows"]["items"],"Row schema drift")
-    for name in ("input","plan","coverage"):
+    for name in ("input","plan","coverage","compliance"):
         check(schemas[name] == schemas["report"]["properties"][name],"Report schema drift")
     for name in ("plan","input","exceptions"):
         read(name,root/"assets"/(name+".json"))
@@ -66,7 +66,7 @@ def main():
     check_schemas(ROOT)
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 79 and not result.skipped,"Incomplete tests")
+    check(result.wasSuccessful() and result.testsRun >= 110 and not result.skipped,"Incomplete tests")
     print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
 
 

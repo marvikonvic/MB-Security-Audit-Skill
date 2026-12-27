@@ -1,0 +1,1428 @@
+{
+  "ASVS": {
+    "name": "OWASP ASVS",
+    "edition": "5.0.0",
+    "kind": "verification",
+    "url": "https://github.com/OWASP/ASVS/releases/tag/v5.0.0_release",
+    "items": [
+      {
+        "id": "V1.2.4",
+        "level": "L1",
+        "topic": "Parametri upita",
+        "controls": [
+          "APP.01"
+        ]
+      },
+      {
+        "id": "V1.2.5",
+        "level": "L1",
+        "topic": "Sistemske operacije",
+        "controls": [
+          "APP.16"
+        ]
+      },
+      {
+        "id": "V2.1.1",
+        "level": "L1",
+        "topic": "Opis validacije",
+        "controls": [
+          "APP.04",
+          "LAMINAS.05"
+        ]
+      },
+      {
+        "id": "V2.1.2",
+        "level": "L2",
+        "topic": "Međuzavisnost polja",
+        "controls": [
+          "ERP.02",
+          "ERP.04"
+        ]
+      },
+      {
+        "id": "V2.1.3",
+        "level": "L2",
+        "topic": "Poslovna ograničenja",
+        "controls": [
+          "EC.02",
+          "EC.03",
+          "ADOBE.04"
+        ]
+      },
+      {
+        "id": "V2.2.1",
+        "level": "L1",
+        "topic": "Poslovna validacija",
+        "controls": [
+          "EC.03",
+          "HYVAC.03"
+        ]
+      },
+      {
+        "id": "V2.2.2",
+        "level": "L1",
+        "topic": "Serverska validacija",
+        "controls": [
+          "EC.01",
+          "LAR.02"
+        ]
+      },
+      {
+        "id": "V2.2.3",
+        "level": "L2",
+        "topic": "Doslednost povezanih vrednosti",
+        "controls": [
+          "EC.06",
+          "HYVAC.04",
+          "HYVAC.05"
+        ]
+      },
+      {
+        "id": "V2.3.1",
+        "level": "L1",
+        "topic": "Redosled koraka",
+        "controls": [
+          "EC.11",
+          "PAY.04",
+          "HYVAC.06"
+        ]
+      },
+      {
+        "id": "V2.3.2",
+        "level": "L2",
+        "topic": "Granice operacija",
+        "controls": [
+          "EC.02",
+          "SAAS.05"
+        ]
+      },
+      {
+        "id": "V2.3.4",
+        "level": "L2",
+        "topic": "Raspodela ograničenih resursa",
+        "controls": [
+          "EC.10"
+        ]
+      },
+      {
+        "id": "V2.4.1",
+        "level": "L2",
+        "topic": "Ograničenje poziva",
+        "controls": [
+          "AUTH.03"
+        ]
+      },
+      {
+        "id": "V3.3.2",
+        "level": "L2",
+        "topic": "SameSite",
+        "controls": [
+          "AUTH.02"
+        ]
+      },
+      {
+        "id": "V3.3.4",
+        "level": "L2",
+        "topic": "HttpOnly",
+        "controls": [
+          "AUTH.02"
+        ]
+      },
+      {
+        "id": "V3.4.1",
+        "level": "L1",
+        "topic": "HSTS",
+        "controls": [
+          "WEB.03"
+        ]
+      },
+      {
+        "id": "V3.4.2",
+        "level": "L1",
+        "topic": "CORS",
+        "controls": [
+          "APP.03"
+        ]
+      },
+      {
+        "id": "V3.4.3",
+        "level": "L2",
+        "topic": "Politika sadržaja",
+        "controls": [
+          "WEB.04"
+        ]
+      },
+      {
+        "id": "V3.4.4",
+        "level": "L2",
+        "topic": "Tip sadržaja",
+        "controls": [
+          "WEB.06"
+        ]
+      },
+      {
+        "id": "V3.4.5",
+        "level": "L2",
+        "topic": "Referrer",
+        "controls": [
+          "WEB.07"
+        ]
+      },
+      {
+        "id": "V3.4.6",
+        "level": "L2",
+        "topic": "Ugrađivanje stranica",
+        "controls": [
+          "WEB.05"
+        ]
+      },
+      {
+        "id": "V3.5.1",
+        "level": "L1",
+        "topic": "Potvrda porekla",
+        "controls": [
+          "AUTH.07",
+          "WPL.01",
+          "MEX.04"
+        ]
+      },
+      {
+        "id": "V4.3.1",
+        "level": "L2",
+        "topic": "Trošak upita",
+        "controls": [
+          "GQL.03",
+          "GQL.04"
+        ]
+      },
+      {
+        "id": "V4.4.2",
+        "level": "L2",
+        "topic": "Poreklo WebSocket",
+        "controls": [
+          "APP.12"
+        ]
+      },
+      {
+        "id": "V5.1.1",
+        "level": "L2",
+        "topic": "Pravila za fajlove",
+        "controls": [
+          "APP.06"
+        ]
+      },
+      {
+        "id": "V5.2.1",
+        "level": "L1",
+        "topic": "Veličina fajla",
+        "controls": [
+          "APP.06"
+        ]
+      },
+      {
+        "id": "V5.3.1",
+        "level": "L1",
+        "topic": "Odvajanje otpremljenog sadržaja",
+        "controls": [
+          "WP.05"
+        ]
+      },
+      {
+        "id": "V5.3.2",
+        "level": "L1",
+        "topic": "Putanje",
+        "controls": [
+          "APP.08"
+        ]
+      },
+      {
+        "id": "V6.1.1",
+        "level": "L1",
+        "topic": "Ograničenja prijave",
+        "controls": [
+          "AUTH.03",
+          "AUTH.10"
+        ]
+      },
+      {
+        "id": "V7.1.1",
+        "level": "L2",
+        "topic": "Dokumentovani rokovi",
+        "controls": [
+          "AUTH.13"
+        ]
+      },
+      {
+        "id": "V7.2.2",
+        "level": "L1",
+        "topic": "Izdavanje sesije",
+        "controls": [
+          "AUTH.09"
+        ]
+      },
+      {
+        "id": "V7.2.4",
+        "level": "L1",
+        "topic": "Obnova sesije",
+        "controls": [
+          "AUTH.11"
+        ]
+      },
+      {
+        "id": "V7.3.1",
+        "level": "L2",
+        "topic": "Neaktivnost",
+        "controls": [
+          "AUTH.13"
+        ]
+      },
+      {
+        "id": "V7.3.2",
+        "level": "L2",
+        "topic": "Apsolutni rok",
+        "controls": [
+          "AUTH.13"
+        ]
+      },
+      {
+        "id": "V7.4.1",
+        "level": "L1",
+        "topic": "Prekid sesije",
+        "controls": [
+          "AUTH.12"
+        ]
+      },
+      {
+        "id": "V7.4.3",
+        "level": "L2",
+        "topic": "Ostale sesije",
+        "controls": [
+          "AUTH.14"
+        ]
+      },
+      {
+        "id": "V7.5.1",
+        "level": "L2",
+        "topic": "Ponovna prijava",
+        "controls": [
+          "AUTH.16"
+        ]
+      },
+      {
+        "id": "V7.5.2",
+        "level": "L2",
+        "topic": "Pregled aktivnih sesija",
+        "controls": []
+      },
+      {
+        "id": "V8.1.1",
+        "level": "L1",
+        "topic": "Opis prava operacija",
+        "controls": [
+          "REST.03",
+          "MEX.01",
+          "SYMFONY.02"
+        ]
+      },
+      {
+        "id": "V8.1.2",
+        "level": "L2",
+        "topic": "Dokumentacija prava polja",
+        "controls": [
+          "GQL.02"
+        ]
+      },
+      {
+        "id": "V8.2.1",
+        "level": "L1",
+        "topic": "Pristup operacijama",
+        "controls": [
+          "MEX.03",
+          "WPL.02",
+          "SYMFONY.03",
+          "LAR.02"
+        ]
+      },
+      {
+        "id": "V8.2.2",
+        "level": "L1",
+        "topic": "Pristup zapisima",
+        "controls": [
+          "MEX.05",
+          "APP.27",
+          "EC.09",
+          "AI.03"
+        ]
+      },
+      {
+        "id": "V8.2.3",
+        "level": "L2",
+        "topic": "Pristup poljima",
+        "controls": [
+          "APP.15",
+          "GQL.02"
+        ]
+      },
+      {
+        "id": "V8.4.1",
+        "level": "L2",
+        "topic": "Izolacija organizacija",
+        "controls": [
+          "AUTH.19",
+          "LAR.13"
+        ]
+      },
+      {
+        "id": "V9.2.1",
+        "level": "L1",
+        "topic": "Rok tokena",
+        "controls": [
+          "AUTH.21"
+        ]
+      },
+      {
+        "id": "V9.2.3",
+        "level": "L2",
+        "topic": "Primalac tokena",
+        "controls": [
+          "AUTH.21"
+        ]
+      },
+      {
+        "id": "V11.1.1",
+        "level": "L2",
+        "topic": "Upravljanje ključevima",
+        "controls": [
+          "MAG.09",
+          "LAR.06"
+        ]
+      },
+      {
+        "id": "V13.2.5",
+        "level": "L2",
+        "topic": "Izlazni resursi",
+        "controls": [
+          "APP.13"
+        ]
+      },
+      {
+        "id": "V13.3.1",
+        "level": "L2",
+        "topic": "Upravljanje tajnama",
+        "controls": [
+          "SEC.06",
+          "MEX.06"
+        ]
+      },
+      {
+        "id": "V13.3.2",
+        "level": "L2",
+        "topic": "Pristup tajnama",
+        "controls": [
+          "MAG.07",
+          "MAG.08",
+          "WP.03",
+          "CI.04"
+        ]
+      },
+      {
+        "id": "V13.3.4",
+        "level": "L3",
+        "topic": "Rotacija",
+        "controls": [
+          "SEC.05",
+          "EMAIL.03"
+        ]
+      },
+      {
+        "id": "V13.4.1",
+        "level": "L1",
+        "topic": "Metapodaci izdanja",
+        "controls": [
+          "WEB.11",
+          "CI.06"
+        ]
+      },
+      {
+        "id": "V13.4.2",
+        "level": "L2",
+        "topic": "Produkcioni debug",
+        "controls": [
+          "WEB.10",
+          "LAR.05",
+          "SYMFONY.05"
+        ]
+      },
+      {
+        "id": "V13.4.5",
+        "level": "L2",
+        "topic": "Interni alati",
+        "controls": [
+          "LAR.08"
+        ]
+      },
+      {
+        "id": "V13.4.6",
+        "level": "L3",
+        "topic": "Informacije o verziji",
+        "controls": [
+          "WEB.09"
+        ]
+      },
+      {
+        "id": "V14.1.1",
+        "level": "L2",
+        "topic": "Klasifikacija podataka",
+        "controls": [
+          "PRIV.01",
+          "AI.01",
+          "S3.01"
+        ]
+      },
+      {
+        "id": "V14.2.1",
+        "level": "L1",
+        "topic": "Osetljivi URL podaci",
+        "controls": [
+          "APP.10"
+        ]
+      },
+      {
+        "id": "V14.2.2",
+        "level": "L2",
+        "topic": "Privatni sadržaj u kešu",
+        "controls": [
+          "APP.21",
+          "MAG.11",
+          "CF.03",
+          "VARNISH.01",
+          "GQL.05"
+        ]
+      },
+      {
+        "id": "V14.2.7",
+        "level": "L3",
+        "topic": "Rokovi čuvanja",
+        "controls": [
+          "PRIV.02",
+          "S3.05",
+          "S3.07",
+          "CI.05",
+          "WP.07"
+        ]
+      },
+      {
+        "id": "V15.1.1",
+        "level": "L1",
+        "topic": "Rokovi za zakrpe",
+        "controls": [
+          "DEP.01",
+          "LINUX.01"
+        ]
+      },
+      {
+        "id": "V15.1.2",
+        "level": "L2",
+        "topic": "Inventar paketa",
+        "controls": [
+          "SUPPLY.05",
+          "MAG.13",
+          "HYVA.01"
+        ]
+      },
+      {
+        "id": "V15.2.2",
+        "level": "L2",
+        "topic": "Raspoloživost integracije",
+        "controls": [
+          "APP.30"
+        ]
+      },
+      {
+        "id": "V15.2.3",
+        "level": "L2",
+        "topic": "Produkcioni sadržaj",
+        "controls": [
+          "DEP.06",
+          "WP.02",
+          "LAR.12"
+        ]
+      },
+      {
+        "id": "V15.2.4",
+        "level": "L3",
+        "topic": "Poreklo zavisnosti",
+        "controls": [
+          "SUPPLY.01",
+          "SUPPLY.02",
+          "CI.03"
+        ]
+      },
+      {
+        "id": "V15.3.1",
+        "level": "L1",
+        "topic": "Izlazna polja",
+        "controls": [
+          "APP.15",
+          "SYMFONY.06",
+          "MEX.07"
+        ]
+      },
+      {
+        "id": "V15.3.3",
+        "level": "L2",
+        "topic": "Ograničenja upisa",
+        "controls": [
+          "APP.22",
+          "LAR.01",
+          "LAMINAS.06"
+        ]
+      },
+      {
+        "id": "V15.3.4",
+        "level": "L2",
+        "topic": "Pouzdani posrednici",
+        "controls": [
+          "APP.28",
+          "NGINX.02"
+        ]
+      }
+    ]
+  },
+  "TOP10": {
+    "name": "OWASP Top 10",
+    "edition": "2025",
+    "kind": "risk",
+    "url": "https://top10.owasp.org/2025/",
+    "items": [
+      {
+        "id": "A01:2025",
+        "topic": "Pristup",
+        "controls": [
+          "AUTH.05",
+          "AUTH.06",
+          "APP.13",
+          "MEX.05",
+          "LAR.13",
+          "WP.06"
+        ]
+      },
+      {
+        "id": "A02:2025",
+        "topic": "Konfiguracija",
+        "controls": [
+          "WEB.10",
+          "WEB.11",
+          "MAG.01",
+          "LAR.05",
+          "WP.04"
+        ]
+      },
+      {
+        "id": "A03:2025",
+        "topic": "Lanac isporuke",
+        "controls": [
+          "DEP.01",
+          "DEP.02",
+          "SUPPLY.03",
+          "SUPPLY.04",
+          "CI.03",
+          "CI.07",
+          "SUPPLY.02",
+          "DEP.08"
+        ]
+      },
+      {
+        "id": "A04:2025",
+        "topic": "Zaštita podataka",
+        "controls": [
+          "APP.29",
+          "WEB.02",
+          "DB.04",
+          "CF.02"
+        ]
+      },
+      {
+        "id": "A05:2025",
+        "topic": "Obrada unosa",
+        "controls": [
+          "APP.01",
+          "APP.02",
+          "APP.16",
+          "WPL.03",
+          "LAR.04",
+          "MEX.02"
+        ]
+      },
+      {
+        "id": "A06:2025",
+        "topic": "Dizajn poslovnih pravila",
+        "controls": [
+          "EC.10",
+          "EC.11",
+          "EC.01",
+          "EC.07",
+          "PAY.05"
+        ]
+      },
+      {
+        "id": "A07:2025",
+        "topic": "Identitet",
+        "controls": [
+          "AUTH.04",
+          "AUTH.10",
+          "AUTH.15",
+          "MAG.03",
+          "AUTH.08"
+        ]
+      },
+      {
+        "id": "A08:2025",
+        "topic": "Integritet",
+        "controls": [
+          "APP.09",
+          "APP.17",
+          "SUPPLY.06",
+          "MARKET.02",
+          "APP.23"
+        ]
+      },
+      {
+        "id": "A09:2025",
+        "topic": "Nadzor",
+        "controls": [
+          "WEB.12",
+          "MAG.16",
+          "CF.04"
+        ]
+      },
+      {
+        "id": "A10:2025",
+        "topic": "Izuzetne situacije",
+        "controls": [
+          "APP.11",
+          "APP.30",
+          "ERP.06"
+        ]
+      }
+    ]
+  },
+  "API10": {
+    "name": "OWASP API Security Top 10",
+    "edition": "2023",
+    "kind": "risk",
+    "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/",
+    "items": [
+      {
+        "id": "API1:2023",
+        "topic": "Prava nad objektom",
+        "controls": [
+          "AUTH.06"
+        ]
+      },
+      {
+        "id": "API2:2023",
+        "topic": "Identitet",
+        "controls": [
+          "AUTH.01",
+          "AUTH.18",
+          "LAR.09",
+          "WOO.01"
+        ]
+      },
+      {
+        "id": "API3:2023",
+        "topic": "Prava nad poljima",
+        "controls": [
+          "APP.15",
+          "APP.22",
+          "GQL.02"
+        ]
+      },
+      {
+        "id": "API4:2023",
+        "topic": "Potrošnja resursa",
+        "controls": [
+          "REST.04",
+          "GQL.03"
+        ]
+      },
+      {
+        "id": "API5:2023",
+        "topic": "Dozvole operacija",
+        "controls": [
+          "REST.03",
+          "AUTH.05",
+          "WPL.02",
+          "MAG.10"
+        ]
+      },
+      {
+        "id": "API6:2023",
+        "topic": "Osetljivi poslovni tokovi",
+        "controls": [
+          "AUTH.03",
+          "EC.02"
+        ]
+      },
+      {
+        "id": "API7:2023",
+        "topic": "Izlazna odredišta",
+        "controls": [
+          "APP.13"
+        ]
+      },
+      {
+        "id": "API8:2023",
+        "topic": "Konfiguracija",
+        "controls": [
+          "APP.03",
+          "WEB.10"
+        ]
+      },
+      {
+        "id": "API9:2023",
+        "topic": "Inventar",
+        "controls": [
+          "REST.01",
+          "REST.07",
+          "GQL.01",
+          "GQL.07"
+        ]
+      },
+      {
+        "id": "API10:2023",
+        "topic": "Spoljne integracije",
+        "controls": [
+          "APP.04",
+          "APP.23",
+          "APP.30",
+          "EC.05"
+        ]
+      }
+    ]
+  },
+  "CWE": {
+    "name": "MITRE CWE",
+    "edition": "4.17",
+    "kind": "weakness",
+    "url": "https://cwe.mitre.org/data/archive/",
+    "items": [
+      {
+        "id": "CWE-20",
+        "topic": "Validacija",
+        "controls": [
+          "APP.04",
+          "WPL.04"
+        ]
+      },
+      {
+        "id": "CWE-22",
+        "topic": "Putanje",
+        "controls": [
+          "APP.08"
+        ]
+      },
+      {
+        "id": "CWE-78",
+        "topic": "Sistemske operacije",
+        "controls": [
+          "APP.16"
+        ]
+      },
+      {
+        "id": "CWE-79",
+        "topic": "Prikaz",
+        "controls": [
+          "APP.02",
+          "LAR.03",
+          "MEX.02",
+          "HYVA.03",
+          "WPL.04"
+        ]
+      },
+      {
+        "id": "CWE-89",
+        "topic": "Upiti",
+        "controls": [
+          "APP.01",
+          "LAR.04",
+          "WPL.03"
+        ]
+      },
+      {
+        "id": "CWE-117",
+        "topic": "Integritet logova",
+        "controls": []
+      },
+      {
+        "id": "CWE-209",
+        "topic": "Poruke grešaka",
+        "controls": [
+          "APP.11"
+        ]
+      },
+      {
+        "id": "CWE-287",
+        "topic": "Potvrda identiteta",
+        "controls": [
+          "AUTH.01"
+        ]
+      },
+      {
+        "id": "CWE-352",
+        "topic": "Potvrda promene",
+        "controls": [
+          "AUTH.07",
+          "WPL.01",
+          "MEX.04"
+        ]
+      },
+      {
+        "id": "CWE-502",
+        "topic": "Serijalizacija",
+        "controls": [
+          "APP.17"
+        ]
+      },
+      {
+        "id": "CWE-532",
+        "topic": "Osetljivi logovi",
+        "controls": [
+          "APP.14",
+          "CI.05",
+          "LAR.11"
+        ]
+      },
+      {
+        "id": "CWE-601",
+        "topic": "Preusmerenja",
+        "controls": [
+          "APP.19"
+        ]
+      },
+      {
+        "id": "CWE-611",
+        "topic": "XML",
+        "controls": [
+          "APP.18"
+        ]
+      },
+      {
+        "id": "CWE-639",
+        "topic": "Vlasništvo",
+        "controls": [
+          "AUTH.06",
+          "MEX.05"
+        ]
+      },
+      {
+        "id": "CWE-778",
+        "topic": "Beleženje",
+        "controls": [
+          "WEB.12"
+        ]
+      },
+      {
+        "id": "CWE-798",
+        "topic": "Kredencijali",
+        "controls": [
+          "SEC.03",
+          "APP.07",
+          "DOCKER.04"
+        ]
+      },
+      {
+        "id": "CWE-862",
+        "topic": "Autorizacija",
+        "controls": [
+          "AUTH.05",
+          "MEX.03",
+          "WPL.02"
+        ]
+      },
+      {
+        "id": "CWE-918",
+        "topic": "Izlazna odredišta",
+        "controls": [
+          "APP.13"
+        ]
+      }
+    ]
+  },
+  "CIS": {
+    "name": "CIS Docker Benchmark",
+    "edition": "1.6.0",
+    "kind": "benchmark",
+    "url": "https://www.cisecurity.org/benchmark/docker",
+    "items": [
+      {
+        "id": "4.1",
+        "topic": "Korisnik kontejnera",
+        "controls": [
+          "DOCKER.02"
+        ]
+      },
+      {
+        "id": "4.2",
+        "topic": "Poreklo osnove",
+        "controls": [
+          "DOCKER.01",
+          "SUPPLY.01"
+        ]
+      },
+      {
+        "id": "4.6",
+        "topic": "Provera zdravlja kontejnera",
+        "controls": []
+      },
+      {
+        "id": "4.10",
+        "topic": "Tajne u slici",
+        "controls": [
+          "DOCKER.04"
+        ]
+      },
+      {
+        "id": "5.5",
+        "topic": "Privilegije",
+        "controls": [
+          "DOCKER.02"
+        ]
+      },
+      {
+        "id": "5.30",
+        "topic": "Mrežna izolacija",
+        "controls": [
+          "DOCKER.05"
+        ]
+      },
+      {
+        "id": "5.32",
+        "topic": "Docker socket",
+        "controls": [
+          "DOCKER.03"
+        ]
+      }
+    ]
+  },
+  "PCI": {
+    "name": "PCI DSS",
+    "edition": "4.0.1",
+    "kind": "payment",
+    "url": "https://www.pcisecuritystandards.org/document_library/",
+    "items": [
+      {
+        "id": "6.3.2",
+        "topic": "Inventar komponenti",
+        "controls": [
+          "SUPPLY.05",
+          "MAG.13"
+        ]
+      },
+      {
+        "id": "6.3.3",
+        "topic": "Upravljanje zakrpama",
+        "controls": [
+          "LINUX.01",
+          "MAG.02"
+        ]
+      },
+      {
+        "id": "6.4.3",
+        "topic": "Skripte stranice plaćanja",
+        "controls": [
+          "MAG.12",
+          "APP.09",
+          "HYVAC.02"
+        ]
+      },
+      {
+        "id": "7.2.2",
+        "topic": "Prava prema dužnosti",
+        "controls": [
+          "AUTH.20"
+        ]
+      },
+      {
+        "id": "8.4.1",
+        "topic": "Administratorski MFA",
+        "controls": [
+          "AUTH.15"
+        ]
+      },
+      {
+        "id": "8.4.2",
+        "topic": "MFA za sav pristup CDE",
+        "controls": []
+      },
+      {
+        "id": "10.2.1.4",
+        "topic": "Neuspeli pristup",
+        "controls": [
+          "WEB.12"
+        ]
+      },
+      {
+        "id": "11.6.1",
+        "topic": "Nadzor promena stranice plaćanja",
+        "controls": []
+      }
+    ]
+  },
+  "GDPR": {
+    "name": "GDPR",
+    "edition": "EU 2016/679",
+    "kind": "regulation",
+    "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng",
+    "items": [
+      {
+        "id": "5(1)(b)",
+        "topic": "Svrha obrade",
+        "controls": [
+          "PRIV.01",
+          "AI.02",
+          "ADOBE.07"
+        ]
+      },
+      {
+        "id": "5(1)(c)",
+        "topic": "Minimizacija",
+        "controls": [
+          "APP.14",
+          "APP.15",
+          "MEX.07",
+          "LAR.11"
+        ]
+      },
+      {
+        "id": "5(1)(e)",
+        "topic": "Rokovi",
+        "controls": [
+          "PRIV.02",
+          "MEX.08"
+        ]
+      },
+      {
+        "id": "5(1)(f)",
+        "topic": "Poverljivost",
+        "controls": [
+          "PRIV.04",
+          "APP.29",
+          "WOO.03"
+        ]
+      },
+      {
+        "id": "17",
+        "topic": "Brisanje",
+        "controls": [
+          "PRIV.03",
+          "SAAS.07"
+        ]
+      },
+      {
+        "id": "20",
+        "topic": "Prenosivost",
+        "controls": [
+          "PRIV.03"
+        ]
+      },
+      {
+        "id": "25(2)",
+        "topic": "Podrazumevani obim",
+        "controls": [
+          "APP.15",
+          "PRIV.04",
+          "AI.03"
+        ]
+      },
+      {
+        "id": "30(1)",
+        "topic": "Evidencija obrade",
+        "controls": [
+          "PRIV.01",
+          "PRIV.02"
+        ]
+      },
+      {
+        "id": "32(1)(a)",
+        "topic": "Pseudonimizacija i zaštita",
+        "controls": [
+          "APP.29"
+        ]
+      },
+      {
+        "id": "32(1)(c)",
+        "topic": "Obnova",
+        "controls": [
+          "BACKUP.03",
+          "BACKUP.04",
+          "SAAS.06"
+        ]
+      },
+      {
+        "id": "32(1)(d)",
+        "topic": "Periodične provere",
+        "controls": [
+          "BACKUP.03"
+        ]
+      },
+      {
+        "id": "33(5)",
+        "topic": "Evidencija incidenata",
+        "controls": [
+          "PRIV.06"
+        ]
+      },
+      {
+        "id": "35(1)",
+        "topic": "Procena uticaja",
+        "controls": []
+      }
+    ]
+  },
+  "ISO27001": {
+    "name": "ISO/IEC 27001 Annex A",
+    "edition": "2022",
+    "kind": "management",
+    "url": "https://www.iso.org/standard/27001",
+    "items": [
+      {
+        "id": "A.5.9",
+        "topic": "Inventar resursa",
+        "controls": [
+          "MAG.13",
+          "SUPPLY.05",
+          "EMAIL.01",
+          "S3.01"
+        ]
+      },
+      {
+        "id": "A.5.18",
+        "topic": "Upravljanje pravima",
+        "controls": [
+          "AUTH.20",
+          "SAAS.03",
+          "SAAS.04",
+          "CPANEL.03",
+          "S3.04",
+          "MAG.14"
+        ]
+      },
+      {
+        "id": "A.5.24",
+        "topic": "Plan incidenata",
+        "controls": [
+          "PRIV.06"
+        ]
+      },
+      {
+        "id": "A.7.2",
+        "topic": "Fizički ulaz",
+        "controls": []
+      },
+      {
+        "id": "A.8.2",
+        "topic": "Privilegovani pristup",
+        "controls": [
+          "AUTH.20",
+          "DB.01",
+          "MAG.15",
+          "CF.01",
+          "CI.02"
+        ]
+      },
+      {
+        "id": "A.8.5",
+        "topic": "Potvrda identiteta",
+        "controls": [
+          "AUTH.15",
+          "MAG.03",
+          "LINUX.03"
+        ]
+      },
+      {
+        "id": "A.8.8",
+        "topic": "Upravljanje zakrpama",
+        "controls": [
+          "DEP.01",
+          "DEP.02",
+          "LINUX.01",
+          "MAG.02",
+          "WP.01"
+        ]
+      },
+      {
+        "id": "A.8.10",
+        "topic": "Uklanjanje podataka",
+        "controls": [
+          "PRIV.03",
+          "S3.05",
+          "SAAS.07"
+        ]
+      },
+      {
+        "id": "A.8.13",
+        "topic": "Rezervne kopije",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ]
+      },
+      {
+        "id": "A.8.15",
+        "topic": "Dnevnici",
+        "controls": [
+          "WEB.12",
+          "MAG.16",
+          "CF.04",
+          "EC.08"
+        ]
+      },
+      {
+        "id": "A.8.16",
+        "topic": "Nadzor",
+        "controls": [
+          "WEB.12",
+          "BACKUP.05",
+          "EMAIL.06"
+        ]
+      },
+      {
+        "id": "A.8.31",
+        "topic": "Razdvajanje okruženja",
+        "controls": [
+          "CI.09",
+          "EC.12",
+          "LINUX.04",
+          "LAR.12"
+        ]
+      },
+      {
+        "id": "A.8.32",
+        "topic": "Odobrenje promena",
+        "controls": [
+          "CI.01",
+          "CI.08",
+          "CI.10",
+          "AI.07"
+        ]
+      },
+      {
+        "id": "A.8.33",
+        "topic": "Testni podaci",
+        "controls": [
+          "PRIV.05"
+        ]
+      }
+    ]
+  },
+  "NIST": {
+    "name": "NIST CSF",
+    "edition": "2.0",
+    "kind": "outcome",
+    "url": "https://doi.org/10.6028/NIST.CSWP.29",
+    "items": [
+      {
+        "id": "ID.AM-02",
+        "topic": "Inventar softvera",
+        "controls": [
+          "MAG.13",
+          "SUPPLY.05",
+          "HYVA.01",
+          "EMAIL.01"
+        ]
+      },
+      {
+        "id": "PR.AA-03",
+        "topic": "Potvrda identiteta",
+        "controls": [
+          "AUTH.01",
+          "AUTH.15"
+        ]
+      },
+      {
+        "id": "PR.AA-05",
+        "topic": "Pregled prava",
+        "controls": [
+          "AUTH.20",
+          "DB.01",
+          "WP.06",
+          "QUEUE.01",
+          "REDIS.01",
+          "SEARCH.01",
+          "S3.02",
+          "WOO.01",
+          "AI.05"
+        ]
+      },
+      {
+        "id": "PR.AT-01",
+        "topic": "Opšta obuka",
+        "controls": []
+      },
+      {
+        "id": "PR.DS-01",
+        "topic": "Podaci u mirovanju",
+        "controls": [
+          "APP.29"
+        ]
+      },
+      {
+        "id": "PR.DS-02",
+        "topic": "Podaci u prenosu",
+        "controls": [
+          "WEB.02",
+          "CF.02",
+          "DB.04",
+          "WEB.01"
+        ]
+      },
+      {
+        "id": "PR.DS-11",
+        "topic": "Kopije i provera",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ]
+      },
+      {
+        "id": "PR.PS-01",
+        "topic": "Upravljanje konfiguracijom",
+        "controls": [
+          "CI.01",
+          "CI.08",
+          "APACHE.02",
+          "LAMINAS.01",
+          "CPANEL.04",
+          "CF.04"
+        ]
+      },
+      {
+        "id": "PR.PS-02",
+        "topic": "Održavanje softvera",
+        "controls": [
+          "DEP.07",
+          "LINUX.01",
+          "WP.01",
+          "MAG.17"
+        ]
+      },
+      {
+        "id": "PR.PS-04",
+        "topic": "Evidencija događaja",
+        "controls": [
+          "WEB.12",
+          "MAG.16",
+          "CF.04"
+        ]
+      },
+      {
+        "id": "RC.RP-03",
+        "topic": "Provera integriteta pre obnove",
+        "controls": []
+      }
+    ]
+  }
+}
