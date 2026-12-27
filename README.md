@@ -1,9 +1,9 @@
 # MB Security Audit Skill
 
 [![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![Verzija 1.1.0](https://img.shields.io/badge/release-v1.1.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.1.0)
+[![Verzija 1.2.0](https://img.shields.io/badge/release-v1.2.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.2.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![56 testova](https://img.shields.io/badge/SELF__TEST-56_testova-08776c)
+![79 testova](https://img.shields.io/badge/SELF__TEST-79_testova-08776c)
 
 Lokalni pregled bezbednosnih kontrola za PHP aplikacije, ekstenzije i infrastrukturu. Iz odobrenih dokaza pravi registar, prati promene između izdanja i predlaže odluku za CI.
 
@@ -11,15 +11,30 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ## Sadržaj
 
-[Ključne funkcije](#ključne-funkcije) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
+[Ključne funkcije](#ključne-funkcije) · [Novi profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
 
 ## Ključne funkcije
 
-- [200 kontrola u 26 profila](references/catalog.md) za Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, trgovinu, CI i infrastrukturu.
+- [305 kontrola u 41 profilu](references/catalog.md) za Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, trgovinu, CI i infrastrukturu.
 - [Režimi rada](references/workflows.md) za savetovanje, model pretnji, brz ili potpun pregled, izmene, PR, inkrementalnu proveru, retest, usklađenost i izveštavanje.
 - [Pravila ocenjivanja](references/decisions.md) odvajaju ozbiljnost od pouzdanosti i prate status nezavisne provere.
 - Poređenje sa odobrenom osnovom, regresije, istek izuzetaka i potvrda ispravki.
 - Lokalni izveštaji, pokrivenost i odluka za CI. Pregled ne izvršava ciljnu aplikaciju i ne šalje podatke mrežom.
+
+## Profili u izdanju 1.2.0
+
+| Oblast | Nove oznake |
+|---|---|
+| Prodaja i integracije | MARKET · ERP · SAAS · PAY · ADOBE · HYVAC |
+| Okviri i API | SYMFONY · LAMINAS · REST · GQL |
+| Infrastruktura i aplikacije | EMAIL · S3 · CPANEL · SUPPLY · AI |
+
+Za samostalnu proveru izaberi oznake preko --profiles. Za pregled projekta koristi [mapu platformi](references/catalog.md#izbor-preko-metapodataka) i [kombinovani primer](assets/commerce.json). Primeri ispod prave samo radni plan.
+
+```sh
+python scripts/plan.py --project integration --env staging --revision v3 --scope "ERP i REST" --profiles ERP REST --required ERP.01 --out ../erp-review
+python scripts/plan.py --project store --env staging --revision v3 --scope "Adobe Commerce" --metadata assets/commerce.json --out ../store-review
+```
 
 ## SELF_TEST
 
@@ -123,9 +138,9 @@ Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišlj
 ## Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v1.1.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.1.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
-3. U novom pregledu koristi prethodni baseline v1 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja prvog snimka v2.
-4. Zameni instalaciju tek nakon provere. Za povratak koristi prethodnu kopiju i njenu osnovu v1. Verzija 1.0 ne učitava format v2.
+2. Preuzmi [paket v1.2.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.2.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
+4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.1 ne učitava katalog 1.2.
 
 ## FAQ
 

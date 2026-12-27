@@ -1,4 +1,12 @@
-# Prelazak na 1.1.0
+# Prelazak na 1.2.0
+
+Novi planovi i snimci koriste katalog 1.2. Svih 200 prethodnih oznaka je sačuvano. Postojeći izbori platformi zadržavaju raniji obim. Za 105 dodatnih kontrola odaberi [nove profile](catalog.md#izbor-preko-metapodataka) i potvrdi proširenje plana.
+
+- Učitavanje stare osnove v1 ili v2 sa katalogom 1.1 prenosi otvorene i zaključene zapise u novi snimak v2 sa katalogom 1.2. Sačuvaj original za povratak na prethodnu instalaciju.
+- Za prekinut pregled iz verzije 1.1 koristi neizmenjen plan i odgovarajući final.json. Nastavak čuva verziju plana. Za povećani obim napravi nov plan.
+- Za proveru instalacije pokreni python scripts/self_test.py. Očekuj 41 profil, 305 kontrola i najmanje 79 testova.
+
+## Opcije uvedene u 1.1.0
 
 Nove opcije su dobrovoljne. Planovi bez njih zadržavaju prethodna pravila. Ne koristi stvarne tajne u registru. Katalog 1.1 zadržava ID verzije 1.0.
 

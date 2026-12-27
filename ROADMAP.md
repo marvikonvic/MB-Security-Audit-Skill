@@ -17,10 +17,12 @@ Početno stanje 1.0.0 obuhvata 200 kontrola, 26 profila, 10 režima i 18 testova
 
 ## 1.2.0 · Novi profili
 
-- [ ] Prvi prioritet imaju Magento Marketplace, ERP Integration, SaaS i Payment Gateway.
-- [ ] Adobe Commerce, Hyvä Checkout, Symfony i Laminas.
-- [ ] REST API, GraphQL, Email (SPF, DKIM, DMARC), Object Storage (S3 i kompatibilni servisi), cPanel, Supply Chain i AI Application (privatnost, dozvole, podaci).
-- [ ] Svaki profil ima vlasnika kriterijuma, primenljivost, dokaze, jedinstvene ID i testove bez dupliranja odgovornosti.
+Ukupno 305 kontrola u 41 profilu. [Izbor profila](references/catalog.md#izbor-preko-metapodataka).
+
+- [x] Prvi prioritet imaju Magento Marketplace, ERP Integration, SaaS i Payment Gateway.
+- [x] Adobe Commerce, Hyvä Checkout, Symfony i Laminas.
+- [x] REST API, GraphQL, Email (SPF, DKIM, DMARC), Object Storage (S3 i kompatibilni servisi), cPanel, Supply Chain i AI Application (privatnost, dozvole, podaci).
+- [x] Svaki profil ima vlasnika kriterijuma, primenljivost, dokaze, jedinstvene ID i testove bez dupliranja odgovornosti.
 
 ## 1.3.0 · Usklađenost
 

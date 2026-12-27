@@ -4,12 +4,12 @@ from datetime import date
 import json
 from pathlib import Path
 from report import read, index
-from reliability import CATALOG
+from reliability import SUPPORTED_CATALOGS
 
 
 def resume(plan, report, dest):
     data = report["input"]
-    if report["plan"] != plan or plan.get("catalog") != CATALOG:
+    if report["plan"] != plan or plan.get("catalog") not in SUPPORTED_CATALOGS:
         raise ValueError("Plan or catalog differs")
     if report["completion"] != "INTERRUPTED" or data["stop"] != "INTERRUPTED":
         raise ValueError("No interrupted run")

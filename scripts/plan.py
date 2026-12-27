@@ -2,7 +2,7 @@
 import argparse
 from datetime import date
 import json
-import re
+from catalog import load_controls
 from report import ROOT, validate, unique
 from reliability import VERSION, CATALOG, select_profiles
 from pathlib import Path
@@ -27,10 +27,10 @@ if args.metadata:
         parser.error("Metadata must be an object")
     args.profiles = select_profiles(metadata, profiles)
 ids = []
-for profile in args.profiles:
+for profile in dict.fromkeys(args.profiles):
     if profile not in profiles:
         parser.error("Unknown profile. Choose from " + ", ".join(sorted(profiles)))
-    ids.extend(re.findall(r"^\| ([A-Z]+\.\d+) \|",profiles[profile].read_text("utf-8-sig"),re.M))
+    ids.extend(load_controls(profiles[profile]))
 if not set(args.required) <= set(ids):
     parser.error("Required control outside requested profiles")
 meta = dict(project=args.project,env=args.env,revision=args.revision)
