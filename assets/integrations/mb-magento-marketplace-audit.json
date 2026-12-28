@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "source": "mb-magento-marketplace-audit",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "version": "demo-1",
+  "date": "2025-05-10",
+  "limits": "Sintetički izvod za jedan paket",
+  "items": [
+    {
+      "control": "CI.06",
+      "subject": "archive",
+      "label": "errors",
+      "reference": "demo-2",
+      "evidence": "Dodatni fajl u paketu"
+    }
+  ]
+}

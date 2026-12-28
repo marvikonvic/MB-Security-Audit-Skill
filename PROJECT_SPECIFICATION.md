@@ -10,6 +10,8 @@ Cilj je ponovljiva ocena odobrenih dokaza. Ulaz čine nezavisno odobren plan, re
 - Izlazi su privatan paket u novom direktorijumu. [Pravila](references/reporting.md) opisuju interpretaciju.
 - Rad je lokalan. Instalacija zavisnosti i Git transport su zasebni koraci.
 
+[Uvoz](references/integrations.md) grupiše dokaze po kontroli i predmetu u okviru jednog plana. Izlaz je zaseban materijal za pregled.
+
 ## Prihvatanje
 
 Potrebni su prolaz testova, validni sintetički primeri, očuvanje prethodne osnove i provereni izlazni kodovi. Svaka izmena politike zahteva primer odluke pre i posle promene.

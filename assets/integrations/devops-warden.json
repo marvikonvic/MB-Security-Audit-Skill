@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "source": "devops-warden",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "version": "demo-1",
+  "date": "2025-05-10",
+  "limits": "Sintetički izvod za jedan paket",
+  "items": [
+    {
+      "control": "CI.06",
+      "subject": "runner",
+      "label": "unchecked",
+      "reference": "demo-8",
+      "evidence": "Provera artefakta izostavljena"
+    }
+  ]
+}

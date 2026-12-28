@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "source": "magento2-performance-audit",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "version": "demo-1",
+  "date": "2025-05-10",
+  "limits": "Sintetički izvod za jedan paket",
+  "items": [
+    {
+      "control": "CI.06",
+      "subject": "size",
+      "label": "skipped",
+      "reference": "demo-3",
+      "evidence": "Veličina paketa nije proverena"
+    }
+  ]
+}

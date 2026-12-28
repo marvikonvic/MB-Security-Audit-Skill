@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "source": "magento2-linter",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "version": "demo-1",
+  "date": "2025-05-10",
+  "limits": "Sintetički izvod za jedan paket",
+  "items": [
+    {
+      "control": "CI.06",
+      "subject": "sample",
+      "label": "warning",
+      "reference": "demo-4",
+      "evidence": "Napomena za primer konfiguracije"
+    }
+  ]
+}
