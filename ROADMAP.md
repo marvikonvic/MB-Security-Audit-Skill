@@ -1,8 +1,12 @@
 # MB Security Audit Skill roadmap
 
+## v2.0.1 · Public Release Preparation
+
+Distribution checks, privacy and email review, attribution, community files and release verification. Follow the [publication checklist](docs/distribution.md) before accepting public contributions.
+
 ## Standalone distribution after v2.0.0
 
-The Skill remains a local, offline package. It must run without Docker, an account, a database, a web server or a connection to the [Platform](https://github.com/marvikonvic/MB-Security-Audit-Platform). Preserve the v2.0.0 installation and supported files until the replacement passes compatibility tests. Share evaluation logic through a pinned [Engine](https://github.com/marvikonvic/MB-Security-Audit-Engine) artifact. Version the Skill separately.
+The Skill remains a local, offline package. It must run without Docker, an account, a database, a web server or a connection to the Platform. Preserve the v2.0.0 installation and supported files until the replacement passes compatibility tests. Share evaluation logic through a pinned Engine artifact. Version the Skill separately.
 
 | Milestone | Planned work | Acceptance |
 |---|---|---|
@@ -237,11 +241,11 @@ MB-Security-Audit-Skill/
 - [x] Support versioned company, project and environment policies. Document precedence and show the effective rules behind each decision.
 - [x] Prepare policies for Magento Marketplace extensions, production Magento stores, WordPress and WooCommerce, Laravel SaaS applications, PHP libraries, VPS infrastructure, development and staging environments.
 
-Proposed v2.0.0 configuration with illustrative Stagento thresholds
+Proposed v2.0.0 configuration with illustrative Example Commerce thresholds
 
 ```yaml
 version: "2.0.0"
-project: Stagento
+project: Example Commerce
 environment: production
 policy:
   minimum_score: 90

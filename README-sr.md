@@ -2,8 +2,9 @@
 
 **Srpski** · [English](README.md) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Plan razvoja](ROADMAP.md)
 
-[![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![v2.0.0](https://img.shields.io/badge/release-v2.0.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0)
+[![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
+![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
+[![v2.0.1](https://img.shields.io/badge/release-v2.0.1-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.1)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
 ![413 tests](https://img.shields.io/badge/SELF__TEST-413_tests-08776c)
 
@@ -17,7 +18,7 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ### Izbor načina rada
 
-Ovaj repozitorijum sadrži **samostalni Skill v2.0.0**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
+Ovaj repozitorijum sadrži **samostalni Skill v2.0.1**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
 
 | Želim da… | Odakle da krenem |
 |---|---|
@@ -25,9 +26,9 @@ Ovaj repozitorijum sadrži **samostalni Skill v2.0.0**. Posle instalacije može�
 | Proverim jednu ekstenziju ili aplikaciju | [Izbor profila](#profili) i [radni plan](#upotreba) |
 | Odlučim šta još treba uraditi pre objave | [RELEASE_REVIEW](#release_review) i uslovi za ručno odobrenje |
 | Pregledam dokaze za više projekata | [Portfolio](#portfolio) za interni pregled i `CLIENT_REPORT` za jednog klijenta |
-| Pokrenem CLI u kontejneru | [Engine i Docker uputstvo](https://github.com/marvikonvic/MB-Security-Audit-Engine/blob/main/docs/docker.md) |
+| Pokrenem CLI u kontejneru | Engine i Docker su u razvoju |
 
-Komande `doctor` i `ci` pripadaju razvojnoj verziji Engine v2.1.0. [Web Platform](https://github.com/marvikonvic/MB-Security-Audit-Platform) je zaseban projekat u fazi planiranja. Razvoj lokalnog paketa prati [Skill roadmap](ROADMAP.md).
+Engine i web Platform se razvijaju zasebno. Komande `doctor` i `ci` pripadaju projektu Engine. Pogledaj [plan razvoja](ROADMAP.md).
 
 ### Prvi pregled
 
@@ -43,7 +44,7 @@ Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.
 
 **Kako da pročitaš rezultat**
 
-1. `SELF_TEST` proverava sam paket. Na ovoj grani očekuj 413 uspešnih testova, a u paketu v2.0.0 njih 410.
+1. SELF_TEST proverava paket. Očekuj 413 uspešnih testova.
 2. Otvori `../demo-v2/report.html`. Kontrola `BACKUP.01` je prošla, `BACKUP.02` čeka ručnu proveru, a `BACKUP.03` beleži propuštenu vežbu oporavka. Dve od tri kontrole su ocenjene. Zato je pokrivenost 66,67%, iako je samo jedna kontrola prošla.
 3. U `../demo-v2/REMEDIATION-PLAN.md` pronađi predloženu ispravku. Za ponovnu proveru pripremi novi zapis o uspešnom vraćanju podataka.
 4. U `../vps-v2/shared.json` pogledaj zašto je odluka `REVIEW`. Aplikacije Shop i News dele isti obim rezervnih kopija, a prijavile su različite verzije PHP-a. Proveri sa administratorom da li je to planirano.
@@ -52,7 +53,7 @@ Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.
 
 `final.json` čuva rezultat pregleda. U `policy.json` uporedi `assessment` i `policy_gate`. Za svako provereno pravilo vidiš očekivanu i zabeleženu vrednost, izvor pravila i ishod. Stroža pravila mogu zaustaviti izdanje čak i kada su same kontrole prošle.
 
-Pravila se primenjuju redom od podrazumevanih vrednosti preko [izabranog skupa](policies/presets.json), kompanije i projekta do okruženja. Kasniji sloj zamenjuje samo polja koja izričito navede. [Primer za produkciju](policies/stagento.json) prikazuje strukturu konfiguracije. Za sopstveni projekat prilagodi identifikatore i odobri pragove pre pregleda.
+Pravila se primenjuju redom od podrazumevanih vrednosti preko [izabranog skupa](policies/presets.json), kompanije i projekta do okruženja. Kasniji sloj zamenjuje samo polja koja izričito navede. [Primer za produkciju](policies/example-commerce.json) prikazuje strukturu konfiguracije. Za sopstveni projekat prilagodi identifikatore i odobri pragove pre pregleda.
 
 Sačuvaj vrednost `TRAIL` koju ispiše komanda `report` u odvojenom, pouzdanom zapisu. U sledećoj komandi zameni `SAVED_DIGEST` tom vrednošću. Komanda `shared` ispisuje sopstvenu vrednost za drugi direktorijum.
 
@@ -298,7 +299,7 @@ Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišlj
 ### Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v2.0.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v2.0.1](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.1), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 
@@ -321,6 +322,22 @@ Koristi redigovane zapise i privatne direktorijume van Git stabla. Ne prilaži s
 ### Razvoj
 
 [Roadmap](ROADMAP.md) · [Specifikacija](PROJECT_SPECIFICATION.md) · [Changelog](CHANGELOG.md) · [Doprinosi](CONTRIBUTING.md)
+
+### Zašto koristiti ovaj Skill?
+
+Tim može lokalno da pregleda odobrene dokaze i ponovi procenu izdanja sa istim kontrolama. [Bezbednosni model](SECURITY.md) podrazumeva pouzdana pravila i očišćene ulazne podatke. Skill ne testira aktivnu aplikaciju, ne sertifikuje usklađenost i ne odobrava puštanje u rad. Pogledaj [ograničenja](DISCLAIMER.md) i [privatnost pri lokalnom radu](PRIVACY.md).
+
+### Podržane verzije i provera izdanja
+
+Koristi najnoviju podržanu zakrpu iz serije 2.0.x. Preuzmi ZIP i potpisane kontrolne sume sa [stranice izdanja](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.1). Prvo [proveri ključ i potpis](docs/distribution.md). Pre raspakivanja uporedi celu SHA-256 vrednost ZIP paketa sa zapisom u SHA256SUMS.
+
+- Windows PowerShell — `Get-FileHash .\mb-security-audit-2.0.1.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 mb-security-audit-2.0.1.zip`
+- Linux — `sha256sum mb-security-audit-2.0.1.zip`
+
+### Doprinos i podrška
+
+Pročitaj [vodič za doprinose](CONTRIBUTING.md), [pravila ponašanja](CODE_OF_CONDUCT.md), [uputstvo za podršku](SUPPORT.md) i [spisak održavalaca](MAINTAINERS.md). U javnim prijavama koristi samo sintetičke primere. Pre redistribucije pogledaj [licence drugih autora](THIRD_PARTY_NOTICES.md).
 
 ### Zasluge
 

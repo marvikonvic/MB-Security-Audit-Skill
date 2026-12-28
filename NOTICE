@@ -1,0 +1,8 @@
+MB Security Audit Skill
+Copyright (c) 2026 MB Security Audit Skill contributors
+Based on Cloudflare Security Audit Skill
+https://github.com/cloudflare/security-audit-skill
+Copyright (c) 2025-2026 Cloudflare, Inc.
+
+Retain LICENSE and licenses/Cloudflare-MIT.txt in redistributions.
+See THIRD_PARTY_NOTICES.md for dependency and reference information.

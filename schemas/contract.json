@@ -1,7 +1,7 @@
 {
   "module": "schemas",
   "interface": 1,
-  "release": "2.0.0",
+  "release": "2.0.1",
   "entry": "schemas/policy.schema.json",
   "compatible": [
     "1.x",

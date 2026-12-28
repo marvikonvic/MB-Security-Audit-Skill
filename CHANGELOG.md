@@ -1,4 +1,7 @@
-# Unreleased
+# 2.0.1 · Public Release Preparation
+
+- Added release verification, signed distribution checksums, attribution, support and reporting instructions. Replaced the sample policy path with policies/example-commerce.json. The previous project-specific filename is no longer shipped. Historical tags retain the files from their original releases.
+- Added deterministic packaging, a pinned dependency inventory and local build provenance.
 
 - Added PRIV.07–13 and EMAIL.08–10 for registration, privacy and email review. New plans may include more controls. Frozen plans are unchanged. Set the optional sends_email metadata flag to select EMAIL. The compliance framework list is unchanged.
 

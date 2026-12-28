@@ -9,7 +9,7 @@ python mb-audit self-test
 python mb-audit init --reviewer QA --out ../settings
 python mb-audit plan --reviewer QA --project demo --env staging --revision v3 --scope operations --profiles CF EDGE OVH FPM KV OSIDX DR --out ../scope
 python mb-audit import --reviewer QA --plan assets/evidence/demo-plan.json --bundle assets/evidence/import.json --out ../registry
-python mb-audit validate --schema policy --source policies/stagento.json
+python mb-audit validate --schema policy --source policies/example-commerce.json
 python mb-audit report --reviewer QA --plan assets/plan.json --input assets/input.json --company ../settings/company.json --out ../run
 python mb-audit compare --reviewer QA --before assets/portfolio/Atlas/sample-0.json --after assets/portfolio/Atlas/sample-1.json --out ../comparison
 python mb-audit plan --reviewer QA --mode COMPLIANCE --standard ALL --project demo --env staging --revision v3 --scope operations --profiles GHA GLCI K8S DR --out ../mapping
@@ -26,7 +26,7 @@ Use [catalog presets](../scripts/catalog.py) with --metadata for companion selec
 
 ## Policy contract 1
 
-Use JSON or a single safe YAML document of at most 64 KiB. No aliases, duplicate keys or unknown rules. See the [schema](../schemas/policy.schema.json) and [example](../policies/stagento.json). Policies are illustrative local decisions. Have an owner approve thresholds and supply configuration from a trusted path independent of assessed code.
+Use JSON or a single safe YAML document of at most 64 KiB. No aliases, duplicate keys or unknown rules. See the [schema](../schemas/policy.schema.json) and [example](../policies/example-commerce.json). Policies are illustrative local decisions. Have an owner approve thresholds and supply configuration from a trusted path independent of assessed code.
 
 Each field inherits from default, then --preset, --company, --project and --environment, in that order. A later explicit value replaces the earlier field, including a less restrictive value. Lists replace whole lists. Company files omit scope. Project files require project only. Environment files require both project and environment to match the plan. Every file requires a semantic version. Review the resulting policy.json including sources before trusting a gate. The project option takes a file in reporting commands and a project ID in plan.
 

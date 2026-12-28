@@ -1,2 +1,3 @@
 * text=auto eol=lf
 licenses/Cloudflare-MIT.txt -text
+licenses/release-public.pem text eol=lf

@@ -2,8 +2,9 @@
 
 **English** · [Srpski](README-sr.md) · [Installation](#installation) · [Usage](#usage) · [Roadmap](ROADMAP.md)
 
-[![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![v2.0.0](https://img.shields.io/badge/release-v2.0.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0)
+[![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
+![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
+[![v2.0.1](https://img.shields.io/badge/release-v2.0.1-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.1)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
 ![413 tests](https://img.shields.io/badge/SELF__TEST-413_tests-08776c)
 
@@ -17,7 +18,7 @@ Based on [Cloudflare Security Audit Skill](https://github.com/cloudflare/securit
 
 ### Choose a workflow
 
-This repository contains **standalone Skill v2.0.0**. Once installed, it runs locally without Docker, a database or a web server. The first example uses bundled synthetic records. For your own project, prepare an approved scope, a release identifier and evidence for that release.
+This repository contains **standalone Skill v2.0.1**. Once installed, it runs locally without Docker, a database or a web server. The first example uses bundled synthetic records. For your own project, prepare an approved scope, a release identifier and evidence for that release.
 
 | I want to… | Start here |
 |---|---|
@@ -25,9 +26,9 @@ This repository contains **standalone Skill v2.0.0**. Once installed, it runs lo
 | Review an extension or application | [Profile selection](#profiles) and [working plan](#usage) |
 | Identify what remains before publication | [Release review](#release-review) and conditions for manual approval |
 | Review evidence across projects | [Portfolio reporting](#portfolio-reporting) for internal use and `CLIENT_REPORT` for one recipient |
-| Run the CLI in a container | [Engine and Docker guide](https://github.com/marvikonvic/MB-Security-Audit-Engine/blob/main/docs/docker.md) |
+| Run the CLI in a container | Engine and Docker support are in development |
 
-The `doctor` and `ci` commands belong to the Engine v2.1.0 development build. The [web Platform](https://github.com/marvikonvic/MB-Security-Audit-Platform) is a separate project in planning. Follow the [Skill roadmap](ROADMAP.md) for standalone releases.
+Engine and the web Platform are separate projects in development. The doctor and ci commands belong to Engine. See the [Skill roadmap](ROADMAP.md).
 
 ### First review
 
@@ -43,7 +44,7 @@ The example intentionally returns `Assessment BLOCK Policy BLOCK`. The [CLI guid
 
 **How to read the results**
 
-1. `SELF_TEST` checks the package itself. Expect 413 passing tests on this branch and 410 in the v2.0.0 package.
+1. SELF_TEST checks the package. Expect 413 passing tests.
 2. Open `../demo-v2/report.html`. Control `BACKUP.01` passed, `BACKUP.02` awaits manual review and `BACKUP.03` records a missed recovery drill. Two of three controls were evaluated. This explains the 66.67% coverage even though only one control passed.
 3. Find the proposed fix in `../demo-v2/REMEDIATION-PLAN.md`. For the retest, obtain a new record of a successful restore.
 4. Open `../vps-v2/shared.json` to see why the decision is `REVIEW`. Shop and News share a backup scope and report different PHP versions. Ask the administrator whether both choices are intentional.
@@ -52,7 +53,7 @@ The example intentionally returns `Assessment BLOCK Policy BLOCK`. The [CLI guid
 
 `final.json` preserves the assessment result. Compare `assessment` with `policy_gate` in `policy.json`. Each evaluated rule shows the expected and observed values, the source of the rule and its outcome. A stricter policy can hold a release even when the underlying controls pass.
 
-Settings apply in order from defaults through the [selected preset](policies/presets.json), company, project and environment. A later layer replaces only fields it specifies. The [production example](policies/stagento.json) illustrates the configuration. Adapt the identifiers and approve the thresholds before reviewing your own project.
+Settings apply in order from defaults through the [selected preset](policies/presets.json), company, project and environment. A later layer replaces only fields it specifies. The [production example](policies/example-commerce.json) illustrates the configuration. Adapt the identifiers and approve the thresholds before reviewing your own project.
 
 Save the `TRAIL` value printed by `report` in a separate trusted record. Replace `SAVED_DIGEST` below with that value. The `shared` command prints a separate value for its own directory.
 
@@ -298,7 +299,7 @@ Screenshots show the start of local HTML reports. Each uses three synthetic cont
 ### Upgrading
 
 1. Store the prior installation, approved baseline and private work files separately.
-2. Download the [v2.0.0 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
+2. Download the [v2.0.1 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.1), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
 3. Use a v1 or v2 baseline and matching base_ref. Check [migration](references/upgrade.md) before approving a catalog 1.2 snapshot.
 4. Replace the installation only after verification. Restore the saved copy with its original baseline for rollback. Version 1.4 retained previous baseline and plan formats.
 
@@ -321,6 +322,22 @@ Keep redacted records in private directories outside Git. Exclude real secrets, 
 ### Development
 
 [Roadmap](ROADMAP.md) · [Specification](PROJECT_SPECIFICATION.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+### Why use this Skill?
+
+Teams can review approved evidence locally and repeat a release decision with the same controls. The [security model](SECURITY.md) assumes trusted policies and redacted inputs. The Skill does not test a live application, certify compliance or approve a deployment. See [limits](DISCLAIMER.md) and [offline privacy](PRIVACY.md).
+
+### Supported versions and release verification
+
+Use the latest supported 2.0.x patch. Download the ZIP and signed checksums from the [release](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.1). [Verify the signing key and signature](docs/distribution.md) first. Compare the entire ZIP digest with SHA256SUMS before extraction.
+
+- Windows PowerShell — `Get-FileHash .\mb-security-audit-2.0.1.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 mb-security-audit-2.0.1.zip`
+- Linux — `sha256sum mb-security-audit-2.0.1.zip`
+
+### Contributing and support
+
+Read the [contribution guide](CONTRIBUTING.md), [conduct policy](CODE_OF_CONDUCT.md), [support guide](SUPPORT.md) and [maintainer list](MAINTAINERS.md). Use synthetic records in issues. Consult [third-party notices](THIRD_PARTY_NOTICES.md) before redistribution.
 
 ### Credits
 

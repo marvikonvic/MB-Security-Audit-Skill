@@ -1,5 +1,21 @@
-# Security reporting
+# Security policy
 
-Report issues confidentially to the private repository owner through the agreed private channel. Include the version, expected and actual behavior and a synthetic example without real data. Keep reports and secrets out of tickets and logs.
+## Supported versions
 
-Obtain plans, policies, prior baselines and approvals from trusted sources. Process redacted evidence in a private directory. Review each format before sharing. Notify the owner of any exposed secret for revocation and rotation. The [operating rules](references/safety.md) also apply to tests.
+The latest 2.0.x patch receives security fixes until the next stable line replaces it. Upgrade older installations. Historical tags are retained for comparison. Development snapshots have no support commitment.
+
+## Confidential reporting
+
+Use [Report a vulnerability](https://github.com/marvikonvic/MB-Security-Audit-Skill/security/advisories/new) under Security. If private reporting is unavailable, ask [the maintainer](https://github.com/marvikonvic) for a private channel in a generic support request without mentioning the affected feature. Wait for a private channel. Never post findings, tokens, reports or customer details publicly.
+
+Provide the version, operating system, affected component, expected and observed behavior, impact and a minimal synthetic example. Keep evidence private. Revoke exposed credentials through their issuer promptly.
+
+## Response and disclosure
+
+Our targets are acknowledgement within seven days and a triage update within fourteen days, subject to maintainer availability. Coordinate disclosure timing privately. Confirmed fixes are documented in release notes and, where appropriate, a security advisory. No bounty is offered.
+
+## Scope and safe harbor
+
+Use only your own isolated local installation and synthetic data. Do not interact with third-party infrastructure, real accounts, private data or production systems. Stop if unexpected data appears. The project welcomes good-faith reports within these boundaries. This policy cannot authorize access to other systems or grant legal immunity. Report issues in third-party packages directly to their maintainers.
+
+Obtain plans, policies, prior baselines and approvals from trusted sources. Review every export before sharing. Follow the [operating rules](references/safety.md).

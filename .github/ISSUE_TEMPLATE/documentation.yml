@@ -1,0 +1,20 @@
+name: Documentation and support
+description: Identify the guide or question and explain what needs clarification.
+body:
+  - type: markdown
+    attributes:
+      value: "This form is public. Use SECURITY.md for confidential reports."
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Identify the guide or question and explain what needs clarification.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Data check
+      options:
+        - label: This contains only synthetic examples and no secrets, private paths, customer information or real report files.
+          required: true

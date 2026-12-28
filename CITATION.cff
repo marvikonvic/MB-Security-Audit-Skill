@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the version of MB Security Audit Skill used in your review."
+title: "MB Security Audit Skill"
+type: software
+authors:
+  - name: "MB Security Audit Skill contributors"
+version: "2.0.1"
+license: MIT
+repository-code: "https://github.com/marvikonvic/MB-Security-Audit-Skill"

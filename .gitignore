@@ -15,3 +15,21 @@ plan.json
 *.log
 *.zip
 .pytest_cache/
+
+# Local reviews and distribution artifacts
+final.json
+risk.json
+trail.json
+registry.json
+compliance.json
+report.html
+FINAL-REPORT.md
+audit-output/
+audit-results/
+private-evidence/
+dist/
+*.bundle
+*.pfx
+*.key
+!assets/input.json
+!assets/plan.json

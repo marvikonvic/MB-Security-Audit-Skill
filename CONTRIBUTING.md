@@ -31,3 +31,7 @@ npm ci --prefix ci/browser --ignore-scripts --no-audit --no-fund
 python ci/browser/fixture.py ../mb-browser-test
 node ci/browser/test.cjs ../mb-browser-test
 ```
+
+## Distribution
+
+Follow the [release checklist](docs/distribution.md) and [code of conduct](CODE_OF_CONDUCT.md). Use [private security reporting](SECURITY.md) for vulnerabilities.

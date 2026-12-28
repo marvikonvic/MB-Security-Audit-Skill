@@ -57,7 +57,7 @@ class PlatformTests(unittest.TestCase):
 
     def test_wrong_scope(self):
         self.assertRaises(ValueError, effective, self.plan, "default",
-                          dict(environment=read_json(ROOT/"policies/stagento.json")))
+                          dict(environment=read_json(ROOT/"policies/example-commerce.json")))
 
     def test_policy_duplicate(self):
         self.assertRaises(ValueError, load_policy, b"version: 2.0.0\nversion: 1.0.0")
@@ -247,7 +247,7 @@ def provider_test(key):
 def module_test(name):
     def test(self):
         record = read_json(ROOT/name/"contract.json")
-        self.assertEqual((name, 1, "2.0.0"), (record["module"], record["interface"], record["release"]))
+        self.assertEqual((name, 1, "2.0.1"), (record["module"], record["interface"], record["release"]))
         self.assertTrue((ROOT/record["entry"]).is_file())
         self.assertIn("2.0", record["compatible"])
     return test
