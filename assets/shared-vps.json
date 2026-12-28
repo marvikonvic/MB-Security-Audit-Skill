@@ -1,0 +1,36 @@
+{
+  "contract": 1,
+  "host": "VPS-demo",
+  "applications": [
+    {
+      "name": "Shop",
+      "user": "shop",
+      "database": "shop",
+      "fpm_pool": "shop",
+      "redis_namespace": "shop:",
+      "opensearch_index": "shop",
+      "backup_scope": "shared",
+      "administrator": "Ops",
+      "isolation_policy": "OPS-1",
+      "backup_evidence": "BK-1",
+      "dependencies": {
+        "php": "8.3"
+      }
+    },
+    {
+      "name": "News",
+      "user": "news",
+      "database": "news",
+      "fpm_pool": "news",
+      "redis_namespace": "news:",
+      "opensearch_index": "news",
+      "backup_scope": "shared",
+      "administrator": "Ops",
+      "isolation_policy": "OPS-1",
+      "backup_evidence": "BK-1",
+      "dependencies": {
+        "php": "8.4"
+      }
+    }
+  ]
+}

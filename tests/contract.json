@@ -1,0 +1,9 @@
+{
+  "module": "tests",
+  "interface": 1,
+  "release": "2.0.0",
+  "entry": "scripts/test_platform.py",
+  "compatible": [
+    "2.0"
+  ]
+}

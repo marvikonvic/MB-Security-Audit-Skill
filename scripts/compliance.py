@@ -7,9 +7,10 @@ import re
 from catalog import load_controls
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "1.3.0"
-KEYS = ("ASVS", "TOP10", "API10", "CWE", "CIS", "PCI", "GDPR", "ISO27001", "NIST")
-NOTICE = ("Izbor referenci MB 1.3.0. Statusi opisuju lokalne dokaze. "
+REVISION = "2.0.0"
+LEGACY = ("ASVS", "TOP10", "API10", "CWE", "CIS", "PCI", "GDPR", "ISO27001", "NIST")
+KEYS = LEGACY + ('SAMM', 'MASVS', 'LLM10', 'SSDF', 'SP80053', 'SOC2', 'ISO27002', 'ISO27701', 'ISO22301', 'CISCONTROLS', 'NIS2', 'DORA')
+NOTICE = ("Izbor referenci MB 2.0.0. Statusi opisuju lokalne dokaze. "
           "Nema potvrde usklađenosti, sertifikacije ili ukupnog procenta standarda.")
 
 
@@ -118,8 +119,13 @@ def outcome(mapped, rows, decisions):
 
 
 def assess(plan, rows, decisions):
-    if plan["mapping_version"] != REVISION:
+    if plan["mapping_version"] not in ("1.3.0", REVISION):
         raise ValueError("Unsupported crosswalk version")
+    if plan["mapping_version"] == "1.3.0":
+        if plan["standard"].upper() == "ALL":
+            plan = dict(plan, standard=",".join(LEGACY))
+        if not set(select(plan["standard"])) <= set(LEGACY):
+            raise ValueError("Framework outside legacy revision")
     book = registry()
     details = control_metadata(plan, book)
     if any(row.get("standard") != details[key]["references"] for key, row in rows.items()):
@@ -141,7 +147,7 @@ def assess(plan, rows, decisions):
                                 records=[dict(id=c, status=rows[c]["status"], evidence=rows[c]["evidence"],
                                               decision=decisions.get(c)) for c in codes if c in rows]))
         results[key].update(items=entries, counts=dict(Counter(e["status"] for e in entries)))
-    return dict(version=REVISION, notice=NOTICE, frameworks=results, controls=details,
+    return dict(version=plan["mapping_version"], notice=NOTICE.replace(REVISION, plan["mapping_version"]), frameworks=results, controls=details,
                 unmapped_controls=sorted(c for c, info in details.items() if info["references"] == "UNMAPPED"))
 
 

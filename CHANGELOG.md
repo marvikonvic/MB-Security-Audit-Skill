@@ -1,3 +1,10 @@
+# 2.0.0
+
+- Added the [platform CLI](docs/platform.md), layered versioned policies, shared resource reviews, audit trails, migration previews, backups and rollback.
+- Added 20 profiles and 140 controls. Retained all previous IDs and added 12 selected crosswalks.
+- Added five runner templates and five provider adapters with local drafts and destination-specific confirmation.
+- Added 102 synthetic checks for a total of 410. Existing Python commands and supported historical input contracts remain available.
+
 # 1.9.0
 
 - Added three [reporting modes](references/portfolio.md), eight audiences, six locales and an offline multi-project dashboard.

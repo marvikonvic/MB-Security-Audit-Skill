@@ -125,7 +125,7 @@ class ProfileTests(unittest.TestCase):
         self.data.update(revision="release-3")
         result, current = evaluate(self.plan, self.data, previous)
         self.assertEqual(previous, original)
-        self.assertEqual(current["catalog"], "1.2")
+        self.assertEqual(current["catalog"], "2.0")
         self.assertEqual(current["records"][0]["history"][0], original["records"][0]["history"][0])
         self.assertEqual(result["changes"]["BACKUP.03"], "EXISTING")
 

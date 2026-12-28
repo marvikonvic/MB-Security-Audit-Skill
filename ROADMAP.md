@@ -177,13 +177,13 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 - [x] Generate a document per extension with module name, release and supported Magento and PHP versions.
 - [x] Link code quality, Marketplace criteria, dependencies, security, documentation, package integrity, Hyvä compatibility, upgrade and rollback results to evidence and the [RELEASE_REVIEW](references/release-review.md) decision.
 
-## 2.0.0 · MB Security Audit Platform
+## 2.0.0 · MB Security Audit Platform (complete)
 
 **Strategic priority.** Keep the standalone skill and portable local installation without requiring a database, web server or Docker. Separate modules to support a future web application.
 
 ### Architecture and Policy as Code
 
-- [ ] Retain SKILL.md and organize modules according to the proposed structure. Version each module's contract and add documentation and compatibility tests.
+- [x] Retain SKILL.md and organize modules according to the proposed structure. Version each module's contract and add documentation and compatibility tests.
 
 ```text
 MB-Security-Audit-Skill/
@@ -207,12 +207,13 @@ MB-Security-Audit-Skill/
 └── licenses/
 ```
 
-- [ ] Support versioned company, project and environment policies. Document precedence and show the effective rules behind each decision.
-- [ ] Prepare policies for Magento Marketplace extensions, production Magento stores, WordPress and WooCommerce, Laravel SaaS applications, PHP libraries, VPS infrastructure, development and staging environments.
+- [x] Support versioned company, project and environment policies. Document precedence and show the effective rules behind each decision.
+- [x] Prepare policies for Magento Marketplace extensions, production Magento stores, WordPress and WooCommerce, Laravel SaaS applications, PHP libraries, VPS infrastructure, development and staging environments.
 
 Proposed v2.0.0 configuration with illustrative Stagento thresholds
 
 ```yaml
+version: "2.0.0"
 project: Stagento
 environment: production
 policy:
@@ -233,7 +234,7 @@ reporting:
 
 ### Twenty specialized profiles
 
-- [ ] Check overlaps with the existing 305 controls, reuse stable IDs and document applicability, owners and evidence for each profile.
+- [x] Check overlaps with the existing 305 controls, reuse stable IDs and document applicability, owners and evidence for each profile.
 
 | Profile | Review area |
 |---|---|
@@ -258,23 +259,23 @@ reporting:
 | Data Retention | Retention periods and deletion |
 | Disaster Recovery | Business continuity |
 
-- [ ] Introduce Shared Infrastructure Review for applications on the same VPS. Review documented policies for application isolation, databases, PHP-FPM pools, Redis and OpenSearch resources, backups, administrative responsibilities and shared dependencies.
+- [x] Introduce Shared Infrastructure Review for applications on the same VPS. Review documented policies for application isolation, databases, PHP-FPM pools, Redis and OpenSearch resources, backups, administrative responsibilities and shared dependencies.
 
 ### Twelve additional compliance frameworks
 
-- [ ] Add OWASP SAMM, OWASP MASVS, OWASP LLM Top 10, NIST SSDF, NIST SP 800-53 and SOC 2 Trust Services Criteria.
-- [ ] Add ISO 27002, ISO 27701, ISO 22301, CIS Controls, NIS2 and DORA.
-- [ ] Verify exact edition, applicability, mapping scope and licensing restrictions for each framework. Show uncovered requirements without claiming certification.
+- [x] Add OWASP SAMM, OWASP MASVS, OWASP LLM Top 10, NIST SSDF, NIST SP 800-53 and SOC 2 Trust Services Criteria.
+- [x] Add ISO 27002, ISO 27701, ISO 22301, CIS Controls, NIS2 and DORA.
+- [x] Verify exact edition, applicability, mapping scope and licensing restrictions for each framework. Show uncovered requirements without claiming certification.
 
 ### CLI and integrations
 
-- [ ] Introduce the unified `mb-audit` CLI with `self-test`, `init`, `plan`, `import`, `validate`, `report`, `compare`, `compliance`, `release-review`, `portfolio` and `export`. Keep existing Python commands during migration.
-- [ ] Integrate GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Azure DevOps and Jenkins.
-- [ ] Add Jira, GitHub Issues, GitLab Issues, Slack and Microsoft Teams. Prepare reports and draft tasks locally by default. Require explicit approval for sending, opening tickets and external changes.
+- [x] Introduce the unified `mb-audit` CLI with `self-test`, `init`, `plan`, `import`, `validate`, `report`, `compare`, `compliance`, `release-review`, `portfolio` and `export`. Keep existing Python commands during migration.
+- [x] Integrate GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Azure DevOps and Jenkins.
+- [x] Add Jira, GitHub Issues, GitLab Issues, Slack and Microsoft Teams. Prepare reports and draft tasks locally by default. Require explicit approval for sending, opening tickets and external changes.
 
 ### Audit Trail and migration from v1.x
 
-- [ ] Record the reviewer initiating each assessment, time, skill version, policy, evidence and generated reports. Record who changed finding status, accepted risks or approved a release.
-- [ ] Verify record integrity and support export for independent review.
-- [ ] Add a read-only migration dry run, automatic compatibility check and backup before actual migration.
-- [ ] Migrate JSON reports and baselines while preserving originals, stable IDs and profile compatibility. Document and test rollback to the previous version.
+- [x] Record the reviewer initiating each assessment, time, skill version, policy, evidence and generated reports. Record who changed finding status, accepted risks or approved a release.
+- [x] Verify record integrity and support export for independent review.
+- [x] Add a read-only migration dry run, automatic compatibility check and backup before actual migration.
+- [x] Migrate JSON reports and baselines while preserving originals, stable IDs and profile compatibility. Document and test rollback to the previous version.

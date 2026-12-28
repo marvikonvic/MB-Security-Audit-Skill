@@ -78,3 +78,28 @@ Laravel example with shared infrastructure and a payment service
 ```json
 {"platform":"laravel","services":["SAAS","EC","PAY","REST","EMAIL"],"deployed":true}
 ```
+
+## Platform profiles
+
+Select the companion in each metadata preset to reuse the original baseline controls. Explicit --profiles selects only named tables.
+
+- [EDGE · Cloudflare](../profiles/EDGE.md) (7) with CF
+- [OVH · OVH Infrastructure](../profiles/OVH.md) (7) with LINUX
+- [NGPOL · Nginx](../profiles/NGPOL.md) (7) with NGINX
+- [HTTPD · Apache](../profiles/HTTPD.md) (7) with APACHE
+- [FPM · PHP-FPM](../profiles/FPM.md) (7) with LINUX
+- [MYSQL · MySQL](../profiles/MYSQL.md) (7) with DB
+- [MARIA · MariaDB](../profiles/MARIA.md) (7) with DB
+- [KV · Redis and Valkey](../profiles/KV.md) (7) with REDIS
+- [OSIDX · OpenSearch](../profiles/OSIDX.md) (7) with SEARCH
+- [ELASTIC · Elasticsearch](../profiles/ELASTIC.md) (7) with SEARCH
+- [VCL · Varnish](../profiles/VCL.md) (7) with VARNISH
+- [AMQP · RabbitMQ](../profiles/AMQP.md) (7) with QUEUE
+- [K8S · Kubernetes](../profiles/K8S.md) (7) with DOCKER
+- [GHA · GitHub Actions](../profiles/GHA.md) (7) with CI
+- [GLCI · GitLab CI/CD](../profiles/GLCI.md) (7) with CI
+- [OIDC · OAuth2 and OpenID Connect](../profiles/OIDC.md) (7) with AUTH
+- [MFA · MFA and Passkeys](../profiles/MFA.md) (7) with AUTH
+- [HOOK · Webhooks](../profiles/HOOK.md) (7) with REST
+- [RET · Data Retention](../profiles/RET.md) (7) with PRIV
+- [DR · Disaster Recovery](../profiles/DR.md) (7) with BACKUP

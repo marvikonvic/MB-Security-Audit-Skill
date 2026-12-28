@@ -1,0 +1,10 @@
+{
+  "module": "profiles",
+  "interface": 1,
+  "release": "2.0.0",
+  "entry": "scripts/catalog.py",
+  "compatible": [
+    "1.x",
+    "2.0"
+  ]
+}

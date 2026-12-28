@@ -1,0 +1,9 @@
+{
+  "module": "policies",
+  "interface": 1,
+  "release": "2.0.0",
+  "entry": "policies/presets.json",
+  "compatible": [
+    "2.0"
+  ]
+}

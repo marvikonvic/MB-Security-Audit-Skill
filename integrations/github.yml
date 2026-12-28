@@ -1,0 +1,8 @@
+name: Approved assessment
+on: workflow_dispatch
+permissions: {}
+jobs:
+  review:
+    runs-on: [self-hosted, mb-audit]
+    steps:
+      - run: python "$MB_HOME/mb-audit" report --reviewer "$MB_REVIEWER" --plan "$MB_INPUT/plan.json" --input "$MB_INPUT/input.json" --company "$MB_POLICY" --out "$MB_OUTPUT" --ci

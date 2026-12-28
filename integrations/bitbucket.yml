@@ -1,0 +1,9 @@
+pipelines:
+  custom:
+    mb-review:
+      - step:
+          runs-on: [self.hosted, linux.shell, mb.audit]
+          clone:
+            enabled: false
+          script:
+            - python "$MB_HOME/mb-audit" report --reviewer "$MB_REVIEWER" --plan "$MB_INPUT/plan.json" --input "$MB_INPUT/input.json" --company "$MB_POLICY" --out "$MB_OUTPUT" --ci

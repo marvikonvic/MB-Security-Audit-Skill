@@ -1,0 +1,106 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "project": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "minimum_score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "minimum_coverage": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_critical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_high": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "require_backup": {
+          "type": "boolean"
+        },
+        "require_rollback": {
+          "type": "boolean"
+        },
+        "require_manual_approval": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_age_days": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "require_commit_match": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reporting": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "enum": [
+            "sr-Latn",
+            "sr-Cyrl",
+            "en",
+            "de",
+            "hr",
+            "bs"
+          ]
+        },
+        "formats": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "html",
+              "pdf",
+              "json",
+              "md",
+              "docx",
+              "xlsx",
+              "csv",
+              "sarif",
+              "xml"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "version"
+  ]
+}

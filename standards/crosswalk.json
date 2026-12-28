@@ -1424,5 +1424,388 @@
         "controls": []
       }
     ]
+  },
+  "SAMM": {
+    "name": "OWASP SAMM",
+    "edition": "2.0",
+    "kind": "software assurance maturity",
+    "url": "https://owaspsamm.org/model/",
+    "items": [
+      {
+        "id": "Implementation.SecureBuild",
+        "topic": "Build trust",
+        "controls": [
+          "CI.03",
+          "GHA.07",
+          "GLCI.04"
+        ]
+      },
+      {
+        "id": "Implementation.SecureDeployment",
+        "topic": "Deployment safeguards",
+        "controls": [
+          "CI.08",
+          "GLCI.05"
+        ]
+      },
+      {
+        "id": "Operations.OperationalManagement",
+        "topic": "Operational oversight",
+        "controls": [
+          "OVH.05",
+          "DR.07"
+        ]
+      }
+    ]
+  },
+  "MASVS": {
+    "name": "OWASP MASVS",
+    "edition": "2.1.0",
+    "kind": "mobile clients with device evidence",
+    "url": "https://mas.owasp.org/MASVS/",
+    "items": [
+      {
+        "id": "MASVS-STORAGE-2",
+        "topic": "Exposure in output",
+        "controls": [
+          "APP.14",
+          "APP.10"
+        ]
+      },
+      {
+        "id": "MASVS-AUTH-1",
+        "topic": "Identity protocol configuration",
+        "controls": [
+          "OIDC.01",
+          "OIDC.03"
+        ]
+      },
+      {
+        "id": "MASVS-PRIVACY-1",
+        "topic": "Collection limits",
+        "controls": [
+          "PRIV.01"
+        ]
+      }
+    ]
+  },
+  "LLM10": {
+    "name": "OWASP Top 10 for LLM Applications",
+    "edition": "2025",
+    "kind": "model features",
+    "url": "https://genai.owasp.org/llm-top-10/",
+    "items": [
+      {
+        "id": "LLM02",
+        "topic": "Context disclosure",
+        "controls": [
+          "AI.01",
+          "AI.03"
+        ]
+      },
+      {
+        "id": "LLM06",
+        "topic": "Delegation boundaries",
+        "controls": [
+          "AI.05",
+          "AI.06"
+        ]
+      },
+      {
+        "id": "LLM01",
+        "topic": "Instruction separation",
+        "controls": [
+          "AI.04"
+        ]
+      }
+    ]
+  },
+  "SSDF": {
+    "name": "NIST SP 800-218",
+    "edition": "1.1",
+    "kind": "software producers",
+    "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+    "items": [
+      {
+        "id": "PS.1",
+        "topic": "Repository permissions",
+        "controls": [
+          "CI.01",
+          "GHA.01"
+        ]
+      },
+      {
+        "id": "PS.2",
+        "topic": "Distribution integrity",
+        "controls": [
+          "GHA.07"
+        ]
+      },
+      {
+        "id": "PO.5",
+        "topic": "Build isolation",
+        "controls": [
+          "CI.09",
+          "GHA.05"
+        ]
+      }
+    ]
+  },
+  "SP80053": {
+    "name": "NIST SP 800-53",
+    "edition": "Rev. 5 release 5.2.0",
+    "kind": "tailored information system controls",
+    "url": "https://csrc.nist.gov/News/2025/nist-releases-revision-to-sp-800-53-controls",
+    "items": [
+      {
+        "id": "AC-6",
+        "topic": "Runtime entitlements",
+        "controls": [
+          "FPM.01",
+          "MYSQL.01",
+          "MARIA.03",
+          "K8S.01",
+          "KV.02"
+        ]
+      },
+      {
+        "id": "IA-2",
+        "topic": "Additional authentication",
+        "controls": [
+          "MFA.01"
+        ]
+      },
+      {
+        "id": "SC-7",
+        "topic": "Boundaries",
+        "controls": [
+          "K8S.03",
+          "NGPOL.01",
+          "HTTPD.06",
+          "EDGE.02"
+        ]
+      }
+    ]
+  },
+  "SOC2": {
+    "name": "AICPA Trust Services Criteria",
+    "edition": "2017 with 2022 revised points of focus",
+    "kind": "service organizations within attestation scope",
+    "url": "https://www.aicpa-cima.com/resources/article/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+    "items": [
+      {
+        "id": "CC6.1",
+        "topic": "Logical permissions",
+        "controls": [
+          "AMQP.01",
+          "OSIDX.02",
+          "MFA.03"
+        ]
+      },
+      {
+        "id": "CC8.1",
+        "topic": "Change authorization",
+        "controls": [
+          "CI.08",
+          "HOOK.05"
+        ]
+      },
+      {
+        "id": "A1.3",
+        "topic": "Recovery validation",
+        "controls": [
+          "BACKUP.03",
+          "DR.07"
+        ]
+      }
+    ]
+  },
+  "ISO27002": {
+    "name": "ISO/IEC 27002",
+    "edition": "2022",
+    "kind": "information security control guidance",
+    "url": "https://www.iso.org/standard/75652.html",
+    "items": [
+      {
+        "id": "8.10",
+        "topic": "Disposal",
+        "controls": [
+          "RET.02",
+          "ELASTIC.05"
+        ]
+      },
+      {
+        "id": "8.13",
+        "topic": "Recovery copies",
+        "controls": [
+          "BACKUP.01",
+          "OSIDX.03"
+        ]
+      },
+      {
+        "id": "8.9",
+        "topic": "Configuration",
+        "controls": [
+          "HTTPD.01",
+          "NGPOL.07",
+          "VCL.01"
+        ]
+      }
+    ]
+  },
+  "ISO27701": {
+    "name": "ISO/IEC 27701",
+    "edition": "2025",
+    "kind": "PII controllers and processors",
+    "url": "https://www.iso.org/standard/27701",
+    "items": [
+      {
+        "id": "8",
+        "topic": "Privacy operations",
+        "controls": [
+          "RET.01",
+          "RET.05"
+        ]
+      },
+      {
+        "id": "9",
+        "topic": "Evaluation",
+        "controls": [
+          "RET.02",
+          "RET.07"
+        ]
+      },
+      {
+        "id": "10",
+        "topic": "Corrective follow-up",
+        "controls": [
+          "RET.07"
+        ]
+      }
+    ]
+  },
+  "ISO22301": {
+    "name": "ISO 22301",
+    "edition": "2019 + Amd 1:2024",
+    "kind": "continuity management",
+    "url": "https://www.iso.org/standard/88412.html",
+    "items": [
+      {
+        "id": "8.2",
+        "topic": "Dependency impact",
+        "controls": [
+          "DR.01"
+        ]
+      },
+      {
+        "id": "8.4",
+        "topic": "Continuity arrangements",
+        "controls": [
+          "DR.04",
+          "DR.06"
+        ]
+      },
+      {
+        "id": "8.5",
+        "topic": "Exercise program",
+        "controls": [
+          "DR.02",
+          "BACKUP.03"
+        ]
+      }
+    ]
+  },
+  "CISCONTROLS": {
+    "name": "CIS Critical Security Controls",
+    "edition": "8.1",
+    "kind": "enterprise safeguards by implementation group",
+    "url": "https://www.cisecurity.org/controls/v8-1",
+    "items": [
+      {
+        "id": "3.4",
+        "topic": "Retention",
+        "controls": [
+          "RET.01",
+          "MYSQL.03"
+        ]
+      },
+      {
+        "id": "6.5",
+        "topic": "Administrative MFA",
+        "controls": [
+          "MFA.01"
+        ]
+      },
+      {
+        "id": "11.5",
+        "topic": "Recovery testing",
+        "controls": [
+          "BACKUP.03"
+        ]
+      }
+    ]
+  },
+  "NIS2": {
+    "name": "Directive (EU) 2022/2555",
+    "edition": "2022/2555",
+    "kind": "covered entities under applicable national law",
+    "url": "https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng",
+    "items": [
+      {
+        "id": "21(2)(c)",
+        "topic": "Continuity",
+        "controls": [
+          "DR.01",
+          "DR.03"
+        ]
+      },
+      {
+        "id": "21(2)(d)",
+        "topic": "Supply chain records",
+        "controls": [
+          "CI.07",
+          "SUPPLY.01"
+        ]
+      },
+      {
+        "id": "21(2)(j)",
+        "topic": "Strong identity",
+        "controls": [
+          "MFA.01"
+        ]
+      }
+    ]
+  },
+  "DORA": {
+    "name": "Regulation (EU) 2022/2554",
+    "edition": "2022/2554",
+    "kind": "in-scope financial entities with proportionality review",
+    "url": "https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng",
+    "items": [
+      {
+        "id": "11",
+        "topic": "Response arrangements",
+        "controls": [
+          "DR.04",
+          "DR.06"
+        ]
+      },
+      {
+        "id": "12",
+        "topic": "Restore readiness",
+        "controls": [
+          "BACKUP.02",
+          "BACKUP.03"
+        ]
+      },
+      {
+        "id": "28",
+        "topic": "Service dependencies",
+        "controls": [
+          "DR.01",
+          "OVH.06"
+        ]
+      }
+    ]
   }
 }

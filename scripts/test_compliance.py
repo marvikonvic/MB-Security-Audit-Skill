@@ -68,7 +68,7 @@ class ComplianceTests(unittest.TestCase):
     def test_crosswalk_integrity(self):
         self.plan["controls"] = [code for p in (ROOT / "profiles").glob("*.md") for code in load_controls(p)]
         controls = control_metadata(self.plan, self.book)
-        self.assertEqual(len(controls), 305)
+        self.assertEqual(len(controls), 445)
         self.assertTrue(all(c["title"] and c["category"] and c["evidence"] and c["evidence_type"]
                             and c["suggested_severity"] for c in controls.values()))
         links = 0
@@ -81,15 +81,15 @@ class ComplianceTests(unittest.TestCase):
                 self.assertEqual(len(set(codes)), len(codes))
                 self.assertTrue(set(codes) <= controls.keys())
                 links += len(codes)
-        self.assertEqual(links, 355)
+        self.assertEqual(links, 426)
         mapped = {k for k, v in controls.items() if v["references"] != "UNMAPPED"}
-        self.assertEqual(len(mapped), 220)
-        self.assertEqual(len({k.split(".")[0] for k in mapped}), 41)
+        self.assertEqual(len(mapped), 261)
+        self.assertEqual(len({k.split(".")[0] for k in mapped}), 61)
 
     def test_all(self):
         matrix = self.run_matrix()
         self.assertEqual(list(matrix["frameworks"]), list(KEYS))
-        self.assertEqual(sum(len(s["items"]) for s in matrix["frameworks"].values()), 157)
+        self.assertEqual(sum(len(s["items"]) for s in matrix["frameworks"].values()), 193)
         self.assertEqual(len(matrix["controls"]), 3)
 
     def test_normalized_selection(self):

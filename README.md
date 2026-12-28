@@ -1,9 +1,9 @@
 # MB Security Audit Skill
 
 [![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![v1.9.0](https://img.shields.io/badge/release-v1.9.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.9.0)
+[![v2.0.0](https://img.shields.io/badge/release-v2.0.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![308 tests](https://img.shields.io/badge/SELF__TEST-308_tests-08776c)
+![410 tests](https://img.shields.io/badge/SELF__TEST-410_tests-08776c)
 
 **[Srpski](#srpski) · [English](#english)**
 
@@ -15,11 +15,23 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ### Sadržaj
 
-[Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Portfolio](#portfolio) · [Upravljanje rizicima](#upravljanje-rizicima) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zasluge](#zasluge)
+[Platforma](#platforma) · [Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Portfolio](#portfolio) · [Upravljanje rizicima](#upravljanje-rizicima) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zasluge](#zasluge)
+
+### Platforma
+
+[Uputstvo za v2.0.0](docs/platform.md) obuhvata objedinjeni CLI, 9 skupova pravila, deljenu VPS infrastrukturu, evidenciju promena, integracije i migraciju sa v1.x. Lokalni rad ne zahteva bazu, server ni Docker. Instaliraj zaključane zavisnosti, uključujući PyYAML. Stare Python komande ostaju dostupne.
+
+Dodatnih 20 profila uvodi 140 kontrola, uz očuvane prethodne identifikatore. [21 okvir](references/compliance.md) obuhvata selektovane zahteve. Sačuvaj TRAIL vrednost odvojeno od izveštaja. Prvi primer izveštaja namerno daje BLOCK. Slanje nacrta zahteva zasebno odobrenje.
+
+~~~sh
+python mb-audit self-test
+python mb-audit report --reviewer QA --plan assets/plan.json --input assets/input.json --out ../demo-v2
+python mb-audit shared --reviewer QA --source assets/shared-vps.json --out ../vps-v2
+~~~
 
 ### Ključne funkcije
 
-- [305 kontrola u 41 profilu](references/catalog.md) za Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, trgovinu, CI i infrastrukturu.
+- [445 kontrola u 61 profilu](references/catalog.md) za Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, trgovinu, CI i infrastrukturu.
 - [20 režima rada](references/workflows.md) za savetovanje, model pretnji, brz ili potpun pregled, izmene, PR, inkrementalnu proveru, retest, usklađenost, izveštavanje, pregled izdanja i proveru paketa.
 - [Pravila ocenjivanja](references/decisions.md) odvajaju ozbiljnost od pouzdanosti i prate status nezavisne provere.
 - Poređenje sa odobrenom osnovom, regresije, istek izuzetaka i potvrda ispravki.
@@ -105,7 +117,7 @@ Verzija 1.3.0 povezuje odabrane kontrole sa devet izvora. Uključeni su OWASP AS
 python scripts/plan.py --project demo --env staging --revision v3 --scope "Pristup i oporavak" --profiles AUTH PRIV BACKUP --mode COMPLIANCE --standard ALL --out ../mb-compliance
 ```
 
-Popuni registar prema uputstvu pre generisanja izveštaja. Izaberi ALL ili podskup, na primer GDPR,NIST. Izlazi COMPLIANCE.md i compliance.json prikazuju dokaze, odstupanja i nepokrivene stavke. Registar sadrži 157 referenci i 355 veza. Obe Top 10 liste uključuju svih deset kategorija. Za ostale izvore obuhvat je selektivan. CI odluka ne potvrđuje usklađenost ili sertifikaciju.
+Popuni registar prema uputstvu pre generisanja izveštaja. Izaberi ALL ili podskup, na primer GDPR,NIST. Izlazi COMPLIANCE.md i compliance.json prikazuju dokaze, odstupanja i nepokrivene stavke. Registar sadrži 193 reference i 426 veza. Liste Web i API Top 10 uključuju svih deset kategorija. Za ostale izvore obuhvat je selektivan. CI odluka ne potvrđuje usklađenost ili sertifikaciju.
 
 ### Profili u izdanju 1.2.0
 
@@ -224,7 +236,7 @@ Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišlj
 ### Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v1.9.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.9.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v2.0.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 
@@ -268,11 +280,23 @@ Based on [Cloudflare Security Audit Skill](https://github.com/cloudflare/securit
 
 ### Contents
 
-[Features](#features) · [Release review](#release-review) · [Portfolio reporting](#portfolio-reporting) · [Risk management](#risk-management) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test) · [Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq) · [Privacy](#privacy) · [Development](#development) · [Credits](#credits)
+[Platform](#platform) · [Features](#features) · [Release review](#release-review) · [Portfolio reporting](#portfolio-reporting) · [Risk management](#risk-management) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test) · [Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq) · [Privacy](#privacy) · [Development](#development) · [Credits](#credits)
+
+### Platform
+
+The [v2.0.0 guide](docs/platform.md) covers the unified CLI, nine policy presets, shared VPS review, audit history, integrations and v1.x migration. Local use requires no database, server or Docker. Install the pinned dependencies including PyYAML. Existing Python commands remain available.
+
+Twenty new profiles add 140 controls and preserve prior IDs. The [21 frameworks](references/compliance.md) cover selected requirements. Store the printed TRAIL value separately. The first report intentionally returns BLOCK. Delivering a draft requires separate approval.
+
+~~~sh
+python mb-audit self-test
+python mb-audit report --reviewer QA --plan assets/plan.json --input assets/input.json --out ../demo-v2
+python mb-audit shared --reviewer QA --source assets/shared-vps.json --out ../vps-v2
+~~~
 
 ### Features
 
-- [305 controls across 41 profiles](references/catalog.md) cover Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, commerce, CI and infrastructure.
+- [445 controls across 61 profiles](references/catalog.md) cover Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, commerce, CI and infrastructure.
 - [Twenty modes](references/workflows.md) cover guidance, threat modeling, quick and full reviews, changes, PRs, incremental assessments, retests, compliance, reporting, release review, package testing, evidence import, dependency review, risk, remediation and SLA reviews.
 - [Assessment rules](references/decisions.md) distinguish severity from confidence and track independent review.
 - Compare with an approved baseline, track regressions and expiring exceptions and verify fixes.
@@ -358,7 +382,7 @@ Since 1.3.0, selected controls map to OWASP ASVS 5.0.0, OWASP Top 10 2025, API S
 python scripts/plan.py --project demo --env staging --revision v3 --scope "Access and recovery" --profiles AUTH PRIV BACKUP --mode COMPLIANCE --standard ALL --out ../mb-compliance
 ```
 
-Complete the register before reporting. Choose ALL or a subset such as GDPR,NIST. COMPLIANCE.md and compliance.json show evidence, deviations and missing items. The register contains 157 references and 355 mappings. Both Top 10 lists include every category. Other sources have selective coverage. A CI decision cannot establish compliance or certification.
+Complete the register before reporting. Choose ALL or a subset such as GDPR,NIST. COMPLIANCE.md and compliance.json show evidence, deviations and missing items. The register contains 193 references and 426 mappings. The Web and API Top 10 lists include every category. Other sources have selective coverage. A CI decision cannot establish compliance or certification.
 
 ### Profiles
 
@@ -477,7 +501,7 @@ Screenshots show the start of local HTML reports. Each uses three synthetic cont
 ### Upgrading
 
 1. Store the prior installation, approved baseline and private work files separately.
-2. Download the [v1.9.0 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.9.0), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
+2. Download the [v2.0.0 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
 3. Use a v1 or v2 baseline and matching base_ref. Check [migration](references/upgrade.md) before approving a catalog 1.2 snapshot.
 4. Replace the installation only after verification. Restore the saved copy with its original baseline for rollback. Version 1.4 retained previous baseline and plan formats.
 

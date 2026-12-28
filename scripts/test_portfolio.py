@@ -165,7 +165,7 @@ class Reporting(unittest.TestCase):
         plan.update(mode="COMPLIANCE", catalog="1.2", standard="ALL")
         prepare(plan, data["rows"], [])
         self.r = evaluate(plan, data)[0]
-        self.assertEqual(len(self.tables("compliance")[-1]["rows"]), 157)
+        self.assertEqual(len(self.tables("compliance")[-1]["rows"]), 193)
 
     def test_release(self):
         self.only(2)

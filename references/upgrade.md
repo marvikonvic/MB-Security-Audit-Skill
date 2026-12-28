@@ -1,4 +1,8 @@
-# Upgrading to 1.9.0
+# Upgrading to 2.0.0
+
+Install the new package separately with pinned dependencies. Preserve the old runtime. Follow the [migration and rollback procedure](../docs/platform.md). Existing Python entry points remain available. Revalidate approved presets and keep the independent digest before using new policy outputs.
+
+## Upgrading to 1.9.0
 
 Keep the previous installation, private results and baselines. Install the updated requirements in a fresh environment, check [PDF fonts](portfolio.md) and run SELF_TEST. Existing assessments remain unchanged. Create a separate approved manifest for multi-project reporting. Earlier versions cannot render this manifest.
 

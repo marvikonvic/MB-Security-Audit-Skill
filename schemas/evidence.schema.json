@@ -109,7 +109,7 @@
           },
           "controls": {
             "type": "array",
-            "maxItems": 305,
+            "maxItems": 445,
             "uniqueItems": true,
             "items": {
               "type": "string",
@@ -120,7 +120,7 @@
           },
           "findings": {
             "type": "array",
-            "maxItems": 305,
+            "maxItems": 445,
             "uniqueItems": true,
             "items": {
               "type": "string",

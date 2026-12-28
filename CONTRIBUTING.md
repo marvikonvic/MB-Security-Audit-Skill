@@ -6,6 +6,10 @@ Write every new Markdown file in English. Maintain Serbian and English together 
 
 From the project root run `python -m unittest discover -s scripts -p "test_*.py"` and `python scripts/self_test.py`. Update the catalog when changing a control and explain any ID change. Include a previous-version test when changing a format. Exclude private records and generated results.
 
+## Platform checks
+
+Run the synthetic [CLI walkthrough](docs/platform.md) with fresh output paths. Check the externally saved anchor, verify a dry run made no writes and compare a restored baseline byte for byte. Run the complete matrix of 445 controls, 21 frameworks and 193 selected references. Exercise the draft providers only with mocked HTTP. Do not dispatch remote jobs or publish test artifacts.
+
 ## Professional reports
 
 Run the [portfolio examples](references/portfolio.md) in separate directories. Verify all nine outputs and the sample HOLD passport. Check the single-client exports for other client IDs, including XML, workbook strings, PDF text and the HTML source. The browser fixture also exercises client, technology and environment filters.

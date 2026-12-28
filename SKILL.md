@@ -1,10 +1,12 @@
 ---
 name: mb-security-audit
-description: "MB Security Audit. Use for requested defensive security control assessments, compliance evidence, threat model documentation, release or PR policy review, retesting and baseline reports for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, REST, GraphQL, AI applications and infrastructure. Use supplied records and approved local evidence. Excludes penetration testing, vulnerability hunting and ordinary development."
+description: "MB Security Audit. Use for multi-project policy reviews, shared infrastructure reviews, audit trails and requested defensive security control assessments, compliance evidence, threat model documentation, release or PR policy review, retesting and baseline reports for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, REST, GraphQL, AI applications and infrastructure. Use supplied records and approved local evidence. Excludes penetration testing, vulnerability hunting and ordinary development."
 ---
-# MB Security Audit · 1.9.0
+# MB Security Audit · 2.0.0
 
 Respond in the user's language. Repository templates are in English. Generated narrative reports default to Serbian in Latin script.
+
+For v2 assessments read the [platform guide](docs/platform.md). Prefer mb-audit with the initiating reviewer and approved policies. Preserve the external audit anchor. Separate original decisions from policy results. Treat shared resource assignments as declarations. Use only read-only migration checks unless actual migration is requested. Keep integrations in draft mode unless the user explicitly authorizes a specific external action.
 
 1. Clarify only missing information that affects scope. Record the project, environment, version, module, evidence owner and objective. A URL is an identifier and is optional for local packages. Follow the [operating rules](references/safety.md).
 2. For SELF_TEST run only scripts/self_test.py from a trusted installation in a prepared environment, report the actual result and stop. Otherwise check [upgrade notes](references/upgrade.md) and choose one of the twenty [modes](references/workflows.md). GUIDANCE produces no files. THREAT_MODEL uses the [template](templates/THREAT-MODEL.md). REPORT_ONLY uses existing results. For reports from other tools follow the [import contracts](references/integrations.md) and use scripts/integrations.py. Show disagreements separately.
