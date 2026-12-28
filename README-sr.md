@@ -4,9 +4,9 @@
 
 [![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
-[![v2.4.0](https://img.shields.io/badge/release-v2.4.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.4.0)
+[![v2.5.0](https://img.shields.io/badge/release-v2.5.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.5.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![479 tests](https://img.shields.io/badge/SELF__TEST-479_tests-08776c)
+![508 tests](https://img.shields.io/badge/SELF__TEST-508_tests-08776c)
 
 Lokalni pregled bezbednosnih kontrola za PHP aplikacije, ekstenzije i infrastrukturu. Iz odobrenih dokaza pravi registar, prati promene između izdanja i predlaže odluku za CI.
 
@@ -18,7 +18,7 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ### Izbor načina rada
 
-Ovaj repozitorijum sadrži **samostalni Skill v2.4.0**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
+Ovaj repozitorijum sadrži **samostalni Skill v2.5.0**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
 
 | Želim da… | Odakle da krenem |
 |---|---|
@@ -41,11 +41,13 @@ python mb-audit upgrade-check
 python mb-audit ci
 ~~~
 
-Skill v2.4.0 uključuje [provereni paket Engine modula](docs/engine.md) iz razvojnog snimka verzije 2.1.0. Komanda engine-check poredi odluke u osam sintetičkih scenarija bez pristupa registru. Postojeće komande i svih 455 kontrola ostaju dostupni.
+Skill v2.5.0 uključuje [provereni paket Engine modula](docs/engine.md) iz razvojnog snimka verzije 2.1.0. Komanda engine-check poredi odluke u osam sintetičkih scenarija bez pristupa registru. Postojeće komande i svih 455 kontrola ostaju dostupni.
 
 Komandom [evidence-review](references/evidence.md) proveri integritet uvoza, šest faktora kvaliteta, neslaganja i rokove važenja. Zabeleži nezavisne odluke o dokazima. Obavezno čuvanje važi za sve verzije dokaza. Fajlovi ostaju na svom mestu.
 
 Komandom [business-review](references/risk.md) poveži nalaze sa resursima i dobavljačima, proveri odluke vlasnika rizika i vidi kako se računa preostali rizik. Izveštaj prikazuje koliko novca i radnih sati nedostaje za sanaciju. CI odluka ostaje nepromenjena.
+
+Komandom [privacy-review](references/privacy.md) prati aktivnosti obrade, evidencije ROPA i procene uticaja DPIA uz izabrane kontrole. Izveštaj prikazuje istekle preglede, dokaze koji nedostaju i nerešene rizike obrade.
 
 ### Prvi pregled
 
@@ -57,11 +59,11 @@ python mb-audit report --reviewer QA --plan assets/plan.json --input assets/inpu
 python mb-audit shared --reviewer QA --source assets/shared-vps.json --out ../vps-v2
 ~~~
 
-Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.md) objašnjava devet skupova pravila i migraciju sa v1.x. [Mapiranje 21 okvira](references/compliance.md) pokriva odabrane zahteve.
+Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.md) objašnjava devet skupova pravila i migraciju sa v1.x. [Mapiranje 36 okvira](references/compliance.md) pokriva odabrane zahteve.
 
 **Kako da pročitaš rezultat**
 
-1. SELF_TEST proverava paket. Očekuj 479 uspešnih testova.
+1. SELF_TEST proverava paket. Očekuj 508 uspešnih testova.
 2. Otvori `../demo-v2/report.html`. Kontrola `BACKUP.01` je prošla, `BACKUP.02` čeka ručnu proveru, a `BACKUP.03` beleži propuštenu vežbu oporavka. Dve od tri kontrole su ocenjene. Zato je pokrivenost 66,67%, iako je samo jedna kontrola prošla.
 3. U `../demo-v2/REMEDIATION-PLAN.md` pronađi predloženu ispravku. Za ponovnu proveru pripremi novi zapis o uspešnom vraćanju podataka.
 4. U `../vps-v2/shared.json` pogledaj zašto je odluka `REVIEW`. Aplikacije Shop i News dele isti obim rezervnih kopija, a prijavile su različite verzije PHP-a. Proveri sa administratorom da li je to planirano.
@@ -169,7 +171,7 @@ Verzija 1.3.0 povezuje odabrane kontrole sa devet izvora. Uključeni su OWASP AS
 python scripts/plan.py --project demo --env staging --revision v3 --scope "Pristup i oporavak" --profiles AUTH PRIV BACKUP --mode COMPLIANCE --standard ALL --out ../mb-compliance
 ```
 
-Popuni registar prema uputstvu pre generisanja izveštaja. Izaberi ALL ili podskup, na primer GDPR,NIST. Izlazi COMPLIANCE.md i compliance.json prikazuju dokaze, odstupanja i nepokrivene stavke. Registar sadrži 193 reference i 426 veza. Liste Web i API Top 10 uključuju svih deset kategorija. Za ostale izvore obuhvat je selektivan. CI odluka ne potvrđuje usklađenost ili sertifikaciju.
+Popuni registar prema uputstvu pre generisanja izveštaja. Izaberi ALL ili podskup, na primer GDPR,NIST. Izlazi COMPLIANCE.md i compliance.json prikazuju dokaze, odstupanja i nepokrivene stavke. Registar sadrži 238 referenci i 546 veza. Liste Web i API Top 10 uključuju svih deset kategorija. Za ostale izvore obuhvat je selektivan. CI odluka ne potvrđuje usklađenost ili sertifikaciju.
 
 ### Profili
 
@@ -316,7 +318,7 @@ Oba interaktivna izveštaja su generisana verzijom v2.0.2. Svaki prikazuje tri s
 ### Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v2.4.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.4.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v2.5.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.5.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 
@@ -346,11 +348,11 @@ Tim može lokalno da pregleda odobrene dokaze i ponovi procenu izdanja sa istim 
 
 ### Podržane verzije i provera izdanja
 
-Koristi najnoviju podržanu zakrpu iz serije 2.4.x. Preuzmi ZIP i potpisane kontrolne sume sa [stranice izdanja](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.4.0). Prvo [proveri ključ i potpis](docs/distribution.md). Pre raspakivanja uporedi celu SHA-256 vrednost ZIP paketa sa zapisom u SHA256SUMS.
+Koristi najnoviju podržanu zakrpu iz serije 2.5.x. Preuzmi ZIP i potpisane kontrolne sume sa [stranice izdanja](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.5.0). Prvo [proveri ključ i potpis](docs/distribution.md). Pre raspakivanja uporedi celu SHA-256 vrednost ZIP paketa sa zapisom u SHA256SUMS.
 
-- Windows PowerShell — `Get-FileHash .\mb-security-audit-2.4.0.zip -Algorithm SHA256`
-- macOS — `shasum -a 256 mb-security-audit-2.4.0.zip`
-- Linux — `sha256sum mb-security-audit-2.4.0.zip`
+- Windows PowerShell — `Get-FileHash .\mb-security-audit-2.5.0.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 mb-security-audit-2.5.0.zip`
+- Linux — `sha256sum mb-security-audit-2.5.0.zip`
 
 ### Doprinos i podrška
 

@@ -1,0 +1,326 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "contract",
+    "project",
+    "env",
+    "revision",
+    "as_of",
+    "processing",
+    "ropa",
+    "dpia"
+  ],
+  "properties": {
+    "contract": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 120
+    },
+    "env": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 120
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "\\S",
+      "maxLength": 120
+    },
+    "as_of": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "maxLength": 10
+    },
+    "processing": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "role",
+          "owner",
+          "purpose",
+          "basis",
+          "subjects",
+          "categories",
+          "recipients",
+          "transfers",
+          "safeguards",
+          "retention",
+          "controls",
+          "frameworks",
+          "high_risk"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "role": {
+            "enum": [
+              "CONTROLLER",
+              "PROCESSOR",
+              "JOINT_CONTROLLER"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "purpose": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "basis": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "subjects": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "categories": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "recipients": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "transfers": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "safeguards": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "retention": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "controls": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "frameworks": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "high_risk": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ropa": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "activity",
+          "owner",
+          "evidence",
+          "reviewed",
+          "expires",
+          "decision",
+          "reason"
+        ],
+        "properties": {
+          "activity": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "reviewed": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "expires": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "decision": {
+            "enum": [
+              "DOCUMENTED",
+              "PENDING",
+              "NOT_REQUIRED"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dpia": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "required": [
+          "activity",
+          "owner",
+          "evidence",
+          "reviewed",
+          "expires",
+          "decision",
+          "reason",
+          "residual",
+          "measures"
+        ],
+        "properties": {
+          "activity": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          },
+          "reviewed": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "expires": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "decision": {
+            "enum": [
+              "DOCUMENTED",
+              "PENDING",
+              "NOT_REQUIRED"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+            "maxLength": 64
+          },
+          "residual": {
+            "enum": [
+              "LOW",
+              "MEDIUM",
+              "HIGH",
+              "UNKNOWN"
+            ]
+          },
+          "measures": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 500,
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "maxLength": 64
+            },
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

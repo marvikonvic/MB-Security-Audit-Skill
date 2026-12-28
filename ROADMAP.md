@@ -14,7 +14,7 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 | v2.2.0 · implemented | Engine modularization and verified bundling | Run without a registry connection, compare decisions with the pinned Engine and preserve legacy CLI commands |
 | v2.3.0 · implemented | Evidence quality, expiry, reconciliation and retention | [Redacted fixtures](references/evidence.md) reproduce quality, expiry, reconciliation, approval and retention decisions with sealed archives |
 | v2.4.0 · implemented | Business context, assets, exceptions and remediation budgets | [Business review](references/risk.md) explains exposure, tracks owner exceptions and estimates cost and capacity gaps |
-| v2.5.0 | Consume 15 additional framework mappings and privacy registers | Preserve editions, attribution, gaps and earlier results |
+| v2.5.0 · implemented | [15 more framework mappings](references/compliance.md) and [processing, ROPA and DPIA registers](references/privacy.md) | Preserve editions, attribution, gaps and earlier results |
 | v2.6.0 | Integrate 15 commerce profiles, extension passports and Marketplace review | Deduplicate evidence and verify release decisions independently |
 | v2.7.0 | Integrate 20 infrastructure profiles, drift, SBOM and end-of-life evidence | Compare approved inventories offline |
 | v2.8.0 | Local calendar, scheduler, notifications and trends | No background jobs or external delivery without explicit configuration |

@@ -45,3 +45,7 @@ Use [evidence-review](references/evidence.md) with a trusted import anchor and e
 ## Business review in 2.4.0
 
 Use [business-review](references/risk.md) to rank residual exposure across assets and vendors. Explain score factors, owner exceptions, cost and hours. Keep owner approval, spending authorization and CI decisions separate.
+
+## Compliance and privacy in 2.5.0
+
+Preserve the [crosswalk edition](references/compliance.md) and gaps. Use [privacy-review](references/privacy.md) with pseudonymous processing, ROPA and DPIA references for a scoped compliance plan. Report unresolved records and owner decisions separately. Never infer legal compliance or certification.

@@ -1,0 +1,308 @@
+{
+  "ADOBE.01": [],
+  "ADOBE.02": [],
+  "ADOBE.03": [],
+  "ADOBE.05": [],
+  "ADOBE.06": [],
+  "AMQP.02": [],
+  "AMQP.03": [],
+  "AMQP.04": [],
+  "AMQP.05": [],
+  "AMQP.06": [],
+  "AMQP.07": [],
+  "APACHE.01": [],
+  "APP.05": [],
+  "APP.20": [],
+  "APP.24": [],
+  "APP.25": [],
+  "APP.26": [],
+  "AUTH.17": [],
+  "CI.11": [
+    "SLSA:MB-source"
+  ],
+  "CPANEL.01": [
+    "ISO27017:MB-roles"
+  ],
+  "CPANEL.02": [],
+  "CPANEL.05": [],
+  "CPANEL.06": [],
+  "CPANEL.07": [],
+  "DB.02": [
+    "SP800171:03.01.05"
+  ],
+  "DB.03": [],
+  "DEP.03": [],
+  "DEP.04": [],
+  "DEP.05": [],
+  "DR.05": [],
+  "EC.04": [],
+  "EDGE.01": [],
+  "EDGE.03": [],
+  "EDGE.04": [],
+  "EDGE.05": [
+    "ISO27005:MB-treatment"
+  ],
+  "EDGE.06": [],
+  "EDGE.07": [
+    "ISO27005:MB-review"
+  ],
+  "ELASTIC.01": [],
+  "ELASTIC.02": [
+    "CSACCM:MB-lifecycle"
+  ],
+  "ELASTIC.03": [],
+  "ELASTIC.04": [
+    "ISO27018:MB-transfer"
+  ],
+  "ELASTIC.06": [
+    "ISO27018:MB-minimize"
+  ],
+  "ELASTIC.07": [],
+  "EMAIL.02": [],
+  "EMAIL.04": [],
+  "EMAIL.05": [],
+  "EMAIL.07": [],
+  "EMAIL.08": [
+    "NISTPF:ID.IM-P"
+  ],
+  "EMAIL.09": [
+    "NISTPF:CT.PO-P"
+  ],
+  "EMAIL.10": [
+    "NISTPF:CT.PO-P"
+  ],
+  "ERP.01": [],
+  "ERP.03": [],
+  "ERP.05": [],
+  "ERP.07": [],
+  "FPM.02": [],
+  "FPM.03": [],
+  "FPM.04": [],
+  "FPM.05": [
+    "ISO27018:MB-minimize"
+  ],
+  "FPM.06": [],
+  "FPM.07": [],
+  "GHA.02": [
+    "CSACCM:MB-identity"
+  ],
+  "GHA.03": [],
+  "GHA.04": [
+    "SLSA:MB-build"
+  ],
+  "GHA.06": [
+    "SLSA:MB-provenance"
+  ],
+  "GLCI.01": [],
+  "GLCI.02": [
+    "SLSA:MB-build"
+  ],
+  "GLCI.03": [
+    "SCORECARD:Token-Permissions"
+  ],
+  "GLCI.06": [],
+  "GLCI.07": [],
+  "GQL.06": [],
+  "HOOK.01": [],
+  "HOOK.02": [],
+  "HOOK.03": [],
+  "HOOK.04": [],
+  "HOOK.06": [],
+  "HOOK.07": [],
+  "HTTPD.02": [],
+  "HTTPD.03": [],
+  "HTTPD.04": [],
+  "HTTPD.05": [],
+  "HTTPD.07": [],
+  "HYVA.02": [],
+  "HYVA.04": [],
+  "HYVAC.01": [],
+  "HYVAC.07": [],
+  "K8S.02": [
+    "ISO27017:MB-tenants",
+    "CSACCM:MB-identity"
+  ],
+  "K8S.04": [
+    "ISO27005:MB-treatment"
+  ],
+  "K8S.05": [
+    "ISO27017:MB-tenants"
+  ],
+  "K8S.06": [
+    "SP800171:03.01.05"
+  ],
+  "K8S.07": [
+    "CSACCM:MB-resilience"
+  ],
+  "KV.01": [
+    "ISO27017:MB-tenants"
+  ],
+  "KV.03": [],
+  "KV.04": [],
+  "KV.05": [],
+  "KV.06": [
+    "SP800171:03.01.05"
+  ],
+  "KV.07": [
+    "CSACCM:MB-resilience"
+  ],
+  "LAMINAS.02": [],
+  "LAMINAS.03": [],
+  "LAMINAS.04": [],
+  "LAMINAS.07": [],
+  "LAR.07": [],
+  "LAR.10": [],
+  "LINUX.02": [],
+  "LINUX.05": [],
+  "LINUX.06": [],
+  "MAG.04": [],
+  "MAG.05": [],
+  "MAG.06": [],
+  "MARIA.01": [],
+  "MARIA.02": [],
+  "MARIA.04": [
+    "ISO27035:MB-detect",
+    "SP800171:03.03.03"
+  ],
+  "MARIA.05": [],
+  "MARIA.06": [],
+  "MARIA.07": [
+    "NISTPF:CT.DM-P"
+  ],
+  "MARKET.01": [],
+  "MARKET.03": [],
+  "MARKET.04": [
+    "CRA:Annex-II"
+  ],
+  "MARKET.05": [],
+  "MARKET.06": [],
+  "MARKET.07": [],
+  "MEX.09": [],
+  "MFA.02": [],
+  "MFA.04": [],
+  "MFA.05": [
+    "ISO27005:MB-treatment"
+  ],
+  "MFA.06": [
+    "ISO27035:MB-respond"
+  ],
+  "MFA.07": [],
+  "MYSQL.02": [
+    "SP800171:03.13.08"
+  ],
+  "MYSQL.04": [
+    "SP800171:03.01.05"
+  ],
+  "MYSQL.05": [],
+  "MYSQL.06": [],
+  "MYSQL.07": [],
+  "NGINX.01": [
+    "ISO27017:MB-tenants"
+  ],
+  "NGPOL.02": [],
+  "NGPOL.03": [],
+  "NGPOL.04": [],
+  "NGPOL.05": [],
+  "NGPOL.06": [
+    "ISO27018:MB-minimize"
+  ],
+  "OIDC.02": [
+    "ISO27005:MB-context"
+  ],
+  "OIDC.04": [],
+  "OIDC.05": [],
+  "OIDC.06": [
+    "NISTPF:CT.PO-P"
+  ],
+  "OIDC.07": [],
+  "OSIDX.01": [],
+  "OSIDX.04": [],
+  "OSIDX.05": [],
+  "OSIDX.06": [
+    "CSACCM:MB-lifecycle"
+  ],
+  "OSIDX.07": [
+    "ISO27035:MB-detect"
+  ],
+  "OVH.01": [
+    "ISO27017:MB-roles",
+    "ISO27035:MB-prepare"
+  ],
+  "OVH.02": [
+    "ISO27017:MB-roles"
+  ],
+  "OVH.03": [
+    "CSACCM:MB-identity"
+  ],
+  "OVH.04": [],
+  "OVH.07": [
+    "ISO27017:MB-exit",
+    "CSACCM:MB-lifecycle"
+  ],
+  "PAY.01": [],
+  "PAY.02": [],
+  "PAY.03": [],
+  "PAY.06": [],
+  "PAY.07": [],
+  "PRIV.07": [
+    "NISTPF:ID.IM-P",
+    "ZZPL:Art.54"
+  ],
+  "PRIV.08": [],
+  "PRIV.09": [],
+  "PRIV.10": [],
+  "PRIV.11": [],
+  "PRIV.12": [],
+  "PRIV.13": [
+    "NISTPF:ID.IM-P",
+    "ZZPL:Art.47"
+  ],
+  "QUEUE.02": [],
+  "REDIS.02": [],
+  "REST.02": [],
+  "REST.05": [],
+  "REST.06": [],
+  "RET.03": [
+    "NISTPF:CT.DM-P"
+  ],
+  "RET.04": [
+    "ISO27018:MB-removal",
+    "NISTPF:CT.DM-P"
+  ],
+  "RET.06": [
+    "ISO27018:MB-removal",
+    "NISTPF:CT.DM-P"
+  ],
+  "S3.03": [
+    "CSACCM:MB-identity"
+  ],
+  "S3.06": [
+    "ISO27018:MB-transfer"
+  ],
+  "SAAS.01": [],
+  "SAAS.02": [],
+  "SEARCH.02": [
+    "ISO27017:MB-tenants"
+  ],
+  "SEC.01": [],
+  "SEC.02": [],
+  "SEC.04": [],
+  "SUPPLY.07": [
+    "CRA:Annex-I-II"
+  ],
+  "SYMFONY.01": [],
+  "SYMFONY.04": [],
+  "SYMFONY.07": [],
+  "VARNISH.02": [],
+  "VCL.02": [],
+  "VCL.03": [],
+  "VCL.04": [
+    "SP800171:03.03.03"
+  ],
+  "VCL.05": [],
+  "VCL.06": [],
+  "VCL.07": [],
+  "WEB.08": [],
+  "WOO.02": [],
+  "WPL.05": []
+}

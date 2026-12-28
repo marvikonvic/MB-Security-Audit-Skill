@@ -1,0 +1,109 @@
+{
+  "contract": 1,
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "as_of": "2026-12-27",
+  "processing": [
+    {
+      "id": "ACT-1",
+      "owner": "PrivacyOps",
+      "role": "CONTROLLER",
+      "purpose": "fulfilment",
+      "basis": "BASIS-01",
+      "subjects": [
+        "customers"
+      ],
+      "categories": [
+        "contact"
+      ],
+      "recipients": [
+        "carrier"
+      ],
+      "transfers": [],
+      "safeguards": [
+        "ACCESS-01"
+      ],
+      "retention": "RET-01",
+      "controls": [
+        "PRIV.01",
+        "PRIV.02"
+      ],
+      "frameworks": [
+        "GDPR",
+        "ZZPL"
+      ],
+      "high_risk": false
+    },
+    {
+      "id": "ACT-2",
+      "owner": "PrivacyOps",
+      "role": "CONTROLLER",
+      "purpose": "profiling",
+      "basis": "BASIS-01",
+      "subjects": [
+        "customers"
+      ],
+      "categories": [
+        "contact"
+      ],
+      "recipients": [
+        "carrier"
+      ],
+      "transfers": [],
+      "safeguards": [
+        "ACCESS-01"
+      ],
+      "retention": "RET-01",
+      "controls": [
+        "PRIV.04",
+        "PRIV.01"
+      ],
+      "frameworks": [
+        "NISTPF"
+      ],
+      "high_risk": true
+    }
+  ],
+  "ropa": [
+    {
+      "activity": "ACT-1",
+      "owner": "DPO",
+      "decision": "DOCUMENTED",
+      "evidence": [
+        "EV-01"
+      ],
+      "reviewed": "2026-01-01",
+      "expires": "2027-01-01",
+      "reason": "REV-01"
+    }
+  ],
+  "dpia": [
+    {
+      "activity": "ACT-1",
+      "owner": "DPO",
+      "decision": "NOT_REQUIRED",
+      "evidence": [
+        "EV-01"
+      ],
+      "reviewed": "2026-01-01",
+      "expires": "2027-01-01",
+      "reason": "SCREEN-01",
+      "residual": "LOW",
+      "measures": []
+    },
+    {
+      "activity": "ACT-2",
+      "owner": "DPO",
+      "decision": "PENDING",
+      "evidence": [],
+      "reviewed": "2026-01-01",
+      "expires": "2027-01-01",
+      "reason": "REVIEW-02",
+      "residual": "HIGH",
+      "measures": [
+        "MIN-01"
+      ]
+    }
+  ]
+}

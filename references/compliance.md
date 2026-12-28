@@ -1,8 +1,8 @@
-# COMPLIANCE · 2.0.0
+# COMPLIANCE · 2.5.0
 
 ## What the matrix measures
 
-MB links local records to selected identifiers from 21 sources. Mappings indicate relevant evidence. Control owners assess applicability and adequacy. Results provide neither certification nor legal advice or a percentage for an entire standard. Use the planned edition and approved source copy. Never transfer conclusions across editions based on similar IDs alone.
+MB links local records to selected identifiers from 36 sources. Mappings indicate relevant evidence. Control owners assess applicability and adequacy. Results provide neither certification nor legal advice or a percentage for an entire standard. Use the planned edition and approved source copy. Never transfer conclusions across editions based on similar IDs alone.
 
 ## Scope
 
@@ -29,8 +29,23 @@ MB links local records to selected identifiers from 21 sources. Mappings indicat
 | CISCONTROLS | [CIS Critical Security Controls 8.1](https://www.cisecurity.org/controls/v8-1) | 3 | enterprise safeguards by implementation group |
 | NIS2 | [Directive (EU) 2022/2555 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng) | 3 | covered entities under applicable national law |
 | DORA | [Regulation (EU) 2022/2554 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng) | 3 | in-scope financial entities with proportionality review |
+| ISO27017 | [ISO/IEC 27017 2015](https://www.iso.org/standard/43757.html) | 3 | Local topics for cloud |
+| ISO27018 | [ISO/IEC 27018 2025](https://www.iso.org/standard/27018) | 3 | Local topics for cloud privacy |
+| ISO27005 | [ISO/IEC 27005 2022](https://www.iso.org/standard/80585.html) | 3 | Local topics for risk |
+| ISO27035 | [ISO/IEC 27035-1 2023](https://www.iso.org/standard/78973.html) | 3 | Local topics for incidents |
+| ISO42001 | [ISO/IEC 42001 2023](https://www.iso.org/standard/42001) | 3 | Local topics for AI governance |
+| ISO23894 | [ISO/IEC 23894 2023](https://www.iso.org/standard/77304.html) | 3 | Local topics for AI risk |
+| NISTPF | [NIST Privacy Framework 1.0](https://www.nist.gov/privacy-framework/privacy-framework) | 3 | privacy |
+| AIRMF | [NIST AI RMF 1.0](https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook) | 3 | AI risk |
+| SP800171 | [NIST SP 800-171 Rev.3](https://csrc.nist.gov/pubs/sp/800/171/r3/final) | 3 | CUI |
+| CSACCM | [CSA Cloud Controls Matrix 4.1](https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1) | 3 | Local topics for cloud |
+| SLSA | [SLSA 1.2](https://slsa.dev/spec/v1.2/) | 3 | Local topics for supply chain |
+| SCORECARD | [OpenSSF Scorecard 5.7.0](https://github.com/ossf/scorecard/blob/v5.7.0/docs/checks.md) | 3 | supply chain |
+| CRA | [EU Cyber Resilience Act 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj) | 3 | legislation |
+| AIACT | [EU AI Act 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) | 3 | legislation |
+| ZZPL | [Serbian Law on Personal Data Protection 87/2018](https://poverenik.rs/zastita-podataka-o-licnosti/) | 3 | legislation |
 
-The [crosswalk](../standards/crosswalk.json) has 193 references and 426 mappings covering 261 of 455 local controls across 61 profiles. The remaining 194 have no assigned reference. Cross-platform links do not make every platform mandatory. Resolve actual scope for each OUT_OF_SCOPE or REVIEW item. Topic titles are short local descriptions. MB maintains the relevance judgments. Assume no review beyond the stated scope. Verify CIS and ISO content against the organization's own copies before formal reporting.
+The [crosswalk](../standards/crosswalk.json) has 238 references and 546 mappings covering 313 of 455 local controls across 61 profiles. The remaining 142 have no assigned reference. Cross-platform links do not make every platform mandatory. Resolve actual scope for each OUT_OF_SCOPE or REVIEW item. Topic titles are short local descriptions. MB maintains the relevance judgments. Assume no review beyond the stated scope. Verify CIS and ISO content against the organization's own copies before formal reporting.
 
 ## Source and use limits for the 2.0 additions
 
@@ -71,3 +86,11 @@ Before the second command enter redacted evidence references, observed_on dates 
 | EVIDENCED | All locally linked controls pass. Other source conditions may still be unverified. |
 
 The missing list retains unselected local IDs even if another control produced FINDING or EXCEPTION. Conversely, unmapped_controls lists local controls without links to the chosen sources.
+
+## Edition and source boundaries
+
+An ALL plan retains its original set of nine sources for 1.3.0 or 21 for 2.0.0. New 2.5.0 plans use 36. Regenerate a new plan and review the evidence to adopt newer mappings. The [gap review](../standards/gap-review.json) records each of the 194 previously unlinked controls. A list contains newly selected links. An empty list preserves a gap where the selected topics lack a specific connection. These are local evidence judgments.
+
+The table links each edition to its publisher. MB- identifiers describe original local topics for ISO, CSA and SLSA. They do not identify official clauses or assurance levels. The package contains no ISO text, CSA questionnaire or standards copies. Consult [ISO copyright guidance](https://www.iso.org/copyright.html) and [CSA licensing](https://cloudsecurityalliance.org/research/cloud-controls-matrix) before integrating source material. The OpenSSF names identify checks from the linked version. No external score is calculated. Use NIST publications for the specified editions and review their third-party notices. EU regulation links identify the selected legal instruments. Verify amendments, applicable dates, entity roles and jurisdiction separately.
+
+See [privacy registers](privacy.md) to track processing, ROPA and DPIA evidence alongside a scoped compliance assessment.

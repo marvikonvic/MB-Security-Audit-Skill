@@ -1,3 +1,9 @@
+# 2.5.0 · Compliance Expansion and Privacy Registers
+
+- Added 15 sources with 45 selected references and 120 evidence links. The 36-source crosswalk covers 313 local controls and records 142 remaining gaps. Older ALL plans retain their original scope.
+- Added privacy-review for redacted processing, ROPA and DPIA evidence, with a schema, example and sealed outputs. Existing CI and release decisions remain independent.
+- Added 29 regression tests. Preserved the bundled Engine 2.1.0 pin. No migration is required.
+
 # 2.4.0 · Business Context, Assets, Exceptions and Remediation Budgets
 
 - Added business-review with asset and vendor registers, inherent and residual scores, repeat findings, appetite and tolerance.

@@ -21,7 +21,8 @@ from report import ROOT, evaluate, require, validate, write_reports
 from reporting.package import distribution
 
 ASSESS = ("report", "compliance", "release-review")
-COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review", "validate", "compare", "portfolio",
+COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
+            "privacy-review", "validate", "compare", "portfolio",
             "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
 
 
@@ -58,6 +59,9 @@ def parser_for(command):
         parser.add_argument("--reference", required=True)
     if command == "compare":
         paths("before", "after")
+    if command == "privacy-review":
+        paths("plan", "input", "register")
+        paths("baseline", "exceptions", optional=True)
     if command == "business-review":
         paths("plan", "input", "risk", "business")
         paths("baseline", "exceptions", optional=True)
@@ -166,6 +170,18 @@ def run(argv):
             if getattr(args, key):
                 read(key)
         evidence.export(args.bundle, args.plan, args.out, args.previous)
+    elif command == "privacy-review":
+        import privacy
+        assessment_result, _ = evaluate(
+            read("plan", "plan"), read("input", "input"),
+            read("baseline", "baseline") if args.baseline else None,
+            read("exceptions", "exceptions") if args.exceptions else None)
+        register = read("register")
+        result = privacy.review(assessment_result, register)
+        args.out.mkdir(parents=True)
+        save(args.out / "privacy-review.json", result)
+        for name in ("processing", "ropa", "dpia"):
+            save(args.out / (name + ".json"), register[name])
     elif command == "business-review":
         import business
         import risk

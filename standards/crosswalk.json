@@ -1807,5 +1807,515 @@
         ]
       }
     ]
+  },
+  "ISO27017": {
+    "name": "ISO/IEC 27017",
+    "edition": "2015",
+    "kind": "cloud",
+    "url": "https://www.iso.org/standard/43757.html",
+    "items": [
+      {
+        "id": "MB-roles",
+        "topic": "Provider boundary and delegated recovery",
+        "controls": [
+          "CPANEL.01",
+          "OVH.01",
+          "OVH.02"
+        ]
+      },
+      {
+        "id": "MB-tenants",
+        "topic": "Workload and tenant separation",
+        "controls": [
+          "K8S.02",
+          "K8S.05",
+          "NGINX.01",
+          "KV.01",
+          "SEARCH.02"
+        ]
+      },
+      {
+        "id": "MB-exit",
+        "topic": "Data return and media retirement",
+        "controls": [
+          "SAAS.07",
+          "OVH.07",
+          "RET.05"
+        ]
+      }
+    ]
+  },
+  "ISO27018": {
+    "name": "ISO/IEC 27018",
+    "edition": "2025",
+    "kind": "cloud privacy",
+    "url": "https://www.iso.org/standard/27018",
+    "items": [
+      {
+        "id": "MB-transfer",
+        "topic": "Processor locations and replicas",
+        "controls": [
+          "S3.06",
+          "ELASTIC.04"
+        ]
+      },
+      {
+        "id": "MB-removal",
+        "topic": "Processor deletion after recovery",
+        "controls": [
+          "RET.04",
+          "RET.05",
+          "RET.06"
+        ]
+      },
+      {
+        "id": "MB-minimize",
+        "topic": "Limit personal data in operational traces",
+        "controls": [
+          "FPM.05",
+          "NGPOL.06",
+          "ELASTIC.06",
+          "APP.14"
+        ]
+      }
+    ]
+  },
+  "ISO27005": {
+    "name": "ISO/IEC 27005",
+    "edition": "2022",
+    "kind": "risk",
+    "url": "https://www.iso.org/standard/80585.html",
+    "items": [
+      {
+        "id": "MB-context",
+        "topic": "Identify owners and service dependencies",
+        "controls": [
+          "DR.01",
+          "PRIV.01",
+          "OIDC.02"
+        ]
+      },
+      {
+        "id": "MB-treatment",
+        "topic": "Time-bound risk treatments",
+        "controls": [
+          "MFA.05",
+          "K8S.04",
+          "EDGE.05"
+        ]
+      },
+      {
+        "id": "MB-review",
+        "topic": "Follow up temporary decisions",
+        "controls": [
+          "EDGE.07",
+          "RET.07"
+        ]
+      }
+    ]
+  },
+  "ISO27035": {
+    "name": "ISO/IEC 27035-1",
+    "edition": "2023",
+    "kind": "incidents",
+    "url": "https://www.iso.org/standard/78973.html",
+    "items": [
+      {
+        "id": "MB-prepare",
+        "topic": "Response responsibilities and escalation",
+        "controls": [
+          "PRIV.06",
+          "DR.02",
+          "OVH.01"
+        ]
+      },
+      {
+        "id": "MB-detect",
+        "topic": "Review events and preserve monitoring",
+        "controls": [
+          "WEB.12",
+          "OSIDX.07",
+          "MARIA.04"
+        ]
+      },
+      {
+        "id": "MB-respond",
+        "topic": "Credential containment and recovery",
+        "controls": [
+          "SEC.05",
+          "MFA.06",
+          "CI.10"
+        ]
+      }
+    ]
+  },
+  "ISO42001": {
+    "name": "ISO/IEC 42001",
+    "edition": "2023",
+    "kind": "AI governance",
+    "url": "https://www.iso.org/standard/42001",
+    "items": [
+      {
+        "id": "MB-data",
+        "topic": "Authorized model data use",
+        "controls": [
+          "AI.01",
+          "AI.02"
+        ]
+      },
+      {
+        "id": "MB-oversight",
+        "topic": "Authority for automated actions",
+        "controls": [
+          "AI.05",
+          "AI.06"
+        ]
+      },
+      {
+        "id": "MB-changes",
+        "topic": "Model change evaluation",
+        "controls": [
+          "AI.07"
+        ]
+      }
+    ]
+  },
+  "ISO23894": {
+    "name": "ISO/IEC 23894",
+    "edition": "2023",
+    "kind": "AI risk",
+    "url": "https://www.iso.org/standard/77304.html",
+    "items": [
+      {
+        "id": "MB-context",
+        "topic": "Sensitive inputs and access boundaries",
+        "controls": [
+          "AI.01",
+          "AI.03"
+        ]
+      },
+      {
+        "id": "MB-treatment",
+        "topic": "Constrain untrusted context and actions",
+        "controls": [
+          "AI.04",
+          "AI.05"
+        ]
+      },
+      {
+        "id": "MB-monitor",
+        "topic": "Reassess changed models",
+        "controls": [
+          "AI.07"
+        ]
+      }
+    ]
+  },
+  "NISTPF": {
+    "name": "NIST Privacy Framework",
+    "edition": "1.0",
+    "kind": "privacy",
+    "url": "https://www.nist.gov/privacy-framework/privacy-framework",
+    "items": [
+      {
+        "id": "ID.IM-P",
+        "topic": "Processing and communication inventory",
+        "controls": [
+          "PRIV.01",
+          "PRIV.07",
+          "PRIV.13",
+          "EMAIL.08"
+        ]
+      },
+      {
+        "id": "CT.DM-P",
+        "topic": "Deletion, recovery and retention handling",
+        "controls": [
+          "RET.01",
+          "RET.02",
+          "RET.03",
+          "RET.04",
+          "RET.06",
+          "MARIA.07"
+        ]
+      },
+      {
+        "id": "CT.PO-P",
+        "topic": "Processing preferences and withdrawal",
+        "controls": [
+          "EMAIL.09",
+          "EMAIL.10",
+          "OIDC.06"
+        ]
+      }
+    ]
+  },
+  "AIRMF": {
+    "name": "NIST AI RMF",
+    "edition": "1.0",
+    "kind": "AI risk",
+    "url": "https://www.nist.gov/itl/ai-risk-management-framework/nist-ai-rmf-playbook",
+    "items": [
+      {
+        "id": "MAP",
+        "topic": "Data use and affected decisions",
+        "controls": [
+          "AI.01",
+          "AI.02",
+          "AI.06"
+        ]
+      },
+      {
+        "id": "MEASURE",
+        "topic": "Evaluate changes",
+        "controls": [
+          "AI.07"
+        ]
+      },
+      {
+        "id": "MANAGE",
+        "topic": "Constrain model permissions",
+        "controls": [
+          "AI.03",
+          "AI.04",
+          "AI.05"
+        ]
+      }
+    ]
+  },
+  "SP800171": {
+    "name": "NIST SP 800-171",
+    "edition": "Rev.3",
+    "kind": "CUI",
+    "url": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+    "items": [
+      {
+        "id": "03.01.05",
+        "topic": "Restrict privileged functions",
+        "controls": [
+          "DB.02",
+          "MYSQL.04",
+          "K8S.06",
+          "KV.06"
+        ]
+      },
+      {
+        "id": "03.03.03",
+        "topic": "Generate audit records",
+        "controls": [
+          "MARIA.04",
+          "VCL.04"
+        ]
+      },
+      {
+        "id": "03.13.08",
+        "topic": "Protect transmissions",
+        "controls": [
+          "MYSQL.02"
+        ]
+      }
+    ]
+  },
+  "CSACCM": {
+    "name": "CSA Cloud Controls Matrix",
+    "edition": "4.1",
+    "kind": "cloud",
+    "url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1",
+    "items": [
+      {
+        "id": "MB-identity",
+        "topic": "Cloud service permissions",
+        "controls": [
+          "K8S.02",
+          "GHA.02",
+          "S3.03",
+          "OVH.03"
+        ]
+      },
+      {
+        "id": "MB-resilience",
+        "topic": "Service capacity and continuity",
+        "controls": [
+          "K8S.07",
+          "KV.07",
+          "SAAS.06"
+        ]
+      },
+      {
+        "id": "MB-lifecycle",
+        "topic": "Data access and disposal",
+        "controls": [
+          "ELASTIC.02",
+          "OSIDX.06",
+          "OVH.07"
+        ]
+      }
+    ]
+  },
+  "SLSA": {
+    "name": "SLSA",
+    "edition": "1.2",
+    "kind": "supply chain",
+    "url": "https://slsa.dev/spec/v1.2/",
+    "items": [
+      {
+        "id": "MB-source",
+        "topic": "Protected source review",
+        "controls": [
+          "CI.01",
+          "CI.11",
+          "GHA.01"
+        ]
+      },
+      {
+        "id": "MB-build",
+        "topic": "Build isolation and trusted inputs",
+        "controls": [
+          "CI.09",
+          "GHA.04",
+          "GLCI.02",
+          "GLCI.04"
+        ]
+      },
+      {
+        "id": "MB-provenance",
+        "topic": "Build evidence and artifact identity",
+        "controls": [
+          "SUPPLY.04",
+          "SUPPLY.05",
+          "GHA.06"
+        ]
+      }
+    ]
+  },
+  "SCORECARD": {
+    "name": "OpenSSF Scorecard",
+    "edition": "5.7.0",
+    "kind": "supply chain",
+    "url": "https://github.com/ossf/scorecard/blob/v5.7.0/docs/checks.md",
+    "items": [
+      {
+        "id": "Branch-Protection",
+        "topic": "Review rules on protected branches",
+        "controls": [
+          "CI.01"
+        ]
+      },
+      {
+        "id": "Pinned-Dependencies",
+        "topic": "Pinned automation inputs",
+        "controls": [
+          "CI.03",
+          "GLCI.04"
+        ]
+      },
+      {
+        "id": "Token-Permissions",
+        "topic": "Limit workflow token grants",
+        "controls": [
+          "CI.02",
+          "GLCI.03"
+        ]
+      }
+    ]
+  },
+  "CRA": {
+    "name": "EU Cyber Resilience Act",
+    "edition": "2024/2847",
+    "kind": "legislation",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+    "items": [
+      {
+        "id": "Annex-I-I",
+        "topic": "Product access and data safeguards",
+        "controls": [
+          "AUTH.05",
+          "APP.29",
+          "APP.14"
+        ]
+      },
+      {
+        "id": "Annex-I-II",
+        "topic": "Component and vulnerability handling",
+        "controls": [
+          "DEP.01",
+          "DEP.08",
+          "SUPPLY.07"
+        ]
+      },
+      {
+        "id": "Annex-II",
+        "topic": "Product instructions and support information",
+        "controls": [
+          "MARKET.04",
+          "DEP.07"
+        ]
+      }
+    ]
+  },
+  "AIACT": {
+    "name": "EU AI Act",
+    "edition": "2024/1689",
+    "kind": "legislation",
+    "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+    "items": [
+      {
+        "id": "Art.10",
+        "topic": "Training data governance evidence",
+        "controls": [
+          "AI.02"
+        ]
+      },
+      {
+        "id": "Art.14",
+        "topic": "Human intervention in consequential actions",
+        "controls": [
+          "AI.06"
+        ]
+      },
+      {
+        "id": "Art.15",
+        "topic": "Robustness and access boundaries",
+        "controls": [
+          "AI.03",
+          "AI.04",
+          "AI.05",
+          "AI.07"
+        ]
+      }
+    ]
+  },
+  "ZZPL": {
+    "name": "Serbian Law on Personal Data Protection",
+    "edition": "87/2018",
+    "kind": "legislation",
+    "url": "https://poverenik.rs/zastita-podataka-o-licnosti/",
+    "items": [
+      {
+        "id": "Art.47",
+        "topic": "Purpose and retention records",
+        "controls": [
+          "PRIV.01",
+          "PRIV.02",
+          "PRIV.13"
+        ]
+      },
+      {
+        "id": "Art.50",
+        "topic": "Access and recovery safeguards",
+        "controls": [
+          "PRIV.04",
+          "BACKUP.03"
+        ]
+      },
+      {
+        "id": "Art.54",
+        "topic": "Inputs for impact review",
+        "controls": [
+          "PRIV.01",
+          "PRIV.07"
+        ]
+      }
+    ]
   }
 }

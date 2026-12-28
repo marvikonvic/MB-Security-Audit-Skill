@@ -7,10 +7,13 @@ import re
 from catalog import load_controls
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "2.0.0"
+REVISION = "2.5.0"
 LEGACY = ("ASVS", "TOP10", "API10", "CWE", "CIS", "PCI", "GDPR", "ISO27001", "NIST")
-KEYS = LEGACY + ('SAMM', 'MASVS', 'LLM10', 'SSDF', 'SP80053', 'SOC2', 'ISO27002', 'ISO27701', 'ISO22301', 'CISCONTROLS', 'NIS2', 'DORA')
-NOTICE = ("Izbor referenci MB 2.0.0. Statusi opisuju lokalne dokaze. "
+V2 = LEGACY + ('SAMM', 'MASVS', 'LLM10', 'SSDF', 'SP80053', 'SOC2', 'ISO27002', 'ISO27701', 'ISO22301', 'CISCONTROLS', 'NIS2', 'DORA')
+KEYS = V2 + ("ISO27017", "ISO27018", "ISO27005", "ISO27035", "ISO42001", "ISO23894",
+             "NISTPF", "AIRMF", "SP800171", "CSACCM", "SLSA", "SCORECARD", "CRA", "AIACT", "ZZPL")
+EDITIONS = {"1.3.0": LEGACY, "2.0.0": V2, REVISION: KEYS}
+NOTICE = ("Izbor referenci MB 2.5.0. Statusi opisuju lokalne dokaze. "
           "Nema potvrde usklađenosti, sertifikacije ili ukupnog procenta standarda.")
 
 
@@ -29,13 +32,16 @@ def registry():
     return book
 
 
-def select(value):
+def select(value, version=REVISION):
+    if version not in EDITIONS:
+        raise ValueError("Unsupported crosswalk version")
+    available = EDITIONS[version]
     if not isinstance(value, str):
         raise ValueError("Select a standard")
     keys = [k.strip().upper() for k in value.split(",")]
     if keys == ["ALL"]:
-        return list(KEYS)
-    if len(set(keys)) != len(keys) or not set(keys) <= set(KEYS):
+        return list(available)
+    if len(set(keys)) != len(keys) or not set(keys) <= set(available):
         raise ValueError("Unknown or repeated standard")
     return keys
 
@@ -52,7 +58,7 @@ def prepare(plan, rows, additional):
 
 
 def references(plan, book):
-    keys = select(plan["standard"])
+    keys = select(plan["standard"], plan.get("mapping_version", REVISION))
     links = defaultdict(list)
     for key in keys:
         section = book[key]
@@ -119,19 +125,13 @@ def outcome(mapped, rows, decisions):
 
 
 def assess(plan, rows, decisions):
-    if plan["mapping_version"] not in ("1.3.0", REVISION):
-        raise ValueError("Unsupported crosswalk version")
-    if plan["mapping_version"] == "1.3.0":
-        if plan["standard"].upper() == "ALL":
-            plan = dict(plan, standard=",".join(LEGACY))
-        if not set(select(plan["standard"])) <= set(LEGACY):
-            raise ValueError("Framework outside legacy revision")
+    keys = select(plan["standard"], plan["mapping_version"])
     book = registry()
     details = control_metadata(plan, book)
     if any(row.get("standard") != details[key]["references"] for key, row in rows.items()):
         raise ValueError("Row references differ from approved mapping")
     results = {}
-    for key in select(plan["standard"]):
+    for key in keys:
         section = book[key]
         items = list(section["items"])
         for extra in plan.get("additional_references", []):
@@ -147,7 +147,11 @@ def assess(plan, rows, decisions):
                                 records=[dict(id=c, status=rows[c]["status"], evidence=rows[c]["evidence"],
                                               decision=decisions.get(c)) for c in codes if c in rows]))
         results[key].update(items=entries, counts=dict(Counter(e["status"] for e in entries)))
-    return dict(version=plan["mapping_version"], notice=NOTICE.replace(REVISION, plan["mapping_version"]), frameworks=results, controls=details,
+    notice = NOTICE.replace(REVISION, plan["mapping_version"])
+    if plan["mapping_version"] == REVISION:
+        notice = ("Selected evidence links for MB 2.5.0. MB- identifiers are local topics. "
+                  "Verify applicability and editions independently. No certification or legal conclusion.")
+    return dict(version=plan["mapping_version"], notice=notice, frameworks=results, controls=details,
                 unmapped_controls=sorted(c for c, info in details.items() if info["references"] == "UNMAPPED"))
 
 

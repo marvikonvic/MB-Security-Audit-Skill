@@ -81,15 +81,15 @@ class ComplianceTests(unittest.TestCase):
                 self.assertEqual(len(set(codes)), len(codes))
                 self.assertTrue(set(codes) <= controls.keys())
                 links += len(codes)
-        self.assertEqual(links, 426)
+        self.assertEqual(links, 546)
         mapped = {k for k, v in controls.items() if v["references"] != "UNMAPPED"}
-        self.assertEqual(len(mapped), 261)
+        self.assertEqual(len(mapped), 313)
         self.assertEqual(len({k.split(".")[0] for k in mapped}), 61)
 
     def test_all(self):
         matrix = self.run_matrix()
         self.assertEqual(list(matrix["frameworks"]), list(KEYS))
-        self.assertEqual(sum(len(s["items"]) for s in matrix["frameworks"].values()), 193)
+        self.assertEqual(sum(len(s["items"]) for s in matrix["frameworks"].values()), 238)
         self.assertEqual(len(matrix["controls"]), 3)
 
     def test_normalized_selection(self):
