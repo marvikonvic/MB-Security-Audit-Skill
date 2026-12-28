@@ -2,7 +2,7 @@
 
 ## Verify a release before extraction
 
-Download mb-security-audit-2.1.0.zip, release-public.pem, SHA256SUMS and SHA256SUMS.sig. Compare the public key file's SHA-256 with a value received through a trusted independent channel. The initial pinned value for the LF-encoded file is A42AD22D30B0E9F2A51C84D89BFEBE474710801F0C56A6B00B09B923CD3D914E. Obtaining all files from one untrusted source does not establish the signer's identity.
+Download mb-security-audit-2.2.0.zip, release-public.pem, SHA256SUMS and SHA256SUMS.sig. Compare the public key file's SHA-256 with a value received through a trusted independent channel. The initial pinned value for the LF-encoded file is A42AD22D30B0E9F2A51C84D89BFEBE474710801F0C56A6B00B09B923CD3D914E. Obtaining all files from one untrusted source does not establish the signer's identity.
 
 With OpenSSL on Windows, Linux or macOS run the following command. Continue only after Verified OK. This is a detached RSA signature over the exact bytes of the checksum list.
 
@@ -30,3 +30,7 @@ Sign SHA256SUMS with the dedicated release key using RSA PKCS#1 v1.5 and SHA-256
 ### Package inventory
 
 Prepare the staged inventory as described in [Contributing](../CONTRIBUTING.md). The package contains integrity.json. Compare its SHA-256 with manifest_sha256 in the verified provenance and run [Doctor and local CI](readiness.md) from a clean extraction before switching installations.
+
+## Verified bundling in 2.2.0
+
+Follow the [Engine verification procedure](engine.md). Verify the source pair, module pin and recorded decisions before accepting a new bundle. The release inventory uses format 2 with separate runtime and Engine digests.

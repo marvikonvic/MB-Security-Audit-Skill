@@ -1,3 +1,9 @@
+# 2.2.0 · Engine Modularization and Verified Bundling
+
+- Isolated assessment and policy decisions behind the existing CLI and Python import paths. Pinned the verified Engine 2.1.0 development snapshot separately from the Skill.
+- Added engine-check, eight offline reference cases and 12 regression tests. Local CI checks decision parity and compatibility with legacy CLI exit codes.
+- Inventory format 2 records distinct runtime and Engine digests. Reverify the signed package before upgrading. No data conversion is required. Demo HTML remains the documented 2.0.2 snapshot.
+
 # 2.1.0 · Standalone reliability
 
 - Added version, doctor, integrity, upgrade-check and local ci commands with JSON reports. Doctor can diagnose missing dependencies before loading the full application.

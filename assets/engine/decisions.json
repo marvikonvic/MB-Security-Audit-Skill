@@ -1,0 +1,2373 @@
+[
+  {
+    "name": "new-required-failure",
+    "as_of": "2026-12-28",
+    "preset": "default",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "QUICK",
+        "scope": "Primer evidencije oporavka",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ]
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2026-12-27",
+        "tools": "Sintetički primer, MB 2.0.0",
+        "limits": "Bez pristupa okruženju",
+        "stop": "NONE",
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "evidence": "Dnevni zapis A, release-2, 27.12.",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "MANUAL",
+            "evidence": "Operater treba da potvrdi izdvojeno skladište.",
+            "verification": "UNVERIFIED",
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "FAIL",
+            "title": "Propuštena vežba oporavka",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": "Zapis vlasnika B, 27.12. potvrđuje propušteni obavezni rok.",
+            "verification": "POLICY_VERIFIED",
+            "review": "CONFIRMED",
+            "review_note": "Zapis druge procene C, tim za kontinuitet",
+            "impact": "Vreme povraćaja ostaje nepotvrđeno.",
+            "fix": "Zakazati izolovanu vežbu.",
+            "retest": "Priložiti odobren zapis uspešnog vraćanja.",
+            "owner": "Operacije",
+            "effort": "1 dan"
+          }
+        ]
+      },
+      "base": null
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "High": {
+            "before": null,
+            "after": 1,
+            "delta": null
+          },
+          "Medium": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Low": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Informational": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "QUICK",
+          "scope": "Primer evidencije oporavka",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.01",
+            "BACKUP.03"
+          ]
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2026-12-27",
+          "tools": "Sintetički primer, MB 2.0.0",
+          "limits": "Bez pristupa okruženju",
+          "stop": "NONE",
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "evidence": "Dnevni zapis A, release-2, 27.12.",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "MANUAL",
+              "evidence": "Operater treba da potvrdi izdvojeno skladište.",
+              "verification": "UNVERIFIED",
+              "review": "NOT_REVIEWED"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "FAIL",
+              "title": "Propuštena vežba oporavka",
+              "severity": "High",
+              "confidence": "High",
+              "evidence": "Zapis vlasnika B, 27.12. potvrđuje propušteni obavezni rok.",
+              "verification": "POLICY_VERIFIED",
+              "review": "CONFIRMED",
+              "review_note": "Zapis druge procene C, tim za kontinuitet",
+              "impact": "Vreme povraćaja ostaje nepotvrđeno.",
+              "fix": "Zakazati izolovanu vežbu.",
+              "retest": "Priložiti odobren zapis uspešnog vraćanja.",
+              "owner": "Operacije",
+              "effort": "1 dan"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 2,
+          "applicable": 3,
+          "percent": 66.67,
+          "counts": {
+            "PASS": 1,
+            "MANUAL": 1,
+            "FAIL": 1
+          }
+        },
+        "completion": "PARTIAL",
+        "gate": "BLOCK",
+        "changes": {
+          "BACKUP.03": "NEW"
+        },
+        "decisions": {}
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": [
+          {
+            "id": "BACKUP.03",
+            "severity": "High",
+            "revision": "release-2",
+            "state": "OPEN",
+            "history": [
+              {
+                "revision": "release-2",
+                "severity": "High",
+                "state": "OPEN"
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "default",
+          "values": {
+            "minimum_score": 0,
+            "minimum_coverage": 0,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": false,
+            "require_rollback": false,
+            "require_manual_approval": false,
+            "max_age_days": null,
+            "require_commit_match": false,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "default@2.0.0",
+            "minimum_coverage": "default@2.0.0",
+            "max_critical": "default@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "default@2.0.0",
+            "require_rollback": "default@2.0.0",
+            "require_manual_approval": "default@2.0.0",
+            "max_age_days": "default@2.0.0",
+            "require_commit_match": "default@2.0.0",
+            "language": "default@2.0.0",
+            "formats": "default@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 62.5,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 66.67,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 1,
+            "passed": false
+          },
+          {
+            "rule": "require_backup",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "assessment": "BLOCK",
+        "score_status": "INCOMPLETE",
+        "release": null,
+        "policy_gate": "BLOCK",
+        "manual_review": false
+      }
+    }
+  },
+  {
+    "name": "known-regression",
+    "as_of": "2026-12-28",
+    "preset": "default",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "PR_REVIEW",
+        "scope": "Primer evidencije oporavka",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ],
+        "pr": "PR-1",
+        "base_ref": "release-1"
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2026-12-27",
+        "tools": "Sintetički primer, MB 2.0.0",
+        "limits": "Bez pristupa okruženju",
+        "stop": "NONE",
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "evidence": "Dnevni zapis A, release-2, 27.12.",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "PASS",
+            "evidence": "Synthetic confirmation",
+            "verification": "POLICY_VERIFIED",
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "FAIL",
+            "title": "Propuštena vežba oporavka",
+            "severity": "High",
+            "confidence": "High",
+            "evidence": "Zapis vlasnika B, 27.12. potvrđuje propušteni obavezni rok.",
+            "verification": "POLICY_VERIFIED",
+            "review": "CONFIRMED",
+            "review_note": "Zapis druge procene C, tim za kontinuitet",
+            "impact": "Vreme povraćaja ostaje nepotvrđeno.",
+            "fix": "Zakazati izolovanu vežbu.",
+            "retest": "Priložiti odobren zapis uspešnog vraćanja.",
+            "owner": "Operacije",
+            "effort": "1 dan"
+          }
+        ]
+      },
+      "base": {
+        "version": 1,
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-1",
+        "records": [
+          {
+            "id": "BACKUP.03",
+            "state": "OPEN",
+            "severity": "High",
+            "revision": "release-1"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "High": {
+            "before": 1,
+            "after": 1,
+            "delta": 0
+          },
+          "Medium": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "Low": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "Informational": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "PR_REVIEW",
+          "scope": "Primer evidencije oporavka",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.01",
+            "BACKUP.03"
+          ],
+          "pr": "PR-1",
+          "base_ref": "release-1"
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2026-12-27",
+          "tools": "Sintetički primer, MB 2.0.0",
+          "limits": "Bez pristupa okruženju",
+          "stop": "NONE",
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "evidence": "Dnevni zapis A, release-2, 27.12.",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "PASS",
+              "evidence": "Synthetic confirmation",
+              "verification": "POLICY_VERIFIED",
+              "review": "NOT_REVIEWED"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "FAIL",
+              "title": "Propuštena vežba oporavka",
+              "severity": "High",
+              "confidence": "High",
+              "evidence": "Zapis vlasnika B, 27.12. potvrđuje propušteni obavezni rok.",
+              "verification": "POLICY_VERIFIED",
+              "review": "CONFIRMED",
+              "review_note": "Zapis druge procene C, tim za kontinuitet",
+              "impact": "Vreme povraćaja ostaje nepotvrđeno.",
+              "fix": "Zakazati izolovanu vežbu.",
+              "retest": "Priložiti odobren zapis uspešnog vraćanja.",
+              "owner": "Operacije",
+              "effort": "1 dan"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 3,
+          "applicable": 3,
+          "percent": 100.0,
+          "counts": {
+            "PASS": 2,
+            "FAIL": 1
+          }
+        },
+        "completion": "COMPLETE",
+        "gate": "REVIEW",
+        "changes": {
+          "BACKUP.03": "EXISTING"
+        },
+        "decisions": {}
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": [
+          {
+            "id": "BACKUP.03",
+            "severity": "High",
+            "revision": "release-2",
+            "state": "OPEN",
+            "history": [
+              {
+                "revision": "release-1",
+                "severity": "High",
+                "state": "OPEN"
+              },
+              {
+                "revision": "release-2",
+                "severity": "High",
+                "state": "OPEN"
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "default",
+          "values": {
+            "minimum_score": 0,
+            "minimum_coverage": 0,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": false,
+            "require_rollback": false,
+            "require_manual_approval": false,
+            "max_age_days": null,
+            "require_commit_match": false,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "default@2.0.0",
+            "minimum_coverage": "default@2.0.0",
+            "max_critical": "default@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "default@2.0.0",
+            "require_rollback": "default@2.0.0",
+            "require_manual_approval": "default@2.0.0",
+            "max_age_days": "default@2.0.0",
+            "require_commit_match": "default@2.0.0",
+            "language": "default@2.0.0",
+            "formats": "default@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 75.0,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 1,
+            "passed": false
+          },
+          {
+            "rule": "require_backup",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "assessment": "REVIEW",
+        "score_status": "COMPLETE",
+        "release": null,
+        "policy_gate": "BLOCK",
+        "manual_review": false
+      }
+    }
+  },
+  {
+    "name": "all-confirmed",
+    "as_of": "2026-12-28",
+    "preset": "default",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "QUICK",
+        "scope": "Primer evidencije oporavka",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ]
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2026-12-27",
+        "tools": "Sintetički primer, MB 2.0.0",
+        "limits": "Bez pristupa okruženju",
+        "stop": "NONE",
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "evidence": "Dnevni zapis A, release-2, 27.12.",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "PASS",
+            "evidence": "Synthetic confirmation",
+            "verification": "POLICY_VERIFIED",
+            "review": "NOT_REVIEWED"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "Synthetic passed",
+            "retest_evidence": "Synthetic retest"
+          }
+        ]
+      },
+      "base": null
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "High": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Medium": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Low": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Informational": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "QUICK",
+          "scope": "Primer evidencije oporavka",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.01",
+            "BACKUP.03"
+          ]
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2026-12-27",
+          "tools": "Sintetički primer, MB 2.0.0",
+          "limits": "Bez pristupa okruženju",
+          "stop": "NONE",
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "evidence": "Dnevni zapis A, release-2, 27.12.",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "PASS",
+              "evidence": "Synthetic confirmation",
+              "verification": "POLICY_VERIFIED",
+              "review": "NOT_REVIEWED"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "Synthetic passed",
+              "retest_evidence": "Synthetic retest"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 3,
+          "applicable": 3,
+          "percent": 100.0,
+          "counts": {
+            "PASS": 3
+          }
+        },
+        "completion": "COMPLETE",
+        "gate": "ALLOW",
+        "changes": {},
+        "decisions": {}
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": []
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "default",
+          "values": {
+            "minimum_score": 0,
+            "minimum_coverage": 0,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": false,
+            "require_rollback": false,
+            "require_manual_approval": false,
+            "max_age_days": null,
+            "require_commit_match": false,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "default@2.0.0",
+            "minimum_coverage": "default@2.0.0",
+            "max_critical": "default@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "default@2.0.0",
+            "require_rollback": "default@2.0.0",
+            "require_manual_approval": "default@2.0.0",
+            "max_age_days": "default@2.0.0",
+            "require_commit_match": "default@2.0.0",
+            "language": "default@2.0.0",
+            "formats": "default@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "require_backup",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "assessment": "ALLOW",
+        "score_status": "COMPLETE",
+        "release": null,
+        "policy_gate": "ALLOW",
+        "manual_review": false
+      }
+    }
+  },
+  {
+    "name": "retest",
+    "as_of": "2026-12-28",
+    "preset": "default",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "RETEST",
+        "scope": "Primer evidencije oporavka",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ],
+        "base_ref": "release-1"
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2026-12-27",
+        "tools": "Sintetički primer, MB 2.0.0",
+        "limits": "Bez pristupa okruženju",
+        "stop": "NONE",
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "evidence": "Dnevni zapis A, release-2, 27.12.",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "PASS",
+            "evidence": "Synthetic confirmation",
+            "verification": "POLICY_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "Synthetic passed",
+            "retest_evidence": "Synthetic retest"
+          }
+        ]
+      },
+      "base": {
+        "version": 1,
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-1",
+        "records": [
+          {
+            "id": "BACKUP.03",
+            "state": "OPEN",
+            "severity": "High",
+            "revision": "release-1"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "High": {
+            "before": 1,
+            "after": 0,
+            "delta": -1
+          },
+          "Medium": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "Low": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          },
+          "Informational": {
+            "before": 0,
+            "after": 0,
+            "delta": 0
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "RETEST",
+          "scope": "Primer evidencije oporavka",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.01",
+            "BACKUP.03"
+          ],
+          "base_ref": "release-1"
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2026-12-27",
+          "tools": "Sintetički primer, MB 2.0.0",
+          "limits": "Bez pristupa okruženju",
+          "stop": "NONE",
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "evidence": "Dnevni zapis A, release-2, 27.12.",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "PASS",
+              "evidence": "Synthetic confirmation",
+              "verification": "POLICY_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "Synthetic passed",
+              "retest_evidence": "Synthetic retest"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 3,
+          "applicable": 3,
+          "percent": 100.0,
+          "counts": {
+            "PASS": 3
+          }
+        },
+        "completion": "COMPLETE",
+        "gate": "ALLOW",
+        "changes": {
+          "BACKUP.03": "FIXED"
+        },
+        "decisions": {}
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": [
+          {
+            "id": "BACKUP.03",
+            "state": "FIXED",
+            "severity": "High",
+            "revision": "release-2",
+            "history": [
+              {
+                "revision": "release-1",
+                "severity": "High",
+                "state": "OPEN"
+              },
+              {
+                "revision": "release-2",
+                "severity": "High",
+                "state": "FIXED"
+              }
+            ]
+          }
+        ]
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "default",
+          "values": {
+            "minimum_score": 0,
+            "minimum_coverage": 0,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": false,
+            "require_rollback": false,
+            "require_manual_approval": false,
+            "max_age_days": null,
+            "require_commit_match": false,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "default@2.0.0",
+            "minimum_coverage": "default@2.0.0",
+            "max_critical": "default@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "default@2.0.0",
+            "require_rollback": "default@2.0.0",
+            "require_manual_approval": "default@2.0.0",
+            "max_age_days": "default@2.0.0",
+            "require_commit_match": "default@2.0.0",
+            "language": "default@2.0.0",
+            "formats": "default@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "require_backup",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "assessment": "ALLOW",
+        "score_status": "COMPLETE",
+        "release": null,
+        "policy_gate": "ALLOW",
+        "manual_review": false
+      }
+    }
+  },
+  {
+    "name": "policy-override",
+    "as_of": "2026-12-28",
+    "preset": "magento-production",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "QUICK",
+        "scope": "Primer evidencije oporavka",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ]
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2026-12-27",
+        "tools": "Sintetički primer, MB 2.0.0",
+        "limits": "Bez pristupa okruženju",
+        "stop": "NONE",
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "evidence": "Dnevni zapis A, release-2, 27.12.",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "PASS",
+            "evidence": "Synthetic confirmation",
+            "verification": "POLICY_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "Synthetic passed",
+            "retest_evidence": "Synthetic retest"
+          }
+        ]
+      },
+      "base": null
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "High": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Medium": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Low": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Informational": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "QUICK",
+          "scope": "Primer evidencije oporavka",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.01",
+            "BACKUP.03"
+          ]
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2026-12-27",
+          "tools": "Sintetički primer, MB 2.0.0",
+          "limits": "Bez pristupa okruženju",
+          "stop": "NONE",
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "evidence": "Dnevni zapis A, release-2, 27.12.",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "PASS",
+              "evidence": "Synthetic confirmation",
+              "verification": "POLICY_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "Synthetic passed",
+              "retest_evidence": "Synthetic retest"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 3,
+          "applicable": 3,
+          "percent": 100.0,
+          "counts": {
+            "PASS": 3
+          }
+        },
+        "completion": "COMPLETE",
+        "gate": "ALLOW",
+        "changes": {},
+        "decisions": {}
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": []
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "magento-production",
+          "values": {
+            "minimum_score": 90,
+            "minimum_coverage": 95,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": true,
+            "require_rollback": true,
+            "require_manual_approval": true,
+            "max_age_days": 30,
+            "require_commit_match": true,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "magento-production@2.0.0",
+            "minimum_coverage": "magento-production@2.0.0",
+            "max_critical": "magento-production@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "magento-production@2.0.0",
+            "require_rollback": "magento-production@2.0.0",
+            "require_manual_approval": "magento-production@2.0.0",
+            "max_age_days": "magento-production@2.0.0",
+            "require_commit_match": "magento-production@2.0.0",
+            "language": "magento-production@2.0.0",
+            "formats": "magento-production@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "magento-production@2.0.0",
+            "expected": 90,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "magento-production@2.0.0",
+            "expected": 95,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "magento-production@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "require_backup",
+            "source": "magento-production@2.0.0",
+            "expected": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "magento-production@2.0.0",
+            "expected": true,
+            "actual": false,
+            "passed": false
+          },
+          {
+            "rule": "max_age_days",
+            "source": "magento-production@2.0.0",
+            "expected": 30,
+            "actual": null,
+            "passed": false
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "magento-production@2.0.0",
+            "expected": true,
+            "actual": false,
+            "passed": false
+          }
+        ],
+        "assessment": "ALLOW",
+        "score_status": "COMPLETE",
+        "release": null,
+        "policy_gate": "BLOCK",
+        "manual_review": true
+      }
+    }
+  },
+  {
+    "name": "partial-optional",
+    "as_of": "2026-12-28",
+    "preset": "default",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "QUICK",
+        "scope": "Primer evidencije oporavka",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ]
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2026-12-27",
+        "tools": "Sintetički primer, MB 2.0.0",
+        "limits": "Bez pristupa okruženju",
+        "stop": "NONE",
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "evidence": "Dnevni zapis A, release-2, 27.12.",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "MANUAL",
+            "evidence": "Synthetic confirmation",
+            "verification": "UNVERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "Synthetic passed",
+            "retest_evidence": "Synthetic retest"
+          }
+        ]
+      },
+      "base": null
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "High": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Medium": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Low": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Informational": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "QUICK",
+          "scope": "Primer evidencije oporavka",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.01",
+            "BACKUP.03"
+          ]
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2026-12-27",
+          "tools": "Sintetički primer, MB 2.0.0",
+          "limits": "Bez pristupa okruženju",
+          "stop": "NONE",
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "evidence": "Dnevni zapis A, release-2, 27.12.",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "MANUAL",
+              "evidence": "Synthetic confirmation",
+              "verification": "UNVERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "Synthetic passed",
+              "retest_evidence": "Synthetic retest"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 2,
+          "applicable": 3,
+          "percent": 66.67,
+          "counts": {
+            "PASS": 2,
+            "MANUAL": 1
+          }
+        },
+        "completion": "PARTIAL",
+        "gate": "REVIEW",
+        "changes": {},
+        "decisions": {}
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": []
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "default",
+          "values": {
+            "minimum_score": 0,
+            "minimum_coverage": 0,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": false,
+            "require_rollback": false,
+            "require_manual_approval": false,
+            "max_age_days": null,
+            "require_commit_match": false,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "default@2.0.0",
+            "minimum_coverage": "default@2.0.0",
+            "max_critical": "default@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "default@2.0.0",
+            "require_rollback": "default@2.0.0",
+            "require_manual_approval": "default@2.0.0",
+            "max_age_days": "default@2.0.0",
+            "require_commit_match": "default@2.0.0",
+            "language": "default@2.0.0",
+            "formats": "default@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 66.67,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "require_backup",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "assessment": "REVIEW",
+        "score_status": "INCOMPLETE",
+        "release": null,
+        "policy_gate": "REVIEW",
+        "manual_review": false
+      }
+    }
+  },
+  {
+    "name": "partial-required",
+    "as_of": "2026-12-28",
+    "preset": "default",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "QUICK",
+        "scope": "Primer evidencije oporavka",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.02"
+        ]
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2026-12-27",
+        "tools": "Sintetički primer, MB 2.0.0",
+        "limits": "Bez pristupa okruženju",
+        "stop": "NONE",
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "evidence": "Dnevni zapis A, release-2, 27.12.",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "MANUAL",
+            "evidence": "Synthetic confirmation",
+            "verification": "UNVERIFIED",
+            "review": "NOT_REVIEWED",
+            "retest_evidence": "Synthetic retest"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "Synthetic passed",
+            "retest_evidence": "Synthetic retest"
+          }
+        ]
+      },
+      "base": null
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "High": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Medium": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Low": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Informational": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "QUICK",
+          "scope": "Primer evidencije oporavka",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.02"
+          ]
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2026-12-27",
+          "tools": "Sintetički primer, MB 2.0.0",
+          "limits": "Bez pristupa okruženju",
+          "stop": "NONE",
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "evidence": "Dnevni zapis A, release-2, 27.12.",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "MANUAL",
+              "evidence": "Synthetic confirmation",
+              "verification": "UNVERIFIED",
+              "review": "NOT_REVIEWED",
+              "retest_evidence": "Synthetic retest"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "Synthetic passed",
+              "retest_evidence": "Synthetic retest"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 2,
+          "applicable": 3,
+          "percent": 66.67,
+          "counts": {
+            "PASS": 2,
+            "MANUAL": 1
+          }
+        },
+        "completion": "PARTIAL",
+        "gate": "BLOCK",
+        "changes": {},
+        "decisions": {}
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": []
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "default",
+          "values": {
+            "minimum_score": 0,
+            "minimum_coverage": 0,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": false,
+            "require_rollback": false,
+            "require_manual_approval": false,
+            "max_age_days": null,
+            "require_commit_match": false,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "default@2.0.0",
+            "minimum_coverage": "default@2.0.0",
+            "max_critical": "default@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "default@2.0.0",
+            "require_rollback": "default@2.0.0",
+            "require_manual_approval": "default@2.0.0",
+            "max_age_days": "default@2.0.0",
+            "require_commit_match": "default@2.0.0",
+            "language": "default@2.0.0",
+            "formats": "default@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 66.67,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "require_backup",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "assessment": "BLOCK",
+        "score_status": "INCOMPLETE",
+        "release": null,
+        "policy_gate": "BLOCK",
+        "manual_review": false
+      }
+    }
+  },
+  {
+    "name": "release",
+    "as_of": "2026-12-28",
+    "preset": "default",
+    "layers": {
+      "company": {
+        "version": "2.0.0",
+        "policy": {
+          "max_high": 0
+        }
+      }
+    },
+    "inputs": {
+      "plan": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "mode": "RELEASE_REVIEW",
+        "scope": "Sintetička provera oporavka za izdanje",
+        "controls": [
+          "BACKUP.01",
+          "BACKUP.02",
+          "BACKUP.03"
+        ],
+        "required": [
+          "BACKUP.01",
+          "BACKUP.03"
+        ]
+      },
+      "data": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "run_date": "2025-05-11",
+        "tools": "Synthetic",
+        "limits": "Sintetički primer",
+        "stop": "NONE",
+        "release": {
+          "revision": "release-2",
+          "approver": "Voditelj izdanja",
+          "condition": "Potpisati zapis nakon provere identiteta paketa i termina.",
+          "areas": {
+            "controls": {
+              "status": "PASS",
+              "owner": "Bezbednost",
+              "reason": "Bez otvorenih odstupanja",
+              "condition": "Potvrditi obim plana",
+              "evidence": "DEMO-REC-1 / release-2",
+              "observed_on": "2025-05-10"
+            },
+            "dependencies": {
+              "status": "PASS",
+              "owner": "Platforma",
+              "reason": "Odobren spisak paketa",
+              "condition": "Uporediti zaključane verzije",
+              "evidence": "DEMO-REC-2 / release-2",
+              "observed_on": "2025-05-10"
+            },
+            "quality": {
+              "status": "PASS",
+              "owner": "Razvoj",
+              "reason": "Završen pregled izmena",
+              "condition": "Proveriti odobrenje recenzenta",
+              "evidence": "DEMO-REC-3 / release-2",
+              "observed_on": "2025-05-10"
+            },
+            "tests": {
+              "status": "PASS",
+              "owner": "QA",
+              "reason": "Prošli testovi kandidata",
+              "condition": "Potvrditi rezultat za isti paket",
+              "evidence": "DEMO-REC-4 / release-2",
+              "observed_on": "2025-05-10"
+            },
+            "documentation": {
+              "status": "PASS",
+              "owner": "Dokumentacija",
+              "reason": "Uputstvo ažurirano",
+              "condition": "Pregledati beleške izdanja",
+              "evidence": "DEMO-REC-5 / release-2",
+              "observed_on": "2025-05-10"
+            },
+            "marketplace": {
+              "status": "N/A",
+              "owner": "Proizvod",
+              "reason": "Privatno izdanje van Marketplace prodavnice",
+              "condition": "Proveriti kanal distribucije",
+              "evidence": "DEMO-REC-6 / release-2",
+              "observed_on": "2025-05-10"
+            },
+            "backup": {
+              "status": "PASS",
+              "owner": "Operacije",
+              "reason": "Potvrđena obnova kopije",
+              "condition": "Potvrditi rok čuvanja",
+              "evidence": "DEMO-REC-7 / release-2",
+              "observed_on": "2025-05-10"
+            },
+            "rollback": {
+              "status": "PENDING",
+              "owner": "Operacije",
+              "reason": "Nedostaje proba vraćanja verzije",
+              "condition": "Priložiti zapis o probnom rollbacku"
+            },
+            "deployment": {
+              "status": "PASS",
+              "owner": "Operacije",
+              "reason": "Usaglašen termin",
+              "condition": "Potvrditi plan praćenja",
+              "evidence": "DEMO-REC-9 / release-2",
+              "observed_on": "2025-05-10"
+            }
+          }
+        },
+        "rows": [
+          {
+            "id": "BACKUP.01",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "DEMO-TEST / BACKUP.01"
+          },
+          {
+            "id": "BACKUP.02",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "DEMO-TEST / BACKUP.02"
+          },
+          {
+            "id": "BACKUP.03",
+            "status": "PASS",
+            "verification": "TEST_VERIFIED",
+            "review": "NOT_REVIEWED",
+            "evidence": "DEMO-TEST / BACKUP.03"
+          }
+        ]
+      },
+      "base": null
+    },
+    "expected": {
+      "report": {
+        "trend": {
+          "Critical": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "High": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Medium": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Low": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          },
+          "Informational": {
+            "before": null,
+            "after": 0,
+            "delta": null
+          }
+        },
+        "plan": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "mode": "RELEASE_REVIEW",
+          "scope": "Sintetička provera oporavka za izdanje",
+          "controls": [
+            "BACKUP.01",
+            "BACKUP.02",
+            "BACKUP.03"
+          ],
+          "required": [
+            "BACKUP.01",
+            "BACKUP.03"
+          ]
+        },
+        "input": {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "run_date": "2025-05-11",
+          "tools": "Synthetic",
+          "limits": "Sintetički primer",
+          "stop": "NONE",
+          "release": {
+            "revision": "release-2",
+            "approver": "Voditelj izdanja",
+            "condition": "Potpisati zapis nakon provere identiteta paketa i termina.",
+            "areas": {
+              "controls": {
+                "status": "PASS",
+                "owner": "Bezbednost",
+                "reason": "Bez otvorenih odstupanja",
+                "condition": "Potvrditi obim plana",
+                "evidence": "DEMO-REC-1 / release-2",
+                "observed_on": "2025-05-10"
+              },
+              "dependencies": {
+                "status": "PASS",
+                "owner": "Platforma",
+                "reason": "Odobren spisak paketa",
+                "condition": "Uporediti zaključane verzije",
+                "evidence": "DEMO-REC-2 / release-2",
+                "observed_on": "2025-05-10"
+              },
+              "quality": {
+                "status": "PASS",
+                "owner": "Razvoj",
+                "reason": "Završen pregled izmena",
+                "condition": "Proveriti odobrenje recenzenta",
+                "evidence": "DEMO-REC-3 / release-2",
+                "observed_on": "2025-05-10"
+              },
+              "tests": {
+                "status": "PASS",
+                "owner": "QA",
+                "reason": "Prošli testovi kandidata",
+                "condition": "Potvrditi rezultat za isti paket",
+                "evidence": "DEMO-REC-4 / release-2",
+                "observed_on": "2025-05-10"
+              },
+              "documentation": {
+                "status": "PASS",
+                "owner": "Dokumentacija",
+                "reason": "Uputstvo ažurirano",
+                "condition": "Pregledati beleške izdanja",
+                "evidence": "DEMO-REC-5 / release-2",
+                "observed_on": "2025-05-10"
+              },
+              "marketplace": {
+                "status": "N/A",
+                "owner": "Proizvod",
+                "reason": "Privatno izdanje van Marketplace prodavnice",
+                "condition": "Proveriti kanal distribucije",
+                "evidence": "DEMO-REC-6 / release-2",
+                "observed_on": "2025-05-10"
+              },
+              "backup": {
+                "status": "PASS",
+                "owner": "Operacije",
+                "reason": "Potvrđena obnova kopije",
+                "condition": "Potvrditi rok čuvanja",
+                "evidence": "DEMO-REC-7 / release-2",
+                "observed_on": "2025-05-10"
+              },
+              "rollback": {
+                "status": "PENDING",
+                "owner": "Operacije",
+                "reason": "Nedostaje proba vraćanja verzije",
+                "condition": "Priložiti zapis o probnom rollbacku"
+              },
+              "deployment": {
+                "status": "PASS",
+                "owner": "Operacije",
+                "reason": "Usaglašen termin",
+                "condition": "Potvrditi plan praćenja",
+                "evidence": "DEMO-REC-9 / release-2",
+                "observed_on": "2025-05-10"
+              }
+            }
+          },
+          "rows": [
+            {
+              "id": "BACKUP.01",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "DEMO-TEST / BACKUP.01"
+            },
+            {
+              "id": "BACKUP.02",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "DEMO-TEST / BACKUP.02"
+            },
+            {
+              "id": "BACKUP.03",
+              "status": "PASS",
+              "verification": "TEST_VERIFIED",
+              "review": "NOT_REVIEWED",
+              "evidence": "DEMO-TEST / BACKUP.03"
+            }
+          ]
+        },
+        "coverage": {
+          "planned": 3,
+          "evaluated": 3,
+          "applicable": 3,
+          "percent": 100.0,
+          "counts": {
+            "PASS": 3
+          }
+        },
+        "completion": "COMPLETE",
+        "gate": "ALLOW",
+        "changes": {},
+        "decisions": {},
+        "release_review": {
+          "decision": "HOLD",
+          "reasons": [
+            "Povratak na prethodnu verziju / PENDING / Nedostaje proba vraćanja verzije"
+          ],
+          "manual_approval_required": true
+        }
+      },
+      "baseline": {
+        "project": "demo",
+        "env": "staging",
+        "revision": "release-2",
+        "version": 2,
+        "catalog": "2.0",
+        "records": []
+      },
+      "policy": {
+        "contract": 1,
+        "effective": {
+          "preset": "default",
+          "values": {
+            "minimum_score": 0,
+            "minimum_coverage": 0,
+            "max_critical": 0,
+            "max_high": 0,
+            "require_backup": false,
+            "require_rollback": false,
+            "require_manual_approval": false,
+            "max_age_days": null,
+            "require_commit_match": false,
+            "language": "en",
+            "formats": [
+              "html",
+              "json",
+              "md"
+            ]
+          },
+          "sources": {
+            "minimum_score": "default@2.0.0",
+            "minimum_coverage": "default@2.0.0",
+            "max_critical": "default@2.0.0",
+            "max_high": "company@2.0.0",
+            "require_backup": "default@2.0.0",
+            "require_rollback": "default@2.0.0",
+            "require_manual_approval": "default@2.0.0",
+            "max_age_days": "default@2.0.0",
+            "require_commit_match": "default@2.0.0",
+            "language": "default@2.0.0",
+            "formats": "default@2.0.0"
+          }
+        },
+        "checks": [
+          {
+            "rule": "minimum_score",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "minimum_coverage",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 100.0,
+            "passed": true
+          },
+          {
+            "rule": "max_critical",
+            "source": "default@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "max_high",
+            "source": "company@2.0.0",
+            "expected": 0,
+            "actual": 0,
+            "passed": true
+          },
+          {
+            "rule": "require_backup",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "rule": "require_rollback",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "rule": "require_commit_match",
+            "source": "default@2.0.0",
+            "expected": false,
+            "actual": false,
+            "passed": true
+          }
+        ],
+        "assessment": "ALLOW",
+        "score_status": "COMPLETE",
+        "release": "HOLD",
+        "policy_gate": "REVIEW",
+        "manual_review": true
+      }
+    }
+  }
+]

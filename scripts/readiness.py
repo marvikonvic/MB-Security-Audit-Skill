@@ -9,12 +9,13 @@ import sys
 import tempfile
 
 from skill_inventory import digest, inspect_files
+from engine_bundle import installed_engine
 from reliability import VERSION, CATALOG, SUPPORTED_CATALOGS
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(1, str(ROOT))
-COMMANDS = ("version", "doctor", "integrity", "upgrade-check", "ci")
+COMMANDS = ("version", "doctor", "integrity", "upgrade-check", "engine-check", "ci")
 ERRORS = (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError, subprocess.SubprocessError)
 
 
@@ -87,6 +88,11 @@ def run_checks(args, report):
     checks["environment"] = environment()
     if not checks["environment"]["ok"]:
         return
+    if args.command in ("ci", "engine-check"):
+        from engine_parity import check
+        checks["parity"] = check()
+        if not checks["parity"]["ok"]:
+            return
     if args.command in ("ci", "upgrade-check"):
         checks["upgrade"] = upgrades(getattr(args, "source", None))
     if args.command == "ci":
@@ -109,6 +115,7 @@ def main(argv):
     report = {"command": args.command, "version": VERSION, "catalog": CATALOG,
               "supported_plans": sorted(SUPPORTED_CATALOGS), "checks": {}}
     try:
+        report["engine"] = installed_engine(ROOT)
         if args.command != "version":
             run_checks(args, report)
         report["ok"] = all(item["ok"] for item in report["checks"].values())

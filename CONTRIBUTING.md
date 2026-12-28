@@ -39,3 +39,7 @@ Follow the [release checklist](docs/distribution.md) and [code of conduct](CODE_
 ## Release inventory
 
 Stage only reviewed files. Run python -B ci/distribution.py --refresh-inventory against the staged Git tree, review the new integrity.json and stage it. Repeat after any edit. Do not refresh the inventory as a workaround on an installed package. Run python mb-audit ci locally and follow the separate browser and packaging checks. The release builder rejects stale inventories.
+
+## Verified bundling in 2.2.0
+
+Follow the [Engine verification procedure](docs/engine.md). Verify the source pair, module pin and recorded decisions before accepting a new bundle. The release inventory uses format 2 with separate runtime and Engine digests.

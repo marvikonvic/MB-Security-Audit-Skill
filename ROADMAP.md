@@ -11,7 +11,7 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 | Milestone | Planned work | Acceptance |
 |---|---|---|
 | v2.1.0 · implemented | Reliability, local CI, Doctor, installation and upgrade checks | Clean install, offline SELF_TEST, integrity reports and rollback rehearsal |
-| v2.2.0 | Engine modularization and verified bundling | Run without a registry connection, compare decisions with the pinned Engine and preserve legacy CLI commands |
+| v2.2.0 · implemented | Engine modularization and verified bundling | Run without a registry connection, compare decisions with the pinned Engine and preserve legacy CLI commands |
 | v2.3.0 | Evidence quality, expiry, reconciliation and retention | Redacted evidence fixtures reproduce quality and lifecycle decisions |
 | v2.4.0 | Business context, assets, exceptions and remediation budgets | Show score rationale and keep owners responsible for risk acceptance |
 | v2.5.0 | Consume 15 additional framework mappings and privacy registers | Preserve editions, attribution, gaps and earlier results |
@@ -23,10 +23,10 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 
 ### Release rules
 
-- [ ] Record the exact Engine version, digest, control catalog and schema compatibility in each new bundle.
-- [ ] Test upgrades against archived synthetic v1.x and v2.x reports, migration previews and restores.
-- [ ] Keep local CI the default. Publish only after a reviewed release decision.
-- [ ] Keep the Cloudflare notice. Review redistribution terms before including any dependency or standards material.
+- [x] Record the exact Engine version, digest, control catalog and schema compatibility in each new bundle.
+- [x] Test upgrades against archived synthetic v1.x and v2.x reports, migration previews and restores.
+- [x] Keep local CI the default. Publish only after a reviewed release decision.
+- [x] Keep the Cloudflare notice. Review redistribution terms before including any dependency or standards material.
 
 ## Historical roadmap through v2.0.0
 

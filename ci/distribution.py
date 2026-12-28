@@ -19,7 +19,7 @@ REQUIRED = {
     "LICENSE", "licenses/Cloudflare-MIT.txt", "NOTICE", "THIRD_PARTY_NOTICES.md",
     "licenses/release-public.pem", "README.md", "README-sr.md", "SKILL.md",
     "SECURITY.md", "PRIVACY.md", "requirements.txt", "scripts/self_test.py",
-    "mb-audit", "references/privacy.md", "policies/example-commerce.json",
+    "engine.lock.json", "mb-audit", "references/privacy.md", "policies/example-commerce.json",
 }
 
 
@@ -134,6 +134,7 @@ def build(out):
     emit("provenance.json", {"source": REPO, "commit": commit, "release": version,
          "builder": "local", "recipe": "python ci/distribution.py OUTPUT",
          "files": len(files), "archive": package.name, "engine": manifest["engine"],
+         "runtime_sha256": manifest["runtime_sha256"],
          "catalog": manifest["catalog"], "supported_plans": manifest["supported_plans"],
          "manifest_sha256": sha256(files[MANIFEST]).hexdigest(), "sha256": digest(package),
          "sourceTree": git("rev-parse", commit + "^{tree}").decode().strip()})

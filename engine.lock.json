@@ -1,0 +1,16 @@
+{
+  "catalog": "2.0",
+  "files": {
+    "assets/engine/decisions.json": "d9c89092b2938ccb2a4b23a5f456156b62a2df5a23538829247deb32178f5e8f",
+    "scripts/mb_engine/__init__.py": "14b81675c359f32e614538ca5b525dc6cfacf410b2a093beb00fe9614b1c90d1",
+    "scripts/mb_engine/assessment.py": "5a59b156df8feedc11ffb157806ffada4a36a79218019665a6b9579563fa7fb6",
+    "scripts/mb_engine/policy.py": "dbce673035bbb0b4dac112069c0d947dfc7d181376d6abd417b086a6da47c0c0"
+  },
+  "interface": 1,
+  "source_files": {
+    "core/policy.py": "dbce673035bbb0b4dac112069c0d947dfc7d181376d6abd417b086a6da47c0c0",
+    "scripts/report.py": "395eed1d3a3845f035d0352e03b740f5280b70c4438c58cda0a5a2e74f408fe4"
+  },
+  "source_snapshot": "MB-Security-Audit-Skill/v2.1.0",
+  "version": "2.1.0"
+}

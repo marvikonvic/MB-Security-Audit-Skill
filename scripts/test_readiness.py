@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import readiness
+from engine_bundle import ARTIFACTS, LOCK
 from skill_inventory import MANIFEST, digest, encoded, inspect_files, inventory, safe_path
 
 
@@ -22,7 +23,13 @@ class ReadinessTests(unittest.TestCase):
         self.sample.parent.mkdir()
         self.sample.write_bytes(b'VERSION = "2.1.0"\nCATALOG = "2.0"\n')
         self.record = self.root / MANIFEST
-        self.record.write_bytes(encoded(inventory({"scripts/reliability.py": self.sample.read_bytes()})))
+        files = {"scripts/reliability.py": self.sample.read_bytes()}
+        for name in (LOCK, *ARTIFACTS):
+            path = self.root / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            files[name] = (readiness.ROOT / name).read_bytes()
+            path.write_bytes(files[name])
+        self.record.write_bytes(encoded(inventory(files)))
 
     def invoke(self, *args):
         stream = StringIO()

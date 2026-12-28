@@ -33,3 +33,7 @@ Tests must pass, synthetic examples must be valid, the previous baseline must re
 ## Standalone Skill 2.1.0
 
 The [local readiness commands](docs/readiness.md) validate installation integrity, locked dependencies, the local interpreter and reversible record upgrades. The embedded runtime retains catalog 2.0 and the supported legacy contracts. Check results are independent of project decisions.
+
+## Verified bundling in 2.2.0
+
+Follow the [Engine verification procedure](docs/engine.md). Verify the source pair, module pin and recorded decisions before accepting a new bundle. The release inventory uses format 2 with separate runtime and Engine digests.

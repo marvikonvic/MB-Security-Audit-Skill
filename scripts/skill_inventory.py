@@ -3,6 +3,8 @@ from hashlib import sha256
 import json
 import re
 
+from engine_bundle import verified_engine
+
 MANIFEST = "integrity.json"
 RUNTIME = ("scripts/", "core/", "adapters/", "reporting/", "templates/", "profiles/",
            "policies/", "standards/", "schemas/", "assets/", "licenses/", "localization/",
@@ -24,8 +26,11 @@ def inventory(files):
     hashes = {name: digest(raw) for name, raw in files.items() if name != MANIFEST}
     runtime = {key: value for key, value in hashes.items() if key.startswith(RUNTIME)
                or key in {"requirements.txt", "mb-audit", "mb-audit.cmd"}}
-    return {"format": 1, "version": version, "catalog": catalog,
-            "engine": {"kind": "embedded", "version": version, "sha256": digest(encoded(runtime))},
+    engine = verified_engine(files.__getitem__)
+    if engine["catalog"] != catalog:
+        raise ValueError("Engine catalog mismatch")
+    return {"format": 2, "version": version, "catalog": catalog,
+            "engine": engine, "runtime_sha256": digest(encoded(runtime)),
             "schemas": {p: h for p, h in hashes.items() if p.endswith(".schema.json")},
             "supported_plans": ["1.1", "1.2", catalog], "files": {name: {"sha256": value} for name, value in hashes.items()}}
 
