@@ -1,4 +1,31 @@
-# Roadmap
+# MB Security Audit Skill roadmap
+
+## Standalone distribution after v2.0.0
+
+The Skill remains a local, offline package. It must run without Docker, an account, a database, a web server or a connection to the [Platform](https://github.com/marvikonvic/MB-Security-Audit-Platform). Preserve the v2.0.0 installation and supported files until the replacement passes compatibility tests. Share evaluation logic through a pinned [Engine](https://github.com/marvikonvic/MB-Security-Audit-Engine) artifact. Version the Skill separately.
+
+| Milestone | Planned work | Acceptance |
+|---|---|---|
+| v2.1.0 | Reliability, local CI, Doctor, installation and upgrade checks | Clean install, offline SELF_TEST, integrity reports and rollback rehearsal |
+| v2.2.0 | Engine modularization and verified bundling | Run without a registry connection, compare decisions with the pinned Engine and preserve legacy CLI commands |
+| v2.3.0 | Evidence quality, expiry, reconciliation and retention | Redacted evidence fixtures reproduce quality and lifecycle decisions |
+| v2.4.0 | Business context, assets, exceptions and remediation budgets | Show score rationale and keep owners responsible for risk acceptance |
+| v2.5.0 | Consume 15 additional framework mappings and privacy registers | Preserve editions, attribution, gaps and earlier results |
+| v2.6.0 | Integrate 15 commerce profiles, extension passports and Marketplace review | Deduplicate evidence and verify release decisions independently |
+| v2.7.0 | Integrate 20 infrastructure profiles, drift, SBOM and end-of-life evidence | Compare approved inventories offline |
+| v2.8.0 | Local calendar, scheduler, notifications and trends | No background jobs or external delivery without explicit configuration |
+| v2.9.0 | Advanced reporting, branding and localization | Verify PDF, editable formats, accessibility and cross-client isolation |
+| v3.0.0 | Stable SDK integration, reviewed plugins and cross-platform packaging | Standalone release passes the supported OS matrix without web services |
+
+### Release rules
+
+- [ ] Record the exact Engine version, digest, control catalog and schema compatibility in each new bundle.
+- [ ] Test upgrades against archived synthetic v1.x and v2.x reports, migration previews and restores.
+- [ ] Keep local CI the default. Publish only after a reviewed release decision.
+- [ ] Keep the Cloudflare notice. Review redistribution terms before including any dependency or standards material.
+
+## Historical roadmap through v2.0.0
+
 
 Version 1.0.0 started with 200 controls, 26 profiles, 10 modes and 18 tests. The initial goal was 300–350 controls, over 40 profiles and 12 modes, with each new control checked for quality. The sequence below is a development proposal. See the [changelog](CHANGELOG.md) for published releases.
 
