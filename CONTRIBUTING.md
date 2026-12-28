@@ -2,7 +2,7 @@
 
 Use a short-lived branch. Describe the business requirement, behavior before and after the change, compatibility with older inputs, test results and limitations in the pull request. Use synthetic examples.
 
-Write every new Markdown file in English. Maintain Serbian and English together in the root README.md. Preserve stable control IDs and link targets when editing documentation.
+Write Markdown in English except for README-sr.md. Keep the default README.md and its Serbian translation README-sr.md in sync. Preserve stable control IDs and link targets.
 
 From the project root run `python -m unittest discover -s scripts -p "test_*.py"` and `python scripts/self_test.py`. Update the catalog when changing a control and explain any ID change. Include a previous-version test when changing a format. Exclude private records and generated results.
 

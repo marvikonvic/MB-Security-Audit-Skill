@@ -41,13 +41,18 @@ def check_docs(root):
                 continue
             resolved = (path.parent/target.split("#")[0]).resolve()
             check(resolved.is_relative_to(root) and resolved.is_file(),f"Broken link in {path.name}")
-    for name in ("SKILL.md","README.md"):
+    for name in ("SKILL.md", "README.md", "README-sr.md"):
         content=(root/name).read_text("utf8")
         check(VERSION in content and "SELF_TEST" in content, f"Version or mode missing in {name}")
-    readme = (root / "README.md").read_text("utf8")
-    for label in (f"{CONTROL_COUNT} kontrola u {PROFILE_COUNT} profilu",
-                  f"{CONTROL_COUNT} controls across {PROFILE_COUNT} profiles"):
-        check(label in readme, "Bilingual README count mismatch")
+    editions = (
+        ("README.md", "README-sr.md", f"{CONTROL_COUNT} controls across {PROFILE_COUNT} profiles"),
+        ("README-sr.md", "README.md", f"{CONTROL_COUNT} kontrola u {PROFILE_COUNT} profilu"),
+    )
+    for name, other, label in editions:
+        content = (root / name).read_text("utf8")
+        for required in (label, f"]({other})", "](LICENSE)", "](licenses/Cloudflare-MIT.txt)",
+                         "$mb-security-audit SELF_TEST", "/mb-security-audit SELF_TEST"):
+            check(required in content, f"Missing {required} in {name}")
 
 
 def check_schemas(root):

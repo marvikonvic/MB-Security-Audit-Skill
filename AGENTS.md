@@ -1,6 +1,6 @@
 # Repository rules
 
-- Write all new Markdown files in English. Keep the existing root README.md bilingual in Serbian and English. Update both language sections together.
+- Write Markdown in English except for README-sr.md. Keep the default README.md and its Serbian translation README-sr.md in sync. Preserve stable control IDs and link targets.
 - Preserve stable IDs and keep assessment results separate from CI decisions.
 - Use synthetic test data only. Never run target applications.
 - Check schema, behavior and example changes together. Run the tests in [CONTRIBUTING.md](CONTRIBUTING.md).
