@@ -15,19 +15,54 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ### Sadržaj
 
-[Platforma](#platforma) · [Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Portfolio](#portfolio) · [Upravljanje rizicima](#upravljanje-rizicima) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zasluge](#zasluge)
+[Izbor načina rada](#izbor-načina-rada) · [Prvi pregled](#prvi-pregled) · [Pravila i evidencija](#pravila-i-evidencija) · [Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Portfolio](#portfolio) · [Upravljanje rizicima](#upravljanje-rizicima) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zasluge](#zasluge)
 
-### Platforma
+### Izbor načina rada
 
-[Uputstvo za v2.0.0](docs/platform.md) obuhvata objedinjeni CLI, 9 skupova pravila, deljenu VPS infrastrukturu, evidenciju promena, integracije i migraciju sa v1.x. Lokalni rad ne zahteva bazu, server ni Docker. Instaliraj zaključane zavisnosti, uključujući PyYAML. Stare Python komande ostaju dostupne.
+Ovaj repozitorijum sadrži **samostalni Skill v2.0.0**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
 
-Dodatnih 20 profila uvodi 140 kontrola, uz očuvane prethodne identifikatore. [21 okvir](references/compliance.md) obuhvata selektovane zahteve. Sačuvaj TRAIL vrednost odvojeno od izveštaja. Prvi primer izveštaja namerno daje BLOCK. Slanje nacrta zahteva zasebno odobrenje.
+| Želim da… | Odakle da krenem |
+|---|---|
+| Proverim da li je Skill ispravno instaliran | [Instalacija](#instalacija) i [SELF_TEST](#self_test) |
+| Proverim jednu ekstenziju ili aplikaciju | [Izbor profila](#profili) i [radni plan](#upotreba) |
+| Odlučim šta još treba uraditi pre objave | [RELEASE_REVIEW](#release_review) i uslovi za ručno odobrenje |
+| Pregledam dokaze za više projekata | [Portfolio](#portfolio) za interni pregled i `CLIENT_REPORT` za jednog klijenta |
+| Pokrenem CLI u kontejneru | [Engine i Docker uputstvo](https://github.com/marvikonvic/MB-Security-Audit-Engine/blob/main/docs/docker.md) |
+
+Komande `doctor` i `ci` pripadaju razvojnoj verziji Engine v2.1.0. [Web Platform](https://github.com/marvikonvic/MB-Security-Audit-Platform) je zaseban projekat u fazi planiranja. Razvoj lokalnog paketa prati [Skill roadmap](ROADMAP.md).
+
+### Prvi pregled
+
+Posle [instalacije](#instalacija) pokreni komande iz korena repozitorijuma. Za svako pokretanje izaberi nove izlazne putanje. U primeru je `QA` oznaka recenzenta. Za svoj pregled upiši oznaku osobe koja ga pokreće.
 
 ~~~sh
 python mb-audit self-test
 python mb-audit report --reviewer QA --plan assets/plan.json --input assets/input.json --out ../demo-v2
 python mb-audit shared --reviewer QA --source assets/shared-vps.json --out ../vps-v2
 ~~~
+
+Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.md) objašnjava devet skupova pravila i migraciju sa v1.x. [Mapiranje 21 okvira](references/compliance.md) pokriva odabrane zahteve.
+
+**Kako da pročitaš rezultat**
+
+1. `SELF_TEST` proverava sam paket. U verziji 2.0.0 očekuj 410 uspešnih testova.
+2. Otvori `../demo-v2/report.html`. Kontrola `BACKUP.01` je prošla, `BACKUP.02` čeka ručnu proveru, a `BACKUP.03` beleži propuštenu vežbu oporavka. Dve od tri kontrole su ocenjene. Zato je pokrivenost 66,67%, iako je samo jedna kontrola prošla.
+3. U `../demo-v2/REMEDIATION-PLAN.md` pronađi predloženu ispravku. Za ponovnu proveru pripremi novi zapis o uspešnom vraćanju podataka.
+4. U `../vps-v2/shared.json` pogledaj zašto je odluka `REVIEW`. Aplikacije Shop i News dele isti obim rezervnih kopija, a prijavile su različite verzije PHP-a. Proveri sa administratorom da li je to planirano.
+
+### Pravila i evidencija
+
+`final.json` čuva rezultat pregleda. U `policy.json` uporedi `assessment` i `policy_gate`. Za svako provereno pravilo vidiš očekivanu i zabeleženu vrednost, izvor pravila i ishod. Stroža pravila mogu zaustaviti izdanje čak i kada su same kontrole prošle.
+
+Pravila se primenjuju redom od podrazumevanih vrednosti preko [izabranog skupa](policies/presets.json), kompanije i projekta do okruženja. Kasniji sloj zamenjuje samo polja koja izričito navede. [Primer za produkciju](policies/stagento.json) prikazuje strukturu konfiguracije. Za sopstveni projekat prilagodi identifikatore i odobri pragove pre pregleda.
+
+Sačuvaj vrednost `TRAIL` koju ispiše komanda `report` u odvojenom, pouzdanom zapisu. U sledećoj komandi zameni `SAVED_DIGEST` tom vrednošću. Komanda `shared` ispisuje sopstvenu vrednost za drugi direktorijum.
+
+```sh
+python mb-audit verify --folder ../demo-v2 --anchor SAVED_DIGEST --out ../demo-v2-trail.json
+```
+
+Rezultat `VERIFIED` potvrđuje da se fajlovi podudaraju sa sačuvanim otiskom. Identitet recenzenta i tačnost dostavljenih dokaza proveravaju se zasebno. Izvoz evidencije čuvaj van direktorijuma koji proveravaš.
 
 ### Ključne funkcije
 
@@ -119,13 +154,18 @@ python scripts/plan.py --project demo --env staging --revision v3 --scope "Prist
 
 Popuni registar prema uputstvu pre generisanja izveštaja. Izaberi ALL ili podskup, na primer GDPR,NIST. Izlazi COMPLIANCE.md i compliance.json prikazuju dokaze, odstupanja i nepokrivene stavke. Registar sadrži 193 reference i 426 veza. Liste Web i API Top 10 uključuju svih deset kategorija. Za ostale izvore obuhvat je selektivan. CI odluka ne potvrđuje usklađenost ili sertifikaciju.
 
-### Profili u izdanju 1.2.0
+### Profili
 
-| Oblast | Nove oznake |
+| Oblast | Primeri oznaka |
 |---|---|
 | Prodaja i integracije | MARKET · ERP · SAAS · PAY · ADOBE · HYVAC |
 | Okviri i API | SYMFONY · LAMINAS · REST · GQL |
 | Infrastruktura i aplikacije | EMAIL · S3 · CPANEL · SUPPLY · AI |
+| Magento i WordPress | MEX · MAG · HYVA · WPL · WP · WOO |
+| VPS i web serveri | OVH · FPM · NGPOL · HTTPD · EDGE |
+| Baze, keš i pretraga | MYSQL · MARIA · KV · OSIDX · ELASTIC |
+| Isporuka i identitet | GHA · GLCI · OIDC · MFA · HOOK |
+| Privatnost i oporavak | PRIV · RET · BACKUP · DR |
 
 Za samostalnu proveru izaberi oznake preko --profiles. Za pregled projekta koristi [mapu platformi](references/catalog.md#metadata-selection) i [kombinovani primer](assets/commerce.json). Primeri ispod prave samo radni plan.
 
@@ -166,7 +206,7 @@ Python, jsonschema, PySide6 Essentials (Qt), python-docx, XlsxWriter, JSON Schem
 | Namena | Preduslov |
 |---|---|
 | Ručni rad | [SKILL.md](SKILL.md), odabrani profili i [šabloni](templates/REPORT.md) |
-| Automatski izveštaji | Python 3.11 ili noviji i [zavisnosti](requirements.txt). Lokalno provereno na Windowsu sa Python 3.13 |
+| Automatski izveštaji | Python 3.11–3.14 i [zavisnosti](requirements.txt). Lokalno provereno na Windowsu sa Python 3.13 |
 | Preuzimanje | Git i pristup privatnom repozitorijumu |
 | Integracija | Okruženje koje čita SKILL.md ili direktno pokretanje Python skripti |
 
@@ -185,7 +225,8 @@ python -m venv .venv
 U PowerShellu aktiviraj okruženje sa `.\.venv\Scripts\Activate.ps1`, a na Linuxu i macOS-u sa `. .venv/bin/activate`. Zatim pokreni sledeće komande iz korena repozitorijuma.
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+python -m pip check
 python scripts/self_test.py
 ```
 
@@ -280,19 +321,54 @@ Based on [Cloudflare Security Audit Skill](https://github.com/cloudflare/securit
 
 ### Contents
 
-[Platform](#platform) · [Features](#features) · [Release review](#release-review) · [Portfolio reporting](#portfolio-reporting) · [Risk management](#risk-management) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test) · [Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq) · [Privacy](#privacy) · [Development](#development) · [Credits](#credits)
+[Choose a workflow](#choose-a-workflow) · [First review](#first-review) · [Policies and audit trail](#policies-and-audit-trail) · [Features](#features) · [Release review](#release-review) · [Portfolio reporting](#portfolio-reporting) · [Risk management](#risk-management) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test) · [Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq) · [Privacy](#privacy) · [Development](#development) · [Credits](#credits)
 
-### Platform
+### Choose a workflow
 
-The [v2.0.0 guide](docs/platform.md) covers the unified CLI, nine policy presets, shared VPS review, audit history, integrations and v1.x migration. Local use requires no database, server or Docker. Install the pinned dependencies including PyYAML. Existing Python commands remain available.
+This repository contains **standalone Skill v2.0.0**. Once installed, it runs locally without Docker, a database or a web server. The first example uses bundled synthetic records. For your own project, prepare an approved scope, a release identifier and evidence for that release.
 
-Twenty new profiles add 140 controls and preserve prior IDs. The [21 frameworks](references/compliance.md) cover selected requirements. Store the printed TRAIL value separately. The first report intentionally returns BLOCK. Delivering a draft requires separate approval.
+| I want to… | Start here |
+|---|---|
+| Check my installation | [Installation](#installation) and [SELF_TEST](#self-test) |
+| Review an extension or application | [Profile selection](#profiles) and [working plan](#usage) |
+| Identify what remains before publication | [Release review](#release-review) and conditions for manual approval |
+| Review evidence across projects | [Portfolio reporting](#portfolio-reporting) for internal use and `CLIENT_REPORT` for one recipient |
+| Run the CLI in a container | [Engine and Docker guide](https://github.com/marvikonvic/MB-Security-Audit-Engine/blob/main/docs/docker.md) |
+
+The `doctor` and `ci` commands belong to the Engine v2.1.0 development build. The [web Platform](https://github.com/marvikonvic/MB-Security-Audit-Platform) is a separate project in planning. Follow the [Skill roadmap](ROADMAP.md) for standalone releases.
+
+### First review
+
+After [installation](#installation), run the commands from the repository root. Use fresh output paths each time. The sample uses `QA` as the reviewer. For a real review, identify the person starting the assessment.
 
 ~~~sh
 python mb-audit self-test
 python mb-audit report --reviewer QA --plan assets/plan.json --input assets/input.json --out ../demo-v2
 python mb-audit shared --reviewer QA --source assets/shared-vps.json --out ../vps-v2
 ~~~
+
+The example intentionally returns `Assessment BLOCK Policy BLOCK`. The [CLI guide](docs/platform.md) covers nine presets and migration from v1.x. The [21 framework mappings](references/compliance.md) cover selected requirements.
+
+**How to read the results**
+
+1. `SELF_TEST` checks the package itself. Expect 410 passing tests in v2.0.0.
+2. Open `../demo-v2/report.html`. Control `BACKUP.01` passed, `BACKUP.02` awaits manual review and `BACKUP.03` records a missed recovery drill. Two of three controls were evaluated. This explains the 66.67% coverage even though only one control passed.
+3. Find the proposed fix in `../demo-v2/REMEDIATION-PLAN.md`. For the retest, obtain a new record of a successful restore.
+4. Open `../vps-v2/shared.json` to see why the decision is `REVIEW`. Shop and News share a backup scope and report different PHP versions. Ask the administrator whether both choices are intentional.
+
+### Policies and audit trail
+
+`final.json` preserves the assessment result. Compare `assessment` with `policy_gate` in `policy.json`. Each evaluated rule shows the expected and observed values, the source of the rule and its outcome. A stricter policy can hold a release even when the underlying controls pass.
+
+Settings apply in order from defaults through the [selected preset](policies/presets.json), company, project and environment. A later layer replaces only fields it specifies. The [production example](policies/stagento.json) illustrates the configuration. Adapt the identifiers and approve the thresholds before reviewing your own project.
+
+Save the `TRAIL` value printed by `report` in a separate trusted record. Replace `SAVED_DIGEST` below with that value. The `shared` command prints a separate value for its own directory.
+
+```sh
+python mb-audit verify --folder ../demo-v2 --anchor SAVED_DIGEST --out ../demo-v2-trail.json
+```
+
+A `VERIFIED` result confirms that the files match the saved digest. Check reviewer identity and the accuracy of supplied evidence separately. Keep the exported trail outside the directory being verified.
 
 ### Features
 
@@ -386,11 +462,16 @@ Complete the register before reporting. Choose ALL or a subset such as GDPR,NIST
 
 ### Profiles
 
-| Area | Codes added in 1.2.0 |
+| Area | Example codes |
 |---|---|
 | Commerce and integrations | MARKET · ERP · SAAS · PAY · ADOBE · HYVAC |
 | Frameworks and APIs | SYMFONY · LAMINAS · REST · GQL |
 | Infrastructure and applications | EMAIL · S3 · CPANEL · SUPPLY · AI |
+| Magento and WordPress | MEX · MAG · HYVA · WPL · WP · WOO |
+| VPS and web servers | OVH · FPM · NGPOL · HTTPD · EDGE |
+| Databases, cache and search | MYSQL · MARIA · KV · OSIDX · ELASTIC |
+| Delivery and identity | GHA · GLCI · OIDC · MFA · HOOK |
+| Privacy and recovery | PRIV · RET · BACKUP · DR |
 
 Select individual profiles with --profiles. For a project review see the [platform map](references/catalog.md#metadata-selection) and [combined example](assets/commerce.json). The following commands only create working plans.
 
@@ -450,7 +531,8 @@ python -m venv .venv
 Activate with `.\.venv\Scripts\Activate.ps1` in PowerShell or `. .venv/bin/activate` on Linux and macOS. Run the following commands from the repository root.
 
 ```sh
-python -m pip install -r requirements.txt
+python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
+python -m pip check
 python scripts/self_test.py
 ```
 
