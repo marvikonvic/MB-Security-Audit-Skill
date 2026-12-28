@@ -1,5 +1,5 @@
 """Synthetic isolation, audience, reporting and compatibility tests."""
-from datetime import date
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import shutil
@@ -128,8 +128,8 @@ class Reporting(unittest.TestCase):
     def test_risk_link(self):
         assets = ROOT/"assets"
         plan, data = read("plan", assets/"plan.json"), read("input", assets/"input.json")
-        data["run_date"] = str(date.today())
-        risk = assess("SLA_REVIEW", plan, data, read("risk", assets/"risk/review.json"), assets/"risk")
+        now = datetime.fromisoformat(data["run_date"]).replace(tzinfo=timezone.utc)
+        risk = assess("SLA_REVIEW", plan, data, read("risk", assets/"risk/review.json"), assets/"risk", now=now)
         self.r = evaluate(plan, data)[0]
         self.only(1)
         self.entries[0].update(env="staging", risk="risk.json")
