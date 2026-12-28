@@ -7,8 +7,12 @@ import json
 import re
 import subprocess
 import zipfile
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from skill_inventory import MANIFEST, encoded, inventory as package_inventory
+
 PREFIX = "mb-security-audit/"
 REPO = "https://github.com/marvikonvic/MB-Security-Audit-Skill"
 REQUIRED = {
@@ -110,6 +114,9 @@ def write_archive(package, files):
 def build(out):
     commit = git("rev-parse", "HEAD").decode().strip()
     files = source_files(commit)
+    manifest = package_inventory(files)
+    if files.get(MANIFEST) != encoded(manifest):
+        raise ValueError("Stale integrity.json. Review and refresh the staged inventory.")
     version = release_version(files)
     out.mkdir(parents=True, exist_ok=False)
     package = out / f"mb-security-audit-{version}.zip"
@@ -126,7 +133,9 @@ def build(out):
                                      "version": version}}, "components": inventory(files)})
     emit("provenance.json", {"source": REPO, "commit": commit, "release": version,
          "builder": "local", "recipe": "python ci/distribution.py OUTPUT",
-         "files": len(files), "archive": package.name, "sha256": digest(package),
+         "files": len(files), "archive": package.name, "engine": manifest["engine"],
+         "catalog": manifest["catalog"], "supported_plans": manifest["supported_plans"],
+         "manifest_sha256": sha256(files[MANIFEST]).hexdigest(), "sha256": digest(package),
          "sourceTree": git("rev-parse", commit + "^{tree}").decode().strip()})
     (out / "release-public.pem").write_bytes(files["licenses/release-public.pem"])
     sums = "".join(f"{digest(p)}  {p.name}\n" for p in sorted(out.iterdir()))
@@ -137,5 +146,13 @@ def build(out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("output", type=Path)
-    build(parser.parse_args().output)
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--refresh-inventory", action="store_true")
+    args = parser.parse_args()
+    if args.refresh_inventory and not args.output:
+        staged = source_files(git("write-tree").decode().strip())
+        (ROOT / MANIFEST).write_bytes(encoded(package_inventory(staged)))
+    elif args.output and not args.refresh_inventory:
+        build(args.output)
+    else:
+        parser.error("Select an output directory or --refresh-inventory")

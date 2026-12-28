@@ -29,3 +29,7 @@ Use the [module contracts and CLI](docs/platform.md) for independent policy gate
 ## Acceptance
 
 Tests must pass, synthetic examples must be valid, the previous baseline must remain intact and exit codes must be verified. Include before-and-after decision examples for each policy change.
+
+## Standalone Skill 2.1.0
+
+The [local readiness commands](docs/readiness.md) validate installation integrity, locked dependencies, the local interpreter and reversible record upgrades. The embedded runtime retains catalog 2.0 and the supported legacy contracts. Check results are independent of project decisions.

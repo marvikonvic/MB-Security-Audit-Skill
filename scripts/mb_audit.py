@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import sys
 import yaml
+import readiness
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 from adapters.shared import review
@@ -101,8 +102,10 @@ def assessment(args, read):
 
 
 def run(argv):
+    if argv and argv[0] in readiness.COMMANDS:
+        return readiness.main(argv)
     if not argv or argv[0] not in COMMANDS:
-        print("mb-audit", VERSION, "|", " ".join(COMMANDS))
+        print("mb-audit", VERSION, "|", " ".join((*COMMANDS, *readiness.COMMANDS)))
         return 0 if argv in (["--help"], ["-h"]) else 3
     command = argv[0]
     parser = parser_for(command)

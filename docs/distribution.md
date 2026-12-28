@@ -2,7 +2,7 @@
 
 ## Verify a release before extraction
 
-Download mb-security-audit-2.0.2.zip, release-public.pem, SHA256SUMS and SHA256SUMS.sig. Compare the public key file's SHA-256 with a value received through a trusted independent channel. The initial pinned value for the LF-encoded file is A42AD22D30B0E9F2A51C84D89BFEBE474710801F0C56A6B00B09B923CD3D914E. Obtaining all files from one untrusted source does not establish the signer's identity.
+Download mb-security-audit-2.1.0.zip, release-public.pem, SHA256SUMS and SHA256SUMS.sig. Compare the public key file's SHA-256 with a value received through a trusted independent channel. The initial pinned value for the LF-encoded file is A42AD22D30B0E9F2A51C84D89BFEBE474710801F0C56A6B00B09B923CD3D914E. Obtaining all files from one untrusted source does not establish the signer's identity.
 
 With OpenSSL on Windows, Linux or macOS run the following command. Continue only after Verified OK. This is a detached RSA signature over the exact bytes of the checksum list.
 
@@ -26,3 +26,7 @@ Sign SHA256SUMS with the dedicated release key using RSA PKCS#1 v1.5 and SHA-256
 - Enable hosted Actions only when approved. Keep read-only permissions, review external contributions and isolate private runners. Enable CodeQL default setup for Python and JavaScript after Actions is available.
 - Protect main against deletion and force pushes. Require pull requests and successful checks after the first green run. Confirm that a solo maintainer can merge and that no required check is disabled.
 - Review releases, issue forms and security settings from a signed-out browser after publication.
+
+### Package inventory
+
+Prepare the staged inventory as described in [Contributing](../CONTRIBUTING.md). The package contains integrity.json. Compare its SHA-256 with manifest_sha256 in the verified provenance and run [Doctor and local CI](readiness.md) from a clean extraction before switching installations.

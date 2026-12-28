@@ -72,7 +72,13 @@ def check_schemas(root):
         read(name,root/"assets"/(name+".json"))
 
 
+def reject_network(event, args):
+    if event in {"socket.connect", "socket.getaddrinfo", "socket.sendto"}:
+        raise RuntimeError("SELF_TEST is offline")
+
+
 def main():
+    sys.addaudithook(reject_network)
     check_catalog(ROOT)
     check_docs(ROOT)
     check_schemas(ROOT)
@@ -80,7 +86,7 @@ def main():
     check("v" + VERSION in template, "Dashboard version mismatch")
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 417 and not result.skipped,"Incomplete tests")
+    check(result.wasSuccessful() and result.testsRun >= 435 and not result.skipped,"Incomplete tests")
     print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
 
 

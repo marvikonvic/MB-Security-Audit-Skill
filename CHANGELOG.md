@@ -1,3 +1,10 @@
+# 2.1.0 · Standalone reliability
+
+- Added version, doctor, integrity, upgrade-check and local ci commands with JSON reports. Doctor can diagnose missing dependencies before loading the full application.
+- Added a release inventory and signed provenance metadata for the in-tree runtime, catalog and schemas. Keep an independently verified manifest digest.
+- Rehearse upgrades and byte-exact rollback on archived synthetic 1.9.0 and 2.0.2 reports and baselines. The 455 controls, 61 profiles and supported record formats remain unchanged.
+- Added 18 regression checks for a total of 435. The example HTML files remain the documented 2.0.2 snapshots.
+
 # 2.0.2 · Dashboard Security Hardening
 
 - Embed optional PNG and JPEG logos at build time. The offline dashboard and bilingual example ignore logo fields in report JSON. Existing exported HTML files retain their original scripts. Regenerate them from trusted inputs to use this change.

@@ -1,0 +1,76 @@
+"""Release file inventory and compatibility metadata. Standard library only."""
+from hashlib import sha256
+import json
+import re
+
+MANIFEST = "integrity.json"
+RUNTIME = ("scripts/", "core/", "adapters/", "reporting/", "templates/", "profiles/",
+           "policies/", "standards/", "schemas/", "assets/", "licenses/", "localization/",
+           "risk/", "integrations/", "evidence/", "dashboard/")
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def encoded(value):
+    return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
+
+
+def inventory(files):
+    source = files["scripts/reliability.py"].decode()
+    version = re.search(r'^VERSION = "([0-9.]+)"', source, re.M)[1]
+    catalog = re.search(r'^CATALOG = "([0-9.]+)"', source, re.M)[1]
+    hashes = {name: digest(raw) for name, raw in files.items() if name != MANIFEST}
+    runtime = {key: value for key, value in hashes.items() if key.startswith(RUNTIME)
+               or key in {"requirements.txt", "mb-audit", "mb-audit.cmd"}}
+    return {"format": 1, "version": version, "catalog": catalog,
+            "engine": {"kind": "embedded", "version": version, "sha256": digest(encoded(runtime))},
+            "schemas": {p: h for p, h in hashes.items() if p.endswith(".schema.json")},
+            "supported_plans": ["1.1", "1.2", catalog], "files": hashes}
+
+
+def safe_path(root, name):
+    if not isinstance(name, str) or not name or ":" in name or "\\" in name:
+        raise ValueError("Invalid inventory name")
+    path = root
+    for part in name.split("/"):
+        if part in ("", ".", ".."):
+            raise ValueError("Invalid inventory segment")
+        path = path / part
+        if path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction()):
+            raise ValueError("Linked inventory entry")
+    if not path.resolve().is_relative_to(root.resolve()):
+        raise ValueError("Outside installation")
+    return path
+
+
+def read_entries(root, expected):
+    missing, changed, files = [], [], {}
+    for name, checksum in expected.items():
+        path = safe_path(root, name)
+        if not path.is_file():
+            missing.append(name)
+            continue
+        files[name] = path.read_bytes()
+        if digest(files[name]) != checksum:
+            changed.append(name)
+    return files, missing, changed
+
+
+def inspect_files(root, pin=None):
+    raw = safe_path(root, MANIFEST).read_bytes()
+    actual = digest(raw)
+    if pin is not None and actual != pin.lower():
+        raise ValueError("Inventory pin mismatch")
+    record = json.loads(raw)
+    if not isinstance(record, dict) or not isinstance(record.get("files"), dict):
+        raise ValueError("Invalid inventory")
+    files, missing, changed = read_entries(root, record["files"])
+    unexpected = sum(1 for folder in RUNTIME for p in (root / folder).rglob("*.py")
+                     if p.relative_to(root).as_posix() not in files)
+    unexpected += sum(1 for p in root.glob("*.py") if p.name not in files)
+    consistent = not missing and not changed and not unexpected and raw == encoded(inventory(files))
+    return {"ok": consistent, "manifest_sha256": actual, "pinned": pin is not None,
+            "checked": len(files), "missing": missing, "changed": changed,
+            "unexpected_python_files": unexpected}

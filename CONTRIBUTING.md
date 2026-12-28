@@ -35,3 +35,7 @@ node ci/browser/test.cjs ../mb-browser-test
 ## Distribution
 
 Follow the [release checklist](docs/distribution.md) and [code of conduct](CODE_OF_CONDUCT.md). Use [private security reporting](SECURITY.md) for vulnerabilities.
+
+## Release inventory
+
+Stage only reviewed files. Run python -B ci/distribution.py --refresh-inventory against the staged Git tree, review the new integrity.json and stage it. Repeat after any edit. Do not refresh the inventory as a workaround on an installed package. Run python mb-audit ci locally and follow the separate browser and packaging checks. The release builder rejects stale inventories.

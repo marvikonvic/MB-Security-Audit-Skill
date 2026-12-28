@@ -74,7 +74,7 @@ jobs:
           python -m pip install --require-hashes --only-binary=:all: --uploaded-prior-to P7D -r requirements.txt
           python -m pip check
       - name: Check profiles, documentation, schemas and synthetic tests
-        run: python scripts/self_test.py
+        run: python mb-audit ci
       - name: Verify all 61 profiles through the planner
         shell: python
         run: |
