@@ -1,0 +1,72 @@
+{
+  "contract": 1,
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "sources": [
+    {
+      "kind": "cvss",
+      "source": "Synthetic cvss snapshot",
+      "file": "cvss.json",
+      "date": "2025-02-03"
+    },
+    {
+      "kind": "epss",
+      "source": "Synthetic epss snapshot",
+      "file": "epss.csv",
+      "date": "2025-02-03"
+    },
+    {
+      "kind": "kev",
+      "source": "Synthetic kev snapshot",
+      "file": "kev.json",
+      "date": "2025-02-03"
+    }
+  ],
+  "findings": [
+    {
+      "id": "BACKUP.03",
+      "owner": "Operations",
+      "opened": "2025-02-01T08:00:00Z",
+      "criticality": "High",
+      "exposure": "Internal",
+      "data_type": "Synthetic orders",
+      "impact": "Recovery time uncertain",
+      "compensation": "Separate backup copy",
+      "residual": "Medium",
+      "severity": "High",
+      "effort_hours": 8,
+      "cves": [
+        "CVE-2099-12345"
+      ],
+      "events": [
+        {
+          "action": "ASSIGNED",
+          "at": "2025-02-01T09:00:00Z",
+          "actor": "Team lead",
+          "reason": "Assign recovery drill"
+        },
+        {
+          "action": "IN_PROGRESS",
+          "at": "2025-02-01T10:00:00Z",
+          "actor": "Operations",
+          "reason": "Prepare isolated restore"
+        },
+        {
+          "action": "EXTENDED",
+          "at": "2025-02-02T10:00:00Z",
+          "actor": "Owner",
+          "reason": "Maintenance window",
+          "due": "2025-02-10T10:00:00Z"
+        },
+        {
+          "action": "ESCALATED",
+          "at": "2025-02-11T12:00:00Z",
+          "actor": "QA",
+          "reason": "Missed deadline",
+          "to": "Service owner"
+        }
+      ]
+    }
+  ]
+}

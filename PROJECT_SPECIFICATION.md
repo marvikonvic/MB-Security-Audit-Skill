@@ -16,6 +16,8 @@ The goal is a repeatable assessment of approved evidence. Inputs include an inde
 
 [Evidence Automation](references/evidence.md) consumes approved files without invoking their producers. Evidence IDs span revisions within the same context. Dependency reconciliation requires an exact commit per source. Neither operation changes policy outcomes, baselines or alerts.
 
+[Risk management](references/risk.md) adds advisory scoring, workflow, SLA and debt reports to a fresh evaluation. External signals and workflow decisions cannot change the gate, promote baselines or authorize a release.
+
 ## Acceptance
 
 Tests must pass, synthetic examples must be valid, the previous baseline must remain intact and exit codes must be verified. Include before-and-after decision examples for each policy change.

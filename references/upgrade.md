@@ -1,4 +1,8 @@
-# Upgrading to 1.7.0
+# Upgrading to 1.8.0
+
+Keep the old installation and approved baselines. Run SELF_TEST in the new installation. Existing plans, assessment inputs, exceptions and evidence registries require no conversion. The [risk sidecar](risk.md) is optional. Keep prior risk.json files, event histories and approval evidence private. Earlier versions do not read them.
+
+## Upgrading to 1.7.0
 
 Keep the previous installation and approved private records. Install separately and run SELF_TEST. Existing plans, baselines and prepared integration excerpts need no migration. [Evidence Automation](evidence.md) uses a separate contract 1 bundle and a private registry. Older versions cannot import that registry. Keep prior registries to retain history. Expanded redaction may change text in regenerated reports.
 
