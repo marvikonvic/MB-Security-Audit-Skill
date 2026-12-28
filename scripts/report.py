@@ -10,6 +10,7 @@ from jsonschema import Draft202012Validator
 
 import compliance
 import dashboard
+import release_review
 from reliability import (VERSION, CATALOG, check_evidence, group_issues, migrate,
                          redact, update_history)
 
@@ -54,6 +55,8 @@ def index(rows):
 def evaluate(plan, data, base=None, exceptions=None):
     validate("plan", plan)
     validate("input", data)
+    if (plan["mode"] == "RELEASE_REVIEW") != ("release" in data):
+        raise ValueError("Release evidence must match RELEASE_REVIEW mode")
     check_evidence(plan, data)
     required = set(plan["required"])
     rows = index(data["rows"])
@@ -172,6 +175,8 @@ def evaluate(plan, data, base=None, exceptions=None):
                   gate=gate, changes=changes, decisions=decisions)
     if "mapping_version" in plan:
         result["compliance"] = compliance.assess(plan, rows, decisions)
+    if plan["mode"] == "RELEASE_REVIEW":
+        result["release_review"] = release_review.assess(result, records)
     validate("report", result)
     update_history(records, old_records)
     snapshot = validate("baseline", dict(project=plan["project"], env=plan["env"], revision=plan["revision"],
@@ -243,6 +248,14 @@ def write_reports(out, result, snapshot, exceptions, **preferences):
     def save(name, value):
         (out / name).write_text(value + "\n", encoding="utf-8")
 
+    if "release_review" in result:
+        review = release_review.markdown(result, clean)
+        summary.extend(review[:review.index("## Dokazi i odgovornosti")])
+        full.extend(review)
+        save("RELEASE-REVIEW.md", "\n\n".join(review))
+        packet = dict(result["release_review"], **data["release"], project=plan["project"],
+                      env=plan["env"], run_date=data["run_date"], gate=result["gate"])
+        save("release-review.json", json.dumps(packet, ensure_ascii=False, indent=2))
     if matrix:
         save("compliance.json", json.dumps(matrix, ensure_ascii=False, indent=2))
         save("COMPLIANCE.md", "\n\n".join(appendix))
@@ -280,6 +293,10 @@ def main():
     previous = [read("report", path) for path in args.history]
     write_reports(args.out, result, snapshot, exceptions or {}, history=previous,
                   organization=args.organization, logo=args.logo, language=args.language, theme=args.theme)
+    if "release_review" in result:
+        decision = result["release_review"]["decision"]
+        print(result["completion"], result["gate"], decision)
+        return {"BLOCK": 1, "HOLD": 2, release_review.READY: 0}[decision] if args.ci else 0
     print(result["completion"],result["gate"])
     return {"ALLOW":0,"REVIEW":2,"BLOCK":1}[result["gate"]] if args.ci else 0
 

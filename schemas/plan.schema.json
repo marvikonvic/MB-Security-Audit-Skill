@@ -34,7 +34,8 @@
         "PR_REVIEW",
         "INCREMENTAL",
         "RETEST",
-        "COMPLIANCE"
+        "COMPLIANCE",
+        "RELEASE_REVIEW"
       ]
     },
     "scope": {

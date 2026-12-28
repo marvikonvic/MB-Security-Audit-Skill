@@ -1,5 +1,6 @@
 """Prepare a new local evidence register without reading a project."""
 import argparse
+import release_review
 from datetime import date
 import json
 from catalog import load_controls
@@ -56,6 +57,8 @@ if args.mode == "COMPLIANCE":
 elif args.reference:
     parser.error("--reference requires COMPLIANCE")
 data = dict(meta,run_date=date.today().isoformat(),tools="MB "+VERSION,limits=args.scope,stop="INTERRUPTED",rows=rows)
+if args.mode == "RELEASE_REVIEW":
+    data["release"] = release_review.prepare(args.revision)
 validate("plan",plan)
 validate("input",data)
 dest = Path(args.out)

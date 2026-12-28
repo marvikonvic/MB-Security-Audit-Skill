@@ -1,4 +1,8 @@
-# Prelazak na 1.5.0
+# Prelazak na 1.6.0
+
+Prethodni planovi i osnove ostaju čitljivi. Za [pregled izdanja](release-review.md) generiši nov plan. Stara verzija ne prihvata novi režim. Sačuvaj prethodnu instalaciju i pokreni SELF_TEST.
+
+## Prelazak na 1.5.0
 
 [Integracije](integrations.md) su opcione. Plan, input.json, baseline i dashboard ostaju kompatibilni sa 1.4.0. Sačuvaj prethodnu instalaciju, instaliraj paket zasebno i pokreni SELF_TEST.
 

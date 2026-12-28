@@ -1,3 +1,9 @@
+# 1.6.0
+
+- RELEASE_REVIEW za devet oblasti, razloge, odgovornosti i uslove za ručno odobrenje.
+- Novi JSON i Markdown izveštaji, preporuka na dashboardu i posebni izlazni kodovi za novi režim. Bez automatskog objavljivanja.
+- 152 testa, uključujući 15 provera režima za izdanje.
+
 # 1.5.0
 
 - Osam adaptera za odobrene JSON izvode uz očuvanje izvora, verzije, datuma i ograničenja.

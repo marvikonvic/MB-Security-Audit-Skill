@@ -12,6 +12,8 @@ Cilj je ponovljiva ocena odobrenih dokaza. Ulaz čine nezavisno odobren plan, re
 
 [Uvoz](references/integrations.md) grupiše dokaze po kontroli i predmetu u okviru jednog plana. Izlaz je zaseban materijal za pregled.
 
+[RELEASE_REVIEW](references/release-review.md) uz nepromenjenu odluku o kontrolama daje zasebnu preporuku. Nema operacije odobrenja ili objave.
+
 ## Prihvatanje
 
 Potrebni su prolaz testova, validni sintetički primeri, očuvanje prethodne osnove i provereni izlazni kodovi. Svaka izmena politike zahteva primer odluke pre i posle promene.
