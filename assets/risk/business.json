@@ -1,0 +1,48 @@
+{
+  "contract": 1,
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "currency": "EUR",
+  "appetite": 30,
+  "tolerance": 60,
+  "vendors": [
+    {
+      "id": "storage",
+      "owner": "Procurement",
+      "criticality": 4
+    }
+  ],
+  "assets": [
+    {
+      "id": "orders",
+      "owner": "Operations",
+      "service": "Order recovery",
+      "impact": 5,
+      "vendors": [
+        "storage"
+      ]
+    }
+  ],
+  "budgets": [
+    {
+      "id": "recovery",
+      "owner": "Finance",
+      "limit_minor": 100000,
+      "spent_minor": 25000,
+      "hours": 12
+    }
+  ],
+  "treatments": [
+    {
+      "id": "BACKUP.03",
+      "assets": [
+        "orders"
+      ],
+      "risk_owner": "Service owner",
+      "budget": "recovery",
+      "cost_minor": 90000,
+      "strategy": "MITIGATE"
+    }
+  ]
+}

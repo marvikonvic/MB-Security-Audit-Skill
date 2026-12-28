@@ -1,3 +1,9 @@
+# 2.4.0 · Business Context, Assets, Exceptions and Remediation Budgets
+
+- Added business-review with asset and vendor registers, inherent and residual scores, repeat findings, appetite and tolerance.
+- Checked owner decisions against replayed risk exceptions. Added per-budget cost and hour allocation with explicit shortfalls and a sealed Markdown and JSON report.
+- Added 17 regression tests, a synthetic example and a JSON Schema. Existing risk records, release gates and the embedded Engine 2.1.0 pin are unchanged.
+
 # 2.3.0 · Evidence Quality, Expiry, Reconciliation and Retention
 
 - Added offline evidence-review for anchored imports, with a dated policy, six quality factors, duplicate and conflict checks, independent decisions and per-version retention holds.

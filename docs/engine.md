@@ -1,6 +1,6 @@
 # Verified Engine bundle
 
-Skill 2.3.0 includes a pinned snapshot of the MB Security Audit Engine 2.1.0 decision code. The Engine version identifies the development snapshot by its reviewed source hashes. It is not a separately published upstream release. No registry, Docker image, external executable or second repository is needed. The Skill owns the command line, 455 controls, schemas, rendering, installation and release cycle.
+Skill 2.4.0 includes a pinned snapshot of the MB Security Audit Engine 2.1.0 decision code. The Engine version identifies the development snapshot by its reviewed source hashes. It is not a separately published upstream release. No registry, Docker image, external executable or second repository is needed. The Skill owns the command line, 455 controls, schemas, rendering, installation and release cycle.
 
 ## Verify a local installation
 

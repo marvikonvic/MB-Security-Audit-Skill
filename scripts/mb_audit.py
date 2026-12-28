@@ -1,5 +1,6 @@
 """Unified offline command line for MB Security Audit Platform."""
 import argparse
+import csv
 from datetime import datetime, timezone
 from http.client import HTTPException
 import os
@@ -11,7 +12,7 @@ import readiness
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 from adapters.shared import review
 from core.policy import LAYERS, decide, effective, load_policy
-from core.records import compare, convert, digest, read_json, restore, save, seal, verify
+from core.records import compare, convert, digest, encoded, read_json, restore, save, seal, verify
 from evidence_io import artifact, decode, local_file, safe_label
 from adapters.drafts import DESTINATIONS, approval, deliver, draft
 import plan
@@ -20,7 +21,7 @@ from report import ROOT, evaluate, require, validate, write_reports
 from reporting.package import distribution
 
 ASSESS = ("report", "compliance", "release-review")
-COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "validate", "compare", "portfolio",
+COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review", "validate", "compare", "portfolio",
             "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
 
 
@@ -57,6 +58,9 @@ def parser_for(command):
         parser.add_argument("--reference", required=True)
     if command == "compare":
         paths("before", "after")
+    if command == "business-review":
+        paths("plan", "input", "risk", "business")
+        paths("baseline", "exceptions", optional=True)
     if command == "evidence-review":
         paths("folder", "review")
         parser.add_argument("--anchor", required=True)
@@ -162,6 +166,18 @@ def run(argv):
             if getattr(args, key):
                 read(key)
         evidence.export(args.bundle, args.plan, args.out, args.previous)
+    elif command == "business-review":
+        import business
+        import risk
+        assessment_result = risk.assess(
+            "RISK_ASSESSMENT", read("plan", "plan"), read("input", "input"), read("risk"), args.risk.parent,
+            read("baseline", "baseline") if args.baseline else None,
+            read("exceptions", "exceptions") if args.exceptions else None)
+        result = business.review(assessment_result, read("business"))
+        require(len(encoded(result)) < 4194304, "Business report exceeds 4 MiB")
+        args.out.mkdir(parents=True)
+        save(args.out / "business.json", result)
+        (args.out / "BUSINESS-REVIEW.md").write_text(business.summary(result), encoding="utf8")
     elif command == "evidence-review":
         import evidence_review
         require(not args.out.resolve().is_relative_to(args.folder.resolve()), "Separate destination required")
@@ -222,7 +238,8 @@ def run(argv):
 def main():
     try:
         return run(sys.argv[1:])
-    except (ValueError, OSError, KeyError, AttributeError, TypeError, RecursionError, HTTPException, yaml.YAMLError) as error:
+    except (ValueError, OSError, csv.Error, IndexError, OverflowError, KeyError, AttributeError,
+            TypeError, RecursionError, HTTPException, yaml.YAMLError) as error:
         print("Command rejected. Check scope, input contract and destination.", type(error).__name__, file=sys.stderr)
         return 3
 

@@ -91,3 +91,29 @@ SLA defaults from opened are Critical 24 hours, High 168, Medium 720 and Low 216
 - Unresolved debt includes accepted risks and excludes CLOSED and active FALSE_POSITIVE items. Track average age since opening, total estimated remaining hours, average time from opening to verification for closed items, recurring items (EXISTING or reopened) and baseline regressions.
 
 For release trends supply --previous with an approved risk.json for the same project and environment matching base_ref. Use --baseline separately for control history. Preserve prior opening times and event prefixes. The trend retains release scores and debt. Out-of-scope prior items are listed separately. A score delta requires complete scores with matching control IDs, evaluated flags, required flags, areas, weights and coverage threshold. Review changes in underlying scope before interpreting a trend.
+
+## Business context and remediation budgets
+
+Run from the Skill directory using synthetic data and a fresh destination.
+
+```sh
+python mb-audit business-review --reviewer QA --plan assets/plan.json --input assets/input.json --risk assets/risk/review.json --business assets/risk/business.json --out ../business
+python mb-audit verify --folder ../business --anchor SAVED_DIGEST
+```
+
+Replace SAVED_DIGEST with the printed TRAIL value stored separately. Inspect BUSINESS-REVIEW.md and business.json. Protect both files and the trail as internal records. Use redacted identifiers and aliases. The command replays existing risk events in UTC. Optional --baseline and --exceptions use the assessment contracts. The business review is advisory. Its exit status indicates report generation, so keep the original CI and release checks.
+
+### Registers and scores
+
+Start with the [example](../assets/risk/business.json) and [schema](../schemas/business.schema.json). Match project, environment and revision. Register service assets, their owners and optional vendors. Assign each asset an impact from 1 (minor disruption) through 5 (critical service loss). Rate vendor criticality on the same scale. Provide exactly one treatment for every risk record, including closed records. Use unique IDs within each register. Link at least one asset, one accountable risk owner and one budget per treatment. Limit expanded asset and vendor links to 20,000 and the report to 4 MiB.
+
+- The weight is the highest linked asset impact or vendor criticality. Multiple assets never multiply the treatment cost.
+- Rate severity and residual exposure from Informational (1) through Low, Medium and High to Critical (5). The inherent score uses severity and the residual score uses the recorded residual rating. Both equal four times weight times rating, plus ten once for an existing, regressed or reopened finding, capped at 100. These are prioritization points, independent of the existing control score.
+- A residual score at or below appetite is within appetite. Above appetite requires owner review. Above tolerance requires escalation, even for accepted risk. Thresholds range from 0 to 100. Choose them with the business owner.
+- Select MITIGATE, AVOID, TRANSFER or ACCEPT. Selecting ACCEPT requests an owner decision. Only an active RISK_ACCEPTED event from the designated risk owner documents acceptance. The actor, event risk owner and treatment risk owner must match, along with the residual rating. Verify identity and authority separately. Keep the ticket, compensation, revision and expiry in the risk event. Expiry or revision changes reopen exceptions under the existing workflow. Superseded decisions remain visible. No proposal alters the source history or authorizes spending.
+
+### Capacity and prioritization
+
+Use one currency code per review and integer minor units for all amounts. Provide each budget owner, total limit, prior spending and remaining hours. Enter outstanding treatment costs and remaining effort_hours. Sort by descending residual score, then inherent score, then ascending finding ID. Each budget reserves a whole treatment only when both money and hours fit. An unfunded item leaves capacity available for smaller items. This is a priority queue without partial funding or automatic transfers. Closed findings and active false positives are excluded. Accepted risks retain outstanding costs. Shortfall measures total demand beyond capacity and includes prior overspending.
+
+In the example, BACKUP.03 scores 60 from an impact of 5 and a residual rating of 3. That equals tolerance and exceeds appetite. The recovery budget has EUR 750 available after spending. The EUR 900 treatment needs another EUR 150 even though eight hours fit. The gate remains BLOCK.

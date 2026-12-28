@@ -1,7 +1,7 @@
 {
   "module": "adapters",
   "interface": 1,
-  "release": "2.3.0",
+  "release": "2.4.0",
   "entry": "adapters/shared.py",
   "compatible": [
     "2.0"

@@ -41,3 +41,7 @@ Follow the [Engine verification procedure](docs/engine.md). Verify the source pa
 ## Evidence review in 2.3.0
 
 Use [evidence-review](references/evidence.md) with a trusted import anchor and explicit review date. Report all six factors, conflicts, expiry, independent decisions and holds. Preserve sealed imports and prior reviews. Never infer a release approval or delete evidence from a retention recommendation.
+
+## Business review in 2.4.0
+
+Use [business-review](references/risk.md) to rank residual exposure across assets and vendors. Explain score factors, owner exceptions, cost and hours. Keep owner approval, spending authorization and CI decisions separate.

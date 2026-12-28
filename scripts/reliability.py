@@ -5,7 +5,7 @@ import re
 
 from catalog import SPECIALIZED
 
-VERSION = "2.3.0"
+VERSION = "2.4.0"
 CATALOG = "2.0"
 SUPPORTED_CATALOGS = {"1.1", "1.2", CATALOG}
 COMMON = ["AUTH", "APP", "DEP", "SEC", "PRIV", "CI"]
