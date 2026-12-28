@@ -1,9 +1,9 @@
 # MB Security Audit Skill
 
 [![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![v1.7.0](https://img.shields.io/badge/release-v1.7.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.7.0)
+[![v1.8.0](https://img.shields.io/badge/release-v1.8.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.8.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![225 tests](https://img.shields.io/badge/SELF__TEST-225_tests-08776c)
+![270 tests](https://img.shields.io/badge/SELF__TEST-270_tests-08776c)
 
 **[Srpski](#srpski) · [English](#english)**
 
@@ -15,7 +15,7 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ### Sadržaj
 
-[Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zasluge](#zasluge)
+[Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Upravljanje rizicima](#upravljanje-rizicima) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zasluge](#zasluge)
 
 ### Ključne funkcije
 
@@ -36,9 +36,21 @@ python scripts/report.py --plan assets/release-plan.json --input assets/release-
 
 Prva komanda priprema novi plan. Druga je zasebna proba sa već popunjenim sintetičkim primerom. Kontrole prolaze (ALLOW), ali zbog izostanka dokaza za rollback preporuka je HOLD. Pogledaj RELEASE-REVIEW.md i release-review.json. [Pravila i izlazni kodovi](references/release-review.md) opisuju ručno odobrenje.
 
+### Upravljanje rizicima
+
+Tri režima koriste isti [registar rizika](assets/risk/review.json) i postojeće dokaze. Prikazuju ocenu 0–100, poslovni uticaj, rokove, odgovorne osobe, istoriju odobrenja i bezbednosni dug. [Vodič](references/risk.md) opisuje težine, rokove i lokalni uvoz CVSS, EPSS i CISA KEV podataka.
+
+```sh
+python scripts/risk.py --mode RISK_ASSESSMENT --plan assets/plan.json --input assets/input.json --risk assets/risk/review.json --out ../mb-risk
+python scripts/risk.py --mode REMEDIATION_REVIEW --plan assets/plan.json --input assets/input.json --risk assets/risk/review.json --out ../mb-fixes
+python scripts/risk.py --mode SLA_REVIEW --plan assets/plan.json --input assets/input.json --risk assets/risk/review.json --out ../mb-sla
+```
+
+Sintetički primer daje 62,5/100 uz pokrivenost od 66,67%. Ocena je nepotpuna, rok je prekoračen i CI odluka ostaje BLOCK. Svaka komanda piše risk.json i zaseban Markdown izveštaj. Ocena ne odobrava izdanje.
+
 ### Uvoz dokaza
 
-EVIDENCE_IMPORT čita 20 formata postojećih izveštaja. DEPENDENCY_REVIEW upoređuje manifest, zaključane verzije, SBOM, Dependency Graph, instalirane verzije iz CI-ja i Dependabot upozorenja za istu reviziju. [Vodič za v1.7.0](references/evidence.md) opisuje ugovore, ograničenja i rad sa prethodnim registrom.
+EVIDENCE_IMPORT čita 20 formata postojećih izveštaja. DEPENDENCY_REVIEW upoređuje manifest, zaključane verzije, SBOM, Dependency Graph, instalirane verzije iz CI-ja i Dependabot upozorenja za istu reviziju. [Vodič za uvoz dokaza](references/evidence.md) opisuje ugovore, ograničenja i rad sa prethodnim registrom.
 
 ```sh
 python scripts/evidence.py --plan assets/evidence/demo-plan.json --bundle assets/evidence/import.json --out ../mb-evidence
@@ -200,7 +212,7 @@ Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišlj
 ### Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v1.7.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.7.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v1.8.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.8.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 
@@ -244,12 +256,12 @@ Based on [Cloudflare Security Audit Skill](https://github.com/cloudflare/securit
 
 ### Contents
 
-[Features](#features) · [Release review](#release-review) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test) · [Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq) · [Privacy](#privacy) · [Development](#development) · [Credits](#credits)
+[Features](#features) · [Release review](#release-review) · [Risk management](#risk-management) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test) · [Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq) · [Privacy](#privacy) · [Development](#development) · [Credits](#credits)
 
 ### Features
 
 - [305 controls across 41 profiles](references/catalog.md) cover Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, commerce, CI and infrastructure.
-- [Fourteen modes](references/workflows.md) cover guidance, threat modeling, quick and full reviews, changes, PRs, incremental assessments, retests, compliance, reporting, release review, package testing, evidence import and dependency review.
+- [Seventeen modes](references/workflows.md) cover guidance, threat modeling, quick and full reviews, changes, PRs, incremental assessments, retests, compliance, reporting, release review, package testing, evidence import, dependency review, risk, remediation and SLA reviews.
 - [Assessment rules](references/decisions.md) distinguish severity from confidence and track independent review.
 - Compare with an approved baseline, track regressions and expiring exceptions and verify fixes.
 - Generate local reports, coverage and CI decisions without executing the target application or transmitting data over the network.
@@ -265,9 +277,21 @@ python scripts/report.py --plan assets/release-plan.json --input assets/release-
 
 The first command prepares a plan. The second independently runs a completed synthetic example. Controls pass (ALLOW), but missing rollback evidence yields HOLD. Inspect RELEASE-REVIEW.md and release-review.json. See [rules and exit codes](references/release-review.md) for manual approval.
 
+### Risk management
+
+Three modes share a [risk register](assets/risk/review.json) and existing evidence. They report a 0–100 score, business impact, deadlines, owners, approval history and security debt. See the [guide](references/risk.md) for weights, deadlines and offline CVSS, EPSS and CISA KEV imports.
+
+```sh
+python scripts/risk.py --mode RISK_ASSESSMENT --plan assets/plan.json --input assets/input.json --risk assets/risk/review.json --out ../mb-risk
+python scripts/risk.py --mode REMEDIATION_REVIEW --plan assets/plan.json --input assets/input.json --risk assets/risk/review.json --out ../mb-fixes
+python scripts/risk.py --mode SLA_REVIEW --plan assets/plan.json --input assets/input.json --risk assets/risk/review.json --out ../mb-sla
+```
+
+The synthetic example scores 62.5/100 at 66.67% coverage. The score is incomplete, one item is overdue and the CI gate remains BLOCK. Each command writes risk.json and a mode-specific Markdown report. A score cannot authorize a release.
+
 ### Evidence automation
 
-EVIDENCE_IMPORT reads 20 existing report formats. DEPENDENCY_REVIEW compares the manifest, lockfile, SBOM, Dependency Graph, installed CI versions and Dependabot alerts for one revision. The [v1.7.0 guide](references/evidence.md) covers contracts, limitations and previous registries.
+EVIDENCE_IMPORT reads 20 existing report formats. DEPENDENCY_REVIEW compares the manifest, lockfile, SBOM, Dependency Graph, installed CI versions and Dependabot alerts for one revision. The [evidence guide](references/evidence.md) covers contracts, limitations and previous registries.
 
 ```sh
 python scripts/evidence.py --plan assets/evidence/demo-plan.json --bundle assets/evidence/import.json --out ../mb-evidence
@@ -429,7 +453,7 @@ Screenshots show the start of local HTML reports. Each uses three synthetic cont
 ### Upgrading
 
 1. Store the prior installation, approved baseline and private work files separately.
-2. Download the [v1.7.0 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.7.0), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
+2. Download the [v1.8.0 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.8.0), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
 3. Use a v1 or v2 baseline and matching base_ref. Check [migration](references/upgrade.md) before approving a catalog 1.2 snapshot.
 4. Replace the installation only after verification. Restore the saved copy with its original baseline for rollback. Version 1.4 retained previous baseline and plan formats.
 

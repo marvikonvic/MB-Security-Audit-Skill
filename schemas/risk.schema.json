@@ -1,0 +1,361 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contract": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "env": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "minimum_coverage": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "weights": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "identity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "data": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "dependencies": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "infrastructure": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "application": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "deployment": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "recovery": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "documentation": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": []
+    },
+    "areas": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+      },
+      "additionalProperties": {
+        "enum": [
+          "identity",
+          "data",
+          "dependencies",
+          "infrastructure",
+          "application",
+          "deployment",
+          "recovery",
+          "documentation"
+        ]
+      }
+    },
+    "sla_hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Critical": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 87600
+        },
+        "High": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 87600
+        },
+        "Medium": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 87600
+        },
+        "Low": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 87600
+        },
+        "Informational": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 87600
+        }
+      },
+      "required": []
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "cvss",
+              "epss",
+              "kev"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "kind",
+          "source",
+          "file",
+          "date"
+        ]
+      },
+      "maxItems": 3
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+          },
+          "severity": {
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low",
+              "Informational"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "opened": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(Z|[+-]\\d\\d:\\d\\d)$",
+            "maxLength": 25
+          },
+          "criticality": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "exposure": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "data_type": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "impact": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "compensation": {
+            "type": "string",
+            "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+            "maxLength": 400
+          },
+          "residual": {
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low",
+              "Informational"
+            ]
+          },
+          "effort_hours": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000
+          },
+          "cves": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^CVE-\\d{4}-\\d{4,}$",
+              "maxLength": 40
+            },
+            "maxItems": 50,
+            "uniqueItems": true
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "ASSIGNED",
+                    "IN_PROGRESS",
+                    "FIX_IMPLEMENTED",
+                    "PENDING_RETEST",
+                    "VERIFIED",
+                    "CLOSED",
+                    "REOPENED",
+                    "DEFERRED",
+                    "BLOCKED",
+                    "RISK_ACCEPTED",
+                    "FALSE_POSITIVE",
+                    "EXTENDED",
+                    "CASE_DEADLINE",
+                    "ESCALATED"
+                  ]
+                },
+                "at": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(Z|[+-]\\d\\d:\\d\\d)$",
+                  "maxLength": 25
+                },
+                "actor": {
+                  "type": "string",
+                  "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                  "maxLength": 400
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                  "maxLength": 400
+                },
+                "expires": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(Z|[+-]\\d\\d:\\d\\d)$",
+                  "maxLength": 25
+                },
+                "revision": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+                },
+                "risk_owner": {
+                  "type": "string",
+                  "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                  "maxLength": 400
+                },
+                "ticket": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+                },
+                "compensation": {
+                  "type": "string",
+                  "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                  "maxLength": 400
+                },
+                "residual": {
+                  "enum": [
+                    "Critical",
+                    "High",
+                    "Medium",
+                    "Low",
+                    "Informational"
+                  ]
+                },
+                "retest": {
+                  "type": "string",
+                  "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                  "maxLength": 400
+                },
+                "due": {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(Z|[+-]\\d\\d:\\d\\d)$",
+                  "maxLength": 25
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^(?=.*\\S)[^\\x00-\\x1f\\x7f]+$",
+                  "maxLength": 400
+                }
+              },
+              "required": [
+                "at",
+                "action",
+                "actor",
+                "reason"
+              ]
+            },
+            "maxItems": 300
+          }
+        },
+        "required": [
+          "id",
+          "severity",
+          "owner",
+          "opened",
+          "criticality",
+          "exposure",
+          "data_type",
+          "impact",
+          "compensation",
+          "residual",
+          "effort_hours",
+          "cves",
+          "events"
+        ]
+      },
+      "maxItems": 305
+    }
+  },
+  "required": [
+    "contract",
+    "project",
+    "env",
+    "revision",
+    "findings"
+  ]
+}

@@ -6,6 +6,9 @@ Inputs as needed include PROJECT, ENV, PROJECT_TYPE, PLATFORM, REPO_PATH, TARGET
 |---|---|
 | EVIDENCE_IMPORT | [Import existing reports](evidence.md) into a private evidence registry. Review all observations before transferring evidence. |
 | DEPENDENCY_REVIEW | [Reconcile package records](evidence.md) for one revision. Explain differences and leave alerts unchanged. |
+| RISK_ASSESSMENT | [Calculate the weighted score](risk.md) and show business impact, confidence, residual risk, approved intelligence and coverage. |
+| REMEDIATION_REVIEW | [Replay remediation events](risk.md) and verify retest evidence, decisions, exceptions and reopening. |
+| SLA_REVIEW | [Review deadlines](risk.md), extensions, delays, escalation records, compliance and security debt. |
 | SELF_TEST | Run python scripts/self_test.py from the installation root. Report version, test count, limitations or failure without accessing a target project or its documentation. |
 | GUIDANCE | Answer a specific question using the rules. Produce no artifacts. |
 | QUICK | Select essential evidence for access, release, privacy and recovery. State the limited scope. |

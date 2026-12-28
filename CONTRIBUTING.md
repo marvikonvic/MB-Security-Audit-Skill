@@ -6,6 +6,10 @@ Write every new Markdown file in English. Maintain Serbian and English together 
 
 From the project root run `python -m unittest discover -s scripts -p "test_*.py"` and `python scripts/self_test.py`. Update the catalog when changing a control and explain any ID change. Include a previous-version test when changing a format. Exclude private records and generated results.
 
+## Risk checks
+
+Run all three [risk examples](references/risk.md). Verify the 62.5 incomplete score, the unchanged BLOCK gate and the overdue item. Use fixed UTC times in event tests. Cover deadline and expiry boundaries, invalid transitions and revision mismatches.
+
 ## Evidence Automation checks
 
 Run both [synthetic examples](references/evidence.md) from the repository root. Expect two imported records and a STALE pip alert. Repeat the import with --previous pointing at its registry and a new output path. Unchanged entries must retain one history event. Never use production reports in fixtures.

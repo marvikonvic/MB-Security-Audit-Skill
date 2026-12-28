@@ -113,18 +113,18 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 - [x] Validate paths, reject unauthorized external references and report duplicate or malformed records. Extend sensitive data redaction across outputs.
 - [x] Test all five statuses with synthetic cases including a stale pip alert after a fix and conflicting versions for one manifest.
 
-## 1.8.0 · Risk Management & Remediation
+## 1.8.0 · Risk Management & Remediation (complete)
 
 **Critical priority.** Connect technical findings to business consequences, accountability and verification of fixes.
 
-- [ ] Add `RISK_ASSESSMENT`, `REMEDIATION_REVIEW` and `SLA_REVIEW`.
-- [ ] Record technical severity, application criticality, exposure, data type, business impact, evidence confidence, compensating controls and residual risk.
-- [ ] Import existing CVSS, EPSS and CISA KEV data from approved sources with provenance and date.
+- [x] Add `RISK_ASSESSMENT`, `REMEDIATION_REVIEW` and `SLA_REVIEW`.
+- [x] Record technical severity, application criticality, exposure, data type, business impact, evidence confidence, compensating controls and residual risk.
+- [x] Import existing CVSS, EPSS and CISA KEV data from approved sources with provenance and date.
 
 ### Security Score
 
-- [ ] Introduce a 0–100 score with a documented formula and adjustable weights. Show each area's contribution, coverage, confidence, counts by severity, prior score, change and release decision.
-- [ ] Mark scores incomplete when coverage is insufficient. Verify that even the highest score cannot override a blocking finding.
+- [x] Introduce a 0–100 score with a documented formula and adjustable weights. Show each area's contribution, coverage, confidence, counts by severity, prior score, change and release decision.
+- [x] Mark scores incomplete when coverage is insufficient. Verify that even the highest score cannot override a blocking finding.
 
 | Area | Proposed weight |
 |---|---:|
@@ -139,12 +139,12 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 
 ### SLA, remediation and risk acceptance
 
-- [ ] Support configurable deadlines. Proposed defaults are 24 hours for Critical, 7 days for High, 30 days for Medium, 90 days for Low and case-by-case review for Informational.
-- [ ] Track owners, overdue items, escalations, delay reasons and extension history. Report SLA compliance.
-- [ ] Introduce `OPEN → ASSIGNED → IN_PROGRESS → FIX_IMPLEMENTED → PENDING_RETEST → VERIFIED → CLOSED`. Require retest evidence to close a fix.
-- [ ] Define transitions for `REOPENED`, `RISK_ACCEPTED`, `FALSE_POSITIVE`, `DEFERRED` and `BLOCKED`. Preserve decision history separately from control outcomes.
-- [ ] Extend the Risk Acceptance Registry with risk owner, business rationale, approval and expiry dates, compensating controls, residual risk and approval history. Reopen unresolved findings when exceptions expire.
-- [ ] Track Security Debt through unresolved finding counts and average age, time to fix, estimated work hours, repeat findings, regressions and trends by release.
+- [x] Support configurable deadlines. Proposed defaults are 24 hours for Critical, 7 days for High, 30 days for Medium, 90 days for Low and case-by-case review for Informational.
+- [x] Track owners, overdue items, escalations, delay reasons and extension history. Report SLA compliance.
+- [x] Introduce `OPEN → ASSIGNED → IN_PROGRESS → FIX_IMPLEMENTED → PENDING_RETEST → VERIFIED → CLOSED`. Require retest evidence to close a fix.
+- [x] Define transitions for `REOPENED`, `RISK_ACCEPTED`, `FALSE_POSITIVE`, `DEFERRED` and `BLOCKED`. Preserve decision history separately from control outcomes.
+- [x] Extend the Risk Acceptance Registry with risk owner, business rationale, approval and expiry dates, compensating controls, residual risk and approval history. Reopen unresolved findings when exceptions expire.
+- [x] Track Security Debt through unresolved finding counts and average age, time to fix, estimated work hours, repeat findings, regressions and trends by release.
 
 ## 1.9.0 · Multi-Project & Professional Reporting
 

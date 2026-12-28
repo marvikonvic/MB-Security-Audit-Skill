@@ -1,0 +1,9 @@
+[
+  {
+    "cve": "CVE-2099-12345",
+    "cvssData": {
+      "version": "3.1",
+      "baseScore": 7.7
+    }
+  }
+]

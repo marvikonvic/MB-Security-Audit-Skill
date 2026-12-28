@@ -1,3 +1,10 @@
+# 1.8.0
+
+- Added RISK_ASSESSMENT, REMEDIATION_REVIEW and SLA_REVIEW with a shared [risk contract](references/risk.md).
+- Added adjustable area weights, coverage and confidence, comparable score changes, business context and local CVSS, EPSS and KEV imports.
+- Added approval history, expiry and reopening, verified closure, configurable deadlines, escalations, extensions, compliance and security debt trends.
+- Preserved existing plans, baseline formats and CI decisions. Added 45 synthetic tests for a total of 270.
+
 # 1.7.0
 
 - Added [Evidence Automation](references/evidence.md) with 20 offline report adapters and two modes.
