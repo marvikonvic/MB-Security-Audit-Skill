@@ -132,9 +132,9 @@ U REVIEW.txt vidi se jedno neslaganje oko sadržaja arhive. Datoteka integration
 
 Preuzmi [interaktivni primer](docs/examples/dashboard.html) i otvori ga lokalno. Jedan HTML fajl sadrži oba jezika, obe teme i sve potrebne resurse. Primer sa pet sintetičkih izdanja otvara se na engleskom. Izaberi **Serbian** za srpski prikaz ili **English** za povratak na engleski.
 
-| Engleski · svetla tema | Engleski · tamna tema |
+| v2.0.2 · svetla tema | v2.0.2 · tamna tema |
 |---|---|
-| ![Dashboard na engleskom u svetloj temi](docs/images/dashboard.png) | ![Dashboard na engleskom u tamnoj temi](docs/images/dashboard-dark.png) |
+| [![Dashboard na engleskom u svetloj temi](docs/images/dashboard.png)](docs/examples/dashboard.html) | [![Dashboard na engleskom u tamnoj temi](docs/images/dashboard-dark.png)](docs/examples/dashboard.html) |
 
 ```sh
 python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-dashboard --organization "Atlas Group" --language sr --theme light
@@ -288,11 +288,11 @@ Bez --ci uspešno pisanje vraća 0 čak i kada je odluka BLOCK.
 
 ### Primeri izveštaja
 
-Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišljene zapise i po tri kontrole. Za ceo prikaz preuzmi HTML i otvori ga lokalno.
+Oba interaktivna izveštaja su generisana verzijom v2.0.2. Svaki prikazuje tri sintetičke kontrole. Preuzmi HTML i otvori ga lokalno da pregledaš dokaze, filtriraš rezultate ili promeniš jezik.
 
 | Magento 2 · REVIEW | Laravel · ALLOW |
 |---|---|
-| [![Magento · dve od tri kontrole](docs/images/magento.png)](docs/examples/magento.md) | [![Laravel · tri potvrđene kontrole](docs/images/laravel.png)](docs/examples/laravel.md) |
+| [![Magento · dve od tri kontrole](docs/images/magento.png)](docs/examples/magento.html) | [![Laravel · tri potvrđene kontrole](docs/images/laravel.png)](docs/examples/laravel.html) |
 | [Markdown](docs/examples/magento.md) · [HTML](docs/examples/magento.html) | [Markdown](docs/examples/laravel.md) · [HTML](docs/examples/laravel.html) |
 | Nedostaje potvrda kompatibilnosti sa PHP 8.4. | Za sve tri planirane kontrole postoji dokaz. |
 

@@ -132,9 +132,9 @@ REVIEW.txt shows one disagreement about archive contents. The integrations.json 
 
 Download the [interactive example](docs/examples/dashboard.html) and open it locally. One HTML file bundles both languages, both themes and all resources. The example opens in English and covers five synthetic releases. Select **Serbian** to switch languages and **English** to switch back.
 
-| English · light theme | English · dark theme |
+| v2.0.2 · light theme | v2.0.2 · dark theme |
 |---|---|
-| ![English dashboard in light mode](docs/images/dashboard.png) | ![English dashboard in dark mode](docs/images/dashboard-dark.png) |
+| [![English dashboard in light mode](docs/images/dashboard.png)](docs/examples/dashboard.html) | [![English dashboard in dark mode](docs/images/dashboard-dark.png)](docs/examples/dashboard.html) |
 
 ```sh
 python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-dashboard --organization "Atlas Group" --language en --theme light
@@ -288,11 +288,11 @@ Without --ci a successful write returns 0 even for BLOCK.
 
 ### Sample reports
 
-Screenshots show the start of local HTML reports. Each uses three synthetic controls. Download the HTML files and open locally for the full view.
+Both interactive reports were generated with v2.0.2. Each shows three synthetic controls. Download the HTML and open it locally to review evidence, filter results or change languages.
 
 | Magento 2 · REVIEW | Laravel · ALLOW |
 |---|---|
-| [![Magento with two controls evaluated](docs/images/magento.png)](docs/examples/magento.md) | [![Laravel with all three controls confirmed](docs/images/laravel.png)](docs/examples/laravel.md) |
+| [![Magento with two controls evaluated](docs/images/magento.png)](docs/examples/magento.html) | [![Laravel with all three controls confirmed](docs/images/laravel.png)](docs/examples/laravel.html) |
 | [Markdown](docs/examples/magento.md) · [HTML](docs/examples/magento.html) | [Markdown](docs/examples/laravel.md) · [HTML](docs/examples/laravel.html) |
 | PHP 8.4 compatibility needs confirmation. | Evidence covers all three controls. |
 
