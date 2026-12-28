@@ -46,22 +46,45 @@ def effective(plan, preset, layers):
     return dict(preset=preset, values=values, sources=sources)
 
 
+def oldest_age(rows, today):
+    ages = []
+    for row in rows:
+        if row["status"] not in ("PASS", "FAIL", "WARN"):
+            continue
+        if not row.get("observed_on"):
+            return None
+        age = (today - date.fromisoformat(row["observed_on"])).days
+        if age < 0:
+            return None
+        ages.append(age)
+    return max(ages, default=None)
+
+
 def measures(result, rating, today):
     data, plan = result["input"], result["plan"]
     areas = data.get("release", {}).get("areas", {})
-    rows = data["rows"]
-    passing = {r["id"] for r in rows if r["status"] == "PASS"}
-    ages = [(today-date.fromisoformat(r["observed_on"])).days if r.get("observed_on") else None
-            for r in rows if r["status"] in ("PASS", "FAIL", "WARN")]
+    passing = {r["id"] for r in data["rows"] if r["status"] == "PASS"}
+    expected = plan.get("expected_commit", "").lower()
+    backup = {"BACKUP.01", "BACKUP.03"} <= passing
+    rollback = "CI.10" in passing
+    if areas:
+        backup = areas["backup"]["status"] == "PASS"
+        rollback = areas["rollback"]["status"] == "PASS"
     return dict(minimum_score=rating["value"], minimum_coverage=rating["coverage"],
-                    max_critical=rating["severity"]["Critical"], max_high=rating["severity"]["High"],
-                    require_backup=areas.get("backup", {}).get("status") == "PASS" if areas else
-                    {"BACKUP.01", "BACKUP.03"} <= passing,
-                    require_rollback=areas.get("rollback", {}).get("status") == "PASS" if areas else
-                    "CI.10" in passing,
-                    max_age_days=max(ages) if ages and all(a is not None and a >= 0 for a in ages) else None,
-                    require_commit_match=bool(plan.get("expected_commit")) and
-                    plan["expected_commit"].lower() == data.get("deployed_commit", "").lower())
+                max_critical=rating["severity"]["Critical"], max_high=rating["severity"]["High"],
+                require_backup=backup, require_rollback=rollback,
+                max_age_days=oldest_age(data["rows"], today),
+                require_commit_match=bool(expected) and expected == data.get("deployed_commit", "").lower())
+
+
+def rule_passes(key, value, limit):
+    if key.startswith("require_"):
+        return not limit or value
+    if value is None:
+        return False
+    if key.startswith("minimum_"):
+        return value >= limit
+    return value <= limit
 
 
 def decide(result, rules, today=None):
@@ -73,12 +96,7 @@ def decide(result, rules, today=None):
         limit = settings[key]
         if limit is None:
             continue
-        if key.startswith("require_"):
-            passed = not limit or value
-        elif key.startswith("minimum_"):
-            passed = value is not None and value >= limit
-        else:
-            passed = value is not None and value <= limit
+        passed = rule_passes(key, value, limit)
         checks.append(dict(rule=key, source=rules["sources"][key], expected=limit, actual=value, passed=passed))
     gate = result["gate"]
     release = result.get("release_review", {}).get("decision")

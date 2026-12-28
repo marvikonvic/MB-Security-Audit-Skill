@@ -107,6 +107,9 @@ def run(argv):
     command = argv[0]
     parser = parser_for(command)
     if command == "plan":
+        if "--help" in argv or "-h" in argv:
+            print("Also required: --reviewer NAME")
+            plan.main(["--help"])
         args, rest = parser.parse_known_args(argv[1:])
     else:
         args = parser.parse_args(argv[1:])
