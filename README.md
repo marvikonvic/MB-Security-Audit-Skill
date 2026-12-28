@@ -128,7 +128,7 @@ REVIEW.txt shows one disagreement about archive contents. The integrations.json 
 
 ### Offline dashboard
 
-Download the [interactive example](docs/examples/dashboard.html) and open it locally. One HTML file bundles both languages, both themes and all resources. The example uses five synthetic releases.
+Download the [interactive example](docs/examples/dashboard.html) and open it locally. One HTML file bundles both languages, both themes and all resources. The example opens in English and covers five synthetic releases. Select **Serbian** to switch languages and **English** to switch back.
 
 | English · light theme | English · dark theme |
 |---|---|

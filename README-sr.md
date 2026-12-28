@@ -128,7 +128,7 @@ U REVIEW.txt vidi se jedno neslaganje oko sadržaja arhive. Datoteka integration
 
 ### Dashboard
 
-Preuzmi [interaktivni primer](docs/examples/dashboard.html) i otvori ga lokalno. Jedan HTML fajl sadrži oba jezika, obe teme i sve potrebne resurse. Primer koristi pet sintetičkih izdanja.
+Preuzmi [interaktivni primer](docs/examples/dashboard.html) i otvori ga lokalno. Jedan HTML fajl sadrži oba jezika, obe teme i sve potrebne resurse. Primer sa pet sintetičkih izdanja otvara se na engleskom. Izaberi **Serbian** za srpski prikaz ili **English** za povratak na engleski.
 
 | Engleski · svetla tema | Engleski · tamna tema |
 |---|---|
