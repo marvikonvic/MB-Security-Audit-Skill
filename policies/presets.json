@@ -1,0 +1,242 @@
+{
+  "default": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 0,
+      "minimum_coverage": 0,
+      "max_critical": 0,
+      "max_high": 445,
+      "require_backup": false,
+      "require_rollback": false,
+      "require_manual_approval": false
+    },
+    "evidence": {
+      "max_age_days": null,
+      "require_commit_match": false
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "marketplace": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 95,
+      "minimum_coverage": 100,
+      "max_critical": 0,
+      "max_high": 0,
+      "require_backup": false,
+      "require_rollback": true,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 14,
+      "require_commit_match": true
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "magento-production": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 90,
+      "minimum_coverage": 95,
+      "max_critical": 0,
+      "max_high": 0,
+      "require_backup": true,
+      "require_rollback": true,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 30,
+      "require_commit_match": true
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "wordpress": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 85,
+      "minimum_coverage": 90,
+      "max_critical": 0,
+      "max_high": 0,
+      "require_backup": true,
+      "require_rollback": true,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 30,
+      "require_commit_match": true
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "woocommerce": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 90,
+      "minimum_coverage": 95,
+      "max_critical": 0,
+      "max_high": 0,
+      "require_backup": true,
+      "require_rollback": true,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 14,
+      "require_commit_match": true
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "laravel-saas": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 92,
+      "minimum_coverage": 98,
+      "max_critical": 0,
+      "max_high": 0,
+      "require_backup": true,
+      "require_rollback": true,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 14,
+      "require_commit_match": true
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "php-library": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 85,
+      "minimum_coverage": 95,
+      "max_critical": 0,
+      "max_high": 0,
+      "require_backup": false,
+      "require_rollback": false,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 30,
+      "require_commit_match": true
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "vps": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 90,
+      "minimum_coverage": 95,
+      "max_critical": 0,
+      "max_high": 0,
+      "require_backup": true,
+      "require_rollback": true,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 14,
+      "require_commit_match": false
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "development": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 60,
+      "minimum_coverage": 65,
+      "max_critical": 0,
+      "max_high": 3,
+      "require_backup": false,
+      "require_rollback": false,
+      "require_manual_approval": false
+    },
+    "evidence": {
+      "max_age_days": 90,
+      "require_commit_match": false
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  },
+  "staging": {
+    "version": "2.0.0",
+    "policy": {
+      "minimum_score": 80,
+      "minimum_coverage": 90,
+      "max_critical": 0,
+      "max_high": 1,
+      "require_backup": false,
+      "require_rollback": true,
+      "require_manual_approval": true
+    },
+    "evidence": {
+      "max_age_days": 30,
+      "require_commit_match": true
+    },
+    "reporting": {
+      "language": "en",
+      "formats": [
+        "html",
+        "json",
+        "md"
+      ]
+    }
+  }
+}

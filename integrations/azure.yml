@@ -1,0 +1,7 @@
+trigger: none
+pr: none
+pool:
+  name: mb-audit
+steps:
+  - checkout: none
+  - bash: python "$MB_HOME/mb-audit" report --reviewer "$MB_REVIEWER" --plan "$MB_INPUT/plan.json" --input "$MB_INPUT/input.json" --company "$MB_POLICY" --out "$MB_OUTPUT" --ci

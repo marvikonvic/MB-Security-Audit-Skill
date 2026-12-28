@@ -1,0 +1,216 @@
+"""Unified offline command line for MB Security Audit Platform."""
+import argparse
+from datetime import datetime, timezone
+from http.client import HTTPException
+import os
+from pathlib import Path
+import sys
+import yaml
+
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
+from adapters.shared import review
+from core.policy import LAYERS, decide, effective, load_policy
+from core.records import compare, convert, digest, read_json, restore, save, seal, verify
+from evidence_io import artifact, decode, local_file, safe_label
+from adapters.drafts import DESTINATIONS, approval, deliver, draft
+import plan
+from reliability import VERSION, redact
+from report import ROOT, evaluate, require, validate, write_reports
+from reporting.package import distribution
+
+ASSESS = ("report", "compliance", "release-review")
+COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "validate", "compare", "portfolio",
+            "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
+
+
+def parser_for(command):
+    parser = argparse.ArgumentParser(prog="mb-audit "+command, allow_abbrev=False)
+    def paths(*names, optional=False):
+        for key in names:
+            parser.add_argument("--"+key, required=not optional, type=Path)
+    if command not in ("self-test", "validate", "verify", "rollback", "migrate", "send"):
+        parser.add_argument("--reviewer", required=True)
+    if command not in ("self-test", "validate", "verify", "send", "migrate", "plan"):
+        paths("out")
+    if command in ASSESS:
+        paths("plan", "input")
+        paths("exceptions", "baseline", *LAYERS, optional=True)
+        parser.add_argument("--preset", default="default")
+        parser.add_argument("--ci", action="store_true")
+    if command in ("validate", "migrate", "shared", "draft", "send"):
+        paths("source")
+    if command == "validate":
+        parser.add_argument("--schema", choices=[p.name.split(".")[0] for p in (ROOT/"schemas").glob("*.schema.json")], required=True)
+    if command == "migrate":
+        paths("out", optional=True)
+        parser.add_argument("--reviewer")
+        parser.add_argument("--apply", action="store_true")
+    if command in ("verify", "rollback", "record"):
+        paths("folder")
+        parser.add_argument("--anchor", required=True)
+    if command == "verify":
+        paths("out", optional=True)
+    if command == "record":
+        parser.add_argument("--action", choices=("status-change", "risk-accepted", "release-approved"), required=True)
+        parser.add_argument("--subject", required=True)
+        parser.add_argument("--reference", required=True)
+    if command == "compare":
+        paths("before", "after")
+    if command == "import":
+        paths("plan", "bundle")
+        paths("previous", optional=True)
+    if command in ("portfolio", "export"):
+        paths("manifest")
+        parser.add_argument("--mode", default="PORTFOLIO_REVIEW" if command == "portfolio" else "CLIENT_REPORT")
+        for key in ("client", "type", "language"):
+            parser.add_argument("--"+key)
+    if command in ("send", "draft"):
+        parser.add_argument("--provider", choices=DESTINATIONS, required=True)
+        parser.add_argument("--jira-key")
+        parser.add_argument("--approve")
+    return parser
+
+
+def assessment(args, read):
+    scope = read("plan", "plan")
+    expected = {"compliance": "COMPLIANCE", "release-review": "RELEASE_REVIEW"}.get(args.command)
+    require(not expected or scope["mode"] == expected, "Wrong plan mode")
+    layers = {key: read(key, "policy") for key in LAYERS if getattr(args, key)}
+    rules = effective(scope, args.preset, layers)
+    data = read("input", "input")
+    base = read("baseline", "baseline") if args.baseline else None
+    exceptions = read("exceptions", "exceptions") if args.exceptions else None
+    result, snapshot = evaluate(scope, data, base, exceptions)
+    decision = decide(result, rules)
+    write_reports(args.out, result, snapshot, exceptions or {},
+                  language="sr" if rules["values"]["language"].startswith("sr") else "en")
+    save(args.out/"policy.json", decision)
+    distribution(args.out, redact(result), rules["values"], safe_label(args.reviewer))
+    events = [dict(action="policy", decision=decision),
+              dict(action="assessment", project=scope["project"], env=scope["env"],
+                   revision=scope["revision"], mode=scope["mode"])]
+    for key, status in result["changes"].items():
+        events.append(dict(action="assessment-status", id=key, status=status))
+    for item in (exceptions or {}).get("accepted", []):
+        if result["decisions"].get(item["id"]) == "ACCEPTED" and item["revision"] == scope["revision"]:
+            events.append(dict(action="risk-accepted", id=item["id"], owner=safe_label(item["owner"]),
+                               approved=item["approved"], reference=safe_label(item["ticket"])))
+    gate = decision["policy_gate"]
+    print("Assessment", result["gate"], "Policy", gate)
+    return events, {"ALLOW": 0, "REVIEW": 2, "BLOCK": 1}[gate] if args.ci else 0
+
+
+def run(argv):
+    if not argv or argv[0] not in COMMANDS:
+        print("mb-audit", VERSION, "|", " ".join(COMMANDS))
+        return 0 if argv in (["--help"], ["-h"]) else 3
+    command = argv[0]
+    parser = parser_for(command)
+    if command == "plan":
+        if "--help" in argv or "-h" in argv:
+            print("Also required: --reviewer NAME")
+            plan.main(["--help"])
+        args, rest = parser.parse_known_args(argv[1:])
+    else:
+        args = parser.parse_args(argv[1:])
+    args.command = command
+    started = datetime.now(timezone.utc).isoformat()
+    if hasattr(args, "reviewer") and args.reviewer is not None:
+        require(args.reviewer.strip() and len(args.reviewer) <= 100, "Invalid reviewer")
+    inputs, events, code = {}, [], 0
+
+    def read(key, schema=None):
+        raw = local_file(getattr(args, key))
+        inputs[key] = digest(raw)
+        if schema == "policy":
+            return load_policy(raw)
+        value = decode(raw.decode("utf-8-sig"))
+        return validate(schema, value) if schema else value
+
+    if command == "self-test":
+        import self_test
+        self_test.main()
+        return 0
+    if command == "validate":
+        read("source", args.schema)
+        print("VALID", args.schema)
+        return 0
+    if command == "migrate":
+        require(args.apply == bool(args.out) and (not args.apply or args.reviewer), "Explicit apply required")
+        print(*convert(args.source, args.out, args.reviewer))
+        return 0
+    if command == "rollback":
+        restore(args.folder, args.anchor, args.out)
+        return 0
+    if command == "verify":
+        print("VERIFIED", verify(args.folder, args.anchor, args.out))
+        return 0
+    if command == "init":
+        args.out.mkdir(parents=True)
+        save(args.out/"company.json", read_json(ROOT/"policies/presets.json")["default"])
+    elif command == "plan":
+        args.out = plan.main(rest)
+    elif command == "import":
+        import evidence
+        for key in ("plan", "bundle", "previous"):
+            if getattr(args, key):
+                read(key)
+        evidence.export(args.bundle, args.plan, args.out, args.previous)
+    elif command in ASSESS:
+        events, code = assessment(args, read)
+    elif command == "compare":
+        changes = compare(read("before", "report"), read("after", "report"))
+        args.out.mkdir(parents=True)
+        save(args.out/"changes.json", changes)
+    elif command == "shared":
+        result = review(read("source"))
+        args.out.mkdir(parents=True)
+        save(args.out/"shared.json", redact(result))
+    elif command == "record":
+        inputs["prior"] = verify(args.folder, args.anchor)
+        require(args.subject.strip() and args.reference.strip(), "Missing record details")
+        events.append(dict(action=args.action, subject=safe_label(args.subject), reference=safe_label(args.reference)))
+        require(not args.out.resolve().is_relative_to(args.folder.resolve()), "Use a separate event directory")
+        args.out.mkdir(parents=True)
+        save(args.out/"event.json", events[0])
+    elif command in ("portfolio", "export"):
+        from portfolio import build, export
+        require(args.mode != "CLIENT_REPORT" or args.client, "Client ID required")
+        manifest = read("manifest", "portfolio")
+        for name, account in manifest["clients"].items():
+            if args.client and args.client != name:
+                continue
+            for item in account["snapshots"]:
+                for key in ("file", "risk"):
+                    if key in item:
+                        path = name + "/" + item[key]
+                        inputs[path] = digest(artifact(args.manifest.parent, path))
+        model, images = build(args.manifest, args.mode, args.client, args.type, args.language or "en")
+        export(args.out, model, images)
+    elif command in ("draft", "send"):
+        payload = draft(args.provider, read("source", "report"), args.jira_key)
+        if command == "send":
+            url = os.environ["MB_ENDPOINT"]
+            if not args.approve:
+                print("No request sent. Approval digest", approval(args.provider, url, payload))
+            else:
+                print("HTTP", deliver(args.provider, url, payload, args.approve))
+            return 0
+        require(not args.approve, "Draft only")
+        args.out.mkdir(parents=True)
+        save(args.out/"draft.json", payload)
+    anchor = seal(args.out, args.reviewer, command, inputs, events, started)
+    print("TRAIL", anchor)
+    return code
+
+
+def main():
+    try:
+        return run(sys.argv[1:])
+    except (ValueError, OSError, KeyError, AttributeError, TypeError, RecursionError, HTTPException, yaml.YAMLError) as error:
+        print("Command rejected. Check scope, input contract and destination.", type(error).__name__, file=sys.stderr)
+        return 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

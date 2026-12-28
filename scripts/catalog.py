@@ -18,10 +18,30 @@ SPECIALIZED = {
     "cpanel": ["CPANEL"],
     "supply-chain": ["SUPPLY"],
     "ai-application": ["AI"],
+    "edge": ["CF", "EDGE"],
+    "ovh": ["LINUX", "OVH"],
+    "ngpol": ["NGINX", "NGPOL"],
+    "httpd": ["APACHE", "HTTPD"],
+    "fpm": ["LINUX", "FPM"],
+    "mysql": ["DB", "MYSQL"],
+    "maria": ["DB", "MARIA"],
+    "kv": ["REDIS", "KV"],
+    "osidx": ["SEARCH", "OSIDX"],
+    "elastic": ["SEARCH", "ELASTIC"],
+    "vcl": ["VARNISH", "VCL"],
+    "amqp": ["QUEUE", "AMQP"],
+    "k8s": ["DOCKER", "K8S"],
+    "gha": ["CI", "GHA"],
+    "glci": ["CI", "GLCI"],
+    "oidc": ["AUTH", "OIDC"],
+    "mfa": ["AUTH", "MFA"],
+    "hook": ["REST", "HOOK"],
+    "ret": ["PRIV", "RET"],
+    "dr": ["BACKUP", "DR"],
 }
 NEW_CODES = {codes[-1] for codes in SPECIALIZED.values()}
-PROFILE_COUNT = 41
-CONTROL_COUNT = 305
+PROFILE_COUNT = 61
+CONTROL_COUNT = 445
 
 
 def load_controls(path: Path):

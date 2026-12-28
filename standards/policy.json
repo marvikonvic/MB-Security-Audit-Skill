@@ -162,5 +162,85 @@
   "WOO": {
     "type": "OPERATIONAL_RECORD",
     "severity": "Medium"
+  },
+  "EDGE": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "OVH": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "NGPOL": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "HTTPD": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "FPM": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "MYSQL": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "MARIA": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "KV": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "OSIDX": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "ELASTIC": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "VCL": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "AMQP": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "K8S": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "GHA": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "GLCI": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "OIDC": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "MFA": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "HOOK": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "RET": {
+    "severity": "High",
+    "type": "CONFIGURATION"
+  },
+  "DR": {
+    "severity": "High",
+    "type": "CONFIGURATION"
   }
 }

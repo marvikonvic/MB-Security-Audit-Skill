@@ -34,7 +34,7 @@ def check_catalog(root):
 
 
 def check_docs(root):
-    docs = [root, root/"profiles", root/"references", root/"templates"]
+    docs = [root, root/"profiles", root/"references", root/"templates", root/"docs"]
     for path in (file for folder in docs for file in folder.glob("*.md")):
         for target in re.findall(r"\]\(([^)]+)\)",path.read_text("utf8")):
             if target.startswith(("https://","http://","#")):
@@ -75,7 +75,7 @@ def main():
     check("v" + VERSION in template, "Dashboard version mismatch")
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 308 and not result.skipped,"Incomplete tests")
+    check(result.wasSuccessful() and result.testsRun >= 410 and not result.skipped,"Incomplete tests")
     print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
 
 

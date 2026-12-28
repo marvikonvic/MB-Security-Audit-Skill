@@ -1,0 +1,10 @@
+{
+  "module": "standards",
+  "interface": 1,
+  "release": "2.0.0",
+  "entry": "standards/crosswalk.json",
+  "compatible": [
+    "1.x",
+    "2.0"
+  ]
+}

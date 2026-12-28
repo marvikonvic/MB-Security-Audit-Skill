@@ -1,0 +1,8 @@
+mb-review:
+  tags: [mb-audit]
+  when: manual
+  allow_failure: false
+  variables:
+    GIT_STRATEGY: none
+  script:
+    - python "$MB_HOME/mb-audit" report --reviewer "$MB_REVIEWER" --plan "$MB_INPUT/plan.json" --input "$MB_INPUT/input.json" --company "$MB_POLICY" --out "$MB_OUTPUT" --ci

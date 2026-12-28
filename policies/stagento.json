@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "policy": {
+    "minimum_score": 90,
+    "minimum_coverage": 95,
+    "max_critical": 0,
+    "max_high": 0,
+    "require_backup": true,
+    "require_rollback": true,
+    "require_manual_approval": true
+  },
+  "evidence": {
+    "max_age_days": 30,
+    "require_commit_match": true
+  },
+  "reporting": {
+    "language": "sr-Latn",
+    "formats": [
+      "html",
+      "pdf",
+      "json"
+    ]
+  },
+  "project": "Stagento",
+  "environment": "production"
+}

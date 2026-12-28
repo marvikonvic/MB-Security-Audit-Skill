@@ -17,13 +17,14 @@ MODES = ("RISK_ASSESSMENT", "REMEDIATION_REVIEW", "SLA_REVIEW")
 WEIGHTS = dict(identity=20, data=15, dependencies=15, infrastructure=15,
                application=15, deployment=10, recovery=5, documentation=5)
 PROFILES = {
-    "identity": {"AUTH"},
-    "data": {"PRIV", "SEC", "DB", "S3"},
+    "identity": {"AUTH", "OIDC", "MFA"},
+    "data": {"PRIV", "SEC", "DB", "RET", "MYSQL", "MARIA", "S3"},
     "dependencies": {"DEP", "SUPPLY"},
     "infrastructure": {"WEB", "LINUX", "NGINX", "APACHE", "DOCKER", "CF", "CPANEL",
-                       "REDIS", "SEARCH", "VARNISH", "QUEUE", "EMAIL"},
-    "deployment": {"CI"},
-    "recovery": {"BACKUP"},
+                       "EDGE", "OVH", "NGPOL", "HTTPD", "FPM", "KV", "OSIDX", "ELASTIC",
+                       "VCL", "AMQP", "K8S", "REDIS", "SEARCH", "VARNISH", "QUEUE", "EMAIL"},
+    "deployment": {"CI", "GHA", "GLCI"},
+    "recovery": {"BACKUP", "DR"},
     "documentation": {"MARKET"},
 }
 CONFIDENCE = {"High": 100, "Medium": 70, "Low": 40}

@@ -2,6 +2,10 @@
 
 The goal is a repeatable assessment of approved evidence. Inputs include an independently approved plan, an evidence register, an optional baseline and owner decisions. Project, environment, revision and stable control ID identify each assessment. The owner remains responsible for sources and access permissions.
 
+## Platform 2.0
+
+Use the [module contracts and CLI](docs/platform.md) for independent policy gates, immutable run directories and explicit external handoffs. Keep the reviewer, artifact digests and effective policy with the audit record. New modules preserve legacy control identifiers and do not grant approvals.
+
 ## Professional reporting
 
 [Portfolio reporting](references/portfolio.md) accepts approved snapshots under a separate [manifest contract](schemas/portfolio.schema.json). Select the recipient and project the audience fields before rendering any format. No report may alter the gate, grant approval or transmit evidence.
