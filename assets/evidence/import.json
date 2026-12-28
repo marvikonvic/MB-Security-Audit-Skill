@@ -1,0 +1,42 @@
+{
+  "contract": 1,
+  "mode": "EVIDENCE_IMPORT",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "artifacts": [
+    {
+      "source": "cyclonedx",
+      "version": "demo-1",
+      "file": "cyclonedx.json",
+      "reference": "sample-cyclonedx",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    },
+    {
+      "source": "dependabot",
+      "version": "demo-1",
+      "file": "dependabot.json",
+      "reference": "sample-dependabot",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    }
+  ]
+}

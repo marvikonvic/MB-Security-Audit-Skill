@@ -1,3 +1,11 @@
+# 1.7.0
+
+- Added [Evidence Automation](references/evidence.md) with 20 offline report adapters and two modes.
+- Added stable evidence IDs, SHA-256, source metadata, expiry, control and finding links and change history.
+- Added revision-specific reconciliation across six sources with five statuses. Closing alerts requires separate approval.
+- Added bounded JSON and XML processing, local path checks, instruction flags and expanded output redaction.
+- Added 73 synthetic tests for a total of 225. Existing assessment plans, baselines and eight excerpt adapters remain compatible.
+
 # 1.6.0
 
 - Added RELEASE_REVIEW for nine areas with reasons, responsibilities and conditions for manual approval.

@@ -1,5 +1,7 @@
 # Importing results · contract 1
 
+For supported native reports use [Evidence Automation](evidence.md). The eight adapters below continue to accept prepared excerpts.
+
 Accept only approved, redacted excerpts of existing reports. For each source copy relevant items into a separate JSON file following the [schema](../schemas/integration.schema.json). The labels below belong to the MB exchange contract. Sources have different native formats. Adapters never launch tools, interpret free text or read raw logs.
 
 | Source and example | Information to transfer | PASS | WARN | FAIL | UNKNOWN |

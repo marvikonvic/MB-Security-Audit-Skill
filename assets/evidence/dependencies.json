@@ -1,0 +1,107 @@
+{
+  "contract": 1,
+  "mode": "DEPENDENCY_REVIEW",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "commit": "0123456789abcdef0123456789abcdef01234567",
+  "artifacts": [
+    {
+      "source": "manifest",
+      "version": "demo-1",
+      "file": "manifest.json",
+      "reference": "sample-manifest",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    },
+    {
+      "source": "lockfile",
+      "version": "demo-1",
+      "file": "lockfile.json",
+      "reference": "sample-lockfile",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    },
+    {
+      "source": "sbom",
+      "version": "demo-1",
+      "file": "sbom.json",
+      "reference": "sample-sbom",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    },
+    {
+      "source": "graph",
+      "version": "demo-1",
+      "file": "graph.json",
+      "reference": "sample-graph",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    },
+    {
+      "source": "ci",
+      "version": "demo-1",
+      "file": "ci.json",
+      "reference": "sample-ci",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    },
+    {
+      "source": "dependabot",
+      "version": "demo-1",
+      "file": "dependabot.json",
+      "reference": "sample-dependabot",
+      "created": "2025-01-01",
+      "expires": "2099-01-01",
+      "commit": "0123456789abcdef0123456789abcdef01234567",
+      "owner": "Release-team",
+      "controls": [
+        "DEP.01"
+      ],
+      "findings": [
+        "DEMO-1"
+      ]
+    }
+  ],
+  "ecosystem": "pip"
+}

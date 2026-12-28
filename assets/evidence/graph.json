@@ -1,0 +1,11 @@
+{
+  "sbom": {
+    "spdxVersion": "SPDX-2.3",
+    "packages": [
+      {
+        "name": "pip",
+        "versionInfo": "26.3.1"
+      }
+    ]
+  }
+}

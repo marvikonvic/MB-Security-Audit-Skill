@@ -73,12 +73,12 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 - People decide on risk acceptance and publication. Keep findings, CI policy decisions and release recommendations distinct.
 - Preserve stable IDs, readability of earlier reports and rollback options.
 
-## 1.7.0 · Evidence Automation
+## 1.7.0 · Evidence Automation (complete)
 
 **Critical priority.** Reduce manual preparation for [existing imports](references/integrations.md).
 
-- [ ] Add `EVIDENCE_IMPORT` and `DEPENDENCY_REVIEW` modes.
-- [ ] Implement 20 adapters for existing approved reports. Do not run external scanners. Document supported format versions and preserve the original reference for each source.
+- [x] Add `EVIDENCE_IMPORT` and `DEPENDENCY_REVIEW` modes.
+- [x] Implement 20 adapters for existing approved reports. Do not run external scanners. Document supported format versions and preserve the original reference for each source.
 
 | Format | Sources |
 |---|---|
@@ -91,13 +91,13 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 
 ### Evidence Registry
 
-- [ ] Assign a stable evidence ID. Store source, tool version, creation date, expiry, Git commit, project version and artifact SHA-256.
-- [ ] Link evidence to controls, findings and owners. Record validation status and change history.
+- [x] Assign a stable evidence ID. Store source, tool version, creation date, expiry, Git commit, project version and artifact SHA-256.
+- [x] Link evidence to controls, findings and owners. Record validation status and change history.
 
 ### Dependency Reconciliation
 
-- [ ] Compare manifests, lockfiles, SBOM, Dependency Graph, installed CI versions and Dependabot alerts for the same revision.
-- [ ] Show status, reasons and sources for each package. Require separate approval to close an alert.
+- [x] Compare manifests, lockfiles, SBOM, Dependency Graph, installed CI versions and Dependabot alerts for the same revision.
+- [x] Show status, reasons and sources for each package. Require separate approval to close an alert.
 
 | Status | Criterion |
 |---|---|
@@ -109,9 +109,9 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 
 ### Untrusted inputs
 
-- [ ] Recognize embedded instructions and treat them exclusively as data. Limit JSON and XML size and depth.
-- [ ] Validate paths, reject unauthorized external references and report duplicate or malformed records. Extend sensitive data redaction across outputs.
-- [ ] Test all five statuses with synthetic cases including a stale pip alert after a fix and conflicting versions for one manifest.
+- [x] Recognize embedded instructions and treat them exclusively as data. Limit JSON and XML size and depth.
+- [x] Validate paths, reject unauthorized external references and report duplicate or malformed records. Extend sensitive data redaction across outputs.
+- [x] Test all five statuses with synthetic cases including a stale pip alert after a fix and conflicting versions for one manifest.
 
 ## 1.8.0 · Risk Management & Remediation
 

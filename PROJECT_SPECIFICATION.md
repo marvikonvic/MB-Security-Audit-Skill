@@ -14,6 +14,8 @@ The goal is a repeatable assessment of approved evidence. Inputs include an inde
 
 [RELEASE_REVIEW](references/release-review.md) adds a recommendation while preserving the control decision. It cannot approve or publish a release.
 
+[Evidence Automation](references/evidence.md) consumes approved files without invoking their producers. Evidence IDs span revisions within the same context. Dependency reconciliation requires an exact commit per source. Neither operation changes policy outcomes, baselines or alerts.
+
 ## Acceptance
 
 Tests must pass, synthetic examples must be valid, the previous baseline must remain intact and exit codes must be verified. Include before-and-after decision examples for each policy change.
