@@ -1,34 +1,34 @@
 # Offline HTML dashboard · 1.4.0
 
-Otvori report.html u savremenom pregledaču sa uključenim JavaScriptom. HTML sadrži ugrađene stilove, program i redigovane podatke. Nema CDN-a, mrežnih poziva ili čuvanja u localStorage. Bez JavaScripta koristi FINAL-REPORT.md. [Sintetički primer](../docs/examples/dashboard.html) preuzmi i otvori lokalno.
+Open report.html in a modern browser with JavaScript enabled. Styles, code and redacted data are embedded. The page uses no CDN, network calls or localStorage. Without JavaScript use FINAL-REPORT.md. Download the [synthetic example](../docs/examples/dashboard.html) and open it locally.
 
-## Generisanje
+## Generation
 
 ```sh
-python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-demo-14 --language sr --theme light --organization "Primer"
+python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-demo-14 --language sr --theme light --organization "Example"
 ```
 
-Za drugi jezik ili temu izaberi --language en i --theme dark. Obe postavke možeš promeniti u otvorenom prikazu. UI je preveden na srpski i engleski. Nazivi kontrola, dokazi i stručne oznake zadržavaju izvorni jezik. Naziv organizacije može imati do 100 znakova. Opcioni --logo prima lokalni PNG ili JPEG do 512 KiB. Slika se ugrađuje sa metapodacima, pa koristi prethodno očišćen logotip namenjen deljenju.
+Choose --language en or --theme dark for different defaults. Both settings can change in the open page. The UI supports Serbian and English. Control names, evidence and technical labels retain their original language. Organization names may contain up to 100 characters. Optional --logo accepts a local PNG or JPEG up to 512 KiB. Image metadata is embedded, so use a sanitized logo intended for sharing.
 
-## Istorija
+## History
 
 ```sh
 python scripts/report.py --plan ../current/plan.json --input ../current/input.json --baseline ../v2/baseline.json --history ../v1/final.json --history ../v2/final.json --exceptions ../current/exceptions.json --out ../review-14
 ```
 
-- --history se ponavlja od najstarijeg ka najnovijem završenom ili delimičnom pregledu. Dostavi samo prethodne izveštaje istog projekta i okruženja, sa jedinstvenim oznakama revizija. Proveri datume, autentičnost i sadržaj pre upotrebe. Tekuće izdanje se dodaje automatski. Iz prethodnih izveštaja ulaze zbirni podaci bez teksta dokaza.
-- Padajući izbor poredi broj FAIL i WARN kontrola i pokrivenost ranijeg izdanja sa trenutnim. Linija prikazuje broj FAIL redova po izdanju. Tabela ispod registra daje iste podatke za čitače ekrana. Različiti skupovi ID dobijaju napomenu. Uporedi i poslovne kriterijume jer isti ID može imati drugačiji kontekst.
-- --baseline ostaje odobrena osnova odluke. Zahteva odgovarajući base_ref. Istorijski prikaz ne menja osnovu ili CI. Bez istorijskih izveštaja prikazuje se poređenje otvorenih zapisa iz osnove, kada postoji.
-- Grafikoni prikazuju ceo plan. Ozbiljnost uključuje FAIL i WARN redove, uključujući izuzetke. Povezani redovi se broje pojedinačno. Za komponentu se koristi polje component ili prefiks ID. Pokrivenost izuzima N/A.
+- Repeat --history from oldest to newest for complete or partial earlier reviews of the same project and environment with unique revisions. Verify dates, authenticity and content first. The dashboard adds the current release automatically and imports only aggregates from previous reports, excluding evidence text.
+- The selector compares FAIL and WARN counts and coverage against the current release. The line chart shows FAIL counts per release. A table below the register provides the same data to screen readers. Different ID sets trigger a note. Compare business criteria too, as identical IDs can have different contexts.
+- --baseline supplies the approved decision baseline and requires a matching base_ref. History leaves the baseline and CI unchanged. Without history, the dashboard compares open baseline records when available.
+- Charts cover the entire plan. Severity includes FAIL and WARN rows, including exceptions. Linked rows count individually. Components use the component field or ID prefix. Coverage excludes N/A.
 
-## Rad sa nalazima
+## Working with findings
 
-Izaberi sve kontrole, nalaze, prihvaćene rizike ili plan ispravki. Pretraži evidenciju, kombinuj filtere, sortiraj preko zaglavlja i otvori ID za dokaze. Poništi vraća prikaz na sve redove te kartice. Rokovi su u odnosu na run_date, sa posebnim prikazom narednih 14 dana. Za prihvaćeni rizik koristi se datum isteka odobrenja. Datum ispravke je uključiv, a dan isteka odluke je isključen. Koristi YYYY-MM-DD.
+Choose all controls, findings, accepted risks or remediation. Search, combine filters, sort via headers and open IDs for evidence. Reset restores all rows on that tab. Deadlines are relative to run_date with a separate view for the next 14 days. Accepted risks use approval expiry. Remediation dates are inclusive. Approval expiry dates are exclusive. Use YYYY-MM-DD.
 
-Radne izmene vlasnika, datuma i faze ispravke postoje samo u memoriji do ponovnog učitavanja. Sačuvaj ih preko CSV izvoza. Izmena ne daje odobrenje, ne zatvara nalaz i ne menja CI. Prihvaćeni ili opovrgnuti nalazi ne ulaze u plan ispravki. Za zatvaranje koristi novi RETEST sa dokazom.
+Draft owners, dates and remediation stages remain in memory until reload. Export CSV to retain them. Editing cannot authorize, close findings or change CI. Accepted and refuted findings stay out of the remediation plan. Use a new RETEST with evidence for closure.
 
-## Izvoz i privatnost
+## Export and privacy
 
-- CSV koristi UTF-8 sa BOM, uključuje filtrirane redove u prikazanom redosledu i radne izmene. Polja sa početnim znakovima formula dobijaju zaštitni apostrof. Identifikatori, statusi i neke kolone ostaju standardizovani za obradu.
-- Za PDF izaberi karticu i željene filtere, otvori potrebne pojedinosti i odeljke, zatim Štampa / PDF i odredište Sačuvaj kao PDF. Koristi A4 horizontalno i isključi zaglavlja pregledača da se ne odštampa lokalna putanja. Izgled zavisi od pregledača. Proveri pregled stranica pre deljenja.
-- Izveštaj sadrži i sakrivene redove. Filter nije način redakcije. Pregledaj svaki izlaz i ne unosi stvarne tajne u radne izmene. Automatizovane provere pristupačnosti ne predstavljaju potpunu ručnu proveru sa čitačima ekrana.
+- UTF-8 CSV with BOM includes filtered rows in displayed order and draft changes. Formula-like fields receive a leading apostrophe. IDs, statuses and some columns remain standardized for processing.
+- For PDF select a tab and filters, expand details and sections, choose Print / PDF and Save as PDF. Use A4 landscape and disable browser headers to avoid printing the local path. Check print preview before sharing because browser layouts vary.
+- Hidden rows remain in the report. Filters cannot redact data. Inspect each export and keep real secrets out of drafts. Automated accessibility checks cover only part of a manual screen reader review.

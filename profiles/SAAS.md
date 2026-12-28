@@ -1,15 +1,15 @@
 # SaaS
 
-**Vlasnik kriterijuma** — Vlasnik usluge
+**Control owner** — Service owner
 
-**Primenljivost** — Za usluge koje dele infrastrukturu između organizacija. Osnovno razdvajanje pristupa pokriva AUTH.19.
+**Applicability** — Services sharing infrastructure across organizations. AUTH.19 covers basic isolation.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| SAAS.01 | Otvaranje organizacije ima potvrđenog vlasnika | Evidencija aktivacije |
-| SAAS.02 | Prihvatanje poziva vezano je za odobrenu organizaciju i ulogu | Potvrda životnog ciklusa pozivnice |
-| SAAS.03 | Promena vlasnika čuva kontinuitet upravljanja | Zapis prenosa odgovornosti |
-| SAAS.04 | Pristup podrške korisničkom prostoru ima razlog i vreme završetka | Redigovan nalog podrške |
-| SAAS.05 | Promena pretplate usaglašava funkcije i limite organizacije | Matrica paketa i zapis promene |
-| SAAS.06 | Obnova jedne organizacije ima dokumentovan obim podataka | Zapis vežbe izolovanog povraćaja |
-| SAAS.07 | Gašenje organizacije obuhvata izvoze, pristupe i rok uklanjanja | Kontrolni zapis zatvaranja |
+| SAAS.01 | New organizations have verified owners | Activation record |
+| SAAS.02 | Invitation acceptance binds the approved organization and role | Invitation lifecycle confirmation |
+| SAAS.03 | Ownership transfers maintain administrative continuity | Responsibility transfer record |
+| SAAS.04 | Support access to customer workspaces has a reason and end time | Redacted support ticket |
+| SAAS.05 | Subscription changes reconcile features and organization limits | Plan matrix and change log |
+| SAAS.06 | Single-organization restores have documented data boundaries | Isolated restore drill record |
+| SAAS.07 | Organization closure covers exports, access and removal deadlines | Closure checklist |

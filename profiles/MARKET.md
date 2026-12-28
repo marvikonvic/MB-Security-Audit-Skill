@@ -1,15 +1,15 @@
 # Magento Marketplace
 
-**Vlasnik kriterijuma** — Voditelj distribucije
+**Control owner** — Distribution lead
 
-**Primenljivost** — Za izdanje ekstenzije koje se predaje Marketplace-u. Funkcionalne kontrole modula pripadaju MEX.
+**Applicability** — Extensions submitted to Marketplace. Use MEX for module functionality.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| MARKET.01 | Identitet izdavača odgovara paketu i listingu | Odobren profil izdavača i manifest |
-| MARKET.02 | Predati ZIP odgovara odobrenoj reviziji | Zapis predaje i sažetak arhive |
-| MARKET.03 | Naziv, izdanje i zavisnosti u listingu prate Composer manifest | Kopija listinga i composer.json |
-| MARKET.04 | Uputstva za instalaciju i uklanjanje navode uticaj na podatke | Vodič uz izdanje |
-| MARKET.05 | Korisniku su objašnjene spoljne usluge i potrebni nalozi | Izjava o integracijama |
-| MARKET.06 | Prava distribucije obuhvataju priložene materijale | Registar licenci paketa |
-| MARKET.07 | Svaka primedba iz primljenog pregleda ima odluku za tačan paket | Evidencija pregleda i odgovora |
+| MARKET.01 | Publisher identity matches the package and listing | Approved publisher profile and manifest |
+| MARKET.02 | The submitted ZIP matches the approved revision | Submission record and archive digest |
+| MARKET.03 | Listing name, release and dependencies match the Composer manifest | Listing copy and composer.json |
+| MARKET.04 | Installation and removal instructions explain data impact | Release guide |
+| MARKET.05 | Users receive details of external services and required accounts | Integration disclosure |
+| MARKET.06 | Distribution rights cover bundled materials | Package license register |
+| MARKET.07 | Each review comment has a decision for the exact package | Review and response records |

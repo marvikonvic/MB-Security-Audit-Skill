@@ -1,11 +1,11 @@
 # WordPress plugin
 
-Predloženi dokazi — Ugovor prava dodatka i odobreni rezultati testova. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Plugin permission contract and approved test results. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| WPL.01 | Privilegovane akcije proveravaju capability i odgovarajuću CSRF potvrdu |
-| WPL.02 | REST rute imaju obrazložen permission_callback |
-| WPL.03 | Promenljivi SQL parametri koriste pripremljene upite |
-| WPL.04 | Ulaz se validira a izlaz kodira prema kontekstu |
-| WPL.05 | Direktan pristup internim PHP komponentama je ograničen |
+| WPL.01 | Privileged actions verify capabilities and appropriate CSRF confirmation |
+| WPL.02 | REST routes have a justified permission_callback |
+| WPL.03 | Variable SQL parameters use prepared statements |
+| WPL.04 | Input is validated and output encoded for its context |
+| WPL.05 | Direct access to internal PHP components is restricted |

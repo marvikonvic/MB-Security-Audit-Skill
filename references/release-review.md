@@ -1,34 +1,34 @@
-# Pregled kandidata za izdanje
+# Reviewing a release candidate
 
-Generiši plan prema [README-u](../README.md#release_review). Odaberi profile i obavezne kontrole pre ocenjivanja. Potvrdi projekat, okruženje i tačnu reviziju paketa. U input.json popuni redove po [pravilima izveštavanja](reporting.md), zapiši datum i ograničenja. Postavi stop na NONE tek po završetku pregleda. Za release koristi [šemu](../schemas/release.schema.json) i [primer](../assets/release-input.json).
+Generate a plan using the [README](../README.md#release-review). Select profiles and required controls before assessment. Confirm project, environment and exact package revision. Complete input.json rows under the [reporting rules](reporting.md), including date and limitations. Set stop to NONE only after completing the review. For release use the [schema](../schemas/release.schema.json) and [example](../assets/release-input.json).
 
-| Oblast | Šta potvrditi za isti paket |
+| Area | What to confirm for the same package |
 |---|---|
-| controls | Dogovoreni obim, otvorene stavke, izuzeci i nezavisni pregled |
-| dependencies | Zaključane verzije, spisak komponenti, rezultat provere zavisnosti |
-| quality | Pregled promena, statička analiza i obrazloženja odstupanja |
-| tests | Rezultati obaveznih testova i pokrivenost podržanih okruženja |
-| documentation | Beleške izdanja, nadogradnja, migracije i poznata ograničenja |
-| marketplace | Zahtevi kanala distribucije, manifest i pregled sadržaja paketa |
-| backup | Identitet kopije, obim, vreme i potvrda uspešne obnove |
-| rollback | Odgovorno lice, okidač, probno vraćanje koda i kompatibilnost podataka |
-| deployment | Tačan artefakt, termin, odgovornosti, nadzor i kriterijumi za prekid |
+| controls | Agreed scope, open items, exceptions and independent review |
+| dependencies | Locked versions, component inventory and dependency check results |
+| quality | Change review, static analysis and reasons for deviations |
+| tests | Required test results and coverage of supported environments |
+| documentation | Release notes, upgrades, migrations and known limitations |
+| marketplace | Distribution channel requirements, manifest and package contents review |
+| backup | Backup identity, scope, time and successful restoration evidence |
+| rollback | Owner, trigger, trial rollback and data compatibility |
+| deployment | Exact artifact, window, responsibilities, monitoring and stop criteria |
 
-Za svaku oblast navedi owner, reason i condition. Za PASS ili FAIL priloži redigovanu referencu evidence i datum observed_on do dana pregleda. Samo marketplace može biti N/A uz isto dokumentovanje i obrazloženje. Nepoznat ishod ostavi kao PENDING. Ne pretpostavljaj prolaz iz odsustva podataka. Izvode iz [integracija](integrations.md) pregledaj ručno i razreši neslaganja. U approver upiši odgovornu osobu ili ovlašćenu ulogu, a u condition završni uslov za njen potpis.
+Provide owner, reason and condition for each area. PASS and FAIL require a redacted evidence reference and observed_on no later than the review date. Only marketplace may use N/A with equivalent documentation and justification. Keep unknown outcomes PENDING. Never assume a pass from missing information. Manually review [integration excerpts](integrations.md) and resolve disagreements. Specify the responsible person or authorized role in approver and the final sign-off requirement in condition.
 
 ```sh
 python scripts/report.py --plan ../release-plan/plan.json --input ../release-plan/input.json --ci --out ../release-review
 ```
 
-## Odluka
+## Decision
 
-Prvo pročitaj razloge u RELEASE-REVIEW.md i strukturirane podatke u release-review.json. Polje gate ostaje rezultat politike kontrola. U ovom režimu --ci koristi sledeći redosled.
+Read the reasons in RELEASE-REVIEW.md and structured data in release-review.json. The gate field retains the control policy result. In this mode --ci uses the following precedence.
 
-| Kod | Preporuka | Značenje |
+| Code | Recommendation | Meaning |
 |---|---|---|
-| 1 | BLOCK | CI blokira, obavezna kontrola je FAIL ili je bar jedna oblast FAIL. |
-| 2 | HOLD | Nema blokade, ali pregled nije potpun, CI traži pregled, kontrola nije PASS ili N/A, postoji ranije otvoren nalaz izvan plana, oblast čeka potvrdu ili nedostaje završni uslov ili odobravalac. |
-| 0 | READY_FOR_MANUAL_APPROVAL | Svi primenljivi uslovi su potvrđeni. Ovlašćena osoba mora zasebno doneti i evidentirati odluku za taj paket. |
-| 3 | Greška | Nevažeći ulaz ili greška fajla. Ispravi uzrok i ponovi pregled u novom direktorijumu. |
+| 1 | BLOCK | CI blocks, a required control fails or at least one area has FAIL. |
+| 2 | HOLD | No block applies but the review is incomplete, CI requests review, a control is neither PASS nor N/A, a prior open finding is outside the plan, an area is pending or an approver or final condition is missing. |
+| 0 | READY_FOR_MANUAL_APPROVAL | All applicable conditions are confirmed. An authorized person must separately decide and record approval for this package. |
+| 3 | Error | Invalid input or file failure. Correct the cause and rerun in a new directory. |
 
-Bez --ci uspešno generisanje vraća 0 za sve preporuke. Nikada ne povezuj izlazni kod direktno sa objavom. Skripta proverava strukturu i doslednost dostavljenih tvrdnji. Autentičnost dokaza, identitet potpisnika i izvršenje ostaju odgovornost tima. Ovaj režim ne pokreće ciljni projekat, testove, backup, rollback ili deployment.
+Without --ci successful generation returns 0 for every recommendation. Never connect an exit code directly to publication. The script checks structure and consistency. The team remains responsible for evidence authenticity, signer identity and execution. This mode never runs the target project, tests, backup, rollback or deployment.

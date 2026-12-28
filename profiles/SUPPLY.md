@@ -1,15 +1,15 @@
 # Supply Chain
 
-**Vlasnik kriterijuma** — Vlasnik procesa izgradnje
+**Control owner** — Build process owner
 
-**Primenljivost** — Za poreklo i integritet artefakata. DEP pokriva inventar paketa, CI dozvole radnog toka.
+**Applicability** — Artifact provenance and integrity. DEP covers package inventories and CI covers workflow permissions.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| SUPPLY.01 | Svaki kanal distribucije ima potvrđenog izdavača | Registar dozvoljenih izvora |
-| SUPPLY.02 | Pravila preuzimanja razdvajaju interne i javne pakete | Odobrena mapa registara |
-| SUPPLY.03 | Ulazni artefakti imaju potvrdu integriteta pre izgradnje | Zapis verifikacije sažetaka |
-| SUPPLY.04 | Izgradnja povezuje reviziju, alate i poreklo radnog okruženja | Potvrda porekla izgradnje |
-| SUPPLY.05 | Objavljeni paket povezan je sa odgovarajućim inventarom komponenti | Referenca SBOM i sažetak paketa |
-| SUPPLY.06 | Prenos između okruženja čuva identitet artefakta | Zapis poređenja objavljenih sažetaka |
-| SUPPLY.07 | Povlačenje paketa ima vlasnika i spisak obaveštenih primalaca | Zapis vežbe opoziva |
+| SUPPLY.01 | Each distribution channel has a verified publisher | Approved source register |
+| SUPPLY.02 | Download rules separate internal and public packages | Approved registry map |
+| SUPPLY.03 | Input artifact integrity is verified before building | Digest verification record |
+| SUPPLY.04 | Builds link revisions, tools and environment origins | Build provenance attestation |
+| SUPPLY.05 | Published packages link to the correct component inventory | SBOM reference and package digest |
+| SUPPLY.06 | Promotion across environments preserves artifact identity | Published digest comparison |
+| SUPPLY.07 | Package withdrawal has an owner and list of notified recipients | Recall drill record |

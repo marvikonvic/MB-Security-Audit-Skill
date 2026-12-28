@@ -1,15 +1,15 @@
 # Laminas
 
-**Vlasnik kriterijuma** — Tim Laminas aplikacije
+**Control owner** — Laminas application team
 
-**Primenljivost** — Za Laminas MVC ili middleware aplikacije. Obuhvati samo korišćene komponente.
+**Applicability** — Laminas MVC or middleware applications. Include only components in use.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| LAMINAS.01 | Redosled spajanja konfiguracije je ponovljiv po okruženju | Manifest redosleda modula |
-| LAMINAS.02 | Servisni aliasi vode ka odobrenim implementacijama | Izvod ServiceManager mape |
-| LAMINAS.03 | Redosled middleware ili MVC događaja prati odobreni tok obrade | Dijagram životnog ciklusa zahteva |
-| LAMINAS.04 | Rute imaju izričito imenovane ciljne kontrolere ili handlere | Evidencija registrovanih ruta |
-| LAMINAS.05 | InputFilter grupe odgovaraju nameni obrasca | Ugovor polja i grupa validacije |
-| LAMINAS.06 | Hydrator ima dokumentovanu mapu upisivih svojstava | Mapa prenosa u objekte |
-| LAMINAS.07 | Generisana konfiguracija nosi oznaku odgovarajućeg izdanja | Zapis obnove konfiguracionog keša |
+| LAMINAS.01 | Configuration merge order is reproducible per environment | Module order manifest |
+| LAMINAS.02 | Service aliases resolve to approved implementations | ServiceManager map excerpt |
+| LAMINAS.03 | Middleware or MVC event order follows the approved flow | Request lifecycle diagram |
+| LAMINAS.04 | Routes specify target controllers or handlers | Registered route records |
+| LAMINAS.05 | InputFilter groups match form purpose | Field and validation group contract |
+| LAMINAS.06 | Hydrators document writable property mappings | Object mapping |
+| LAMINAS.07 | Generated configuration identifies the correct release | Configuration cache refresh record |

@@ -1,11 +1,11 @@
 # Docker
 
-Predloženi dokazi — Manifest slika i potvrda runtime politike. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Image manifest and runtime policy confirmation. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| DOCKER.01 | Slike koriste odobrene verzije i evidentiran digest |
-| DOCKER.02 | Kontejneri rade sa minimalnim privilegijama i obrazloženim izuzecima |
-| DOCKER.03 | Pristup Docker socketu je ograničen |
-| DOCKER.04 | Tajne su odvojene od slika i slojeva izgradnje |
-| DOCKER.05 | Mreže i volumeni razdvojeni su prema vlasniku |
+| DOCKER.01 | Images use approved versions and recorded digests |
+| DOCKER.02 | Containers run with minimal privileges and justified exceptions |
+| DOCKER.03 | Docker socket access is restricted |
+| DOCKER.04 | Secrets stay out of images and build layers |
+| DOCKER.05 | Networks and volumes are separated by owner |

@@ -1,8 +1,8 @@
 # OpenSearch
 
-Predloženi dokazi — Registar indeksa i uloga. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Index and role register. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| SEARCH.01 | Servis ima ograničen mrežni i korisnički pristup |
-| SEARCH.02 | Indeksi poštuju granice organizacija i minimizaciju polja |
+| SEARCH.01 | Network and user access to the service is restricted |
+| SEARCH.02 | Indexes respect organizational boundaries and minimize fields |

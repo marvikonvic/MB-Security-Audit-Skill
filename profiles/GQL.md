@@ -1,15 +1,15 @@
 # GraphQL
 
-**Vlasnik kriterijuma** — Vlasnik šeme
+**Control owner** — Schema owner
 
-**Primenljivost** — Za GraphQL servise. Vlasništvo nad objektima prati AUTH.06 i po potrebi MEX.05.
+**Applicability** — GraphQL services. Use AUTH.06 and, where relevant, MEX.05 for object ownership.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| GQL.01 | Objavljena šema usaglašena je sa verzijama potrošača | Zapis pregleda razlike šema |
-| GQL.02 | Pristup poljima prati odobrenu poslovnu namenu | Matrica tipova i polja |
-| GQL.03 | Složenost operacija ima usvojen budžet resursa | Politika troška operacije |
-| GQL.04 | Liste rezultata imaju ograničenja po vezi | Ugovor straničenja šeme |
-| GQL.05 | Vek deljenih učitavača podataka odgovara kontekstu korisnika | Dokumentacija životnog ciklusa učitavača |
-| GQL.06 | Pretplate prate promenu prava tokom trajanja veze | Zapis potvrde prekida pretplate |
-| GQL.07 | Ukidanje polja prati evidencija preostalih potrošača | Registar zastarelih polja |
+| GQL.01 | Published schemas match consumer versions | Schema diff review |
+| GQL.02 | Field access follows approved business purposes | Type and field matrix |
+| GQL.03 | Operation complexity has an approved resource budget | Operation cost policy |
+| GQL.04 | Result lists have per-connection limits | Schema pagination contract |
+| GQL.05 | Shared data loader lifetimes match user context | Data loader lifecycle documentation |
+| GQL.06 | Subscriptions respect permission changes during connections | Subscription termination confirmation |
+| GQL.07 | Field retirement tracks remaining consumers | Deprecated field register |

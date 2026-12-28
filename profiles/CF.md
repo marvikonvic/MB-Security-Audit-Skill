@@ -1,10 +1,10 @@
-# Cloudflare i CDN
+# Cloudflare and CDN
 
-Predloženi dokazi — Izvod politike ivice mreže i odgovornosti. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Edge policy excerpt and assigned responsibilities. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| CF.01 | Administracija domena i tokena ima minimalne privilegije |
-| CF.02 | Veza do izvornog servera ima potvrđen identitet i zaštitu |
-| CF.03 | Pravila deljenog keša poštuju privatne rute i sesije |
-| CF.04 | Promene DNS i CDN pravila ostavljaju trag |
+| CF.01 | Domain and token administration follows least privilege |
+| CF.02 | Origin connections provide authentication and protection |
+| CF.03 | Shared cache rules respect private routes and sessions |
+| CF.04 | DNS and CDN rule changes leave an audit trail |

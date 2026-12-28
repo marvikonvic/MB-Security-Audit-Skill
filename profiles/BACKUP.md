@@ -1,11 +1,11 @@
-# Backup i oporavak
+# Backup and recovery
 
-Predloženi dokazi — Izveštaj o kopijama i zaseban zapis vežbe povraćaja. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Backup report and separate restore drill record. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| BACKUP.01 | Automatske kopije obuhvataju bazu i potrebne fajlove |
-| BACKUP.02 | Kopije su šifrovane i odvojene od produkcionog okruženja |
-| BACKUP.03 | Vraćanje je potvrđeno zapisom uspešne izolovane vežbe |
-| BACKUP.04 | Ostvareni RPO i RTO odgovaraju ciljevima vlasnika |
-| BACKUP.05 | Neuspela kopija aktivira definisano obaveštenje |
+| BACKUP.01 | Automated backups cover the database and required files |
+| BACKUP.02 | Backups are encrypted and separate from production |
+| BACKUP.03 | Records confirm a successful isolated restore drill |
+| BACKUP.04 | Achieved RPO and RTO meet owner targets |
+| BACKUP.05 | Backup failures trigger a defined notification |

@@ -1,15 +1,15 @@
 # Payment Gateway
 
-**Vlasnik kriterijuma** — Vlasnik platnih integracija
+**Control owner** — Payment integration owner
 
-**Primenljivost** — Za integraciju sa platnim procesorom. Pravila iznosa, porudžbine i povraćaja ostaju u EC.
+**Applicability** — Payment processor integrations. EC covers amounts, orders and refunds.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| PAY.01 | Trgovački nalozi vezani su za odobrene kanale i pravna lica | Mapa prodavnica i trgovaca |
-| PAY.02 | Način unosa platnih podataka odgovara ugovorenoj podeli odgovornosti | Dijagram toka platnih podataka |
-| PAY.03 | Tokenizovana sredstva imaju pravila zamene i prestanka važenja | Potvrda procesora o upravljanju tokenima |
-| PAY.04 | Autorizacija i konačno terećenje imaju odvojene potvrde kada se obrađuju zasebno | Redigovani izvod događaja |
-| PAY.05 | Istek autorizacije isključuje dalju obradu bez nove odluke | Zapis isteka rezervacije |
-| PAY.06 | Nerešena plaćanja imaju rok i postupak usaglašavanja sa procesorom | Registar otvorenih stavki |
-| PAY.07 | Isplate i reklamacije povezane su sa knjigovodstvenim stavkama | Izveštaj poravnanja |
+| PAY.01 | Merchant accounts match approved channels and legal entities | Store and merchant map |
+| PAY.02 | Payment data collection follows agreed responsibilities | Payment data flow diagram |
+| PAY.03 | Tokenized instruments have replacement and expiry rules | Processor token management confirmation |
+| PAY.04 | Separate authorization and capture steps have distinct confirmations | Redacted event excerpt |
+| PAY.05 | Expired authorizations prevent further processing without a new decision | Authorization hold expiry record |
+| PAY.06 | Pending payments have deadlines and processor reconciliation procedures | Open item register |
+| PAY.07 | Payouts and disputes link to accounting entries | Settlement report |

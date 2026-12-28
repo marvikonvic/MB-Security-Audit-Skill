@@ -2,47 +2,47 @@
 
 2026-12-27 · QUICK · COMPLETE · CI ALLOW
 
-Sintetički primer za Laravel
+Synthetic example for Laravel
 
-Bez pristupa okruženju
+No environment access
 
-Obuhvat 3/3 (100.0%)
+Coverage 3/3 (100.0%)
 
 PASS 3
 
-## Prioriteti
+## Priorities
 
-Nema rangiranih nalaza u ovom obimu.
+No ranked findings in scope.
 
-## Otvorena pitanja
+## Open questions
 
-Nema otvorenih pitanja u izabranom obimu.
+No open questions in scope.
 
-## Nalazi
+## Findings
 
-Nema FAIL ili WARN zapisa.
+No FAIL or WARN records.
 
-# Promene
+# Changes
 
-## Otvoreni zapisi po ozbiljnosti (uključujući prenete)
+## Open records by severity (including carried items)
 
-- Critical · 0 (bez prethodne osnove)
+- Critical · 0 (no prior baseline)
 
-- High · 0 (bez prethodne osnove)
+- High · 0 (no prior baseline)
 
-- Medium · 0 (bez prethodne osnove)
+- Medium · 0 (no prior baseline)
 
-- Low · 0 (bez prethodne osnove)
+- Low · 0 (no prior baseline)
 
-- Informational · 0 (bez prethodne osnove)
+- Informational · 0 (no prior baseline)
 
-## Odluke
+## Decisions
 
-## Istorija po reviziji
+## History by revision
 
-## Registar
-| ID | Status | Dokaz | Potvrda | Druga ocena |
+## Register
+| ID | Status | Evidence | Verification | Second review |
 |---|---|---|---|---|
-| LAR.01 | PASS | Zapis L-21 potvrđuje ograničenje polja. | POLICY_VERIFIED | NOT_REVIEWED |
-| LAR.02 | PASS | Pregled L-22 potvrđuje pravila pristupa i validacije. | POLICY_VERIFIED | NOT_REVIEWED |
-| LAR.10 | PASS | Evidencija L-23 potvrđuje privatno skladište. | POLICY_VERIFIED | NOT_REVIEWED |
+| LAR.01 | PASS | Record L-21 confirms field restrictions. | POLICY_VERIFIED | NOT_REVIEWED |
+| LAR.02 | PASS | Review L-22 confirms access and validation rules. | POLICY_VERIFIED | NOT_REVIEWED |
+| LAR.10 | PASS | Record L-23 confirms private storage. | POLICY_VERIFIED | NOT_REVIEWED |

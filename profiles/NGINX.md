@@ -1,8 +1,8 @@
 # Nginx
 
-Predloženi dokazi — Odobren opis virtuelnih hostova. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Approved virtual host description. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| NGINX.01 | Virtuelni hostovi su izolovani prema aplikacijama |
-| NGINX.02 | Pravila prosleđivanja poštuju granicu poverenja i privatne putanje |
+| NGINX.01 | Virtual hosts isolate applications |
+| NGINX.02 | Forwarding rules respect trust boundaries and private paths |

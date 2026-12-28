@@ -99,14 +99,14 @@ class ProfileTests(unittest.TestCase):
     def test_missing_evidence_column(self):
         path = Path(self.tmp.name) / "S3.md"
         text = (ROOT / "profiles/S3.md").read_text("utf8")
-        path.write_text(text.replace("Registar bucket resursa", ""), "utf8")
+        path.write_text(text.replace("Bucket inventory", ""), "utf8")
         with self.assertRaises(ValueError):
             load_controls(path)
 
     def test_missing_owner(self):
         path = Path(self.tmp.name) / "ERP.md"
         text = (ROOT / "profiles/ERP.md").read_text("utf8")
-        path.write_text(text.replace("Vlasnik kriterijuma", "Role"), "utf8")
+        path.write_text(text.replace("Control owner", "Role"), "utf8")
         with self.assertRaises(ValueError):
             load_controls(path)
 

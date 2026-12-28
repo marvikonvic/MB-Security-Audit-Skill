@@ -1,19 +1,19 @@
-# Specifikacija
+# Project specification
 
-Cilj je ponovljiva ocena odobrenih dokaza. Ulaz čine nezavisno odobren plan, registar dokaza, opciona osnova i odluke vlasnika. Identitet određuju projekat, okruženje, revizija i stabilna oznaka kontrole. Izvori i prava pristupa ostaju odgovornost vlasnika.
+The goal is a repeatable assessment of approved evidence. Inputs include an independently approved plan, an evidence register, an optional baseline and owner decisions. Project, environment, revision and stable control ID identify each assessment. The owner remains responsible for sources and access permissions.
 
-## Ugovor
+## Contract
 
-- [Šema plana](schemas/plan.schema.json) određuje obim. Svaka kontrola ima tačno jedan red u [registru](schemas/input.schema.json).
-- Statusi izvršenja i odluka za CI su nezavisni. Nepotpun obavezni korak sprečava prolaz. Odsustvo stavke u novom obimu ne potvrđuje ispravku.
-- [Osnova](schemas/baseline.schema.json) sadrži otvorene i potvrđeno zatvorene zapise. Ne sme se automatski promovisati.
-- Izlazi su privatan paket u novom direktorijumu. [Pravila](references/reporting.md) opisuju interpretaciju.
-- Rad je lokalan. Instalacija zavisnosti i Git transport su zasebni koraci.
+- The [plan schema](schemas/plan.schema.json) defines scope. Every control has exactly one row in the [register](schemas/input.schema.json).
+- Execution status and CI decisions are independent. An incomplete required step prevents a pass. Absence from a new scope does not prove a fix.
+- The [baseline](schemas/baseline.schema.json) contains open and verified closed records. Never promote it automatically.
+- Write a private output package to a new directory. Follow the [reporting rules](references/reporting.md) when interpreting it.
+- Work locally. Dependency installation and Git transport are separate operations.
 
-[Uvoz](references/integrations.md) grupiše dokaze po kontroli i predmetu u okviru jednog plana. Izlaz je zaseban materijal za pregled.
+[Import](references/integrations.md) groups evidence by control and subject within one plan. Review the output separately.
 
-[RELEASE_REVIEW](references/release-review.md) uz nepromenjenu odluku o kontrolama daje zasebnu preporuku. Nema operacije odobrenja ili objave.
+[RELEASE_REVIEW](references/release-review.md) adds a recommendation while preserving the control decision. It cannot approve or publish a release.
 
-## Prihvatanje
+## Acceptance
 
-Potrebni su prolaz testova, validni sintetički primeri, očuvanje prethodne osnove i provereni izlazni kodovi. Svaka izmena politike zahteva primer odluke pre i posle promene.
+Tests must pass, synthetic examples must be valid, the previous baseline must remain intact and exit codes must be verified. Include before-and-after decision examples for each policy change.

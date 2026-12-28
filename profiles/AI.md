@@ -1,15 +1,15 @@
 # AI Application
 
-**Vlasnik kriterijuma** — Vlasnik funkcije modela
+**Control owner** — Model feature owner
 
-**Primenljivost** — Za funkcije koje koriste modele i povezane alate. Opšti rokovi čuvanja su u PRIV.
+**Applicability** — Features using models and connected tools. See PRIV for general retention periods.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| AI.01 | Podaci dozvoljeni za slanje modelu klasifikovani su po nameni | Matrica klasa ulaza i provajdera |
-| AI.02 | Korišćenje podataka za obuku usaglašeno je sa odobrenim uslovima | Potvrda podešavanja provajdera |
-| AI.03 | Pristup dokumentima za kontekst prati prava izvornog korisnika | Izveštaj provere prava nad izvorima |
-| AI.04 | Sadržaj preuzetih dokumenata ostaje odvojen od pravila rada | Opis granica između uputstava i podataka |
-| AI.05 | Dozvoljene radnje alata imaju zasebno odobrene opsege | Matrica alata i servisnih dozvola |
-| AI.06 | Odluke sa značajnim posledicama zahtevaju potvrdu odgovornog lica | Redigovan zapis odobrenja radnje |
-| AI.07 | Promena modela ili uputstava ima zapis procene kvaliteta i mogućnost povratka | Rezultati evaluacije po verziji |
+| AI.01 | Data allowed in model inputs is classified by purpose | Input class and provider matrix |
+| AI.02 | Training data use matches approved terms | Provider settings confirmation |
+| AI.03 | Context document access respects the original user's permissions | Source permission review |
+| AI.04 | Retrieved content remains separate from operating instructions | Description of instruction and data boundaries |
+| AI.05 | Permitted tool actions have separately approved scopes | Tool and service permission matrix |
+| AI.06 | Consequential decisions require confirmation by a responsible person | Redacted action approval |
+| AI.07 | Model or instruction changes include quality assessments and rollback options | Evaluation results by version |

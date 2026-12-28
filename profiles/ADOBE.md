@@ -1,15 +1,15 @@
 # Adobe Commerce
 
-**Vlasnik kriterijuma** — Vlasnik Commerce instalacije
+**Control owner** — Commerce installation owner
 
-**Primenljivost** — Za funkcije Adobe Commerce koje su uključene u obim. Za osnovnu instalaciju koristi MAG. Za isključene opcije obrazloži N/A.
+**Applicability** — In-scope Adobe Commerce features. Use MAG for the base installation. Justify N/A for disabled features.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| ADOBE.01 | Administratori kompanija imaju odobrenu odgovornost za svoje članove | Matrica kompanijskih uloga |
-| ADOBE.02 | Deljeni katalozi dodeljeni su odgovarajućim kompanijama | Redigovana evidencija dodela |
-| ADOBE.03 | Pregovaračke ponude imaju potvrđene rokove i ovlašćenja | Istorija odobravanja ponude |
-| ADOBE.04 | Pravila odobrenja nabavke odgovaraju limitima kompanije | Matrica odobrenja kupovine |
-| ADOBE.05 | Kreditni limit kompanije ima dokumentovanu promenu i odobrenje | Knjiga promena limita |
-| ADOBE.06 | Zakazane izmene sadržaja imaju odgovornu osobu i period primene | Kalendar objava |
-| ADOBE.07 | Pravila segmenata kupaca imaju dokumentovanu poslovnu svrhu | Registar kriterijuma segmentacije |
+| ADOBE.01 | Company administrators have approved responsibility for their members | Company role matrix |
+| ADOBE.02 | Shared catalogs are assigned to the right companies | Redacted assignment records |
+| ADOBE.03 | Negotiable quotes have verified deadlines and permissions | Quote approval history |
+| ADOBE.04 | Purchase approvals reflect company limits | Purchase approval matrix |
+| ADOBE.05 | Company credit limit changes are documented and approved | Limit change ledger |
+| ADOBE.06 | Scheduled content changes have owners and active periods | Publishing calendar |
+| ADOBE.07 | Customer segment rules have documented business purposes | Segmentation criteria register |

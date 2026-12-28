@@ -2,47 +2,47 @@
 
 2026-12-27 · QUICK · PARTIAL · CI REVIEW
 
-Sintetički primer za Magento
+Synthetic example for Magento
 
-Bez pristupa okruženju
+No environment access
 
-Obuhvat 2/3 (66.67%)
+Coverage 2/3 (66.67%)
 
 PASS 2 · MANUAL 1
 
-## Prioriteti
+## Priorities
 
-Nema rangiranih nalaza u ovom obimu.
+No ranked findings in scope.
 
-## Otvorena pitanja
+## Open questions
 
-- MEX.09 · Potrebna je potvrda kompatibilnosti sa PHP 8.4.
+- MEX.09 · PHP 8.4 compatibility requires confirmation.
 
-## Nalazi
+## Findings
 
-Nema FAIL ili WARN zapisa.
+No FAIL or WARN records.
 
-# Promene
+# Changes
 
-## Otvoreni zapisi po ozbiljnosti (uključujući prenete)
+## Open records by severity (including carried items)
 
-- Critical · 0 (bez prethodne osnove)
+- Critical · 0 (no prior baseline)
 
-- High · 0 (bez prethodne osnove)
+- High · 0 (no prior baseline)
 
-- Medium · 0 (bez prethodne osnove)
+- Medium · 0 (no prior baseline)
 
-- Low · 0 (bez prethodne osnove)
+- Low · 0 (no prior baseline)
 
-- Informational · 0 (bez prethodne osnove)
+- Informational · 0 (no prior baseline)
 
-## Odluke
+## Decisions
 
-## Istorija po reviziji
+## History by revision
 
-## Registar
-| ID | Status | Dokaz | Potvrda | Druga ocena |
+## Register
+| ID | Status | Evidence | Verification | Second review |
 |---|---|---|---|---|
-| MEX.01 | PASS | Registar javnih operacija M-12 odobren. | POLICY_VERIFIED | NOT_REVIEWED |
-| MEX.03 | PASS | Matrica ACL M-14 potvrđena za izdanje 2. | POLICY_VERIFIED | NOT_REVIEWED |
-| MEX.09 | MANUAL | Potrebna je potvrda kompatibilnosti sa PHP 8.4. | UNVERIFIED | NOT_REVIEWED |
+| MEX.01 | PASS | Public operation register M-12 approved. | POLICY_VERIFIED | NOT_REVIEWED |
+| MEX.03 | PASS | ACL matrix M-14 confirmed for release 2. | POLICY_VERIFIED | NOT_REVIEWED |
+| MEX.09 | MANUAL | PHP 8.4 compatibility requires confirmation. | UNVERIFIED | NOT_REVIEWED |

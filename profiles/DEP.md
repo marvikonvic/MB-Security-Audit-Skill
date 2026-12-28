@@ -1,14 +1,14 @@
-# Zavisnosti
+# Dependencies
 
-Predloženi dokazi — Potpisana evidencija izdanja, SBOM i postojeći izveštaji upravljanja paketima. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Signed release records, SBOM and existing package management reports. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| DEP.01 | Direktne produkcione zavisnosti imaju ocenu rizika i plan ažuriranja |
-| DEP.02 | Tranzitivne zavisnosti obuhvaćene su istom politikom |
-| DEP.03 | Opsezi verzija odgovaraju aplikaciji ili biblioteci |
-| DEP.04 | Aplikacija ima dosledan lockfile za objavljeno izdanje |
-| DEP.05 | Svaki ekosistem ima dokumentovan alat i autoritativan manifest |
-| DEP.06 | Razvojne zavisnosti odvojene su od produkcionog paketa |
-| DEP.07 | Verzije okruženja imaju evidentiran rok podrške |
-| DEP.08 | CI čuva rezultate provere zavisnosti po izmeni |
+| DEP.01 | Direct production dependencies have risk assessments and update plans |
+| DEP.02 | Transitive dependencies follow the same policy |
+| DEP.03 | Version ranges suit the application or library |
+| DEP.04 | The application lockfile matches the published release |
+| DEP.05 | Each ecosystem has a documented tool and authoritative manifest |
+| DEP.06 | Development dependencies stay out of the production package |
+| DEP.07 | Runtime support deadlines are recorded |
+| DEP.08 | CI retains dependency check results for each change |

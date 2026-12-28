@@ -1,9 +1,9 @@
 # WooCommerce
 
-Predloženi dokazi — Matrica integracija i potvrda vlasnika prodavnice. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Integration matrix and store owner confirmation. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| WOO.01 | API ključevi imaju minimalna prava i rok pregleda |
-| WOO.02 | Platni dodaci imaju evidentirane vlasnike i okruženja |
-| WOO.03 | Privatni izvozi kupaca i porudžbina imaju ograničene primaoce |
+| WOO.01 | API keys have minimal permissions and review deadlines |
+| WOO.02 | Payment plugins have recorded owners and environments |
+| WOO.03 | Private customer and order exports have restricted recipients |

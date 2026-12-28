@@ -1,12 +1,12 @@
-# Linux i PHP-FPM
+# Linux and PHP-FPM
 
-Predloženi dokazi — Inventar sistema, odobrena mrežna politika i potvrda operatera. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — System inventory, approved network policy and operator confirmation. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| LINUX.01 | Sistem i servisi imaju ugovorenu podršku i rok primene zakrpa |
-| LINUX.02 | Firewall odgovara odobrenoj arhitekturi |
-| LINUX.03 | SSH identiteti i administrativna prava periodično se revidiraju |
-| LINUX.04 | PHP-FPM pool poštuje izolaciju različitih vlasnika |
-| LINUX.05 | Logovi imaju rotaciju, ograničen pristup i definisane rokove |
-| LINUX.06 | Automatska obnova sertifikata ima upozorenje pre isteka prema lokalnom pragu |
+| LINUX.01 | Systems and services have agreed support and patch deadlines |
+| LINUX.02 | Firewall rules match the approved architecture |
+| LINUX.03 | SSH identities and administrative privileges receive periodic reviews |
+| LINUX.04 | PHP-FPM pools isolate different owners |
+| LINUX.05 | Logs have rotation, access restrictions and retention limits |
+| LINUX.06 | Automatic certificate renewal includes advance expiry alerts at the local threshold |

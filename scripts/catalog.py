@@ -30,7 +30,7 @@ def load_controls(path: Path):
     text = path.read_text("utf-8")
     specialized = code in NEW_CODES
     if specialized:
-        for label in ("Vlasnik kriterijuma", "Primenljivost"):
+        for label in ("Control owner", "Applicability"):
             if not any(line.startswith(f"**{label}** — ") and line.split("—", 1)[1].strip()
                        for line in text.splitlines()):
                 raise ValueError(f"Missing {label} in {code}")
