@@ -1,4 +1,8 @@
-# Upgrading to 1.6.0
+# Upgrading to 1.7.0
+
+Keep the previous installation and approved private records. Install separately and run SELF_TEST. Existing plans, baselines and prepared integration excerpts need no migration. [Evidence Automation](evidence.md) uses a separate contract 1 bundle and a private registry. Older versions cannot import that registry. Keep prior registries to retain history. Expanded redaction may change text in regenerated reports.
+
+## Upgrading to 1.6.0
 
 Earlier plans and baselines remain readable. Generate a new plan for [release review](release-review.md). Older versions reject this mode. Keep your previous installation and run SELF_TEST.
 

@@ -1,0 +1,135 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract",
+    "mode",
+    "project",
+    "env",
+    "revision",
+    "commit",
+    "artifacts"
+  ],
+  "properties": {
+    "contract": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "EVIDENCE_IMPORT",
+        "DEPENDENCY_REVIEW"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^[a-zA-Z0-9_.-]+$"
+    },
+    "env": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^[a-zA-Z0-9_.-]+$"
+    },
+    "revision": {
+      "type": "string",
+      "maxLength": 120,
+      "pattern": "^[a-zA-Z0-9_.-]+$"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$",
+      "maxLength": 64
+    },
+    "ecosystem": {
+      "enum": [
+        "pip",
+        "npm",
+        "composer"
+      ]
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "version",
+          "file",
+          "reference",
+          "created",
+          "expires",
+          "commit",
+          "owner",
+          "controls",
+          "findings"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          "file": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          "created": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "expires": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "maxLength": 10
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{40}([a-f0-9]{24})?$",
+            "maxLength": 64
+          },
+          "owner": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "^[a-zA-Z0-9_.-]+$"
+          },
+          "controls": {
+            "type": "array",
+            "maxItems": 305,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "pattern": "^[a-zA-Z0-9_.-]+$"
+            },
+            "minItems": 1
+          },
+          "findings": {
+            "type": "array",
+            "maxItems": 305,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "maxLength": 120,
+              "pattern": "^[a-zA-Z0-9_.-]+$"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,10 @@ Write every new Markdown file in English. Maintain Serbian and English together 
 
 From the project root run `python -m unittest discover -s scripts -p "test_*.py"` and `python scripts/self_test.py`. Update the catalog when changing a control and explain any ID change. Include a previous-version test when changing a format. Exclude private records and generated results.
 
+## Evidence Automation checks
+
+Run both [synthetic examples](references/evidence.md) from the repository root. Expect two imported records and a STALE pip alert. Repeat the import with --previous pointing at its registry and a new output path. Unchanged entries must retain one history event. Never use production reports in fixtures.
+
 ## Dashboard checks
 
 Run these commands from the project root with the Python environment active, Node.js 24 and local Chrome available. To use Edge, set MB_BROWSER to msedge. Choose a new output directory. The Node dependencies are for testing only.

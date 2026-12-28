@@ -5,7 +5,7 @@ import re
 
 from catalog import SPECIALIZED
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 CATALOG = "1.2"
 SUPPORTED_CATALOGS = {"1.1", CATALOG}
 COMMON = ["AUTH", "APP", "DEP", "SEC", "PRIV", "CI"]
@@ -102,6 +102,10 @@ def group_issues(issues, decisions):
 
 
 MASKS = [
+    (re.compile(r"(?i)\b(?:client_secret|private_key|refresh_token|x-api-key|sessionid|signature|sig)[\"']?\s*[:=]\s*[^\r\n]+"), "[REDACTED]"),
+    (re.compile(r"(?i)\b([a-z][a-z0-9+.-]*://)[^\s/@]+@"), r"\1[REDACTED]@"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----[\s\S]*?(?:-----END [A-Z ]*PRIVATE KEY-----|\Z)"), "[REDACTED]"),
+    (re.compile(r"\beyJ[A-Za-z0-9_-]+\.eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+"), "[REDACTED]"),
     (re.compile(r"(?i)\b(?:authorization|cookie|set-cookie)\s*[:=]\s*[^\r\n]+"), "[REDACTED]"),
     (re.compile(r"""(?i)\b(?:password|passwd|secret|token|api[_-]?key|access[_-]?token)["']?\s*[:=]\s*[^\r\n]+"""), "[REDACTED]"),
     (re.compile(r"(?i)\bbearer\s+\S+"), "[REDACTED]"),
