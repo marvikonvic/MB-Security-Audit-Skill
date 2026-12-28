@@ -130,9 +130,9 @@ U REVIEW.txt vidi se jedno neslaganje oko sadržaja arhive. Datoteka integration
 
 Preuzmi [interaktivni primer](docs/examples/dashboard.html) i otvori ga lokalno. Jedan HTML fajl sadrži oba jezika, obe teme i sve potrebne resurse. Primer koristi pet sintetičkih izdanja.
 
-| Srpski · svetla tema | English · dark theme |
+| Engleski · svetla tema | Engleski · tamna tema |
 |---|---|
-| ![Srpski prikaz sa grafikonima](docs/images/dashboard.png) | ![English dashboard in dark mode](docs/images/dashboard-dark.png) |
+| ![Dashboard na engleskom u svetloj temi](docs/images/dashboard.png) | ![Dashboard na engleskom u tamnoj temi](docs/images/dashboard-dark.png) |
 
 ```sh
 python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-dashboard --organization "Atlas Group" --language sr --theme light

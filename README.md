@@ -130,9 +130,9 @@ REVIEW.txt shows one disagreement about archive contents. The integrations.json 
 
 Download the [interactive example](docs/examples/dashboard.html) and open it locally. One HTML file bundles both languages, both themes and all resources. The example uses five synthetic releases.
 
-| Serbian · light theme | English · dark theme |
+| English · light theme | English · dark theme |
 |---|---|
-| ![Serbian charts](docs/images/dashboard.png) | ![English dashboard in dark mode](docs/images/dashboard-dark.png) |
+| ![English dashboard in light mode](docs/images/dashboard.png) | ![English dashboard in dark mode](docs/images/dashboard-dark.png) |
 
 ```sh
 python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-dashboard --organization "Atlas Group" --language en --theme light
