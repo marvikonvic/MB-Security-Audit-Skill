@@ -1,0 +1,174 @@
+{
+  "trend": {
+    "Critical": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "High": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Medium": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Low": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Informational": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    }
+  },
+  "plan": {
+    "project": "demo",
+    "env": "staging",
+    "revision": "release-2",
+    "mode": "RELEASE_REVIEW",
+    "scope": "Sintetička provera oporavka za izdanje",
+    "controls": [
+      "BACKUP.01",
+      "BACKUP.02",
+      "BACKUP.03"
+    ],
+    "required": [
+      "BACKUP.01",
+      "BACKUP.03"
+    ]
+  },
+  "input": {
+    "project": "demo",
+    "env": "staging",
+    "revision": "release-2",
+    "run_date": "2025-05-11",
+    "tools": "Synthetic",
+    "limits": "Sintetički primer",
+    "stop": "NONE",
+    "release": {
+      "revision": "release-2",
+      "approver": "Voditelj izdanja",
+      "condition": "Potpisati zapis nakon provere identiteta paketa i termina.",
+      "areas": {
+        "controls": {
+          "status": "PASS",
+          "owner": "Bezbednost",
+          "reason": "Bez otvorenih odstupanja",
+          "condition": "Potvrditi obim plana",
+          "evidence": "DEMO-REC-1 / release-2",
+          "observed_on": "2025-05-10"
+        },
+        "dependencies": {
+          "status": "PASS",
+          "owner": "Platforma",
+          "reason": "Odobren spisak paketa",
+          "condition": "Uporediti zaključane verzije",
+          "evidence": "DEMO-REC-2 / release-2",
+          "observed_on": "2025-05-10"
+        },
+        "quality": {
+          "status": "PASS",
+          "owner": "Razvoj",
+          "reason": "Završen pregled izmena",
+          "condition": "Proveriti odobrenje recenzenta",
+          "evidence": "DEMO-REC-3 / release-2",
+          "observed_on": "2025-05-10"
+        },
+        "tests": {
+          "status": "PASS",
+          "owner": "QA",
+          "reason": "Prošli testovi kandidata",
+          "condition": "Potvrditi rezultat za isti paket",
+          "evidence": "DEMO-REC-4 / release-2",
+          "observed_on": "2025-05-10"
+        },
+        "documentation": {
+          "status": "PASS",
+          "owner": "Dokumentacija",
+          "reason": "Uputstvo ažurirano",
+          "condition": "Pregledati beleške izdanja",
+          "evidence": "DEMO-REC-5 / release-2",
+          "observed_on": "2025-05-10"
+        },
+        "marketplace": {
+          "status": "N/A",
+          "owner": "Proizvod",
+          "reason": "Privatno izdanje van Marketplace prodavnice",
+          "condition": "Proveriti kanal distribucije",
+          "evidence": "DEMO-REC-6 / release-2",
+          "observed_on": "2025-05-10"
+        },
+        "backup": {
+          "status": "PASS",
+          "owner": "Operacije",
+          "reason": "Potvrđena obnova kopije",
+          "condition": "Potvrditi rok čuvanja",
+          "evidence": "DEMO-REC-7 / release-2",
+          "observed_on": "2025-05-10"
+        },
+        "rollback": {
+          "status": "PENDING",
+          "owner": "Operacije",
+          "reason": "Nedostaje proba vraćanja verzije",
+          "condition": "Priložiti zapis o probnom rollbacku"
+        },
+        "deployment": {
+          "status": "PASS",
+          "owner": "Operacije",
+          "reason": "Usaglašen termin",
+          "condition": "Potvrditi plan praćenja",
+          "evidence": "DEMO-REC-9 / release-2",
+          "observed_on": "2025-05-10"
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "BACKUP.01",
+        "status": "PASS",
+        "verification": "TEST_VERIFIED",
+        "review": "NOT_REVIEWED",
+        "evidence": "DEMO-TEST / BACKUP.01"
+      },
+      {
+        "id": "BACKUP.02",
+        "status": "PASS",
+        "verification": "TEST_VERIFIED",
+        "review": "NOT_REVIEWED",
+        "evidence": "DEMO-TEST / BACKUP.02"
+      },
+      {
+        "id": "BACKUP.03",
+        "status": "PASS",
+        "verification": "TEST_VERIFIED",
+        "review": "NOT_REVIEWED",
+        "evidence": "DEMO-TEST / BACKUP.03"
+      }
+    ]
+  },
+  "coverage": {
+    "planned": 3,
+    "evaluated": 3,
+    "applicable": 3,
+    "percent": 100.0,
+    "counts": {
+      "PASS": 3
+    }
+  },
+  "completion": "COMPLETE",
+  "gate": "ALLOW",
+  "changes": {},
+  "decisions": {},
+  "release_review": {
+    "decision": "HOLD",
+    "reasons": [
+      "Povratak na prethodnu verziju / PENDING / Nedostaje proba vraćanja verzije"
+    ],
+    "manual_approval_required": true
+  }
+}

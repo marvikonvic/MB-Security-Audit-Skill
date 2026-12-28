@@ -146,20 +146,20 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 - [x] Extend the Risk Acceptance Registry with risk owner, business rationale, approval and expiry dates, compensating controls, residual risk and approval history. Reopen unresolved findings when exceptions expire.
 - [x] Track Security Debt through unresolved finding counts and average age, time to fix, estimated work hours, repeat findings, regressions and trends by release.
 
-## 1.9.0 · Multi-Project & Professional Reporting
+## 1.9.0 · Multi-Project & Professional Reporting (complete)
 
 **High priority.** Consolidate project reviews while isolating clients and preparing reports for different audiences.
 
-- [ ] Add `PORTFOLIO_REVIEW`, `EXECUTIVE_REPORT` and `CLIENT_REPORT`.
-- [ ] Create a central offline dashboard. Compare project scores, severities and trends. Filter by technology, group by client and compare production with staging.
-- [ ] Show historical trends, overdue SLAs and shared component risks. Test client isolation in the user interface, embedded data and exports.
+- [x] Add `PORTFOLIO_REVIEW`, `EXECUTIVE_REPORT` and `CLIENT_REPORT`.
+- [x] Create a central offline dashboard. Compare project scores, severities and trends. Filter by technology, group by client and compare production with staging.
+- [x] Show historical trends, overdue SLAs and shared component risks. Test client isolation in the user interface, embedded data and exports.
 
 ### Branding and export
 
-- [ ] Extend white-label settings with company and client logos, colors, typography, cover page, reviewer details, report number, confidentiality label, watermark, signature space and document revision history.
-- [ ] Add direct PDF delivery, editable DOCX, XLSX registers and remediation plans, and JUnit XML for CI. Retain and extend HTML, Markdown, JSON, SARIF and CSV.
-- [ ] Localize reports, templates and the dashboard into Serbian (Latin and Cyrillic), English, German, Croatian and Bosnian.
-- [ ] Prepare eight report types and test redaction for each audience.
+- [x] Extend white-label settings with company and client logos, colors, typography, cover page, reviewer details, report number, confidentiality label, watermark, signature space and document revision history.
+- [x] Add direct PDF delivery, editable DOCX, XLSX registers and remediation plans, and JUnit XML for CI. Retain and extend HTML, Markdown, JSON, SARIF and CSV.
+- [x] Localize reports, templates and the dashboard into Serbian (Latin and Cyrillic), English, German, Croatian and Bosnian.
+- [x] Prepare eight report types and test redaction for each audience.
 
 | Report | Purpose |
 |---|---|
@@ -174,8 +174,8 @@ The starting point is v1.6.0. Future figures are targets. Test counts complement
 
 ### Magento Extension Release Passport
 
-- [ ] Generate a document per extension with module name, release and supported Magento and PHP versions.
-- [ ] Link code quality, Marketplace criteria, dependencies, security, documentation, package integrity, Hyvä compatibility, upgrade and rollback results to evidence and the [RELEASE_REVIEW](references/release-review.md) decision.
+- [x] Generate a document per extension with module name, release and supported Magento and PHP versions.
+- [x] Link code quality, Marketplace criteria, dependencies, security, documentation, package integrity, Hyvä compatibility, upgrade and rollback results to evidence and the [RELEASE_REVIEW](references/release-review.md) decision.
 
 ## 2.0.0 · MB Security Audit Platform
 

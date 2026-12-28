@@ -1,3 +1,10 @@
+# 1.9.0
+
+- Added three [reporting modes](references/portfolio.md), eight audiences, six locales and an offline multi-project dashboard.
+- Added branded PDF, DOCX, XLSX and JUnit outputs alongside scoped HTML, Markdown, CSV, JSON and SARIF.
+- Added Magento extension passports linked to manual release review. Existing assessments, CI gates and baseline formats remain unchanged.
+- Added 38 synthetic tests (308 total) and offline browser checks for client isolation and combined filters.
+
 # 1.8.0
 
 - Added RISK_ASSESSMENT, REMEDIATION_REVIEW and SLA_REVIEW with a shared [risk contract](references/risk.md).

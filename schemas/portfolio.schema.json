@@ -1,0 +1,261 @@
+{
+  "type": "object",
+  "required": [
+    "contract",
+    "brand",
+    "clients"
+  ],
+  "properties": {
+    "contract": {
+      "const": 1
+    },
+    "brand": {
+      "type": "object",
+      "required": [
+        "company",
+        "color",
+        "font",
+        "reviewer",
+        "number",
+        "classification",
+        "watermark",
+        "history"
+      ],
+      "properties": {
+        "company": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "logo": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "font": {
+          "enum": [
+            "sans",
+            "serif"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "number": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "classification": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "watermark": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "maxItems": 50
+        }
+      },
+      "additionalProperties": false
+    },
+    "clients": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 100,
+      "propertyNames": {
+        "pattern": "^[a-zA-Z0-9_-]{1,48}$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "snapshots"
+        ],
+        "properties": {
+          "logo": {
+            "type": "string",
+            "maxLength": 120,
+            "pattern": "\\S"
+          },
+          "snapshots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "project",
+                "env",
+                "revision",
+                "technology",
+                "file",
+                "approved"
+              ],
+              "properties": {
+                "project": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "env": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "revision": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "technology": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "file": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "approved": {
+                  "const": true
+                },
+                "risk": {
+                  "type": "string",
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "extensions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "module",
+                      "release",
+                      "magento",
+                      "php",
+                      "checks"
+                    ],
+                    "properties": {
+                      "module": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "\\S"
+                      },
+                      "release": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "\\S"
+                      },
+                      "magento": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "\\S"
+                      },
+                      "php": {
+                        "type": "string",
+                        "maxLength": 120,
+                        "pattern": "\\S"
+                      },
+                      "checks": {
+                        "type": "object",
+                        "required": [
+                          "quality",
+                          "marketplace",
+                          "dependencies",
+                          "security",
+                          "documentation",
+                          "integrity",
+                          "hyva",
+                          "upgrade",
+                          "rollback"
+                        ],
+                        "properties": {
+                          "quality": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "marketplace": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "dependencies": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "security": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "documentation": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "integrity": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "hyva": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "upgrade": {
+                            "$ref": "#/$defs/check"
+                          },
+                          "rollback": {
+                            "$ref": "#/$defs/check"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "minItems": 1,
+                  "maxItems": 50
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": [
+        "status",
+        "evidence"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "PASS",
+            "FAIL",
+            "PENDING",
+            "N/A"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

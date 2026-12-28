@@ -1,0 +1,111 @@
+{
+  "contract": 1,
+  "brand": {
+    "company": "Example Assurance",
+    "color": "#14565b",
+    "font": "sans",
+    "reviewer": "Demo QA",
+    "number": "QA-019",
+    "classification": "Internal",
+    "watermark": "DEMO",
+    "history": [
+      "1.0 / 2026-12-28 / QA"
+    ]
+  },
+  "clients": {
+    "Atlas": {
+      "snapshots": [
+        {
+          "project": "demo",
+          "env": "production",
+          "revision": "release-1",
+          "file": "sample-0.json",
+          "technology": "Magento",
+          "approved": true
+        },
+        {
+          "project": "demo",
+          "env": "production",
+          "revision": "release-2",
+          "file": "sample-1.json",
+          "technology": "Magento",
+          "approved": true
+        },
+        {
+          "project": "demo",
+          "env": "staging",
+          "revision": "release-2",
+          "file": "sample-2.json",
+          "technology": "Magento",
+          "approved": true,
+          "extensions": [
+            {
+              "module": "Atlas_Cart",
+              "release": "release-2",
+              "magento": "2.4.8",
+              "php": "8.3",
+              "checks": {
+                "quality": {
+                  "status": "PASS",
+                  "evidence": "QA-quality"
+                },
+                "marketplace": {
+                  "status": "N/A",
+                  "evidence": "QA-marketplace"
+                },
+                "dependencies": {
+                  "status": "PASS",
+                  "evidence": "QA-dependencies"
+                },
+                "security": {
+                  "status": "PASS",
+                  "evidence": "QA-security"
+                },
+                "documentation": {
+                  "status": "PASS",
+                  "evidence": "QA-documentation"
+                },
+                "integrity": {
+                  "status": "PASS",
+                  "evidence": "QA-integrity"
+                },
+                "hyva": {
+                  "status": "PASS",
+                  "evidence": "QA-hyva"
+                },
+                "upgrade": {
+                  "status": "PASS",
+                  "evidence": "QA-upgrade"
+                },
+                "rollback": {
+                  "status": "PENDING",
+                  "evidence": "QA-rollback"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "project": "store",
+          "env": "production",
+          "revision": "v4",
+          "file": "sample-3.json",
+          "technology": "Laravel",
+          "approved": true
+        }
+      ]
+    },
+    "Boreal": {
+      "snapshots": [
+        {
+          "project": "privateShop",
+          "env": "production",
+          "revision": "v5",
+          "file": "sample-4.json",
+          "technology": "Laravel",
+          "approved": true
+        }
+      ]
+    }
+  }
+}

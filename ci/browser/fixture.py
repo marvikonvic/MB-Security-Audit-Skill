@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 from report import evaluate, write_reports
 from compliance import prepare
+from portfolio import build, export
 
 
 def sample_status(index, failures):
@@ -58,7 +59,7 @@ def generate(out):
             plan["base_ref"] = baseline["revision"]
         rows = sample_rows(day, codes, titles, failures)
         prepare(plan,rows,[])
-        data=dict(meta,run_date=str(day),rows=rows,tools="MB 1.8.0",limits="Synthetic evidence",stop="NONE")
+        data=dict(meta,run_date=str(day),rows=rows,tools="MB 1.9.0",limits="Synthetic evidence",stop="NONE")
         exceptions = dict(project=plan["project"],env=plan["env"],accepted=[],false_positives=[])
         if n==4:
             exceptions["accepted"].append(dict(id=codes[1],revision=revision,owner="Operations",
@@ -72,3 +73,7 @@ def generate(out):
 
 if __name__ == "__main__":
     generate(Path(sys.argv[1]))
+
+    manifest = Path(__file__).resolve().parents[2]/"assets/portfolio/manifest.json"
+    export(Path(sys.argv[1])/"portfolio", *build(manifest, "PORTFOLIO_REVIEW"))
+    export(Path(sys.argv[1])/"client", *build(manifest, "CLIENT_REPORT", "Atlas", language="sr-Cyrl"))
