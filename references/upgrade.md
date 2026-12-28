@@ -1,4 +1,8 @@
-# Upgrading to 1.8.0
+# Upgrading to 1.9.0
+
+Keep the previous installation, private results and baselines. Install the updated requirements in a fresh environment, check [PDF fonts](portfolio.md) and run SELF_TEST. Existing assessments remain unchanged. Create a separate approved manifest for multi-project reporting. Earlier versions cannot render this manifest.
+
+## Upgrading to 1.8.0
 
 Keep the old installation and approved baselines. Run SELF_TEST in the new installation. Existing plans, assessment inputs, exceptions and evidence registries require no conversion. The [risk sidecar](risk.md) is optional. Keep prior risk.json files, event histories and approval evidence private. Earlier versions do not read them.
 

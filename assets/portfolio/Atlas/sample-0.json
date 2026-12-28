@@ -1,0 +1,105 @@
+{
+  "trend": {
+    "Critical": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "High": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Medium": {
+      "before": null,
+      "after": 1,
+      "delta": null
+    },
+    "Low": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Informational": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    }
+  },
+  "plan": {
+    "project": "demo",
+    "env": "production",
+    "revision": "release-1",
+    "mode": "QUICK",
+    "scope": "Primer evidencije oporavka",
+    "controls": [
+      "BACKUP.01",
+      "BACKUP.02",
+      "BACKUP.03"
+    ],
+    "required": [
+      "BACKUP.01",
+      "BACKUP.03"
+    ]
+  },
+  "input": {
+    "project": "demo",
+    "env": "production",
+    "revision": "release-1",
+    "run_date": "2026-12-25",
+    "tools": "Sintetički primer, MB 1.8.0",
+    "limits": "Bez pristupa okruženju",
+    "stop": "NONE",
+    "rows": [
+      {
+        "id": "BACKUP.01",
+        "status": "PASS",
+        "evidence": "Dnevni zapis A, release-2, 27.12.",
+        "verification": "TEST_VERIFIED",
+        "review": "NOT_REVIEWED"
+      },
+      {
+        "id": "BACKUP.02",
+        "status": "MANUAL",
+        "evidence": "Operater treba da potvrdi izdvojeno skladište.",
+        "verification": "UNVERIFIED",
+        "review": "NOT_REVIEWED"
+      },
+      {
+        "id": "BACKUP.03",
+        "status": "FAIL",
+        "title": "Propuštena vežba oporavka",
+        "severity": "Medium",
+        "confidence": "High",
+        "evidence": "Zapis vlasnika B, 27.12. potvrđuje propušteni obavezni rok.",
+        "verification": "POLICY_VERIFIED",
+        "review": "CONFIRMED",
+        "review_note": "Zapis druge procene C, tim za kontinuitet",
+        "impact": "Vreme povraćaja ostaje nepotvrđeno.",
+        "fix": "Zakazati izolovanu vežbu.",
+        "retest": "Priložiti odobren zapis uspešnog vraćanja.",
+        "owner": "Operacije",
+        "effort": "1 dan",
+        "component": "BackupAgent",
+        "deadline": "2026-12-26"
+      }
+    ]
+  },
+  "coverage": {
+    "planned": 3,
+    "evaluated": 2,
+    "applicable": 3,
+    "percent": 66.67,
+    "counts": {
+      "PASS": 1,
+      "MANUAL": 1,
+      "FAIL": 1
+    }
+  },
+  "completion": "PARTIAL",
+  "gate": "REVIEW",
+  "changes": {
+    "BACKUP.03": "NEW"
+  },
+  "decisions": {}
+}

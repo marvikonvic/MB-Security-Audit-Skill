@@ -90,6 +90,22 @@ async function test() {
         assert.equal(pdf.subarray(0,5).toString(),"%PDF-");
         await page.setViewportSize({width:375,height:812});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await page.goto(pathToFileURL(path.join(folder, "portfolio", "report.html")).href);
+        assert.equal(await page.locator("article:visible").count(), 4);
+        await page.selectOption("#technology", "Laravel");
+        assert.equal(await page.locator("article:visible").count(), 2);
+        await page.selectOption("#client", "Atlas");
+        assert.equal(await page.locator("article:visible").count(), 1);
+        await page.selectOption("#env", "staging");
+        assert.equal(await page.locator("article:visible").count(), 0);
+        await page.selectOption("#technology", "");
+        assert.equal(await page.locator("article:visible").count(), 1);
+        await page.goto(pathToFileURL(path.join(folder, "client", "report.html")).href);
+        assert.equal(await page.locator("article:visible").count(), 3);
+        assert.doesNotMatch(await page.content(), /Boreal|privateShop|QA-rollback/);
+        assert.match(await page.title(), /Извештај/);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        console.log("PASS portfolio filters, isolated client DOM and mobile layout");
         assert.deepEqual(errors,[]);
         console.log("PASS offline dashboard, filters, history, draft, export, mobile and axe");
     } finally {
