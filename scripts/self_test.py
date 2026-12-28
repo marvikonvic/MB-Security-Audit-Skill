@@ -53,6 +53,7 @@ def check_schemas(root):
         value = json.loads(path.read_text("utf8"),object_pairs_hook=unique)
         Draft202012Validator.check_schema(value)
         schemas[path.name.split(".")[0]] = value
+    check(schemas["release"] == schemas["input"]["properties"]["release"], "Release schema drift")
     check(schemas["finding"] == schemas["input"]["properties"]["rows"]["items"],"Row schema drift")
     for name in ("input","plan","coverage","compliance"):
         check(schemas[name] == schemas["report"]["properties"][name],"Report schema drift")
@@ -68,7 +69,7 @@ def main():
     check("v" + VERSION in template, "Dashboard version mismatch")
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 137 and not result.skipped,"Incomplete tests")
+    check(result.wasSuccessful() and result.testsRun >= 152 and not result.skipped,"Incomplete tests")
     print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
 
 

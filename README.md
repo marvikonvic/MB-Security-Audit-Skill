@@ -1,9 +1,9 @@
 # MB Security Audit Skill
 
 [![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![Verzija 1.5.0](https://img.shields.io/badge/release-v1.5.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.5.0)
+[![Verzija 1.6.0](https://img.shields.io/badge/release-v1.6.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.6.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![137 testova](https://img.shields.io/badge/SELF__TEST-137_testova-08776c)
+![152 testova](https://img.shields.io/badge/SELF__TEST-152_testova-08776c)
 
 Lokalni pregled bezbednosnih kontrola za PHP aplikacije, ekstenzije i infrastrukturu. Iz odobrenih dokaza pravi registar, prati promene između izdanja i predlaže odluku za CI.
 
@@ -11,7 +11,7 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ## Sadržaj
 
-[Ključne funkcije](#ključne-funkcije) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
+[Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
 
 ## Ključne funkcije
 
@@ -20,6 +20,17 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 - [Pravila ocenjivanja](references/decisions.md) odvajaju ozbiljnost od pouzdanosti i prate status nezavisne provere.
 - Poređenje sa odobrenom osnovom, regresije, istek izuzetaka i potvrda ispravki.
 - Lokalni izveštaji, pokrivenost i odluka za CI. Pregled ne izvršava ciljnu aplikaciju i ne šalje podatke mrežom.
+
+## RELEASE_REVIEW
+
+Pregled izdanja objedinjuje dokaze za kontrole, zavisnosti, kvalitet koda, testove, dokumentaciju, Marketplace, backup, rollback i deployment. Za svaku oblast prikazuje vlasnika, razlog i uslov. Izdanje uvek zahteva ručno odobrenje.
+
+```sh
+python scripts/plan.py --mode RELEASE_REVIEW --project demo --env staging --revision release-2 --scope "Provera izdanja" --profiles CI DEP BACKUP --required CI.06 --out ../release-plan
+python scripts/report.py --plan assets/release-plan.json --input assets/release-input.json --out ../release-demo
+```
+
+Prva komanda priprema novi plan. Druga je zasebna proba sa već popunjenim sintetičkim primerom. Kontrole prolaze (ALLOW), ali zbog izostanka dokaza za rollback preporuka je HOLD. Pogledaj RELEASE-REVIEW.md i release-review.json. [Pravila i izlazni kodovi](references/release-review.md) opisuju ručno odobrenje.
 
 ## Integracije
 
@@ -174,7 +185,7 @@ Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišlj
 ## Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v1.5.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.5.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v1.6.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.6.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 

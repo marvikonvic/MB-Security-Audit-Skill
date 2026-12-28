@@ -14,6 +14,7 @@ Ulazi prema potrebi su PROJECT, ENV, PROJECT_TYPE, PLATFORM, REPO_PATH, TARGET_U
 | RETEST | Poveži prethodni ID sa potvrdom ispravke i novim rezultatom za istu kontrolu. Razdvoji ispravljen kod od dokaza primene na okruženju. |
 | COMPLIANCE | Koristi [registar izvora](compliance.md). Navedi izdanje, nivo, zahtev, lokalni ID, dokaz i odstupanje. Nepokrivene zahteve prikaži eksplicitno. |
 | THREAT_MODEL | Popuni šablon sa vlasnikom. Odvoji pretpostavke i potvrđene poslovne uslove. |
+| RELEASE_REVIEW | [Proveri devet oblasti](release-review.md) i prikaži odluku, razloge, odgovornosti i uslove za ručno odobrenje. Bez objave. |
 | REPORT_ONLY | Preračunaj postojeći redigovani zapis, sačuvaj originalni režim, datum i obim. Bez novog ocenjivanja. |
 
 ## Organizacija i nastavak

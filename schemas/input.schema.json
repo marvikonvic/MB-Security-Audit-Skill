@@ -197,6 +197,105 @@
     "deployed_commit": {
       "type": "string",
       "pattern": "^(?:[a-fA-F0-9]{40}|[a-fA-F0-9]{64})$"
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "approver",
+        "condition",
+        "areas"
+      ],
+      "properties": {
+        "revision": {
+          "type": "string",
+          "maxLength": 800,
+          "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])(?=.*\\S)"
+        },
+        "approver": {
+          "type": "string",
+          "maxLength": 800,
+          "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])(?=.*\\S)"
+        },
+        "condition": {
+          "type": "string",
+          "maxLength": 800,
+          "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])(?=.*\\S)"
+        },
+        "areas": {
+          "type": "object",
+          "required": [
+            "controls",
+            "dependencies",
+            "quality",
+            "tests",
+            "documentation",
+            "marketplace",
+            "backup",
+            "rollback",
+            "deployment"
+          ],
+          "propertyNames": {
+            "enum": [
+              "controls",
+              "dependencies",
+              "quality",
+              "tests",
+              "documentation",
+              "marketplace",
+              "backup",
+              "rollback",
+              "deployment"
+            ]
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "owner",
+              "reason",
+              "condition"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "PENDING",
+                  "PASS",
+                  "FAIL",
+                  "N/A"
+                ]
+              },
+              "owner": {
+                "type": "string",
+                "maxLength": 800,
+                "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])(?=.*\\S)"
+              },
+              "reason": {
+                "type": "string",
+                "maxLength": 800,
+                "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])(?=.*\\S)"
+              },
+              "condition": {
+                "type": "string",
+                "maxLength": 800,
+                "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])(?=.*\\S)"
+              },
+              "evidence": {
+                "type": "string",
+                "maxLength": 800,
+                "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\u2028\\u2029])(?=.*\\S)"
+              },
+              "observed_on": {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "maxLength": 10
+              }
+            }
+          }
+        }
+      }
     }
   }
 }

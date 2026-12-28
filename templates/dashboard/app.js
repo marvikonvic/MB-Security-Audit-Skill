@@ -407,7 +407,12 @@ function render() {
     text("kicker",t("Bezbednosni pregled","Security review")+"   /   "+plan.mode);
     text("project",plan.project);
     text("context",[plan.env,plan.revision,input.run_date,result.completion].join("   ·   "));
-    byId("verdict").replaceChildren(pill("CI  ·  "+result.gate,result.gate));
+    const verdict = byId("verdict");
+    verdict.replaceChildren(pill("CI  ·  "+result.gate,result.gate));
+    if (result.release_review) {
+      const decision = result.release_review.decision;
+      verdict.append(pill("Release · "+decision,decision === "BLOCK" ? "BLOCK" : "REVIEW"));
+    }
     text("theme",theme==="light"?t("◐  Tamna","◐  Dark"):t("◑  Svetla","◑  Light"));
     text("language",t("English","Srpski"));
     text("print",t("Štampa / PDF","Print / PDF"));

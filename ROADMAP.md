@@ -47,7 +47,7 @@ Ukupno 305 kontrola u 41 profilu. [Izbor profila](references/catalog.md#izbor-pr
 - [x] Dodati php-testing, wp-security-review i devops-warden.
 - [x] Očuvati izvor, verziju, datum i ograničenja. Objediniti duplikate i posebno prikazati neslaganja. Svaki adapter dobija sintetičku probu kompatibilnosti.
 
-## 1.6.0 · RELEASE_REVIEW
+## 1.6.0 · RELEASE_REVIEW (završeno)
 
-- [ ] Pregledati dokaze o kontrolama, zavisnostima, kvalitetu koda, testovima, dokumentaciji, Marketplace kriterijumima, backupu, rollbacku i deploymentu.
-- [ ] Prikazati odluku, razloge, odgovorna lica i uslove za ručno odobrenje. Ne objavljivati izdanje automatski.
+- [x] Pregledati dokaze o kontrolama, zavisnostima, kvalitetu koda, testovima, dokumentaciji, Marketplace kriterijumima, backupu, rollbacku i deploymentu.
+- [x] Prikazati odluku, razloge, odgovorna lica i uslove za ručno odobrenje. Ne objavljivati izdanje automatski.
