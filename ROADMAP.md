@@ -41,11 +41,11 @@ Ukupno 305 kontrola u 41 profilu. [Izbor profila](references/catalog.md#izbor-pr
 - [x] Pretraga i filteri nalaza, prihvaćeni rizici, rokovi i interaktivni plan ispravki.
 - [x] PDF i CSV izvoz uz proveru redakcije i pristupačnosti.
 
-## 1.5.0 · Integracije
+## 1.5.0 · Integracije (završeno)
 
-- [ ] Potvrditi ugovore za uvoz postojećih rezultata mage-review, mb-magento-marketplace-audit, magento2-performance-audit, magento2-linter i hyva-module-compatibility.
-- [ ] Dodati php-testing, wp-security-review i devops-warden.
-- [ ] Očuvati izvor, verziju, datum i ograničenja. Objediniti duplikate i posebno prikazati neslaganja. Svaki adapter dobija sintetičku probu kompatibilnosti.
+- [x] Potvrditi ugovore za uvoz postojećih rezultata mage-review, mb-magento-marketplace-audit, magento2-performance-audit, magento2-linter i hyva-module-compatibility.
+- [x] Dodati php-testing, wp-security-review i devops-warden.
+- [x] Očuvati izvor, verziju, datum i ograničenja. Objediniti duplikate i posebno prikazati neslaganja. Svaki adapter dobija sintetičku probu kompatibilnosti.
 
 ## 1.6.0 · RELEASE_REVIEW
 

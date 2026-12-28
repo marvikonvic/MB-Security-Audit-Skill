@@ -1,4 +1,8 @@
-# Prelazak na 1.4.0
+# Prelazak na 1.5.0
+
+[Integracije](integrations.md) su opcione. Plan, input.json, baseline i dashboard ostaju kompatibilni sa 1.4.0. Sačuvaj prethodnu instalaciju, instaliraj paket zasebno i pokreni SELF_TEST.
+
+## Prelazak na 1.4.0
 
 Sačuvaj lokalne izveštaje i prethodnu instalaciju. Nema promene formata plana, osnove ili matrice iz 1.3.0. Stari HTML fajlovi se ne menjaju. Za [novi prikaz](dashboard.md) generiši izveštaj u zaseban direktorijum sa odgovarajućim odobrenim podacima. Pokreni SELF_TEST sa 130 testova.
 

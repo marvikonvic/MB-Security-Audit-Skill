@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "source": "mage-review",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "version": "demo-1",
+  "date": "2025-05-10",
+  "limits": "Sintetički izvod za jedan paket",
+  "items": [
+    {
+      "control": "CI.06",
+      "subject": "archive",
+      "label": "blocker",
+      "reference": "demo-1",
+      "evidence": "Neočekivan primer konfiguracije u arhivi"
+    }
+  ]
+}

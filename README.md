@@ -1,9 +1,9 @@
 # MB Security Audit Skill
 
 [![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
-[![Verzija 1.4.0](https://img.shields.io/badge/release-v1.4.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.4.0)
+[![Verzija 1.5.0](https://img.shields.io/badge/release-v1.5.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.5.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![130 testova](https://img.shields.io/badge/SELF__TEST-130_testova-08776c)
+![137 testova](https://img.shields.io/badge/SELF__TEST-137_testova-08776c)
 
 Lokalni pregled bezbednosnih kontrola za PHP aplikacije, ekstenzije i infrastrukturu. Iz odobrenih dokaza pravi registar, prati promene između izdanja i predlaže odluku za CI.
 
@@ -11,7 +11,7 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 
 ## Sadržaj
 
-[Ključne funkcije](#ključne-funkcije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
+[Ključne funkcije](#ključne-funkcije) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili-u-izdanju-120) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [FAQ](#faq) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Credits](#credits)
 
 ## Ključne funkcije
 
@@ -20,6 +20,16 @@ Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/clo
 - [Pravila ocenjivanja](references/decisions.md) odvajaju ozbiljnost od pouzdanosti i prate status nezavisne provere.
 - Poređenje sa odobrenom osnovom, regresije, istek izuzetaka i potvrda ispravki.
 - Lokalni izveštaji, pokrivenost i odluka za CI. Pregled ne izvršava ciljnu aplikaciju i ne šalje podatke mrežom.
+
+## Integracije
+
+Osam adaptera objedinjuje odobrene JSON izvode iz postojećih pregleda. [Ugovori i primeri](references/integrations.md) opisuju pripremu podataka za svaki izvor. Za probu sa tri sintetička izveštaja pokreni
+
+```sh
+python scripts/integrations.py --plan assets/integrations-plan.json --out ../mb-review assets/integrations/mage-review.json assets/integrations/mb-magento-marketplace-audit.json assets/integrations/php-testing.json
+```
+
+U REVIEW.txt vidi se jedno neslaganje oko sadržaja arhive. Datoteka integrations.json čuva sve tri reference, verzije, datume i ograničenja. Proveri ih pre prenosa dokaza u redovni izveštaj. Uvoz ne menja CI odluku.
 
 ## Dashboard
 
@@ -164,7 +174,7 @@ Snimci prikazuju početak lokalnih HTML izveštaja. Oba primera koriste izmišlj
 ## Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v1.4.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.4.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v1.5.0](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v1.5.0), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 

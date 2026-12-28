@@ -1,3 +1,9 @@
+# 1.5.0
+
+- Osam adaptera za odobrene JSON izvode uz očuvanje izvora, verzije, datuma i ograničenja.
+- Grupisanje ponavljanja, zaseban pregled neslaganja i nepotpunih dokaza u REVIEW.txt i integrations.json.
+- Osam sintetičkih primera, validacija ugovora i 137 testova. Bez promene CI politike.
+
 # 1.4.0
 
 - [Offline dashboard](references/dashboard.md) za srpski i engleski, teme, logotip i naziv organizacije.

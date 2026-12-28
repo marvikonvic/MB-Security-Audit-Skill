@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "source": "php-testing",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "version": "demo-1",
+  "date": "2025-05-10",
+  "limits": "Sintetički izvod za jedan paket",
+  "items": [
+    {
+      "control": "CI.06",
+      "subject": "archive",
+      "label": "passed",
+      "reference": "demo-6",
+      "evidence": "Provera sadržaja arhive uspešna"
+    }
+  ]
+}

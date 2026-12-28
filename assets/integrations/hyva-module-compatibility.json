@@ -1,0 +1,19 @@
+{
+  "contract": 1,
+  "source": "hyva-module-compatibility",
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "version": "demo-1",
+  "date": "2025-05-10",
+  "limits": "Sintetički izvod za jedan paket",
+  "items": [
+    {
+      "control": "CI.06",
+      "subject": "theme",
+      "label": "partial",
+      "reference": "demo-5",
+      "evidence": "Pregled teme nije završen"
+    }
+  ]
+}
