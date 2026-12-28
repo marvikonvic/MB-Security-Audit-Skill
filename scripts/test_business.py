@@ -6,6 +6,7 @@ from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import mb_audit
 from business import review, summary
@@ -145,12 +146,27 @@ class BusinessReview(unittest.TestCase):
     def test_sealed_cli(self):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()) as log:
             out = Path(tmp) / "review"
-            mb_audit.run(["business-review", "--reviewer", "QA", "--out", str(out),
+            args = ["business-review", "--reviewer", "QA", "--out", str(out),
                           "--plan", str(DATA/"plan.json"), "--input", str(DATA/"input.json"),
-                          "--business", str(RISK/"business.json"), "--risk", str(RISK/"review.json")])
+                          "--business", str(RISK/"business.json"), "--risk", str(RISK/"review.json")]
+            mb_audit.run(args)
             anchor = log.getvalue().split()[-1]
             self.assertEqual(anchor, verify(out, anchor))
             self.assertTrue(read_json(out/"business.json")["advisory"])
             (out/"BUSINESS-REVIEW.md").write_bytes(b"changed")
             with self.assertRaises(ValueError):
                 verify(out, anchor)
+
+            # Simulate another writer creating the destination after mkdir.
+            other = Path(tmp) / "other"
+            target = other / "BUSINESS-REVIEW.md"
+
+            def reserve(*_):
+                with target.open("xb") as stream:
+                    stream.write(b"reserved")
+
+            args[4] = str(other)
+            with patch.object(mb_audit, "save", side_effect=reserve):
+                with self.assertRaises(FileExistsError):
+                    mb_audit.run(args)
+            self.assertEqual(b"reserved", target.read_bytes())

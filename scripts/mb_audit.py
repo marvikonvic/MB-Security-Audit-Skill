@@ -177,7 +177,8 @@ def run(argv):
         require(len(encoded(result)) < 4194304, "Business report exceeds 4 MiB")
         args.out.mkdir(parents=True)
         save(args.out / "business.json", result)
-        (args.out / "BUSINESS-REVIEW.md").write_text(business.summary(result), encoding="utf8")
+        with (args.out / "BUSINESS-REVIEW.md").open("xb") as stream:
+            stream.write(business.summary(result).encode("utf8"))
     elif command == "evidence-review":
         import evidence_review
         require(not args.out.resolve().is_relative_to(args.folder.resolve()), "Separate destination required")
