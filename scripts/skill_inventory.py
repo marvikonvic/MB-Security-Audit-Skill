@@ -27,7 +27,7 @@ def inventory(files):
     return {"format": 1, "version": version, "catalog": catalog,
             "engine": {"kind": "embedded", "version": version, "sha256": digest(encoded(runtime))},
             "schemas": {p: h for p, h in hashes.items() if p.endswith(".schema.json")},
-            "supported_plans": ["1.1", "1.2", catalog], "files": hashes}
+            "supported_plans": ["1.1", "1.2", catalog], "files": {name: {"sha256": value} for name, value in hashes.items()}}
 
 
 def safe_path(root, name):
@@ -53,7 +53,7 @@ def read_entries(root, expected):
             missing.append(name)
             continue
         files[name] = path.read_bytes()
-        if digest(files[name]) != checksum:
+        if {"sha256": digest(files[name])} != checksum:
             changed.append(name)
     return files, missing, changed
 

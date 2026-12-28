@@ -123,4 +123,6 @@ class ReadinessTests(unittest.TestCase):
         self.assertEqual(record["catalog"], readiness.CATALOG)
         self.assertEqual(set(record["supported_plans"]), readiness.SUPPORTED_CATALOGS)
         self.assertTrue(record["schemas"])
+        for name, entry in record["files"].items():
+            self.assertEqual(entry, {"sha256": digest((readiness.ROOT / name).read_bytes())})
         self.assertEqual(len(record["engine"]["sha256"]), 64)
