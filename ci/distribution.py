@@ -2,6 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 import argparse
+import io
 import json
 import re
 import subprocess
@@ -56,9 +57,8 @@ def inventory(files):
             for ecosystem, name, version, path in sorted(packages)]
 
 
-def build(out):
-    commit = git("rev-parse", "HEAD").decode().strip()
-    files = {}
+def source_files(commit):
+    entries = {}
     for entry in git("ls-tree", "-r", "-z", commit).split(b"\0"):
         if not entry:
             continue
@@ -67,15 +67,34 @@ def build(out):
         if mode not in ("100644", "100755") or kind != "blob":
             raise ValueError(path)
         check_path(path)
-        files[path] = git("cat-file", "blob", digest)
-    if REQUIRED - files.keys() or len({x.casefold() for x in files}) != len(files):
+        entries[path] = digest
+    if REQUIRED - entries.keys() or len({x.casefold() for x in entries}) != len(entries):
         raise ValueError("Incomplete or ambiguous file inventory")
+    # A single Git process keeps packaging practical on Windows.
+    payload = "".join(digest + "\n" for digest in entries.values()).encode()
+    stream = io.BytesIO(subprocess.check_output(
+        ["git", "cat-file", "--batch"], cwd=ROOT, input=payload))
+    return {path: read_blob(stream, digest) for path, digest in entries.items()}
+
+
+def read_blob(stream, expected):
+    digest, kind, size = stream.readline().decode().split()
+    data = stream.read(int(size))
+    if (digest != expected or kind != "blob" or len(data) != int(size)
+            or stream.read(1) != b"\n"):
+        raise ValueError("Invalid Git blob response")
+    return data
+
+
+def release_version(files):
     version = re.search(rb'(?m)^VERSION = "([0-9.]+)"', files["scripts/reliability.py"])[1].decode()
     for path in ("README.md", "README-sr.md", "SKILL.md", "CITATION.cff", "mb-audit.cmd"):
         if version.encode() not in files[path]:
             raise ValueError(path)
-    out.mkdir(parents=True, exist_ok=False)
-    package = out / f"mb-security-audit-{version}.zip"
+    return version
+
+
+def write_archive(package, files):
     with zipfile.ZipFile(package, "w") as archive:
         for path, raw in sorted(files.items()):
             info = zipfile.ZipInfo(PREFIX + path)
@@ -86,6 +105,15 @@ def build(out):
         if archive.namelist() != [PREFIX + p for p in sorted(files)] or any(
                 archive.read(PREFIX + p) != data for p, data in files.items()):
             raise ValueError("Archive differs from source")
+
+
+def build(out):
+    commit = git("rev-parse", "HEAD").decode().strip()
+    files = source_files(commit)
+    version = release_version(files)
+    out.mkdir(parents=True, exist_ok=False)
+    package = out / f"mb-security-audit-{version}.zip"
+    write_archive(package, files)
 
     def emit(name, value):
         (out / name).write_bytes((json.dumps(value, sort_keys=True, indent=2) + "\n").encode())
