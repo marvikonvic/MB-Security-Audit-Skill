@@ -8,7 +8,7 @@ For QUICK start with AUTH.15, DEP.03, SEC.01, PRIV.04, CI.06 and BACKUP.03 where
 - [APP · PHP and application security](../profiles/APP.md) (30)
 - [DEP · Dependencies](../profiles/DEP.md) (8)
 - [SEC · Secrets](../profiles/SEC.md) (6)
-- [PRIV · Privacy](../profiles/PRIV.md) (6)
+- [PRIV · Privacy](../profiles/PRIV.md) (13)
 - [EC · E-commerce](../profiles/EC.md) (12)
 - [MEX · Magento 2 extension](../profiles/MEX.md) (9)
 - [MAG · Magento 2 installation](../profiles/MAG.md) (17)
@@ -45,7 +45,7 @@ Each row requires a reference for the relevant revision and date. The owner conf
 - [LAMINAS · Laminas](../profiles/LAMINAS.md) (7)
 - [REST · REST API](../profiles/REST.md) (7)
 - [GQL · GraphQL](../profiles/GQL.md) (7)
-- [EMAIL · Email](../profiles/EMAIL.md) (7)
+- [EMAIL · Email](../profiles/EMAIL.md) (10)
 - [S3 · Object Storage](../profiles/S3.md) (7)
 - [CPANEL · cPanel](../profiles/CPANEL.md) (7)
 - [SUPPLY · Supply Chain](../profiles/SUPPLY.md) (7)
@@ -53,7 +53,7 @@ Each row requires a reference for the relevant revision and date. The owner conf
 
 ## Metadata selection
 
-Select one platform key from the table or a previously supported option. Automatic selection adds AUTH, APP, DEP, SEC, PRIV and CI. Extra services add only named profiles. Setting deployed adds WEB. Manual --profiles selects exactly the specified codes. Repeated codes add no rows.
+Select one platform key from the table or a previously supported option. Automatic selection adds AUTH, APP, DEP, SEC, PRIV and CI. Extra services add only named profiles. Setting deployed adds WEB. Set "sends_email": true in metadata for any outbound mail to add EMAIL. Review [privacy and messaging](privacy.md) before freezing the plan. Manual --profiles selects exactly the specified codes. Repeated codes add no rows.
 
 | platform | Specialized profiles |
 |---|---|

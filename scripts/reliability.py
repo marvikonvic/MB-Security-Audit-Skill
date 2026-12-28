@@ -23,7 +23,7 @@ PLATFORMS = {
 
 def select_profiles(meta, available):
     platform = meta.get("platform")
-    if not isinstance(platform, str) or platform not in PLATFORMS or set(meta) - {"platform", "services", "deployed"}:
+    if not isinstance(platform, str) or platform not in PLATFORMS or set(meta) - {"platform", "services", "deployed", "sends_email"}:
         raise ValueError("Unsupported project metadata")
     services = meta.get("services", [])
     deployed = meta.get("deployed", False)
@@ -31,7 +31,12 @@ def select_profiles(meta, available):
         raise ValueError("Invalid services or deployed flag")
     if not all(isinstance(key, str) and key in available for key in services):
         raise ValueError("Unknown service profile")
+    sends_email = meta.get("sends_email", False)
+    if type(sends_email) is not bool:
+        raise ValueError("Invalid sends_email flag")
     selected = COMMON + PLATFORMS[platform] + services
+    if sends_email:
+        selected.append("EMAIL")
     if deployed:
         selected.append("WEB")
     if not set(selected).issubset(available):

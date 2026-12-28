@@ -348,7 +348,7 @@
           "events"
         ]
       },
-      "maxItems": 445
+      "maxItems": 455
     }
   },
   "required": [

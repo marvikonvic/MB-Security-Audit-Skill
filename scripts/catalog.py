@@ -41,7 +41,7 @@ SPECIALIZED = {
 }
 NEW_CODES = {codes[-1] for codes in SPECIALIZED.values()}
 PROFILE_COUNT = 61
-CONTROL_COUNT = 445
+CONTROL_COUNT = 455
 
 
 def load_controls(path: Path):
@@ -65,6 +65,7 @@ def load_controls(path: Path):
         if not re.fullmatch(rf"{re.escape(code)}\.\d{{2}}", key) or key in controls:
             raise ValueError(f"Invalid or duplicate control in {code}")
         controls[key] = criterion
-    if not controls or (specialized and len(controls) != 7):
+    expected = 10 if code == "EMAIL" else 7
+    if not controls or (specialized and len(controls) != expected):
         raise ValueError(f"Incomplete control table in {code}")
     return controls

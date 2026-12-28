@@ -30,7 +30,7 @@ MB links local records to selected identifiers from 21 sources. Mappings indicat
 | NIS2 | [Directive (EU) 2022/2555 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng) | 3 | covered entities under applicable national law |
 | DORA | [Regulation (EU) 2022/2554 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng) | 3 | in-scope financial entities with proportionality review |
 
-The [crosswalk](../standards/crosswalk.json) has 193 references and 426 mappings covering 261 of 445 local controls across 61 profiles. The remaining 184 have no assigned reference. Cross-platform links do not make every platform mandatory. Resolve actual scope for each OUT_OF_SCOPE or REVIEW item. Topic titles are short local descriptions. MB maintains the relevance judgments. Assume no review beyond the stated scope. Verify CIS and ISO content against the organization's own copies before formal reporting.
+The [crosswalk](../standards/crosswalk.json) has 193 references and 426 mappings covering 261 of 455 local controls across 61 profiles. The remaining 194 have no assigned reference. Cross-platform links do not make every platform mandatory. Resolve actual scope for each OUT_OF_SCOPE or REVIEW item. Topic titles are short local descriptions. MB maintains the relevance judgments. Assume no review beyond the stated scope. Verify CIS and ISO content against the organization's own copies before formal reporting.
 
 ## Source and use limits for the 2.0 additions
 

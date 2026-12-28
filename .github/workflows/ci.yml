@@ -81,7 +81,7 @@ jobs:
                               "--profiles", *profiles, "S3", "--out", str(out)], check=True)
               plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
               ids = plan["controls"]
-              if len(profiles) != 61 or len(ids) != 445 or len(set(ids)) != 445 or "S3.07" not in ids:
+              if len(profiles) != 61 or len(ids) != 455 or len(set(ids)) != 455 or "S3.07" not in ids:
                   raise SystemExit("Invalid combined profile selection")
       - name: Verify all 21 frameworks and report exports
         shell: python
@@ -102,7 +102,7 @@ jobs:
                               "--input", str(plan / "input.json"), "--out", str(out)], check=True)
               matrix = json.loads((out / "compliance.json").read_text(encoding="utf-8"))
               items = sum(len(f["items"]) for f in matrix["frameworks"].values())
-              if (len(matrix["frameworks"]), len(matrix["controls"]), items) != (21, 445, 193):
+              if (len(matrix["frameworks"]), len(matrix["controls"]), items) != (21, 455, 193):
                   raise SystemExit("Unexpected crosswalk size")
               if not (out / "COMPLIANCE.md").stat().st_size:
                   raise SystemExit("Missing compliance report")

@@ -5,7 +5,7 @@
       "minimum_score": 0,
       "minimum_coverage": 0,
       "max_critical": 0,
-      "max_high": 445,
+      "max_high": 455,
       "require_backup": false,
       "require_rollback": false,
       "require_manual_approval": false

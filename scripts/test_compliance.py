@@ -68,7 +68,7 @@ class ComplianceTests(unittest.TestCase):
     def test_crosswalk_integrity(self):
         self.plan["controls"] = [code for p in (ROOT / "profiles").glob("*.md") for code in load_controls(p)]
         controls = control_metadata(self.plan, self.book)
-        self.assertEqual(len(controls), 445)
+        self.assertEqual(len(controls), 455)
         self.assertTrue(all(c["title"] and c["category"] and c["evidence"] and c["evidence_type"]
                             and c["suggested_severity"] for c in controls.values()))
         links = 0

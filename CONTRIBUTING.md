@@ -8,7 +8,7 @@ From the project root run `python -m unittest discover -s scripts -p "test_*.py"
 
 ## Platform checks
 
-Run the synthetic [CLI walkthrough](docs/platform.md) with fresh output paths. Check the externally saved anchor, verify a dry run made no writes and compare a restored baseline byte for byte. Run the complete matrix of 445 controls, 21 frameworks and 193 selected references. Exercise the draft providers only with mocked HTTP. Do not dispatch remote jobs or publish test artifacts.
+Run the synthetic [CLI walkthrough](docs/platform.md) with fresh output paths. Check the externally saved anchor, verify a dry run made no writes and compare a restored baseline byte for byte. Run the complete matrix of 455 controls, 21 frameworks and 193 selected references. Exercise the draft providers only with mocked HTTP. Do not dispatch remote jobs or publish test artifacts.
 
 ## Professional reports
 

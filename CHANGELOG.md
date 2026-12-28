@@ -1,3 +1,7 @@
+# Unreleased
+
+- Added PRIV.07–13 and EMAIL.08–10 for registration, privacy and email review. New plans may include more controls. Frozen plans are unchanged. Set the optional sends_email metadata flag to select EMAIL. The compliance framework list is unchanged.
+
 # 2.0.0
 
 - Added the [platform CLI](docs/platform.md), layered versioned policies, shared resource reviews, audit trails, migration previews, backups and rollback.

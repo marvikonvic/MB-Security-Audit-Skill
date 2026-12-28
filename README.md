@@ -5,7 +5,7 @@
 [![CI](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/marvikonvic/MB-Security-Audit-Skill/actions/workflows/ci.yml)
 [![v2.0.0](https://img.shields.io/badge/release-v2.0.0-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v2.0.0)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![410 tests](https://img.shields.io/badge/SELF__TEST-410_tests-08776c)
+![413 tests](https://img.shields.io/badge/SELF__TEST-413_tests-08776c)
 
 MB Security Audit Skill reviews security controls for PHP applications, extensions and infrastructure locally. It builds a register from approved evidence, tracks changes between releases and recommends a CI decision.
 
@@ -43,7 +43,7 @@ The example intentionally returns `Assessment BLOCK Policy BLOCK`. The [CLI guid
 
 **How to read the results**
 
-1. `SELF_TEST` checks the package itself. Expect 410 passing tests in v2.0.0.
+1. `SELF_TEST` checks the package itself. Expect 413 passing tests on this branch and 410 in the v2.0.0 package.
 2. Open `../demo-v2/report.html`. Control `BACKUP.01` passed, `BACKUP.02` awaits manual review and `BACKUP.03` records a missed recovery drill. Two of three controls were evaluated. This explains the 66.67% coverage even though only one control passed.
 3. Find the proposed fix in `../demo-v2/REMEDIATION-PLAN.md`. For the retest, obtain a new record of a successful restore.
 4. Open `../vps-v2/shared.json` to see why the decision is `REVIEW`. Shop and News share a backup scope and report different PHP versions. Ask the administrator whether both choices are intentional.
@@ -64,7 +64,8 @@ A `VERIFIED` result confirms that the files match the saved digest. Check review
 
 ### Features
 
-- [445 controls across 61 profiles](references/catalog.md) cover Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, commerce, CI and infrastructure.
+- Review [sign-up, privacy and email](references/privacy.md) with PRIV and EMAIL. Set "sends_email": true in project metadata to include EMAIL automatically. These evidence checks do not certify legal compliance.
+- [455 controls across 61 profiles](references/catalog.md) cover Magento 2, Hyvä, WordPress, WooCommerce, Laravel, PHP, commerce, CI and infrastructure.
 - [Twenty modes](references/workflows.md) cover guidance, threat modeling, quick and full reviews, changes, PRs, incremental assessments, retests, compliance, reporting, release review, package testing, evidence import, dependency review, risk, remediation and SLA reviews.
 - [Assessment rules](references/decisions.md) distinguish severity from confidence and track independent review.
 - Compare with an approved baseline, track regressions and expiring exceptions and verify fixes.

@@ -25,7 +25,7 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(selected.count(code), 1)
         self.assertTrue(set(companions) <= set(selected))
         controls = list(load_controls(ROOT / "profiles" / (code + ".md")))
-        self.assertEqual(controls, [f"{code}.{n:02d}" for n in range(1, 8)])
+        self.assertEqual(controls, [f"{code}.{n:02d}" for n in range(1, 11 if code == "EMAIL" else 8)])
         self.plan.update(catalog=CATALOG, controls=controls, required=[controls[0]])
         self.data["rows"] = [dict(self.data["rows"][0], id=key, evidence="Synthetic record " + key)
                              for key in controls]
@@ -34,10 +34,27 @@ class ProfileTests(unittest.TestCase):
         self.data["rows"][0].update(status="MANUAL", verification="UNVERIFIED")
         result, snapshot = evaluate(self.plan, self.data)
         self.assertEqual(result["gate"], "BLOCK")
-        self.assertEqual(result["coverage"]["evaluated"], 6)
+        self.assertEqual(result["coverage"]["evaluated"], len(controls) - 1)
         write_reports(self.dest, result, snapshot, {})
         self.assertEqual(read("report", self.dest / "final.json"), result)
         self.assertIn(controls[-1], (self.dest / "report.html").read_text("utf8"))
+
+    def test_privacy_in_default_plan(self):
+        self.assertIn("PRIV", select_profiles({"platform": "php"}, self.available))
+        controls = load_controls(ROOT / "profiles/PRIV.md")
+        self.assertEqual(list(controls), [f"PRIV.{i:02d}" for i in range(1, 14)])
+
+    def test_outbound_mail_selection(self):
+        meta = {"platform": "laravel", "sends_email": True}
+        self.assertIn("EMAIL", select_profiles(meta, self.available))
+        meta["services"] = ["EMAIL"]
+        self.assertEqual(select_profiles(meta, self.available).count("EMAIL"), 1)
+        self.assertNotIn("EMAIL", select_profiles({"platform": "laravel"}, self.available))
+
+    def test_mail_flag_requires_boolean(self):
+        for invalid in (1, "false", None):
+            with self.assertRaises(ValueError):
+                select_profiles({"platform": "php", "sends_email": invalid}, self.available)
 
     def test_marketplace(self):
         self.exercise("magento-marketplace", "MARKET", ["MEX"])
