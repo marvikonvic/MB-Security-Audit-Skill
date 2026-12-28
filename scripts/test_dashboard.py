@@ -65,9 +65,34 @@ class DashboardTests(unittest.TestCase):
     def test_png(self):
         logo = self.folder / "logo.png"
         logo.write_bytes(base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a7zQAAAAASUVORK5CYII="))
-        uri = self.payload(logo=logo)["logo"]
+        page = self.page(logo=logo)
+        uri = re.search(r'<img [^>]*src="([^"]+)"', page)[1]
+        self.assertNotIn("logo", self.payload(logo=logo))
         self.assertTrue(uri.startswith("data:image/png;base64,"))
         self.assertEqual(base64.b64decode(uri.split(",")[1]), logo.read_bytes())
+
+    def test_static_jpeg(self):
+        logo = self.folder / "test.jpg"
+        logo.write_bytes(bytes.fromhex("ffd8ffe00010ffd9"))
+        uri = "data:image/jpeg;base64," + base64.b64encode(logo.read_bytes()).decode()
+        self.assertIn('src="' + uri + '"', self.page(logo=logo))
+
+    def test_no_logo_source_from_report_data(self):
+        for page in (self.page(), (ROOT / "docs/examples/dashboard.html").read_text("utf8")):
+            script = page.split("<script>")[-1].split("</script>")[0]
+            self.assertNotIn("data.logo", script)
+            self.assertNotIn(".src=", script.replace(" ", ""))
+            self.assertNotIn("src=", re.search(r'<img [^>]*id="logo"[^>]*>', page)[0])
+
+    def test_example_script_matches_csp(self):
+        page = (ROOT / "docs/examples/dashboard.html").read_text("utf8")
+        script = page.split("<script>")[-1].split("</script>")[0]
+        digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+        self.assertIn("script-src 'sha256-" + digest + "'", page)
+
+    def test_logo_marker_in_report_text_stays_literal(self):
+        self.result["input"]["limits"] = "@@LOGO@@"
+        self.assertEqual(self.payload()["result"]["input"]["limits"], "@@LOGO@@")
 
     def test_no_svg(self):
         logo = self.folder / "logo.png"

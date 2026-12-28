@@ -1,7 +1,7 @@
 {
   "module": "scripts",
   "interface": 1,
-  "release": "2.0.1",
+  "release": "2.0.2",
   "entry": "scripts/mb_audit.py",
   "compatible": [
     "1.x",

@@ -67,7 +67,9 @@ def build(result, snapshot, exceptions, *, history=(), organization="", logo=Non
     payload = redact(dict(result=result, baseline=snapshot["records"], accepted=accepted,
                           timeline=history_points(history, result), organization=organization,
                           language=language, theme=theme, version=VERSION))
-    payload["logo"] = logo_uri(logo)
+    # Only the fixed raster prefixes and base64 bytes from logo_uri enter the attribute.
+    uri = logo_uri(logo)
+    logo_attribute = f' src="{uri}"' if uri else ""
     encoded = json.dumps(payload, ensure_ascii=True, separators=(",", ":"))
     encoded = encoded.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     script = (TEMPLATES / "app.js").read_text("utf8").strip()
@@ -75,4 +77,4 @@ def build(result, snapshot, exceptions, *, history=(), organization="", logo=Non
     css = (TEMPLATES / "style.css").read_text("utf8")
     page = (TEMPLATES / "index.html").read_text("utf8")
     return (page.replace("@@HASH@@", digest).replace("@@STYLE@@", css)
-            .replace("@@SCRIPT@@", script).replace("@@DATA@@", encoded))
+            .replace("@@LOGO@@", logo_attribute).replace("@@SCRIPT@@", script).replace("@@DATA@@", encoded))

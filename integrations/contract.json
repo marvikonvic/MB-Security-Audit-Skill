@@ -1,7 +1,7 @@
 {
   "module": "integrations",
   "interface": 1,
-  "release": "2.0.1",
+  "release": "2.0.2",
   "entry": "adapters/drafts.py",
   "compatible": [
     "2.0"

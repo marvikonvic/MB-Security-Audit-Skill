@@ -1,3 +1,8 @@
+# 2.0.2 · Dashboard Security Hardening
+
+- Embed optional PNG and JPEG logos at build time. The offline dashboard and bilingual example ignore logo fields in report JSON. Existing exported HTML files retain their original scripts. Regenerate them from trusted inputs to use this change.
+- Added regression tests for static branding, script integrity, literal template markers and language switching. JSON audit records and control IDs are unchanged.
+
 # 2.0.1 · Public Release Preparation
 
 - Added release verification, signed distribution checksums, attribution, support and reporting instructions. Replaced the sample policy path with policies/example-commerce.json. The previous project-specific filename is no longer shipped. Historical tags retain the files from their original releases.

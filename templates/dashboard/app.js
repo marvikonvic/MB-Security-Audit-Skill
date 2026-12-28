@@ -399,8 +399,7 @@ function render() {
     document.documentElement.dataset.theme=theme;
     document.title=plan.project+" · MB Security Audit";
     text("org",data.organization||"MB Security Audit");
-    if(data.logo) {
-        byId("logo").src=data.logo;
+    if(byId("logo").hasAttribute("src")) {
         byId("logo").hidden=false;
         document.querySelector(".brand svg").style.display="none";
     }

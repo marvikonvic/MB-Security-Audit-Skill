@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yzz5TpLwZjg9nuoAuMNeuCZ2hLl7x2F7TIDU+DUFiAw='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-og7t8KgoD9iexFeBNUDEqgJ9sBbM+rmRvRHH1vMuuMo='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>MB Security Audit</title>
 <style>:root{color-scheme:light;--bg:#f4f6f9;--panel:#fff;--ink:#14253c;--muted:#52647b;--line:#dce3ec;--accent:#006859;--tint:#e2f6ef;--red:#ad2640;--rose:#ffe8ec;--gold:#895000;--sand:#fff1d5;--blue:#3756c2;--hover:#f7faff}
 :root[data-theme=dark]{color-scheme:dark;--bg:#101822;--panel:#192536;--ink:#edf5ff;--muted:#b5c4d6;--line:#3a4b60;--accent:#65e3c4;--tint:#153f3c;--red:#ff9daf;--rose:#502735;--gold:#ffd187;--sand:#503919;--blue:#9ab3ff;--hover:#202f43}
@@ -44,7 +44,7 @@ tr,article{break-inside:avoid}table{table-layout:fixed}th,td,th button,.pill{fon
 </head>
 <body>
 <header><div class="wrap flex">
-<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="m9 17 5 5 9-10"/></svg><img hidden id="logo" alt=""><span id="org"></span><span class="version">v1.4.0</span></div>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 2 29 7v10q0 10-13 17Q3 27 3 17V7Z"/><path d="m9 17 5 5 9-10"/></svg><img hidden id="logo" alt=""><span id="org"></span><span class="version">v2.0.2</span></div>
 <div class="tools"><button id="language"></button><button id="theme"></button><button id="print" class="primary"></button></div>
 </div></header>
 <main class="wrap">
@@ -524,8 +524,7 @@ function render() {
     document.documentElement.dataset.theme=theme;
     document.title=plan.project+" · MB Security Audit";
     text("org",data.organization||"MB Security Audit");
-    if(data.logo) {
-        byId("logo").src=data.logo;
+    if(byId("logo").hasAttribute("src")) {
         byId("logo").hidden=false;
         document.querySelector(".brand svg").style.display="none";
     }

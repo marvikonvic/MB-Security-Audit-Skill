@@ -20,6 +20,29 @@ async function test() {
         const url = pathToFileURL(path.join(folder,"report.html")).href;
         const source = await fs.readFile(path.join(folder,"report.html"),"utf8");
         assert(!source.includes("syntheticOnly"));
+        // Synthetic legacy fields must never select a resource, even on re-render.
+        const example = await fs.readFile(path.join(__dirname, "../../docs/examples/dashboard.html"), "utf8");
+        for (const [name, html] of [["generated", source], ["example", example]]) {
+            const file = path.join(folder, name + "-legacy.html");
+            const marker = 'id="data">';
+            const legacy = html.replace(marker + "{", marker + '{"logo":"unused-local-image.png",');
+            assert.notEqual(legacy, html);
+            await fs.writeFile(file, legacy);
+            await page.goto(pathToFileURL(file).href);
+            const initial = await page.getAttribute("html", "lang");
+            if (name === "example") assert.equal(initial, "en");
+            for (let i = 0; i < 2; ++i) {
+                assert.equal(await page.getAttribute("#logo", "src"), null);
+                assert(await page.locator(".brand svg").isVisible());
+                await page.click("#language");
+                assert.equal(await page.getAttribute("html", "lang") === initial, i === 1);
+            }
+        }
+        await page.goto(pathToFileURL(path.join(folder, "branded", "report.html")).href);
+        const logo = page.locator("#logo");
+        assert(await logo.isVisible());
+        assert.equal(await logo.evaluate(image => image.naturalWidth), 1);
+        assert(await page.locator(".brand svg").isHidden());
         await page.goto(url);
         const count = () => page.locator("#results tbody tr:not(.expanded)").count();
         const checkAccessibility = async () => {

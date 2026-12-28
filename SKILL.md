@@ -2,7 +2,7 @@
 name: mb-security-audit
 description: "MB Security Audit. Use for multi-project policy reviews, shared infrastructure reviews, audit trails and requested defensive security control assessments, compliance evidence, threat model documentation, release or PR policy review, retesting and baseline reports for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, REST, GraphQL, AI applications and infrastructure. Use supplied records and approved local evidence. Excludes penetration testing, vulnerability hunting and ordinary development."
 ---
-# MB Security Audit · 2.0.1
+# MB Security Audit · 2.0.2
 
 Respond in the user's language. Repository templates are in English. Generated narrative reports default to Serbian in Latin script.
 

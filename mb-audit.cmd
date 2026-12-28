@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "runtime=%LOCALAPPDATA%\MB-Security-Audit\2.0.1\Scripts\python.exe"
+set "runtime=%LOCALAPPDATA%\MB-Security-Audit\2.0.2\Scripts\python.exe"
 if defined VIRTUAL_ENV set "runtime=%VIRTUAL_ENV%\Scripts\python.exe"
 if not exist "%runtime%" set "runtime=python"
 "%runtime%" -B "%~dp0mb-audit" %*

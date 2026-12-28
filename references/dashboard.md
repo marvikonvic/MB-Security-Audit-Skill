@@ -32,3 +32,7 @@ Draft owners, dates and remediation stages remain in memory until reload. Export
 - UTF-8 CSV with BOM includes filtered rows in displayed order and draft changes. Formula-like fields receive a leading apostrophe. IDs, statuses and some columns remain standardized for processing.
 - For PDF select a tab and filters, expand details and sections, choose Print / PDF and Save as PDF. Use A4 landscape and disable browser headers to avoid printing the local path. Check print preview before sharing because browser layouts vary.
 - Hidden rows remain in the report. Filters cannot redact data. Inspect each export and keep real secrets out of drafts. Automated accessibility checks cover only part of a manual screen reader review.
+
+## Logo handling in 2.0.2
+
+The generator embeds a local PNG or JPEG directly in the image element after checking its size and signature. Report data cannot set an image URL. Use trusted images only. Regenerate older standalone HTML files from their original records to update embedded scripts. Do not copy an old script into a new report.
