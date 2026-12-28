@@ -44,7 +44,10 @@ def check_docs(root):
     for name in ("SKILL.md","README.md"):
         content=(root/name).read_text("utf8")
         check(VERSION in content and "SELF_TEST" in content, f"Version or mode missing in {name}")
-    check(f"{CONTROL_COUNT} kontrola u {PROFILE_COUNT} profilu" in (root/"README.md").read_text("utf8"), "README count mismatch")
+    readme = (root / "README.md").read_text("utf8")
+    for label in (f"{CONTROL_COUNT} kontrola u {PROFILE_COUNT} profilu",
+                  f"{CONTROL_COUNT} controls across {PROFILE_COUNT} profiles"):
+        check(label in readme, "Bilingual README count mismatch")
 
 
 def check_schemas(root):

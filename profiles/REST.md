@@ -1,15 +1,15 @@
 # REST API
 
-**Vlasnik kriterijuma** — Vlasnik API ugovora
+**Control owner** — API contract owner
 
-**Primenljivost** — Za REST interfejse. Osnovna prava korisnika i objekata ocenjuju se u AUTH.
+**Applicability** — REST interfaces. AUTH covers basic user and object permissions.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| REST.01 | Objavljena specifikacija odgovara odobrenoj verziji servisa | Verzija OpenAPI dokumenta i izdanje |
-| REST.02 | Promena javnog ugovora ima odluku o kompatibilnosti | Zapis razlika između verzija |
-| REST.03 | Svaka operacija ima opisane potrebne dozvole klijenta | Matrica operacija i opsega |
-| REST.04 | Straničenje ima dokumentovanu najveću veličinu odgovora | Potvrda ugovora liste |
-| REST.05 | Podržani tipovi sadržaja i odgovori na greške imaju odobrene primere | Rezultat ugovornih testova |
-| REST.06 | Konkurentne izmene resursa imaju pravilo za sukob verzija | Zapis odluke o konkurentnom upisu |
-| REST.07 | Povlačenje verzije ima rok i evidenciju obaveštenih korisnika | Plan migracije klijenata |
+| REST.01 | Published specifications match approved service versions | OpenAPI document version and release |
+| REST.02 | Public contract changes have compatibility decisions | Version change record |
+| REST.03 | Each operation documents required client permissions | Operation and scope matrix |
+| REST.04 | Pagination specifies a maximum response size | List contract confirmation |
+| REST.05 | Supported content types and error responses have approved examples | Contract test results |
+| REST.06 | Concurrent resource updates have a version conflict policy | Concurrent write decision |
+| REST.07 | Version retirement includes a deadline and records of notified users | Client migration plan |

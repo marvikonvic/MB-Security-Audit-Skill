@@ -1,17 +1,21 @@
-# Model pretnji — [projekat]
+# Threat model — [project]
 
-Vlasnik, datum, izdanje, okruženje, obim i sledeća revizija
+Owner, date, release, environment, scope and next review
 
-## Sistem i podaci
-Svrha, komponente, integracije, poverljivi podaci, period čuvanja i odgovornost za oporavak
+## System and data
 
-## Uloge i granice poverenja
-| Uloga ili servis | Dozvoljena radnja | Podaci | Granica odgovornosti | Vlasnik |
+Purpose, components, integrations, confidential data, retention period and recovery responsibility
+
+## Roles and trust boundaries
+
+| Role or service | Allowed action | Data | Responsibility boundary | Owner |
 |---|---|---|---|---|
 
-## Poslovni uslovi koji uvek važe
-| Uslov | Kontrola | Prihvatljiv dokaz | Odgovoran tim |
+## Business invariants
+
+| Condition | Control | Acceptable evidence | Responsible team |
 |---|---|---|---|
 
-## Pretpostavke i odluke
-Šta zavisi od druge organizacije, šta je izvan obima, rok važenja izuzetaka, otvorena pitanja i odobrenje vlasnika. Obnovi pri promeni arhitekture, uloga i tokova podataka.
+## Assumptions and decisions
+
+Record external dependencies, exclusions, exception expiry dates, open questions and owner approval. Update when architecture, roles or data flows change.

@@ -1,8 +1,8 @@
 # Apache
 
-Predloženi dokazi — Potvrda efektivne konfiguracije lokacija. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Confirmation of effective location settings. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| APACHE.01 | Dozvole direktorijuma prate dokumentovani javni opseg |
-| APACHE.02 | Lokalna prepisivanja konfiguracije imaju odobren opseg |
+| APACHE.01 | Directory permissions match the documented public scope |
+| APACHE.02 | Local configuration overrides stay within approved boundaries |

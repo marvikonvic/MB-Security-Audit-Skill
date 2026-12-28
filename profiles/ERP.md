@@ -1,15 +1,15 @@
 # ERP Integration
 
-**Vlasnik kriterijuma** — Vlasnik integracije
+**Control owner** — Integration owner
 
-**Primenljivost** — Za sinhronizaciju kataloga, zaliha ili porudžbina. Za mrežna prava koristi AUTH.
+**Applicability** — Catalog, stock or order synchronization. Use AUTH for network permissions.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| ERP.01 | Definisan je autoritativan sistem za svako polje | Odobrena matrica izvora |
-| ERP.02 | Identifikatori proizvoda i jedinice mere imaju jednoznačnu vezu | Verzionisana mapa SKU i jedinica |
-| ERP.03 | Skladišta se preslikavaju na odobrene lokacije | Mapa ERP i prodajnih lokacija |
-| ERP.04 | Postoji posebno pravilo za nulu, izostavljenu vrednost i neaktivan artikal | Odobreni primeri stanja |
-| ERP.05 | Poznato je kako se rešavaju zakašnjeli i neusaglašeni zapisi | Pravilo prioriteta verzija |
-| ERP.06 | Delimičan uvoz beleži poslednju potvrđenu celinu i odbačene redove | Redigovan zapis obrade serije |
-| ERP.07 | Ukupne količine ili vrednosti usaglašene su nakon prenosa | Izveštaj odstupanja po izvoru |
+| ERP.01 | Each field has an authoritative system | Approved source matrix |
+| ERP.02 | Product identifiers and units map unambiguously | Versioned SKU and unit map |
+| ERP.03 | Warehouses map to approved locations | ERP and sales location map |
+| ERP.04 | Zero values, missing values and inactive products have distinct rules | Approved state examples |
+| ERP.05 | Late and inconsistent records have defined resolution rules | Version precedence rules |
+| ERP.06 | Partial imports record the last confirmed unit and rejected rows | Redacted batch log |
+| ERP.07 | Total quantities or values reconcile after transfer | Variance report by source |

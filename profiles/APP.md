@@ -1,36 +1,36 @@
-# PHP i aplikacija
+# PHP and application security
 
-Predloženi dokazi — Standardi razvoja, potvrde implementacije i zapis odobrenih regresionih testova. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Development standards, implementation records and approved regression test results. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| APP.01 | Upiti koriste vezane parametre i odobrene identifikatore |
-| APP.02 | Izlaz se kodira prema kontekstu prikaza |
-| APP.03 | CORS odgovara nameni javnih i privatnih resursa |
-| APP.04 | Validacija prati ugovor i odgovarajuće greške uključujući 400 ili 422 |
-| APP.05 | Dinamičko izvršavanje ograničeno je na pouzdan kod |
-| APP.06 | Otpremanje ima politiku tipa, veličine, naziva i izolovanog skladištenja |
-| APP.07 | Klijentski paket sadrži samo javnu konfiguraciju |
-| APP.08 | Pristup fajlovima ograničen je na dozvoljene lokacije |
-| APP.09 | Spoljne skripte imaju SRI ili dokumentovanu kontrolu integriteta |
-| APP.10 | URL i analitika ne prenose trajne tajne |
-| APP.11 | Greške su redigovane u produkciji |
-| APP.12 | WebSocket ima potvrdu porekla, identiteta i prava za operacije |
-| APP.13 | Izlazni mrežni pristup ograničen je odobrenom politikom |
-| APP.14 | Logovi poštuju minimizaciju i redakciju podataka |
-| APP.15 | API polja odgovaraju ulozi i svrsi odgovora |
-| APP.16 | Sistemske operacije imaju fiksnu dozvoljenu namenu |
-| APP.17 | Serijalizovani podaci koriste odobrene formate i šeme |
-| APP.18 | XML obrada ima bezbednu politiku eksternih resursa |
-| APP.19 | Preusmerenja poštuju odobren skup odredišta |
-| APP.20 | Učitavanje koda koristi pouzdane izvore |
-| APP.21 | Zajednički keš razdvaja privatni sadržaj |
-| APP.22 | Upis je ograničen na dozvoljena polja |
-| APP.23 | Integracije potvrđuju autentičnost webhook događaja |
-| APP.24 | Ponovljena dostava ne duplira poslovnu operaciju |
-| APP.25 | Redovi poslova imaju dozvoljene tipove poruka i prava obrade |
-| APP.26 | Privremeni fajlovi imaju vlasnika, zaštitu i rok uklanjanja |
-| APP.27 | Preuzimanje privatnih dokumenata prati dodeljena prava |
-| APP.28 | Lista pouzdanih posrednika odgovara arhitekturi |
-| APP.29 | Osetljivi podaci imaju propisanu zaštitu u mirovanju |
-| APP.30 | Spoljni servisi imaju timeout, kontrolisane pokušaje i obradu grešaka |
+| APP.01 | Queries use bound parameters and approved identifiers |
+| APP.02 | Output encoding matches the rendering context |
+| APP.03 | CORS rules reflect the intended use of public and private resources |
+| APP.04 | Validation follows the contract and returns appropriate errors including 400 or 422 |
+| APP.05 | Dynamic execution is limited to trusted code |
+| APP.06 | Upload policies cover type, size, naming and isolated storage |
+| APP.07 | Client bundles contain only public configuration |
+| APP.08 | File access is restricted to permitted locations |
+| APP.09 | External scripts use SRI or a documented integrity control |
+| APP.10 | URLs and analytics exclude persistent secrets |
+| APP.11 | Production errors are redacted |
+| APP.12 | WebSocket operations verify origin, identity and permissions |
+| APP.13 | An approved policy limits outbound network access |
+| APP.14 | Logs follow data minimization and redaction rules |
+| APP.15 | API fields match the role and response purpose |
+| APP.16 | System operations have a fixed permitted purpose |
+| APP.17 | Serialized data uses approved formats and schemas |
+| APP.18 | XML processing follows a safe external resource policy |
+| APP.19 | Redirect destinations belong to an approved set |
+| APP.20 | Code loads from trusted sources |
+| APP.21 | Shared caches isolate private content |
+| APP.22 | Writes are limited to permitted fields |
+| APP.23 | Integrations authenticate webhook events |
+| APP.24 | Repeat delivery does not duplicate a business operation |
+| APP.25 | Job queues restrict message types and processing rights |
+| APP.26 | Temporary files have an owner, safeguards and a removal deadline |
+| APP.27 | Private document downloads respect assigned permissions |
+| APP.28 | The trusted proxy list matches the architecture |
+| APP.29 | Sensitive data has the required protection at rest |
+| APP.30 | External services have timeouts, bounded retries and error handling |

@@ -1,10 +1,10 @@
 # Hyvä
 
-Predloženi dokazi — Dokumentacija teme, manifest izdanja i potvrda kompatibilnosti. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Theme documentation, release manifest and compatibility confirmation. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| HYVA.01 | Tema i kompatibilni moduli imaju dokumentovane verzije |
-| HYVA.02 | Privatne sekcije se osvežavaju pri promeni korisnika |
-| HYVA.03 | Alpine komponente poštuju politiku kontekstualnog prikaza |
-| HYVA.04 | CSP za temu i checkout ima odvojene rezultate potvrde |
+| HYVA.01 | Theme and compatibility module versions are documented |
+| HYVA.02 | Private sections refresh when the user changes |
+| HYVA.03 | Alpine components follow context-aware rendering rules |
+| HYVA.04 | Theme and checkout have separate CSP verification results |

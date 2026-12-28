@@ -1,15 +1,15 @@
 # Email
 
-**Vlasnik kriterijuma** — Administrator domena
+**Control owner** — Domain administrator
 
-**Primenljivost** — Za domene koji šalju poštu. Ocenjuj redigovane zapise vlasnika bez slanja poruka ili pristupa DNS-u.
+**Applicability** — Sending domains. Use redacted owner records without sending mail or accessing DNS.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| EMAIL.01 | Odobren je popis domena i servisa za slanje | Inventar pošiljalaca |
-| EMAIL.02 | SPF politika usaglašena je sa odobrenim izvorima | Potvrda vlasnika SPF zapisa |
-| EMAIL.03 | DKIM potpisivanje ima imenovane selektore i rokove zamene | Registar selektora bez ključeva |
-| EMAIL.04 | DMARC politika odgovara odobrenom režimu za svaki domen | Izvod politike za domene i poddomene |
-| EMAIL.05 | Poravnanje domena pošiljaoca ima potvrdu za svaki kanal | Redigovani Authentication-Results |
-| EMAIL.06 | Zbirni izveštaji imaju imenovanog primaoca i rok pregleda | Dnevnik pregleda DMARC izveštaja |
-| EMAIL.07 | Gašenje servisa povlači njegove dozvole za slanje | Potvrda uklanjanja pošiljaoca |
+| EMAIL.01 | Sending domains and services have an approved inventory | Sender inventory |
+| EMAIL.02 | SPF policy matches approved sources | SPF record owner confirmation |
+| EMAIL.03 | DKIM signing has named selectors and rotation deadlines | Selector register without keys |
+| EMAIL.04 | DMARC matches each domain's approved mode | Domain and subdomain policy excerpt |
+| EMAIL.05 | Sender domain alignment is verified for each channel | Redacted Authentication-Results |
+| EMAIL.06 | Aggregate reports have named recipients and review deadlines | DMARC review log |
+| EMAIL.07 | Service retirement revokes sending permissions | Sender removal confirmation |

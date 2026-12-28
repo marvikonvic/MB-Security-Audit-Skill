@@ -1,13 +1,13 @@
-# WordPress instalacija
+# WordPress installation
 
-Predloženi dokazi — Inventar instalacije i redigovana potvrda administratora. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Installation inventory and redacted administrator confirmation. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| WP.01 | Core, teme i dodaci imaju podržane verzije |
-| WP.02 | Nekorišćeni dodaci i teme su uklonjeni prema politici |
-| WP.03 | wp-config.php i ključevi imaju ograničen pristup |
-| WP.04 | Uređivanje PHP iz administracije na produkciji je isključeno |
-| WP.05 | Otpremani sadržaj je odvojen od izvršnog koda |
-| WP.06 | Uloge imaju minimalne privilegije |
-| WP.07 | Debug evidencija je privatna i ograničenog trajanja |
+| WP.01 | Core, themes and plugins use supported versions |
+| WP.02 | Unused plugins and themes are removed according to policy |
+| WP.03 | Access to wp-config.php and keys is restricted |
+| WP.04 | Production disables PHP editing through the admin interface |
+| WP.05 | Uploads are separate from executable code |
+| WP.06 | Roles follow least privilege |
+| WP.07 | Debug logs are private and time-limited |

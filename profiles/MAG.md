@@ -1,23 +1,23 @@
-# Magento 2 instalacija
+# Magento 2 installation
 
-Predloženi dokazi — Redigovan zapis deploymenta, verzija, inventar modula i potvrda operatera. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Redacted deployment record, version, module inventory and operator confirmation. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| MAG.01 | Produkcija koristi production režim ili dokumentovan izuzetak |
-| MAG.02 | Instalirano izdanje ima evidenciju primene Adobe biltena |
-| MAG.03 | Administratorski MFA je primenjen i potvrđen |
-| MAG.04 | Politika admin putanje je evidentirana odvojeno od MFA |
-| MAG.05 | Checkout ima primenjenu CSP politiku uz odvojenu evidenciju report-only |
-| MAG.06 | Web root je pub ili ekvivalent sa izolovanim privatnim direktorijumima |
-| MAG.07 | env.php ima ograničene dozvole i odvojen životni ciklus |
-| MAG.08 | auth.json i Composer kredencijali ostaju privatni |
-| MAG.09 | Ključ šifrovanja zaštićen je i razdvojen između nezavisnih okruženja |
-| MAG.10 | Integracije imaju minimalan ACL |
-| MAG.11 | FPC i Varnish odvajaju privatne podatke |
-| MAG.12 | Checkout skripte imaju vlasnika, poreklo i svrhu |
-| MAG.13 | Postoji inventar nezavisnih modula i verzija |
-| MAG.14 | Nekorišćene integracije i tokeni su opozvani |
-| MAG.15 | Cron i consumers imaju minimalna sistemska prava |
-| MAG.16 | Kritične administrativne izmene imaju audit trag |
-| MAG.17 | Prateći servisi su u podržanoj matrici verzija |
+| MAG.01 | Production uses production mode or a documented exception |
+| MAG.02 | The installed release has records of Adobe bulletin implementation |
+| MAG.03 | Administrator MFA is enforced and verified |
+| MAG.04 | Admin path policy is recorded separately from MFA |
+| MAG.05 | Checkout enforces CSP with separate report-only records |
+| MAG.06 | The web root is pub or equivalent with isolated private directories |
+| MAG.07 | env.php has restricted permissions and a separate lifecycle |
+| MAG.08 | auth.json and Composer credentials remain private |
+| MAG.09 | Independent environments use separate protected encryption keys |
+| MAG.10 | Integrations use minimal ACL permissions |
+| MAG.11 | FPC and Varnish isolate private data |
+| MAG.12 | Checkout scripts have an owner, source and purpose |
+| MAG.13 | Third-party modules and versions are inventoried |
+| MAG.14 | Unused integrations and tokens are revoked |
+| MAG.15 | Cron jobs and consumers use minimal system permissions |
+| MAG.16 | Critical administrative changes leave an audit trail |
+| MAG.17 | Supporting services follow the supported version matrix |

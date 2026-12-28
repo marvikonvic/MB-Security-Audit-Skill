@@ -1,8 +1,8 @@
 # RabbitMQ
 
-Predloženi dokazi — Matrica virtual host i servisnih dozvola. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Virtual host and service permission matrix. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| QUEUE.01 | Producenti i potrošači imaju opravdana prava |
-| QUEUE.02 | Neobrađene poruke imaju rok i odgovorno lice |
+| QUEUE.01 | Producers and consumers have justified permissions |
+| QUEUE.02 | Unprocessed messages have a deadline and an owner |

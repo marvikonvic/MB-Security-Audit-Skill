@@ -1,15 +1,15 @@
 # Symfony
 
-**Vlasnik kriterijuma** — Tim Symfony aplikacije
+**Control owner** — Symfony application team
 
-**Primenljivost** — Za projekte zasnovane na Symfony komponentama. Opšta pravila sesije definiše AUTH.
+**Applicability** — Projects using Symfony components. AUTH defines general session rules.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| SYMFONY.01 | Bezbednosne zone aplikacije imaju dokumentovane granice i redosled | Odobrena mapa firewall konfiguracije |
-| SYMFONY.02 | Pravila access_control povezana su sa grupama ruta | Matrica pravila i ruta |
-| SYMFONY.03 | Voter odluke imaju dokumentovan način rešavanja neslaganja | Politika odlučivanja i rezultati testova |
-| SYMFONY.04 | Izvori korisnika imaju jasno određene oblasti identiteta | Mapa provajdera korisnika |
-| SYMFONY.05 | Razvojni profiler ima odvojenu politiku učitavanja po okruženju | Izvod registrovanih paketa |
-| SYMFONY.06 | Serializer grupe prate ugovor svakog prikaza | Odobren primer izlaznih polja |
-| SYMFONY.07 | Messenger transporti imaju vlasnika za neuspele poruke | Registar transporta i procedura obrade |
+| SYMFONY.01 | Application security zones have documented boundaries and order | Approved firewall configuration map |
+| SYMFONY.02 | access_control rules map to route groups | Rule and route matrix |
+| SYMFONY.03 | Voter decisions have a documented conflict resolution method | Decision policy and test results |
+| SYMFONY.04 | User sources have clear identity boundaries | User provider map |
+| SYMFONY.05 | Profiler loading policies vary by environment | Registered bundle excerpt |
+| SYMFONY.06 | Serializer groups match each view contract | Approved output field example |
+| SYMFONY.07 | Messenger transports have owners for failed messages | Transport register and handling procedure |

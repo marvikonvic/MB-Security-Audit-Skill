@@ -1,12 +1,14 @@
-# Doprinosi
+# Contributing
 
-Otvori kratku radnu granu. U PR-u opiši poslovni uslov, ponašanje pre i posle, kompatibilnost sa starim ulazima, rezultate testova i ograničenja. Koristi sintetičke primere.
+Use a short-lived branch. Describe the business requirement, behavior before and after the change, compatibility with older inputs, test results and limitations in the pull request. Use synthetic examples.
 
-Iz korena pokreni `python -m unittest discover -s scripts -p "test_*.py"`. Za promenu kontrole uskladi katalog i navedi razlog promene ID. Za promenu formata dodaj test prethodne verzije. Ne uključuj privatne zapise i generisane rezultate.
+Write every new Markdown file in English. Maintain Serbian and English together in the root README.md. Preserve stable control IDs and link targets when editing documentation.
 
-## Provera dashboarda
+From the project root run `python -m unittest discover -s scripts -p "test_*.py"` and `python scripts/self_test.py`. Update the catalog when changing a control and explain any ID change. Include a previous-version test when changing a format. Exclude private records and generated results.
 
-Iz korena projekta sa aktivnim Python okruženjem, Node.js 24 i lokalnim Chrome pregledačem pokreni sledeće komande. Za Edge postavi MB_BROWSER na msedge. Koristi nov izlazni direktorijum. Node zavisnosti služe samo za test.
+## Dashboard checks
+
+Run these commands from the project root with the Python environment active, Node.js 24 and local Chrome available. To use Edge, set MB_BROWSER to msedge. Choose a new output directory. The Node dependencies are for testing only.
 
 ```sh
 npm ci --prefix ci/browser --ignore-scripts --no-audit --no-fund

@@ -1,53 +1,53 @@
-# Prelazak na 1.6.0
+# Upgrading to 1.6.0
 
-Prethodni planovi i osnove ostaju čitljivi. Za [pregled izdanja](release-review.md) generiši nov plan. Stara verzija ne prihvata novi režim. Sačuvaj prethodnu instalaciju i pokreni SELF_TEST.
+Earlier plans and baselines remain readable. Generate a new plan for [release review](release-review.md). Older versions reject this mode. Keep your previous installation and run SELF_TEST.
 
-## Prelazak na 1.5.0
+## Upgrading to 1.5.0
 
-[Integracije](integrations.md) su opcione. Plan, input.json, baseline i dashboard ostaju kompatibilni sa 1.4.0. Sačuvaj prethodnu instalaciju, instaliraj paket zasebno i pokreni SELF_TEST.
+[Integrations](integrations.md) are optional. Plans, input.json, baselines and the dashboard remain compatible with 1.4.0. Keep the previous installation, install separately and run SELF_TEST.
 
-## Prelazak na 1.4.0
+## Upgrading to 1.4.0
 
-Sačuvaj lokalne izveštaje i prethodnu instalaciju. Nema promene formata plana, osnove ili matrice iz 1.3.0. Stari HTML fajlovi se ne menjaju. Za [novi prikaz](dashboard.md) generiši izveštaj u zaseban direktorijum sa odgovarajućim odobrenim podacima. Pokreni SELF_TEST sa 130 testova.
+Keep local reports and the previous installation. Plan, baseline and matrix formats are unchanged from 1.3.0. Existing HTML files remain intact. For the [new dashboard](dashboard.md), generate a report in a separate directory using approved data. Run the 130-test SELF_TEST suite.
 
-## Prelazak na 1.3.0
+## Upgrading to 1.3.0
 
-Katalog kontrola ostaje 1.2 sa 305 oznaka i 41 profilom. [Registar veza](compliance.md) ima zasebnu verziju 1.3.0. Raniji planovi sa ručnim oznakama ostaju čitljivi. Za novu matricu generiši novi plan i odobri eventualni prenos dokaza. Prethodna verzija ne učitava planove sa mapping_version. Sačuvaj prethodni plan i instalaciju za povratak. SELF_TEST obuhvata 110 testova.
+Control catalog 1.2 retains 305 IDs in 41 profiles. The [crosswalk](compliance.md) has its own version, 1.3.0. Older manually tagged plans remain readable. Create a new plan for a matrix and approve any evidence transfer. Earlier versions cannot load plans with mapping_version. Keep the old plan and installation for rollback. SELF_TEST includes 110 tests.
 
-## Prelazak na 1.2.0
+## Upgrading to 1.2.0
 
-Novi planovi i snimci koriste katalog 1.2. Svih 200 prethodnih oznaka je sačuvano. Postojeći izbori platformi zadržavaju raniji obim. Za 105 dodatnih kontrola odaberi [nove profile](catalog.md#izbor-preko-metapodataka) i potvrdi proširenje plana.
+New plans and snapshots use catalog 1.2. All 200 earlier IDs and existing platform scopes are preserved. Select [new profiles](catalog.md#metadata-selection) for 105 additional controls and approve the expanded scope.
 
-- Učitavanje stare osnove v1 ili v2 sa katalogom 1.1 prenosi otvorene i zaključene zapise u novi snimak v2 sa katalogom 1.2. Sačuvaj original za povratak na prethodnu instalaciju.
-- Za prekinut pregled iz verzije 1.1 koristi neizmenjen plan i odgovarajući final.json. Nastavak čuva verziju plana. Za povećani obim napravi nov plan.
-- Za proveru instalacije pokreni python scripts/self_test.py. Očekuj 41 profil, 305 kontrola i najmanje 79 testova.
+- Loading a v1 baseline or a v2 baseline with catalog 1.1 carries open and closed records into a v2 snapshot with catalog 1.2. Preserve the original for rollback.
+- Resume an interrupted 1.1 assessment with its unchanged plan and corresponding final.json. Resuming preserves the plan version. Prepare a new plan for expanded scope.
+- Run python scripts/self_test.py. Expect 41 profiles, 305 controls and at least 79 tests.
 
-## Opcije uvedene u 1.1.0
+## Options introduced in 1.1.0
 
-Nove opcije su dobrovoljne. Planovi bez njih zadržavaju prethodna pravila. Ne koristi stvarne tajne u registru. Katalog 1.1 zadržava ID verzije 1.0.
+All new options are voluntary. Earlier rules still apply to plans without them. Never store real secrets in the register. Catalog 1.1 retains 1.0 IDs.
 
-## Plan i dokazi
+## Plan and evidence
 
-Umesto --profiles prosledi --metadata sa JSON objektom poput [primera](../assets/metadata.json). Platforme su php, magento2, magento2-extension, wordpress, wordpress-plugin, woocommerce i laravel. Dodaj eksplicitne oznake profila u services. deployed dodaje WEB. Odabir koristi samo unete metapodatke. Odobri plan nezavisno.
+Use --metadata with a JSON object like the [example](../assets/metadata.json) as an alternative to --profiles. Platforms include php, magento2, magento2-extension, wordpress, wordpress-plugin, woocommerce and laravel. List explicit profile codes in services. Setting deployed adds WEB. Selection uses supplied metadata only. Approve the plan independently.
 
---max-age-days postavlja mapu max_age_days za sve ID. Vlasnik može pojedinačno podesiti dane pre odobrenja. Za PASS, FAIL i WARN pod tom politikom unesi observed_on u formatu YYYY-MM-DD. Granica je uključiva. Gleda se i datum trenutne obrade, tako da naknadno preračunavanje može odbiti stari dokaz. Za istorijske rezultate čuvaj original. Datum iz budućnosti ili istekao dokaz prekidaju ocenjivanje. Kada nema potvrde upiši MANUAL i razlog.
+--max-age-days sets max_age_days for all IDs. Owners may adjust individual limits before approval. For PASS, FAIL and WARN under this policy provide observed_on in YYYY-MM-DD format. The threshold is inclusive. Processing date also counts, so later recalculation may reject old evidence. Keep original historical results. Future dates and expired evidence stop assessment. Use MANUAL with a reason when confirmation is missing.
 
---expected-commit postavlja expected_commit u plan. U registar dodaj deployed_commit iz odobrene evidencije. Porede se pune 40 ili 64 heksadecimalne oznake. Razlika prekida obradu. Autentičnost zapisa i veza sa stvarnim deploymentom ostaju odgovornost vlasnika.
+--expected-commit sets expected_commit in the plan. Add deployed_commit from approved records to the register. Full 40- or 64-character hexadecimal identifiers must match or processing stops. Owners verify authenticity and linkage to the actual deployment.
 
-## Grupisanje i čuvanje
+## Grouping and storage
 
-Za zajednički uzrok unesi isti issue_ref na više redova. Izveštaj zadržava najozbiljniji nalaz i niz controls u findings.json za istu odluku i status. Detalji svih redova ostaju u final.json. Pokrivenost, trend i odluka i dalje računaju pojedinačne kontrole.
+Use a shared issue_ref for rows with the same cause. For matching decisions and statuses, findings.json retains the most severe finding and a controls array. All row details remain in final.json. Coverage, trends and decisions still count individual controls.
 
-Učitavanje prethodne osnove verzije 1 automatski pravi kopiju u formatu 2 sa početnim stanjem istorije. Izvorni fajl ostaje netaknut. Verzija 2 sadrži catalog i history za svaki zapis. Stara instalacija ne može čitati novi format. Kontroliši kompatibilnost pre odobravanja nove osnove.
+Loading a v1 baseline creates a v2 copy with initial history and preserves the original file. Version 2 records the catalog and per-record history. Older installations cannot read the new format. Check compatibility before approving a new baseline.
 
-Pre generisanja izlaza maskiraju se prepoznati obrasci e-pošte, autorizacije, kolačića, imenovanih lozinki i pojedinih tokena. Ne postoji garancija da su svi podaci uklonjeni. Ulaz, plan i radni direktorijum moraju već biti privatni i redigovani.
+Before export, recognized email, authorization, cookie, named password and selected token patterns are masked. Redaction may miss sensitive data. Keep inputs, plans and work directories private and redacted from the outset.
 
-## Nastavak
+## Resuming
 
-Sačuvaj izveštaj sa stop postavljenim na INTERRUPTED. Koristi prethodno odobreni plan iz iste verzije kataloga i proverenu privatnu kopiju final.json.
+Save the report with stop set to INTERRUPTED. Use the previously approved plan from the same catalog version and a verified private copy of final.json.
 
 ```sh
 python scripts/resume.py --plan ../mb-plan/plan.json --report ../mb-result/final.json --out ../mb-continued
 ```
 
-Uporedi pending.json, nastavi unos u novom input.json i ponovo priloži važeću osnovu i izuzetke pri oceni. Zadrži iste verzije pravila i plana. Skripta potvrđuje jednakost plana i kataloga, ne autentičnost fajlova. Završi unos pre postavljanja stop na NONE.
+Compare pending.json, continue in the new input.json and supply valid baseline and exception records again during assessment. Keep policy and plan versions unchanged. The script checks plan and catalog equality. File authenticity requires separate verification. Finish data entry before setting stop to NONE.

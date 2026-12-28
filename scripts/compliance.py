@@ -79,8 +79,8 @@ def control_metadata(plan, book):
             continue
         lines = path.read_text("utf8").splitlines()
         category = lines[0].removeprefix("# ")
-        default = next((line.split(" — ", 1)[1].split(". Za svaki")[0]
-                        for line in lines if line.startswith("Predloženi dokazi — ")), "")
+        default = next((line.split(" — ", 1)[1].split(". For each criterion")[0]
+                        for line in lines if line.startswith("Suggested evidence — ")), "")
         evidence = {}
         for line in lines:
             if line.startswith("| ") and not line.startswith("| ID "):

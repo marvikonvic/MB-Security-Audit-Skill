@@ -1,17 +1,17 @@
-# GitHub i CI/CD
+# GitHub and CI/CD
 
-Predloženi dokazi — Odabrana politika zaštićene grane, izveštaj procesa i manifest izdanja. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Branch protection policy, workflow report and release manifest. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| CI.01 | Zaštićene grane zahtevaju odobren pregled |
-| CI.02 | Workflow dozvole prate najmanje privilegije |
-| CI.03 | Spoljne akcije imaju odobreno poreklo i fiksiranu reviziju |
-| CI.04 | Nepouzdane izmene ne dobijaju produkcione tajne |
-| CI.05 | Logovi i artefakti su redigovani i imaju rok čuvanja |
-| CI.06 | Paket za distribuciju sadrži samo predviđene fajlove |
-| CI.07 | Provere zavisnosti čuvaju rezultate za izdanje |
-| CI.08 | Produkcioni deployment ima kontrolisano odobrenje |
-| CI.09 | Privatni runneri odvojeni su od produkcije |
-| CI.10 | Rollback ima odgovornu osobu i dokaz provere |
-| CI.11 | Politika pregleda dolazi iz pouzdanog izvora nezavisno od predložene izmene |
+| CI.01 | Protected branches require approved reviews |
+| CI.02 | Workflow permissions follow least privilege |
+| CI.03 | External actions use approved sources and pinned revisions |
+| CI.04 | Untrusted changes receive no production secrets |
+| CI.05 | Logs and artifacts are redacted and have retention limits |
+| CI.06 | Distribution packages contain only intended files |
+| CI.07 | Dependency checks retain results for each release |
+| CI.08 | Production deployments require controlled approval |
+| CI.09 | Private runners are isolated from production |
+| CI.10 | Rollback has an owner and verification evidence |
+| CI.11 | Review policy comes from a trusted source independent of the proposed change |

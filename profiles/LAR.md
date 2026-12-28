@@ -1,19 +1,19 @@
 # Laravel
 
-Predloženi dokazi — Dokumentovana politika aplikacije i redigovan zapis instalacije. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Application policy and redacted installation record. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| LAR.01 | Modeli imaju ograničena polja za masovni upis |
-| LAR.02 | Policies i Form Requests ili ekvivalent pokrivaju prava i validaciju |
-| LAR.03 | Blade neobrađeni prikaz ograničen je na pouzdan sadržaj |
-| LAR.04 | Raw upiti koriste bezbedno vezivanje vrednosti |
-| LAR.05 | Produkcioni APP_DEBUG je isključen u efektivnoj konfiguraciji |
-| LAR.06 | APP_KEY je odvojen i zaštićen po okruženju |
-| LAR.07 | Web root pokazuje na public ili ekvivalent |
-| LAR.08 | Telescope i Horizon imaju kontrolu pristupa |
-| LAR.09 | Sanctum i Passport imaju definisana prava i opoziv |
-| LAR.10 | Privatni storage ima primenjenu politiku pristupa |
-| LAR.11 | Queue zapisi poštuju minimizaciju podataka |
-| LAR.12 | Produkcija koristi odobrene mail i platne servise |
-| LAR.13 | Granice tenant podataka važe i za pozadinske poslove |
+| LAR.01 | Models restrict mass assignment fields |
+| LAR.02 | Policies and Form Requests or equivalents cover authorization and validation |
+| LAR.03 | Raw Blade output is limited to trusted content |
+| LAR.04 | Raw queries bind values safely |
+| LAR.05 | Effective production configuration disables APP_DEBUG |
+| LAR.06 | APP_KEY is isolated and protected per environment |
+| LAR.07 | The web root points to public or equivalent |
+| LAR.08 | Telescope and Horizon enforce access control |
+| LAR.09 | Sanctum and Passport define permissions and revocation |
+| LAR.10 | Private storage enforces access policy |
+| LAR.11 | Queue records minimize data |
+| LAR.12 | Production uses approved mail and payment services |
+| LAR.13 | Tenant boundaries extend to background jobs |

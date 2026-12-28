@@ -1,15 +1,15 @@
 # cPanel
 
-**Vlasnik kriterijuma** — Administrator hostinga
+**Control owner** — Hosting administrator
 
-**Primenljivost** — Za upravljani ili deljeni hosting. Sistemske kontrole provajdera vodi odvojeno od podešavanja naloga.
+**Applicability** — Managed or shared hosting. Separate provider system controls from account settings.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| CPANEL.01 | Odgovornosti provajdera i korisnika su razgraničene | Ugovor i kontakt za eskalaciju |
-| CPANEL.02 | Dodatni domeni imaju odobrene document root direktorijume | Mapa domena naloga |
-| CPANEL.03 | Delegirani pristup panelu ima rok i vlasnika | Redigovana evidencija članova tima |
-| CPANEL.04 | Efektivni PHP profil prati zahteve svake aplikacije | Izvod MultiPHP postavki |
-| CPANEL.05 | Zakazani poslovi vezani su za aktivnu verziju aplikacije | Registar cron poslova naloga |
-| CPANEL.06 | Automatsko prosleđivanje pošte ima odobreno odredište | Registar pravila prosleđivanja |
-| CPANEL.07 | Kvote prostora i fajlova imaju prag i odgovorno lice | Potvrda obaveštenja o kapacitetu |
+| CPANEL.01 | Provider and customer responsibilities are distinct | Contract and escalation contact |
+| CPANEL.02 | Additional domains have approved document roots | Account domain map |
+| CPANEL.03 | Delegated panel access has an expiry and owner | Redacted team records |
+| CPANEL.04 | Effective PHP profiles match each application's requirements | MultiPHP settings excerpt |
+| CPANEL.05 | Scheduled tasks target the active application version | Account cron register |
+| CPANEL.06 | Automatic email forwarding uses approved destinations | Forwarding rule register |
+| CPANEL.07 | Space and file quotas have thresholds and owners | Capacity alert confirmation |

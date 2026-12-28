@@ -1,27 +1,27 @@
-# Identitet i pristup
+# Identity and access
 
-Predloženi dokazi — Matrica uloga, redigovana politika sesije i zapis testova identiteta. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Role matrix, redacted session policy and identity test records. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| AUTH.01 | Javni i privatni API imaju odobrenu politiku identiteta |
-| AUTH.02 | Sesijski kolačići koriste Secure, HttpOnly i opravdan SameSite |
-| AUTH.03 | Prijava, OTP, reset, registracija i skupi pozivi imaju definisana ograničenja učestalosti |
-| AUTH.04 | Lozinke prati odobrena politika dužine i bezbednog skladištenja ili upravljani identitet |
-| AUTH.05 | Administracija zahteva odgovarajuću ulogu |
-| AUTH.06 | Prava na objekte poštuju vlasništvo ili izričitu delegaciju |
-| AUTH.07 | Promene stanja koriste odgovarajuće metode i zaštitu od CSRF za sesije sa kolačićima |
-| AUTH.08 | Oporavak koristi jednokratnu vremenski ograničenu potvrdu koja se poništava promenom lozinke |
-| AUTH.09 | Izdavanje tokena koristi standardni bezbedni generator |
-| AUTH.10 | Neuspešne prijave poštuju kontrolisano usporavanje |
-| AUTH.11 | Identifikator sesije se obnavlja posle prijave i promene privilegija |
-| AUTH.12 | Odjava opoziva serversku sesiju |
-| AUTH.13 | Postoje apsolutni rok i rok neaktivnosti sesije |
-| AUTH.14 | Promena lozinke omogućava odjavu ostalih sesija |
-| AUTH.15 | Privilegovani nalozi imaju obavezan MFA |
-| AUTH.16 | Promene MFA, lozinke i primarnog kontakta zahtevaju ponovnu potvrdu identiteta |
-| AUTH.17 | Odgovori za oporavak čuvaju privatnost naloga |
-| AUTH.18 | API tokeni imaju ograničen opseg, trajanje i opoziv |
-| AUTH.19 | Podaci organizacija su međusobno izolovani |
-| AUTH.20 | Administratorske privilegije su minimalne i periodično odobrene |
-| AUTH.21 | JWT politika definiše dozvoljene algoritme, izdavaoca, publiku, rok i rotaciju |
+| AUTH.01 | Public and private APIs have approved identity policies |
+| AUTH.02 | Session cookies use Secure, HttpOnly and a justified SameSite setting |
+| AUTH.03 | Rate limits cover login, OTP, reset, registration and expensive calls |
+| AUTH.04 | Passwords follow approved length and secure storage policies or identity is managed |
+| AUTH.05 | Administration requires an appropriate role |
+| AUTH.06 | Object permissions respect ownership or explicit delegation |
+| AUTH.07 | State changes use appropriate methods and CSRF protection for cookie sessions |
+| AUTH.08 | Recovery uses a single-use expiring confirmation invalidated by password changes |
+| AUTH.09 | Token issuance uses a standard secure generator |
+| AUTH.10 | Failed logins trigger controlled throttling |
+| AUTH.11 | Session IDs change on login and privilege changes |
+| AUTH.12 | Logout revokes the server session |
+| AUTH.13 | Sessions have absolute and idle timeouts |
+| AUTH.14 | Password changes allow users to terminate other sessions |
+| AUTH.15 | Privileged accounts require MFA |
+| AUTH.16 | Changing MFA, passwords or primary contacts requires reauthentication |
+| AUTH.17 | Recovery responses preserve account privacy |
+| AUTH.18 | API tokens have limited scope, expiry and revocation |
+| AUTH.19 | Organizations have isolated data |
+| AUTH.20 | Administrative privileges are minimal and periodically reapproved |
+| AUTH.21 | JWT policy defines permitted algorithms, issuer, audience, expiry and rotation |

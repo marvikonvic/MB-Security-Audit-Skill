@@ -1,8 +1,8 @@
-# Redis i Valkey
+# Redis and Valkey
 
-Predloženi dokazi — Potvrda vlasnika skladišta sesija. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Confirmation from the session storage owner. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| REDIS.01 | Servis ima ograničen pristup po aplikaciji |
-| REDIS.02 | Izolacija i trajanje sesija odgovaraju politici |
+| REDIS.01 | Service access is restricted per application |
+| REDIS.02 | Session isolation and lifetime match policy |

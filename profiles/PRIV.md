@@ -1,12 +1,12 @@
-# Privatnost
+# Privacy
 
-Predloženi dokazi — Registar podataka, pravila čuvanja, zapis brisanja i plan reagovanja. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Data register, retention rules, deletion record and response plan. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| PRIV.01 | Postoji popis kategorija, svrha i vlasnika podataka |
-| PRIV.02 | Rok čuvanja obuhvata logove, izvoze i kopije |
-| PRIV.03 | Postoji postupak za odobreni izvoz i brisanje |
-| PRIV.04 | Pristup ličnim podacima je ograničen i evidentiran |
-| PRIV.05 | Razvojna okruženja koriste anonimizovane ili sintetičke podatke |
-| PRIV.06 | Incidenti imaju definisane kontakte, odgovornost i evidenciju odluka |
+| PRIV.01 | Data categories, purposes and owners are inventoried |
+| PRIV.02 | Retention rules cover logs, exports and backups |
+| PRIV.03 | Approved export and deletion procedures exist |
+| PRIV.04 | Personal data access is restricted and logged |
+| PRIV.05 | Development environments use anonymized or synthetic data |
+| PRIV.06 | Incident procedures define contacts, responsibilities and decision records |

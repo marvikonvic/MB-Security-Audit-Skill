@@ -1,22 +1,22 @@
-# Uvoz rezultata · ugovor 1
+# Importing results · contract 1
 
-Prihvati samo odobrene, redigovane izvode postojećih izveštaja. Za svaki izvor prepiši relevantne stavke u zaseban JSON prema [šemi](../schemas/integration.schema.json). Ovo su oznake za razmenu u MB. Izvori nemaju zajednički izvorni format. Adapteri ne pokreću alate, ne tumače slobodan tekst i ne čitaju sirove logove.
+Accept only approved, redacted excerpts of existing reports. For each source copy relevant items into a separate JSON file following the [schema](../schemas/integration.schema.json). The labels below belong to the MB exchange contract. Sources have different native formats. Adapters never launch tools, interpret free text or read raw logs.
 
-| Izvor i primer | Šta preneti | PASS | WARN | FAIL | UNKNOWN |
+| Source and example | Information to transfer | PASS | WARN | FAIL | UNKNOWN |
 |---|---|---|---|---|---|
-| [mage-review](../assets/integrations/mage-review.json) | nalaz, lokacija i potvrda pregleda | verified | finding | blocker | — |
-| [mb-magento-marketplace-audit](../assets/integrations/mb-magento-marketplace-audit.json) | stavka iz odgovarajuće JSON liste | — | review | errors | excluded |
-| [magento2-performance-audit](../assets/integrations/magento2-performance-audit.json) | kriterijum iz kontrolne liste i merenje | met | — | missed | skipped |
-| [magento2-linter](../assets/integrations/magento2-linter.json) | pravilo, alat i lokacija | clean | warning | error | — |
-| [hyva-module-compatibility](../assets/integrations/hyva-module-compatibility.json) | komponenta i potvrda kompatibilnosti | compatible | partial | incompatible | — |
-| [php-testing](../assets/integrations/php-testing.json) | naziv testa i ishod | passed | — | failed, error | skipped |
-| [wp-security-review](../assets/integrations/wp-security-review.json) | ocena, lokacija i kontrola | — | WARNING | CRITICAL | INFO |
-| [devops-warden](../assets/integrations/devops-warden.json) | provereni uslov i rezultat dijagnostike | ok | warning | failed | unchecked |
+| [mage-review](../assets/integrations/mage-review.json) | Finding, location and review confirmation | verified | finding | blocker | — |
+| [mb-magento-marketplace-audit](../assets/integrations/mb-magento-marketplace-audit.json) | Item from the corresponding JSON list | — | review | errors | excluded |
+| [magento2-performance-audit](../assets/integrations/magento2-performance-audit.json) | Checklist criterion and measurement | met | — | missed | skipped |
+| [magento2-linter](../assets/integrations/magento2-linter.json) | Rule, tool and location | clean | warning | error | — |
+| [hyva-module-compatibility](../assets/integrations/hyva-module-compatibility.json) | Component and compatibility confirmation | compatible | partial | incompatible | — |
+| [php-testing](../assets/integrations/php-testing.json) | Test name and outcome | passed | — | failed, error | skipped |
+| [wp-security-review](../assets/integrations/wp-security-review.json) | Rating, location and control | — | WARNING | CRITICAL | INFO |
+| [devops-warden](../assets/integrations/devops-warden.json) | Verified condition and diagnostic result | ok | warning | failed | unchecked |
 
-Postavi contract na 1. Kopiraj project, env i revision iz zaključanog plana. Zapiši source iz tabele, verziju izvora u version, datum dokaza u date (YYYY-MM-DD) i stvarna ograničenja u limits. Bez tih podataka zatraži dopunu. Za svaku stavku u items upiši control iz plana, stabilnu oznaku predmeta u subject, izvornu referencu u reference, sažetak u evidence i oznaku iz odgovarajućeg reda u label. Izostanak greške nije dokaz prolaza.
+Set contract to 1. Copy project, env and revision from the frozen plan. Use the table's source name, source version in version, evidence date in date (YYYY-MM-DD) and actual limitations in limits. Request missing information. For each entry in items provide the planned control, a stable subject ID, the original reference, an evidence summary and the appropriate label. Absence of errors cannot prove a pass.
 
-Pokreni [primer iz README](../README.md#integracije). Dozvoljeno je 1–64 fajla, ukupno 8 MiB i 5000 stavki. Nevažeći ugovor zaustavlja uvoz. Koristi nov, privatan izlazni direktorijum. Pre deljenja ručno proveri redakciju.
+Run the [README example](../README.md#integrations). Limits are 1–64 files, 8 MiB total and 5000 observations. Invalid contracts stop the import. Use a new private output directory. Inspect redaction manually before sharing.
 
-Za isti control i subject objedini samo dokaze o istoj tvrdnji. Za različite module ili kriterijume koristi različite oznake. Identičan zapis se prikazuje jednom. Različite reference, verzije i datumi ostaju vidljivi. Dve različite poznate ocene idu u conflicts. UNKNOWN bez takvog sukoba ide u unresolved. Ostalo ulazi u agreements, čak i pojedinačan nalaz. Broj observations uključuje ponavljanja.
+Group evidence under the same control and subject only for the same claim. Use distinct identifiers for different modules or criteria. Identical entries appear once. Different references, versions and dates remain visible. Two distinct known ratings go to conflicts. UNKNOWN without such a conflict goes to unresolved. Other groups go to agreements, including single observations. The observations count includes duplicates.
 
-Pročitaj REVIEW.txt i proveri originalne reference. Za neslaganja zabeleži odgovornu osobu i traži dodatni dokaz. Tek posle pregleda prenesi potvrđene činjenice u input.json prema [pravilima izveštavanja](reporting.md). Izlazni kod 0 označava uspešan uvoz. Nema automatskog menjanja statusa kontrola, osnove ili CI odluke.
+Read REVIEW.txt and check original references. Assign an owner and request further proof for disagreements. Transfer confirmed facts into input.json only after review under the [reporting rules](reporting.md). Exit code 0 indicates successful import. Control statuses, baselines and CI decisions remain unchanged.

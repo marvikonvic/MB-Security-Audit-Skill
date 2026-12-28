@@ -1,15 +1,15 @@
 # Hyvä Checkout
 
-**Vlasnik kriterijuma** — Tim za checkout
+**Control owner** — Checkout team
 
-**Primenljivost** — Za Hyvä Checkout. Prikaz teme pripada HYVA, a potvrda uplate profilu PAY.
+**Applicability** — Hyvä Checkout. HYVA covers theme rendering and PAY covers payment confirmation.
 
-| ID | Kriterijum za PASS | Predloženi dokaz |
+| ID | PASS criterion | Suggested evidence |
 |---|---|---|
-| HYVAC.01 | Aktivni checkout tok odobren je za svaki store view | Mapa prodavnica i tokova |
-| HYVAC.02 | Dodatne komponente imaju potvrđenu verziju i tačnu fazu prikaza | Inventar koraka i dodataka |
-| HYVAC.03 | Obavezna polja su usaglašena između prikaza i završne obrade | Zapis provere pravila za gosta i kupca |
-| HYVAC.04 | Promena adrese osvežava raspoložive opcije dostave | Izveštaj regresione provere dostave |
-| HYVAC.05 | Promena načina dostave osvežava dostupne metode plaćanja | Matrica dostave i plaćanja |
-| HYVAC.06 | Povratak sa spoljnog koraka čuva ispravnu vezu sa korpom | Zapis povratnog toka |
-| HYVAC.07 | Konačna potvrda beleži prihvaćenu verziju uslova prodaje | Redigovana potvrda porudžbine |
+| HYVAC.01 | The active checkout flow is approved for each store view | Store and flow map |
+| HYVAC.02 | Additional components have verified versions and rendering stages | Step and extension inventory |
+| HYVAC.03 | Required fields match across display and final processing | Guest and customer validation records |
+| HYVAC.04 | Address changes refresh shipping options | Shipping regression report |
+| HYVAC.05 | Shipping method changes refresh available payment methods | Shipping and payment matrix |
+| HYVAC.06 | Returning from an external step preserves the correct cart association | Return flow record |
+| HYVAC.07 | Final confirmation records the accepted terms version | Redacted order confirmation |

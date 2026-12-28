@@ -1,10 +1,10 @@
-# MySQL i MariaDB
+# MySQL and MariaDB
 
-Predloženi dokazi — Matrica naloga, evidencija konekcija i odobrena topologija. Za svaki kriterijum navedi zasebnu referencu, verziju i datum ili konkretnu prazninu.
+Suggested evidence — Account matrix, connection records and approved topology. For each criterion, cite a separate reference, version and date or describe the specific gap.
 
-| ID | Kriterijum za PASS |
+| ID | PASS criterion |
 |---|---|
-| DB.01 | Aplikacioni nalozi imaju minimalne privilegije |
-| DB.02 | Administrativne migracije odvojene su od redovnog rada |
-| DB.03 | Pristup bazi ograničen je na odobrene servise |
-| DB.04 | Veze sa bazom poštuju politiku zaštite podataka |
+| DB.01 | Application accounts have minimal privileges |
+| DB.02 | Administrative migrations are separate from daily operations |
+| DB.03 | Only approved services can access the database |
+| DB.04 | Database connections follow data protection policy |

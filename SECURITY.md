@@ -1,5 +1,5 @@
-# Bezbednost i prijavljivanje
+# Security reporting
 
-Poverljivo prijavi problem vlasniku privatnog repozitorijuma kroz dogovoreni privatni kanal. Navedi verziju, očekivano i stvarno ponašanje i sintetički primer bez stvarnih podataka. Ne objavljuj izveštaje ili tajne u tiketima i logovima.
+Report issues confidentially to the private repository owner through the agreed private channel. Include the version, expected and actual behavior and a synthetic example without real data. Keep reports and secrets out of tickets and logs.
 
-Plan, politiku, prethodnu osnovu i odobrenja preuzmi iz pouzdanog izvora. Obradi redigovane dokaze u privatnom direktorijumu. Pre deljenja proveri svaki format. Ako dođe do izlaganja tajne, obavesti vlasnika radi opoziva i rotacije. [Pravila rada](references/safety.md) važe i za testove.
+Obtain plans, policies, prior baselines and approvals from trusted sources. Process redacted evidence in a private directory. Review each format before sharing. Notify the owner of any exposed secret for revocation and rotation. The [operating rules](references/safety.md) also apply to tests.

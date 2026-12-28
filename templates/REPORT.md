@@ -1,17 +1,22 @@
-# MB Security Audit — projekat, izdanje i okruženje
+# MB Security Audit — project, release and environment
 
-## Sažetak
-Režim, datum, izvor pravila, plan, granice, završni status, CI odluka, broj po statusu i pokrivenost. Navedi do tri poslovna prioriteta sa vlasnikom.
+## Summary
 
-## Registar
-| ID | Kriterijum | Status | Referenca i verzija | Pouzdanost | Druga ocena |
+Include mode, date, policy source, plan, boundaries, completion, CI decision, counts by status and coverage. List up to three business priorities with owners.
+
+## Register
+
+| ID | Criterion | Status | Reference and version | Confidence | Second review |
 |---|---|---|---|---|---|
 
-## Nalazi i ispravke
-Za svaki ID prikaži uticaj, ozbiljnost, komponentu, dokaz, uslov, odluku recenzenta, razlog, preporuku, prioritet, vlasnika, procenu rada, rok i dokaz potreban za zatvaranje.
+## Findings and remediation
 
-## Promene i ponovne provere
-Novi, postojeći, pogoršani, ponovljeni, potvrđeno rešeni i trenutno nepotvrđeni nalazi. Evidentiraj preneta pitanja, odbačene tvrdnje, odluke i rokove.
+For each ID include impact, severity, component, evidence, condition, reviewer decision, rationale, recommendation, priority, owner, effort, deadline and evidence required for closure.
 
-## Ograničenja
-Nedostajući dokazi i odgovorna lica, nepotvrđene pretpostavke, verzije alata, trošak, trajanje, sledeći korak i pravila čuvanja.
+## Changes and retests
+
+Describe new, existing, worsened, recurring, verified fixed and currently unverified findings. Record carried-over questions, rejected claims, decisions and deadlines.
+
+## Limitations
+
+List missing evidence and owners, unverified assumptions, tool versions, cost, duration, next step and retention rules.
