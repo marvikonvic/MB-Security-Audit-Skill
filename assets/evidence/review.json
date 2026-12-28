@@ -1,0 +1,18 @@
+{
+  "contract": 1,
+  "as_of": "2098-12-15",
+  "warn_days": 30,
+  "retention_days": 90,
+  "holds": [
+    "02428f15e53f46c341761cdf82271e22fdcc8cff24abe5ad26a3238eb185baea"
+  ],
+  "decisions": [
+    {
+      "id": "f053c97f696a618511e59eafce44adaa9cf3face2cb6624d95cb4f2578ccc4b1",
+      "snapshot": "bd3c2b1b1fc7d82d3750bf96511e150c5af5e04254902bd8744ac49acf34f33e",
+      "date": "2026-01-05",
+      "reviewer": "QA2",
+      "action": "APPROVE"
+    }
+  ]
+}

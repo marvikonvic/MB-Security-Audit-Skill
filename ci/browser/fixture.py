@@ -60,7 +60,7 @@ def generate(out):
             plan["base_ref"] = baseline["revision"]
         rows = sample_rows(day, codes, titles, failures)
         prepare(plan,rows,[])
-        data=dict(meta,run_date=str(day),rows=rows,tools="MB 2.2.0",limits="Synthetic evidence",stop="NONE")
+        data=dict(meta,run_date=str(day),rows=rows,tools="MB 2.3.0",limits="Synthetic evidence",stop="NONE")
         exceptions = dict(project=plan["project"],env=plan["env"],accepted=[],false_positives=[])
         if n==4:
             exceptions["accepted"].append(dict(id=codes[1],revision=revision,owner="Operations",

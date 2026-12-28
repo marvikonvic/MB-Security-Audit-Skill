@@ -1,3 +1,9 @@
+# 2.3.0 · Evidence Quality, Expiry, Reconciliation and Retention
+
+- Added offline evidence-review for anchored imports, with a dated policy, six quality factors, duplicate and conflict checks, independent decisions and per-version retention holds.
+- Added a redacted replay fixture, JSON Schema and 15 regression tests. Reviews are advisory and leave source files and release decisions unchanged.
+- Preserved the Engine 2.1.0 snapshot and existing import contracts. No migration is required.
+
 # 2.2.0 · Engine Modularization and Verified Bundling
 
 - Isolated assessment and policy decisions behind the existing CLI and Python import paths. Pinned the verified Engine 2.1.0 development snapshot separately from the Skill.

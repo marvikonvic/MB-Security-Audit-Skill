@@ -1,7 +1,7 @@
 {
   "module": "evidence",
   "interface": 1,
-  "release": "2.2.0",
+  "release": "2.3.0",
   "entry": "scripts/evidence.py",
   "compatible": [
     "1.x",

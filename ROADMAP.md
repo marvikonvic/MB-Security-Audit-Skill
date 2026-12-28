@@ -12,7 +12,7 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 |---|---|---|
 | v2.1.0 · implemented | Reliability, local CI, Doctor, installation and upgrade checks | Clean install, offline SELF_TEST, integrity reports and rollback rehearsal |
 | v2.2.0 · implemented | Engine modularization and verified bundling | Run without a registry connection, compare decisions with the pinned Engine and preserve legacy CLI commands |
-| v2.3.0 | Evidence quality, expiry, reconciliation and retention | Redacted evidence fixtures reproduce quality and lifecycle decisions |
+| v2.3.0 · implemented | Evidence quality, expiry, reconciliation and retention | [Redacted fixtures](references/evidence.md) reproduce quality, expiry, reconciliation, approval and retention decisions with sealed archives |
 | v2.4.0 | Business context, assets, exceptions and remediation budgets | Show score rationale and keep owners responsible for risk acceptance |
 | v2.5.0 | Consume 15 additional framework mappings and privacy registers | Preserve editions, attribution, gaps and earlier results |
 | v2.6.0 | Integrate 15 commerce profiles, extension passports and Marketplace review | Deduplicate evidence and verify release decisions independently |

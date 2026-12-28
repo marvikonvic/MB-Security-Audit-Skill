@@ -37,3 +37,7 @@ The [local readiness commands](docs/readiness.md) validate installation integrit
 ## Verified bundling in 2.2.0
 
 Follow the [Engine verification procedure](docs/engine.md). Verify the source pair, module pin and recorded decisions before accepting a new bundle. The release inventory uses format 2 with separate runtime and Engine digests.
+
+## Evidence review in 2.3.0
+
+Use [evidence-review](references/evidence.md) with a trusted import anchor and explicit review date. Report all six factors, conflicts, expiry, independent decisions and holds. Preserve sealed imports and prior reviews. Never infer a release approval or delete evidence from a retention recommendation.

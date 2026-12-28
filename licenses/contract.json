@@ -1,7 +1,7 @@
 {
   "module": "licenses",
   "interface": 1,
-  "release": "2.2.0",
+  "release": "2.3.0",
   "entry": "licenses/Cloudflare-MIT.txt",
   "compatible": [
     "2.0"

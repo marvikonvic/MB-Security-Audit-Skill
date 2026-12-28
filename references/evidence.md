@@ -76,3 +76,28 @@ Review every result manually. Alert closure requires separate explicit approval.
 The importer accepts 1–64 files, 4 MiB each, 16 MiB combined, 10,000 observations, 32 nesting levels, 100,000 JSON nodes, 30,000 XML elements and 500 history snapshots per record. Registry output must fit the input limits. Split large batches. Duplicate JSON keys, repeated artifact paths or IDs, linked files, path traversal, XML DTDs, entities declared by a document, processing instructions and external file references in supported locator fields are rejected. Unused metadata such as schema URLs is inert. No reference is fetched.
 
 Instruction detection flags common phrases and masks recognized instruction labels. Detection is heuristic. Treat all input as untrusted data even without a flag. Shared redaction includes credential URLs, private key blocks, common tokens and sensitive parameters. Supply pre-redacted records and inspect every output. Follow the [operating boundaries](safety.md).
+
+## Evidence review in 2.3.0
+
+Run this from the Skill directory with fresh output paths. Replace IMPORT_HASH with the TRAIL value printed by import. Keep each anchor in a trusted location outside its run directory.
+
+```sh
+python mb-audit import --reviewer QA --plan assets/evidence/demo-plan.json --bundle assets/evidence/import.json --out ../import-run
+python mb-audit evidence-review --reviewer QA3 --folder ../import-run --anchor IMPORT_HASH --review assets/evidence/review.json --out ../review-run
+python mb-audit verify --folder ../review-run --anchor REVIEW_HASH
+```
+
+Use the second TRAIL value for REVIEW_HASH. A successful command means a report was produced. Review the states in evidence-review.json before relying on the evidence. The synthetic example simulates 2098-12-15 to exercise the warning window. Expect one APPROVED and one PENDING record, both EXPIRING, with one HOLD.
+
+### Prepare a review
+
+Start with [the example](../assets/evidence/review.json) and [input contract](../schemas/evidence-review.schema.json). Set as_of to the review date, choose warn_days and retention_days, and start with empty decisions and holds. Calendar dates are explicit for replay. Label historical and future simulations separately. The import must come from mb-audit import. Review the provenance of any previous registry supplied at import separately. The anchor authenticates the imported snapshot only to the extent that its source is trusted.
+
+- Each true factor adds one point out of six. The factors check validity, control links, matching commit and revision, available observations or package links, instruction flags and reconciliation. Scores describe evidence quality. A confirmed issue can have excellent evidence.
+- A record expires at the start of its expires date. Previously expired imports stay expired. Remaining days at or below warn_days trigger EXPIRING while valid.
+- Check duplicate bytes across IDs, repeated observations, differing outcomes or versions for the same source and item, and STALE, UNVERIFIED or CONFLICT package links. The report retains dependency duplicate counts and omitted IDs for investigation. Omission does not close findings. Re-import corrected evidence to resolve discrepancies.
+- Copy the record id and latest snapshot from the report into each decision. Supply an independent reviewer alias, date and APPROVE, REJECT or REVOKE. Keep the full log in increasing date order per record with one decision per day. Only a prior approval can be revoked. A replacement snapshot requires fresh decisions. Archive previous reviews separately. The command checks aliases against the owner and importer. Verify identities, authority and log completeness outside the tool. Use distinct pseudonyms without sensitive values for all actors including the trail reviewer.
+- Expiry takes precedence, followed by rejection or revocation, then NEEDS_REVIEW for any failed factor. Only a complete record with explicit approval reaches APPROVED. Other complete records remain PENDING. No state changes the release gate, closes alerts or grants exceptions.
+- Each version becomes due for DISPOSITION_REVIEW on expiry plus retention_days. A hold by record ID covers every version. Keep holds in the next policy until explicitly lifted. Review omitted IDs against earlier archives separately. No files are deleted or moved.
+
+Store the sealed review folder with its policy and separately retained import under appropriate access controls. The report uses digests for context, owner and decision aliases, and excludes raw observations, paths and references. Digests can still be linked to known values. The trail includes the operator alias. Verification detects changed, missing and extra files. Repeating the review with the same inputs produces the same report bytes while trail timestamps vary.
