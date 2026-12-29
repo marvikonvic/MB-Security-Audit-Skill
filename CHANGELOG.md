@@ -1,3 +1,9 @@
+# 3.0.1 · Skill Clarity and Documentation Cleanup
+
+- Replaced version-specific instructions and the long mode selection paragraph with two routing tables. Kept safety, scope, explicit approvals and reporting rules in the startup instructions.
+- Reduced SKILL.md from 1,644 to 975 tokens with o200k_base. Added an optional [five-task context benchmark](docs/context-budget.md). Session costs depend on the host, inputs and generated output.
+- Added eight offline tests for mode coverage, procedure links, CLI help, both README example sets and instruction boundaries. The assessment catalog, Engine pin, language defaults and delivery mechanisms are unchanged.
+
 # 3.0.0 · Stable SDK Integration, Reviewed Plugins and Cross-platform Packaging
 
 - Published the local Python SDK v1 and shared its assessment path with report, compliance, release-review and the reference decision checks.

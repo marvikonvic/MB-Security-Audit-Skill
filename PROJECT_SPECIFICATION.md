@@ -69,3 +69,7 @@ Use the [report guide](references/portfolio.md) to select one of 18 audiences an
 ## Stable SDK and portable installation in 3.0.0
 
 Use the [SDK v1 guide](docs/sdk.md) for local integrations and verified installation. Check sdk-info and use only explicitly selected, reviewed aggregate plugins. Protect the full assessment and its original evidence. Keep plugin summaries separate from gate decisions. Retain the previous installation until the replacement passes offline CI.
+
+## Task routing and context use
+
+Keep the [mode and command tables](SKILL.md#modes) aligned with the CLI, plan schema and workflow guide. The entry document owns the mandatory safety rules. Load the smallest relevant procedure and approved evidence for each task. Keep full assessment artifacts available for independent review. See the [measurement protocol](docs/context-budget.md).

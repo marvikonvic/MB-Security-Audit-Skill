@@ -1,7 +1,7 @@
 {
   "module": "reporting",
   "interface": 1,
-  "release": "3.0.0",
+  "release": "3.0.1",
   "entry": "reporting/package.py",
   "compatible": [
     "1.x",
