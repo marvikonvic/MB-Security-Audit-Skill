@@ -36,7 +36,7 @@
       "sha256": "32540598863e1e3603ec1633e615c81bbfb12b588e6da772e2b48e901a602a0b"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "4aac820868f839972f6361b8e73850b1b36bd039c6cf167a020d6423bbe9221e"
+      "sha256": "3775288bac06d0ee49854e2d9efbc77f060bdd94aed29b7d5e3574be35b17188"
     },
     ".gitignore": {
       "sha256": "73f2467614b816d2e8bd98beba5769237e9dbcfe85015d62e394ee420c805743"
@@ -360,7 +360,7 @@
       "sha256": "e265888899de77e025b378ad4e1ab5c929821c61e2f552cd7fbebe05631f149a"
     },
     "docs/sdk.md": {
-      "sha256": "c6e512a2c6f486d80ed9c19965e32fc45ec51d65d549e73b0fe0208f90f4d1b6"
+      "sha256": "a2baad08ba146c0eae3d1c0e240c9c6dc143126168d6f8ea6b3870505f4b2869"
     },
     "engine.lock.json": {
       "sha256": "4aae0e14d21e5947732e0832c13a0d205f651572e5633a0b5474697a64612cf3"

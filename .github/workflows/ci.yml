@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      macos_arm64:
+        description: Test macOS 15 on ARM64 instead of Intel
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,7 +56,7 @@ jobs:
         os: [ubuntu-latest]
         python: ["3.11", "3.12", "3.13", "3.14"]
         include:
-          - os: macos-15
+          - os: ${{ inputs.macos_arm64 && 'macos-15' || 'macos-15-intel' }}
             python: "3.13"
           - os: windows-latest
             python: "3.13"

@@ -26,7 +26,7 @@ The installer stages inventoried files only, verifies both copies, restores Unix
 |---|---|---|
 | Ubuntu | Python 3.11–3.14 | Python 3.13, ./mb-audit |
 | Windows | Python 3.13 | Python 3.13, mb-audit.cmd |
-| macOS 15 (ARM64) | Python 3.13 | Python 3.13, ./mb-audit |
+| macOS 15 (Intel by default, ARM64 via manual dispatch) | Python 3.13 | Python 3.13, ./mb-audit |
 
 ## Python interface
 
