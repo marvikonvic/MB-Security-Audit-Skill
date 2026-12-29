@@ -1,0 +1,78 @@
+"""Shared v1 assessment service and data-only plugins reviewed with the release."""
+from collections import Counter
+from copy import deepcopy
+from datetime import date
+from hashlib import sha256
+import json
+from pathlib import Path
+
+from engine_bundle import installed_engine
+from reliability import VERSION, SUPPORTED_CATALOGS
+
+API = 1
+REGISTRY = Path(__file__).with_name("reviewed_plugins.json")
+REGISTRY_SHA256 = "072650e31002aa20b8e453e70754faa0f06884dfe95b82eb073861ba3b7d0242"
+PERMISSIONS = {"counts.status", "counts.severity", "counts.changes"}
+
+
+def reviewed():
+    if REGISTRY.is_symlink() or not REGISTRY.is_file():
+        raise ValueError("Missing plugin registry")
+    raw = REGISTRY.read_bytes()
+    if sha256(raw).hexdigest() != REGISTRY_SHA256:
+        raise ValueError("Unreviewed plugin registry")
+    result = {}
+    for record in json.loads(raw):
+        key = record["id"]
+        if (record["api"] != API or key in result or record["permission"] not in PERMISSIONS
+                or record["operation"] != "histogram" or not record["review"]):
+            raise ValueError("Unsupported plugin contract")
+        result[key] = record
+    return result
+
+
+def capabilities():
+    return dict(api=API, version=VERSION, engine=installed_engine(),
+                catalogs=sorted(SUPPORTED_CATALOGS), plugins=list(reviewed().values()))
+
+
+def select(plugins):
+    registry = reviewed()
+    if not isinstance(plugins, (list, tuple)) or len(plugins) > len(registry):
+        raise ValueError("Invalid plugin list")
+    selected = {}
+    for name in plugins:
+        if not isinstance(name, str) or name not in registry or name in selected:
+            raise ValueError("Unknown or duplicate plugin")
+        selected[name] = registry[name]
+    return selected
+
+
+def histogram(permission, report):
+    rows = report["input"]["rows"]
+    if permission == "counts.status":
+        values = (row["status"] for row in rows)
+    elif permission == "counts.severity":
+        values = (row["severity"] for row in rows if row["status"] in ("FAIL", "WARN"))
+    elif permission == "counts.changes":
+        values = report["changes"].values()
+    else:
+        raise ValueError("Unsupported permission")
+    return dict(sorted(Counter(values).items()))
+
+
+def assess(plan, data, *, as_of, preset="default", layers=None, base=None, exceptions=None, plugins=()):
+    installed_engine()
+    selected = select(plugins)
+    from core.policy import decide, effective
+    from report import evaluate
+    today = date.fromisoformat(as_of)
+    if today.isoformat() != as_of or (layers is not None and not isinstance(layers, dict)):
+        raise ValueError("Invalid context")
+    rules = effective(plan, preset, layers or {})
+    report, baseline = evaluate(*deepcopy((plan, data, base, exceptions)))
+    policy = decide(report, rules, today)
+    summaries = {key: dict(version=record["version"], permission=record["permission"],
+                           counts=histogram(record["permission"], report))
+                 for key, record in selected.items()}
+    return dict(report=report, baseline=baseline, policy=policy, plugins=summaries), rules

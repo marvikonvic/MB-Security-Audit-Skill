@@ -51,6 +51,8 @@ jobs:
         os: [ubuntu-latest]
         python: ["3.11", "3.12", "3.13", "3.14"]
         include:
+          - os: macos-latest
+            python: "3.13"
           - os: windows-latest
             python: "3.13"
     env:
@@ -75,6 +77,9 @@ jobs:
           python -m pip check
       - name: Check profiles, documentation, schemas and synthetic tests
         run: python mb-audit ci
+      - name: Install and test the release archive in a clean directory
+        if: matrix.python == '3.13'
+        run: python ci/smoke_package.py
       - name: Verify 61 base, 15 commerce and 20 infrastructure profiles through the planner
         shell: python
         run: |

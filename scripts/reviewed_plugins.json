@@ -1,0 +1,26 @@
+[
+  {
+    "id": "status-summary",
+    "version": "1.0.0",
+    "api": 1,
+    "permission": "counts.status",
+    "review": "v3.0.0",
+    "operation": "histogram"
+  },
+  {
+    "id": "severity-summary",
+    "version": "1.0.0",
+    "api": 1,
+    "permission": "counts.severity",
+    "review": "v3.0.0",
+    "operation": "histogram"
+  },
+  {
+    "id": "changes-summary",
+    "version": "1.0.0",
+    "api": 1,
+    "permission": "counts.changes",
+    "review": "v3.0.0",
+    "operation": "histogram"
+  }
+]

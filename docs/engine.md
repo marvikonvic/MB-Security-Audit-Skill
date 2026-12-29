@@ -1,6 +1,6 @@
 # Verified Engine bundle
 
-Skill 2.9.0 includes a pinned snapshot of the MB Security Audit Engine 2.1.0 decision code. The Engine version identifies the development snapshot by its reviewed source hashes. It is not a separately published upstream release. No registry, Docker image, external executable or second repository is needed. The Skill owns the command line, 455 controls, schemas, rendering, installation and release cycle.
+Skill 3.0.0 includes a pinned snapshot of the MB Security Audit Engine 2.1.0 decision code. The Engine version identifies the development snapshot by its reviewed source hashes. It is not a separately published upstream release. No registry, Docker image, external executable or second repository is needed. The Skill owns the command line, 455 controls, schemas, rendering, installation and release cycle.
 
 ## Verify a local installation
 
@@ -36,3 +36,5 @@ python ci/bundle_engine.py ../engine-source
 The extraction script verifies both source hashes, separates the evaluator from presentation code and adjusts imports and the resource root. It compares the rebuilt files byte for byte. With --out NEW_DIRECTORY it writes candidates for review. The public source is covered by [LICENSE](../LICENSE) and the [Cloudflare notice](../licenses/Cloudflare-MIT.txt).
 
 When updating the pin, review the source, schema and catalog compatibility, regenerate decisions with the reference implementation in an isolated environment and compare them independently. Change the version, expected hashes and test fixtures together. Review the lock and verifier before refreshing the release inventory. Do not substitute outputs from the candidate for expected reference decisions.
+
+See the [SDK and portable installation guide](sdk.md) for verification, supported systems and rollback.

@@ -2,7 +2,7 @@
 name: mb-security-audit
 description: "MB Security Audit. Use for multi-project policy reviews, shared infrastructure reviews, audit trails and requested defensive security control assessments, compliance evidence, threat model documentation, release or PR policy review, retesting and baseline reports for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, REST, GraphQL, AI applications and infrastructure. Use supplied records and approved local evidence. Excludes penetration testing, vulnerability hunting and ordinary development."
 ---
-# MB Security Audit · 2.9.0
+# MB Security Audit · 3.0.0
 
 Respond in the user's language. Repository templates are in English. Generated narrative reports default to Serbian in Latin script.
 
@@ -53,3 +53,7 @@ Use the [continuous review guide](references/continuous-review.md) for local cal
 ## Advanced reporting in 2.9.0
 
 Use the [report guide](references/portfolio.md) to select one of 18 audiences and 14 locales. Use CLIENT_REPORT with an explicit client for external review. Keep specialist views internal. Check client branding, approved inputs and every output before sharing. Treat empty sections as an absence of matching records. Preserve original assessment decisions and machine identifiers.
+
+## Stable SDK and portable installation in 3.0.0
+
+Use the [SDK v1 guide](docs/sdk.md) for local integrations and verified installation. Check sdk-info and use only explicitly selected, reviewed aggregate plugins. Protect the full assessment and its original evidence. Keep plugin summaries separate from gate decisions. Retain the previous installation until the replacement passes offline CI.

@@ -1,3 +1,10 @@
+# 3.0.0 · Stable SDK Integration, Reviewed Plugins and Cross-platform Packaging
+
+- Published the local Python SDK v1 and shared its assessment path with report, compliance, release-review and the reference decision checks.
+- Added three opt-in aggregate plugins with pinned declarations and explicit permissions. Existing commands keep their default outputs. CI uses the current date.
+- Added a portable inventory-based installer, macOS testing and clean archive checks on Windows, macOS and Linux. Added 23 regression tests.
+- Kept the Engine 2.1.0 pin, catalog, existing plans and rollback path. No web service or data migration is required.
+
 # 2.9.0 · Advanced Reporting, Branding and Localization
 
 - Added ten specialist reports, eight more locales and complete client branding profiles. Existing manifests retain the shared brand by default.

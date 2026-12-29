@@ -19,7 +19,8 @@ REQUIRED = {
     "LICENSE", "licenses/Cloudflare-MIT.txt", "NOTICE", "THIRD_PARTY_NOTICES.md",
     "licenses/release-public.pem", "README.md", "README-sr.md", "SKILL.md",
     "SECURITY.md", "PRIVACY.md", "requirements.txt", "scripts/self_test.py",
-    "engine.lock.json", "mb-audit", "references/privacy.md", "policies/example-commerce.json",
+    "mb_sdk.py", "scripts/sdk_worker.py", "scripts/sdk_runtime.py", "scripts/reviewed_plugins.json",
+    "scripts/install_portable.py", "mb-audit.cmd", "engine.lock.json", "mb-audit", "references/privacy.md", "policies/example-commerce.json",
 }
 
 

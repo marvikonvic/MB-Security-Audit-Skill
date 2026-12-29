@@ -65,3 +65,7 @@ Use the [continuous review guide](references/continuous-review.md) for local cal
 ## Advanced reporting in 2.9.0
 
 Use the [report guide](references/portfolio.md) to select one of 18 audiences and 14 locales. Use CLIENT_REPORT with an explicit client for external review. Keep specialist views internal. Check client branding, approved inputs and every output before sharing. Treat empty sections as an absence of matching records. Preserve original assessment decisions and machine identifiers.
+
+## Stable SDK and portable installation in 3.0.0
+
+Use the [SDK v1 guide](docs/sdk.md) for local integrations and verified installation. Check sdk-info and use only explicitly selected, reviewed aggregate plugins. Protect the full assessment and its original evidence. Keep plugin summaries separate from gate decisions. Retain the previous installation until the replacement passes offline CI.

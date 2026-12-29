@@ -1,6 +1,4 @@
 """Compare synthetic decision vectors with the pinned reference outputs."""
-from copy import deepcopy
-from datetime import date
 import json
 from pathlib import Path
 
@@ -8,17 +6,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def compare(cases):
-    from core.policy import decide, effective
-    from report import evaluate
+    from sdk_runtime import assess
     mismatches = []
     if not cases:
         raise ValueError("Missing parity cases")
     for case in cases:
-        inputs = deepcopy(case["inputs"])
-        result, snapshot = evaluate(**inputs)
-        rules = effective(result["plan"], case["preset"], case["layers"])
-        policy = decide(result, rules, date.fromisoformat(case["as_of"]))
-        actual = {"report": result, "baseline": snapshot, "policy": policy}
+        actual, _ = assess(**case["inputs"], preset=case["preset"], layers=case["layers"],
+                           as_of=case["as_of"])
+        if actual.pop("plugins"):
+            raise ValueError("Plugins must be opt-in")
         if actual != case["expected"]:
             mismatches.append(case["name"])
     return {"ok": not mismatches, "cases": len(cases), "mismatches": mismatches}

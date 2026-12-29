@@ -15,7 +15,7 @@ from reliability import VERSION, CATALOG, SUPPORTED_CATALOGS
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(1, str(ROOT))
-COMMANDS = ("version", "doctor", "integrity", "upgrade-check", "engine-check", "ci")
+COMMANDS = ("version", "doctor", "integrity", "upgrade-check", "engine-check", "sdk-info", "ci")
 ERRORS = (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError, subprocess.SubprocessError)
 
 
@@ -85,6 +85,11 @@ def run_checks(args, report):
     checks["integrity"] = inspect_files(ROOT, args.manifest_sha256)
     if args.command == "integrity" or not checks["integrity"]["ok"]:
         return
+    if args.command in ("sdk-info", "ci"):
+        from sdk_runtime import capabilities
+        checks["sdk"] = dict(ok=True, **capabilities())
+        if args.command == "sdk-info":
+            return
     checks["environment"] = environment()
     if not checks["environment"]["ok"]:
         return

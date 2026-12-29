@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-The latest 2.9.x patch receives security fixes until the next stable line replaces it. Upgrade older installations. Historical tags are retained for comparison. Development snapshots have no support commitment.
+The latest 3.0.x patch receives security fixes until the next stable line replaces it. Upgrade older installations. Historical tags are retained for comparison. Development snapshots have no support commitment.
 
 ## Confidential reporting
 

@@ -1,7 +1,7 @@
 """Unified offline command line for MB Security Audit Platform."""
 import argparse
 import csv
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from http.client import HTTPException
 import os
 from pathlib import Path
@@ -11,7 +11,8 @@ import readiness
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 from adapters.shared import review
-from core.policy import LAYERS, decide, effective, load_policy
+from core.policy import LAYERS, load_policy
+from sdk_runtime import assess as sdk_assess
 from core.records import compare, convert, digest, encoded, read_json, restore, save, seal, verify
 from evidence_io import artifact, decode, local_file, safe_label
 from adapters.drafts import DESTINATIONS, approval, deliver, draft
@@ -40,6 +41,8 @@ def parser_for(command):
         paths("plan", "input")
         paths("exceptions", "baseline", *LAYERS, optional=True)
         parser.add_argument("--preset", default="default")
+        parser.add_argument("--as-of", help="Policy evaluation date YYYY-MM-DD")
+        parser.add_argument("--plugin", action="append", default=[], help="Reviewed aggregate plugin ID")
         parser.add_argument("--ci", action="store_true")
     if command in ("validate", "migrate", "shared", "draft", "send"):
         paths("source")
@@ -103,17 +106,21 @@ def assessment(args, read):
     expected = {"compliance": "COMPLIANCE", "release-review": "RELEASE_REVIEW"}.get(args.command)
     require(not expected or scope["mode"] == expected, "Wrong plan mode")
     layers = {key: read(key, "policy") for key in LAYERS if getattr(args, key)}
-    rules = effective(scope, args.preset, layers)
     data = read("input", "input")
     base = read("baseline", "baseline") if args.baseline else None
     exceptions = read("exceptions", "exceptions") if args.exceptions else None
-    result, snapshot = evaluate(scope, data, base, exceptions)
-    decision = decide(result, rules)
+    require(not args.ci or args.as_of is None, "CI requires the current date")
+    as_of = date.today().isoformat() if args.as_of is None else args.as_of
+    response, rules = sdk_assess(scope, data, base=base, exceptions=exceptions, preset=args.preset,
+                                 layers=layers, as_of=as_of, plugins=args.plugin)
+    result, snapshot, decision = response["report"], response["baseline"], response["policy"]
     write_reports(args.out, result, snapshot, exceptions or {},
                   language="sr" if rules["values"]["language"].startswith("sr") else "en")
     save(args.out/"policy.json", decision)
     distribution(args.out, redact(result), rules["values"], safe_label(args.reviewer))
-    events = [dict(action="policy", decision=decision),
+    if response["plugins"]:
+        save(args.out/"plugins.json", response["plugins"])
+    events = [dict(action="policy", decision=decision, as_of=as_of, plugins=args.plugin),
               dict(action="assessment", project=scope["project"], env=scope["env"],
                    revision=scope["revision"], mode=scope["mode"])]
     for key, status in result["changes"].items():

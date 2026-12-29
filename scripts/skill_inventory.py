@@ -25,7 +25,7 @@ def inventory(files):
     catalog = re.search(r'^CATALOG = "([0-9.]+)"', source, re.M)[1]
     hashes = {name: digest(raw) for name, raw in files.items() if name != MANIFEST}
     runtime = {key: value for key, value in hashes.items() if key.startswith(RUNTIME)
-               or key in {"requirements.txt", "mb-audit", "mb-audit.cmd"}}
+               or key in {"requirements.txt", "mb-audit", "mb-audit.cmd", "mb_sdk.py"}}
     engine = verified_engine(files.__getitem__)
     if engine["catalog"] != catalog:
         raise ValueError("Engine catalog mismatch")
