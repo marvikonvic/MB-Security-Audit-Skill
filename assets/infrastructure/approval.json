@@ -1,0 +1,28 @@
+{
+  "contract": 1,
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-2",
+  "builder": "demo-builder",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "artifact_sha256": "b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
+  "baseline": "release-1",
+  "approver": "DemoOwner",
+  "ticket": "DEMO-01",
+  "approved": true,
+  "as_of": "2026-12-27",
+  "approved_on": "2026-12-21",
+  "expires": "2027-01-31",
+  "warn_days": 30,
+  "profiles": [
+    "INFRA-LINUX"
+  ],
+  "files": {
+    "baseline": "dd87e1d0087dc201c14c45e33f3674c6fb28285ad0057b40bf2e0f1c49bddfb0",
+    "current": "bc9976febb13ea3a4c89dbf07cfe423d7e1927bcf773cc1d13000feb572c62a0",
+    "sbom": "803a33787dacfbadec8af4f479904c4238ad240bc92eec1f735e7e77161e6400",
+    "support": "877fc4369e0e88a711edf27e92c2a8fd52b86776a1960ed9d163d37807d5f432",
+    "vex": "6c23ab0cfc08b6922dfb446d6f96ac2b2314c167e37347a559211105b4aae459",
+    "provenance": "ac77ed29f9246557b80e1275eced197a0f5ec29855d258e22ab70ceb00a8e6e9"
+  }
+}

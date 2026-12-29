@@ -1,0 +1,12 @@
+{
+  "contract": 1,
+  "records": [
+    {
+      "product": "pkg:generic/demo@1.0",
+      "source": "DEMO-01",
+      "checked": "2026-12-15",
+      "refresh": "2027-01-15",
+      "eol": "2027-01-20"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ from reporting.package import distribution
 
 ASSESS = ("report", "compliance", "release-review")
 COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
-            "privacy-review", "extension-passport", "marketplace-review",
+            "privacy-review", "infrastructure-review", "extension-passport", "marketplace-review",
             "validate", "compare", "portfolio",
             "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
 
@@ -60,6 +60,10 @@ def parser_for(command):
         parser.add_argument("--reference", required=True)
     if command == "compare":
         paths("before", "after")
+    if command == "infrastructure-review":
+        paths("bundle")
+        parser.add_argument("--anchor", required=True)
+        parser.add_argument("--ci", action="store_true")
     if command in ("extension-passport", "marketplace-review"):
         paths("passport", "archive")
     if command == "marketplace-review":
@@ -175,6 +179,9 @@ def run(argv):
             if getattr(args, key):
                 read(key)
         evidence.export(args.bundle, args.plan, args.out, args.previous)
+    elif command == "infrastructure-review":
+        import infrastructure
+        return infrastructure.run(args, started)
     elif command in ("extension-passport", "marketplace-review"):
         import commerce
         passport = commerce.passport_review(read("passport"), args.archive)

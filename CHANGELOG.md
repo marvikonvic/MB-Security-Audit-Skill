@@ -1,3 +1,9 @@
+# 2.7.0 · Cloud and Infrastructure
+
+- Added 20 composite profiles with 60 setting fingerprints across 99 existing controls. The planner records separate commerce and infrastructure scopes and deduplicates shared IDs.
+- Added infrastructure-review for pinned local snapshots, configuration changes, SPDX and CycloneDX reconciliation, OpenVEX statements, support windows and provenance. The optional CI check flags non-current review dates.
+- Added 40 regression tests and a synthetic bundle. Existing catalog IDs, prior plans and the bundled Engine 2.1.0 pin remain unchanged.
+
 # 2.6.0 · Magento Professional
 
 - Added 15 composite profiles covering 177 unique existing controls. The planner records shared scope and evidence prompts without duplicating rows.

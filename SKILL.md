@@ -2,7 +2,7 @@
 name: mb-security-audit
 description: "MB Security Audit. Use for multi-project policy reviews, shared infrastructure reviews, audit trails and requested defensive security control assessments, compliance evidence, threat model documentation, release or PR policy review, retesting and baseline reports for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, REST, GraphQL, AI applications and infrastructure. Use supplied records and approved local evidence. Excludes penetration testing, vulnerability hunting and ordinary development."
 ---
-# MB Security Audit · 2.6.0
+# MB Security Audit · 2.7.0
 
 Respond in the user's language. Repository templates are in English. Generated narrative reports default to Serbian in Latin script.
 
@@ -41,3 +41,7 @@ Preserve the [crosswalk edition](references/compliance.md) and gaps. Use [privac
 ## Magento Professional in 2.6.0
 
 For Magento commerce scopes, Extension Passports and Marketplace reviews follow the [commerce guide](references/commerce.md). Use M2-ALL or individual profiles, preserve evidence links and report compatibility, gate, release and Marketplace decisions separately. Require explicit exchange approval. Never install, run or submit an extension during this offline review.
+
+## Cloud and infrastructure in 2.7.0
+
+For INFRA-ALL, individual infrastructure profiles and infrastructure-review follow the [offline guide](references/infrastructure.md). Require an independently pinned approval. Report configuration drift, inventory gaps, SBOM discrepancies, lifecycle, VEX and provenance separately. Never contact providers or infer deployment approval.

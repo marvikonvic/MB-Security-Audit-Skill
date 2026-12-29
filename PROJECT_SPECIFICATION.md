@@ -53,3 +53,7 @@ Preserve the [crosswalk edition](references/compliance.md) and gaps. Use [privac
 ## Magento Professional in 2.6.0
 
 For Magento commerce scopes, Extension Passports and Marketplace reviews follow the [commerce guide](references/commerce.md). Use M2-ALL or individual profiles, preserve evidence links and report compatibility, gate, release and Marketplace decisions separately. Require explicit exchange approval. Never install, run or submit an extension during this offline review.
+
+## Cloud and infrastructure in 2.7.0
+
+For INFRA-ALL, individual infrastructure profiles and infrastructure-review follow the [offline guide](references/infrastructure.md). Require an independently pinned approval. Report configuration drift, inventory gaps, SBOM discrepancies, lifecycle, VEX and provenance separately. Never contact providers or infer deployment approval.

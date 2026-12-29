@@ -10,20 +10,23 @@ from reliability import VERSION, CATALOG, select_profiles
 from pathlib import Path
 
 
-def expand_profiles(requested, profiles, scopes=None):
-    """Resolve commerce selections in order and keep each evidence row once."""
+def expand_profiles(requested, profiles, scopes=None, infrastructure=None):
+    """Resolve composite selections in order and keep each evidence row once."""
     commerce = json.loads((ROOT/"standards/commerce.json").read_text("utf8"), object_pairs_hook=unique)
+    cloud = json.loads((ROOT/"standards/infrastructure.json").read_text("utf8"), object_pairs_hook=unique)
+    groups = {"M2-ALL": commerce, "INFRA-ALL": cloud}
+    composites = {**commerce, **cloud}
     ids = {}
     loaded = {}
     for name in dict.fromkeys(requested):
-        for key in commerce if name == "M2-ALL" else [name]:
-            if key not in commerce and key not in profiles:
+        for key in groups.get(name, [name]):
+            if key not in composites and key not in profiles:
                 raise ValueError("Unknown profile " + key)
             selected = {}
-            for token in commerce[key]["include"] if key in commerce else [key]:
+            for token in composites[key]["include"] if key in composites else [key]:
                 prefix = token.partition(".")[0]
                 if prefix not in profiles:
-                    raise ValueError("Missing commerce profile")
+                    raise ValueError("Missing composite profile")
                 if prefix not in loaded:
                     loaded[prefix] = load_controls(profiles[prefix])
                 if token == prefix:
@@ -31,11 +34,14 @@ def expand_profiles(requested, profiles, scopes=None):
                 elif token in loaded[prefix]:
                     selected[token] = loaded[prefix][token]
                 else:
-                    raise ValueError("Unknown commerce control")
+                    raise ValueError("Unknown composite control")
             ids.update(selected)
             if key in commerce and scopes is not None:
                 scopes[key] = dict(name=commerce[key]["name"], controls=list(selected),
                                    evidence=commerce[key]["evidence"])
+            if key in cloud and infrastructure is not None:
+                infrastructure[key] = dict(name=cloud[key]["name"], controls=list(selected),
+                                           settings=cloud[key]["settings"], evidence=cloud[key]["evidence"])
     return list(ids)
 
 
@@ -60,9 +66,9 @@ def main(argv=None):
         if not isinstance(metadata,dict):
             parser.error("Metadata must be an object")
         args.profiles = select_profiles(metadata, profiles)
-    scopes = {}
+    scopes, infrastructure = {}, {}
     try:
-        ids = expand_profiles(args.profiles, profiles, scopes)
+        ids = expand_profiles(args.profiles, profiles, scopes, infrastructure)
     except ValueError as error:
         parser.error(str(error))
     if not set(args.required) <= set(ids):
@@ -99,6 +105,9 @@ def main(argv=None):
     if scopes:
         with (dest/"commerce-scope.json").open("x", encoding="utf8") as output:
             json.dump(dict(**meta, profiles=scopes), output, ensure_ascii=False, indent=2)
+    if infrastructure:
+        with (dest/"infrastructure-scope.json").open("x", encoding="utf8") as output:
+            json.dump(dict(**meta, profiles=infrastructure), output, ensure_ascii=False, indent=2)
     print(len(ids),"controls")
     return dest
 

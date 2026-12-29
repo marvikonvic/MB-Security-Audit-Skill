@@ -75,7 +75,7 @@ jobs:
           python -m pip check
       - name: Check profiles, documentation, schemas and synthetic tests
         run: python mb-audit ci
-      - name: Verify 61 base and 15 commerce profiles through the planner
+      - name: Verify 61 base, 15 commerce and 20 infrastructure profiles through the planner
         shell: python
         run: |
           import json
@@ -88,11 +88,14 @@ jobs:
               out = Path(work) / "plan"
               subprocess.run([sys.executable, "scripts/plan.py", "--project", "sample",
                               "--env", "staging", "--revision", "fixture", "--scope", "all",
-                              "--profiles", *profiles, "S3", "M2-ALL", "--out", str(out)], check=True)
+                              "--profiles", *profiles, "S3", "M2-ALL", "INFRA-ALL", "--out", str(out)], check=True)
               plan = json.loads((out / "plan.json").read_text(encoding="utf-8"))
               scopes = json.loads((out / "commerce-scope.json").read_text(encoding="utf-8"))["profiles"]
               if len(scopes) != 15 or len({c for s in scopes.values() for c in s["controls"]}) != 177:
                   raise ValueError("Unexpected commerce coverage")
+              cloud = json.loads((out / "infrastructure-scope.json").read_text(encoding="utf-8"))["profiles"]
+              if len(cloud) != 20 or len({c for s in cloud.values() for c in s["controls"]}) != 99:
+                  raise ValueError("Unexpected infrastructure coverage")
               ids = plan["controls"]
               if len(profiles) != 61 or len(ids) != 455 or len(set(ids)) != 455 or "S3.07" not in ids:
                   raise SystemExit("Invalid combined profile selection")

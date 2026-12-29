@@ -12,6 +12,7 @@ exceptions.json
 input.json
 plan.json
 !assets/*.json
+!assets/infrastructure/baseline.json
 *.log
 *.zip
 .pytest_cache/

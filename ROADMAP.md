@@ -16,7 +16,7 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 | v2.4.0 · implemented | Business context, assets, exceptions and remediation budgets | [Business review](references/risk.md) explains exposure, tracks owner exceptions and estimates cost and capacity gaps |
 | v2.5.0 · implemented | [15 more framework mappings](references/compliance.md) and [processing, ROPA and DPIA registers](references/privacy.md) | Preserve editions, attribution, gaps and earlier results |
 | v2.6.0 · implemented | [15 commerce profiles, Extension Passports and Marketplace review](references/commerce.md) | Deduplicate evidence and verify release decisions independently |
-| v2.7.0 | Integrate 20 infrastructure profiles, drift, SBOM and end-of-life evidence | Compare approved inventories offline |
+| v2.7.0 · implemented | [20 infrastructure profiles, configuration drift, SBOM, VEX, provenance and EOL](references/infrastructure.md) | Compare approved inventories offline |
 | v2.8.0 | Local calendar, scheduler, notifications and trends | No background jobs or external delivery without explicit configuration |
 | v2.9.0 | Advanced reporting, branding and localization | Verify PDF, editable formats, accessibility and cross-client isolation |
 | v3.0.0 | Stable SDK integration, reviewed plugins and cross-platform packaging | Standalone release passes the supported OS matrix without web services |

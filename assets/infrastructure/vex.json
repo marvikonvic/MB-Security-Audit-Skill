@@ -1,0 +1,20 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.invalid/vex/1",
+  "author": "Demo",
+  "timestamp": "2026-12-18T12:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "DEMO-001"
+      },
+      "products": [
+        {
+          "@id": "pkg:generic/demo@1.0"
+        }
+      ],
+      "status": "under_investigation"
+    }
+  ]
+}

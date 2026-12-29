@@ -1,0 +1,290 @@
+{
+  "INFRA-AWS": {
+    "name": "Amazon Web Services",
+    "include": [
+      "MFA",
+      "S3",
+      "LINUX.02",
+      "SEC.06"
+    ],
+    "settings": [
+      "iam_roles",
+      "bucket_policy",
+      "trail_delivery"
+    ],
+    "evidence": "IAM role review, S3 policy and CloudTrail destination record"
+  },
+  "INFRA-AZURE": {
+    "name": "Microsoft Azure",
+    "include": [
+      "MFA",
+      "OIDC.02",
+      "LINUX.02",
+      "BACKUP"
+    ],
+    "settings": [
+      "role_assignments",
+      "network_groups",
+      "vault_access"
+    ],
+    "evidence": "Entra roles, network security groups and Key Vault grants"
+  },
+  "INFRA-GCP": {
+    "name": "Google Cloud",
+    "include": [
+      "MFA",
+      "OIDC.02",
+      "LINUX.02",
+      "SEC.06"
+    ],
+    "settings": [
+      "service_accounts",
+      "org_policy",
+      "audit_sinks"
+    ],
+    "evidence": "Service account bindings, organization constraints and log sinks"
+  },
+  "INFRA-HETZNER": {
+    "name": "Hetzner Cloud",
+    "include": [
+      "LINUX",
+      "BACKUP",
+      "DR.01"
+    ],
+    "settings": [
+      "project_members",
+      "firewalls",
+      "snapshots"
+    ],
+    "evidence": "Project membership, firewall assignment and snapshot register"
+  },
+  "INFRA-DIGITALOCEAN": {
+    "name": "DigitalOcean",
+    "include": [
+      "LINUX",
+      "BACKUP",
+      "SEC.05"
+    ],
+    "settings": [
+      "team_roles",
+      "droplet_rules",
+      "volume_backups"
+    ],
+    "evidence": "Team roles, Droplet firewall associations and volume recovery evidence"
+  },
+  "INFRA-CFZT": {
+    "name": "Cloudflare Zero Trust",
+    "include": [
+      "CF.01",
+      "MFA",
+      "OIDC.02",
+      "WEB.12"
+    ],
+    "settings": [
+      "access_policies",
+      "device_posture",
+      "tunnel_routes"
+    ],
+    "evidence": "Access policies, device posture decisions and Tunnel routing approvals"
+  },
+  "INFRA-COMPOSE": {
+    "name": "Docker Compose",
+    "include": [
+      "DOCKER",
+      "DEP.04"
+    ],
+    "settings": [
+      "image_pins",
+      "volume_mounts",
+      "network_members"
+    ],
+    "evidence": "Redacted resolved service image, volume and network definitions"
+  },
+  "INFRA-K8S": {
+    "name": "Kubernetes",
+    "include": [
+      "K8S",
+      "DOCKER"
+    ],
+    "settings": [
+      "admission_policy",
+      "workload_roles",
+      "namespace_limits"
+    ],
+    "evidence": "Admission decisions, role bindings and namespace quotas"
+  },
+  "INFRA-TERRAFORM": {
+    "name": "Terraform",
+    "include": [
+      "CI.01",
+      "CI.08",
+      "CI.11",
+      "SEC.06",
+      "SUPPLY.03"
+    ],
+    "settings": [
+      "state_access",
+      "provider_lock",
+      "plan_approval"
+    ],
+    "evidence": "Remote state permissions, provider lock digest and approved plan record"
+  },
+  "INFRA-ANSIBLE": {
+    "name": "Ansible",
+    "include": [
+      "CI.01",
+      "SEC.06",
+      "LINUX.03",
+      "SUPPLY.03"
+    ],
+    "settings": [
+      "inventory_groups",
+      "vault_policy",
+      "role_pins"
+    ],
+    "evidence": "Inventory groups, vault custody and collection revisions"
+  },
+  "INFRA-GHE": {
+    "name": "GitHub Enterprise",
+    "include": [
+      "GHA",
+      "CI.01",
+      "CI.02",
+      "CI.11"
+    ],
+    "settings": [
+      "rulesets",
+      "runner_groups",
+      "app_grants"
+    ],
+    "evidence": "Organization rulesets, runner assignments and app permissions"
+  },
+  "INFRA-GITLAB": {
+    "name": "GitLab",
+    "include": [
+      "GLCI",
+      "CI.01",
+      "CI.02"
+    ],
+    "settings": [
+      "protected_refs",
+      "runner_scope",
+      "variable_scope"
+    ],
+    "evidence": "Protected branches, runner assignments and scoped variable metadata"
+  },
+  "INFRA-JENKINS": {
+    "name": "Jenkins",
+    "include": [
+      "CI",
+      "SEC.06",
+      "DEP.07"
+    ],
+    "settings": [
+      "plugin_locks",
+      "agent_labels",
+      "credential_scope"
+    ],
+    "evidence": "Plugin support records, agent isolation and credential bindings"
+  },
+  "INFRA-LINUX": {
+    "name": "Linux services",
+    "include": [
+      "LINUX",
+      "SEC.06"
+    ],
+    "settings": [
+      "unit_overrides",
+      "service_users",
+      "log_policy"
+    ],
+    "evidence": "Redacted unit overrides, execution identities and journal retention"
+  },
+  "INFRA-POSTGRES": {
+    "name": "PostgreSQL",
+    "include": [
+      "DB",
+      "BACKUP",
+      "LINUX.01"
+    ],
+    "settings": [
+      "role_grants",
+      "hba_rules",
+      "wal_archive"
+    ],
+    "evidence": "Role grants, authentication policy and WAL recovery test"
+  },
+  "INFRA-MONGODB": {
+    "name": "MongoDB",
+    "include": [
+      "DB",
+      "BACKUP",
+      "LINUX.01"
+    ],
+    "settings": [
+      "database_roles",
+      "replica_set",
+      "transport_policy"
+    ],
+    "evidence": "Database roles, replica set membership and transport evidence"
+  },
+  "INFRA-CDN": {
+    "name": "Content delivery networks",
+    "include": [
+      "CF.02",
+      "CF.03",
+      "EDGE.04",
+      "VCL"
+    ],
+    "settings": [
+      "cache_rules",
+      "origin_policy",
+      "purge_roles"
+    ],
+    "evidence": "Cache exclusions, origin authentication and purge authorization"
+  },
+  "INFRA-DNS": {
+    "name": "Domain name services",
+    "include": [
+      "CF.04",
+      "EDGE.01",
+      "EDGE.03",
+      "EDGE.06"
+    ],
+    "settings": [
+      "zone_records",
+      "dnssec_state",
+      "registrar_roles"
+    ],
+    "evidence": "Zone revision, delegation and registrar role records"
+  },
+  "INFRA-TLS": {
+    "name": "Certificates",
+    "include": [
+      "WEB.01",
+      "WEB.02",
+      "WEB.03",
+      "LINUX.06"
+    ],
+    "settings": [
+      "issuer_policy",
+      "domain_set",
+      "renewal_alerts"
+    ],
+    "evidence": "Certificate inventory, domain coverage and renewal rehearsal"
+  },
+  "INFRA-STORAGE": {
+    "name": "Storage policies",
+    "include": [
+      "S3",
+      "RET",
+      "BACKUP"
+    ],
+    "settings": [
+      "public_access",
+      "encryption_policy",
+      "retention_rules"
+    ],
+    "evidence": "Visibility approvals, encryption policy and retention decisions"
+  }
+}

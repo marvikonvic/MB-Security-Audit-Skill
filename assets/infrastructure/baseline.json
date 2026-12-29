@@ -1,0 +1,25 @@
+{
+  "contract": 1,
+  "project": "demo",
+  "env": "staging",
+  "revision": "release-1",
+  "captured": "2026-11-20",
+  "resources": [
+    {
+      "id": "service-01",
+      "profile": "INFRA-LINUX",
+      "settings": {
+        "unit_overrides": "277ac25e1187aa8c4803f438abb247973e35981e74ea4f7cf59f53de9c4536ce",
+        "service_users": "6b1d7b27bec5a2dce21ef0a314e57bc13aa62a3151a9359385989199978917f5",
+        "log_policy": "6da0633528deaa0144e7b058315f0b753ec0b945163a72bf96a0d18180f9de0d"
+      }
+    }
+  ],
+  "components": [
+    {
+      "name": "demo",
+      "version": "1.0",
+      "product": "pkg:generic/demo@1.0"
+    }
+  ]
+}
