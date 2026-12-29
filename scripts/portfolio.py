@@ -7,7 +7,7 @@ import re
 
 from evidence_io import artifact, decode, local_file, safe_label
 from report import RANK, require, validate
-from report_languages import LANGUAGES
+from report_languages import LANGUAGES, language_option
 from risk import area_for, score
 from professional_exports import export
 from professional_pdf import logo
@@ -180,7 +180,7 @@ def project_view(client, project, env, history, kind):
 
 
 def build(path, mode, client=None, detail=None, language="en"):
-    require(mode in MODES and language in LANGUAGES, "Unknown mode or language")
+    require(mode in MODES and language in LANGUAGES, "Unknown mode or language. Use sr-Latn for Serbian.")
     require(not detail or (detail in DETAIL and mode == "PORTFOLIO_REVIEW"), "Invalid report type")
     kind = detail or MODES[mode]
     manifest = validate("portfolio", decode(local_file(path).decode("utf-8-sig")))
@@ -232,7 +232,7 @@ def main():
     parser.add_argument("--mode", choices=MODES, required=True)
     parser.add_argument("--client")
     parser.add_argument("--type", choices=DETAIL)
-    parser.add_argument("--language", choices=LANGUAGES, default="en")
+    language_option(parser, portfolio=True)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:

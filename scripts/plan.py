@@ -1,5 +1,6 @@
 """Prepare a new local evidence register without reading a project."""
 import argparse
+from report_languages import language_option, translator
 import release_review
 from datetime import date
 import json
@@ -59,7 +60,9 @@ def main(argv=None):
     parser.add_argument("--required",nargs="*",default=[])
     for name in ("base_ref","pr","standard"):
         parser.add_argument("--"+name)
+    language_option(parser)
     args = parser.parse_args(argv)
+    tr = translator(args.language)
     profiles = {p.stem:p for p in (ROOT/"profiles").glob("*.md")}
     if args.metadata:
         metadata = json.loads(args.metadata.read_text("utf-8-sig"),object_pairs_hook=unique)
@@ -82,7 +85,7 @@ def main(argv=None):
         plan["expected_commit"] = args.expected_commit
     if args.max_age_days is not None:
         plan["max_age_days"] = dict.fromkeys(ids,args.max_age_days)
-    rows = [dict(id=key,status="SKIPPED",evidence="Pregled nije započet.",verification="UNVERIFIED",
+    rows = [dict(id=key,status="SKIPPED",evidence=tr("Review has not started.", "Pregled nije započet."),verification="UNVERIFIED",
                  review="NOT_REVIEWED") for key in ids]
     if args.mode == "COMPLIANCE":
         if not args.standard:
@@ -95,7 +98,7 @@ def main(argv=None):
         parser.error("--reference requires COMPLIANCE")
     data = dict(meta,run_date=date.today().isoformat(),tools="MB "+VERSION,limits=args.scope,stop="INTERRUPTED",rows=rows)
     if args.mode == "RELEASE_REVIEW":
-        data["release"] = release_review.prepare(args.revision)
+        data["release"] = release_review.prepare(args.revision, args.language)
     validate("plan",plan)
     validate("input",data)
     dest = Path(args.out)
@@ -108,7 +111,7 @@ def main(argv=None):
     if infrastructure:
         with (dest/"infrastructure-scope.json").open("x", encoding="utf8") as output:
             json.dump(dict(**meta, profiles=infrastructure), output, ensure_ascii=False, indent=2)
-    print(len(ids),"controls")
+    print(len(ids), tr("controls", "kontrola"))
     return dest
 
 

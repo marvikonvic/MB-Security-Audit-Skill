@@ -53,6 +53,12 @@ async function test() {
         assert.equal(await count(),18);
         await page.screenshot({path:path.join(folder,"dashboard.png")});
         await checkAccessibility();
+        assert.equal(await page.getAttribute("html","lang"),"en");
+        assert.match(await page.innerText("#csv"), /Export CSV/);
+        await page.click("#language");
+        assert.equal(await page.getAttribute("html","lang"),"sr-Latn");
+        assert.match(await page.innerText("#csv"), /Izvezi CSV/);
+        await checkAccessibility();
         await page.click("#language");
         await page.click("#theme");
         assert.equal(await page.getAttribute("html","lang"),"en");
@@ -99,6 +105,7 @@ async function test() {
         const csv=await fs.readFile(await (await download).path(),"utf8");
         assert.match(csv,/"'=1\+2"/);
         assert.match(csv,/In progress/);
+        assert.match(csv.split("\n")[0], /Evidence.*Decision.*Ticket.*Retest.*Deadline status/);
         assert.match(csv,/2030-01-15/);
         assert(!csv.includes("syntheticOnly") && !csv.includes("AUTH.15"));
         await page.click("#reset");
@@ -126,7 +133,7 @@ async function test() {
         await page.goto(pathToFileURL(path.join(folder, "client", "report.html")).href);
         assert.equal(await page.locator("article:visible").count(), 3);
         assert.doesNotMatch(await page.content(), /Boreal|privateShop|QA-rollback/);
-        assert.match(await page.title(), /Извештај/);
+        assert.match(await page.title(), /Izveštaj/);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         console.log("PASS portfolio filters, isolated client DOM and mobile layout");
         const reports = path.join(folder, "audiences");

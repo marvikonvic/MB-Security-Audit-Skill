@@ -5,10 +5,10 @@ Open report.html in a modern browser with JavaScript enabled. Styles, code and r
 ## Generation
 
 ```sh
-python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-demo-14 --language sr --theme light --organization "Example"
+python scripts/report.py --plan assets/plan.json --input assets/input.json --out ../mb-demo-14 --dashboard-language sr-Latn --theme light --organization "Example"
 ```
 
-Choose --language en or --theme dark for different defaults. Both settings can change in the open page. The UI supports Serbian and English. Control names, evidence and technical labels retain their original language. Organization names may contain up to 100 characters. Optional --logo accepts a local PNG or JPEG up to 512 KiB. Image metadata is embedded, so use a sanitized logo intended for sharing.
+The dashboard starts in English with the light theme. Set --dashboard-language sr-Latn or --theme dark independently of the Markdown language. Both settings can change in the open page. The UI supports Serbian and English. Control names, evidence and technical labels retain their original language. Organization names may contain up to 100 characters. Optional --logo accepts a local PNG or JPEG up to 512 KiB. Image metadata is embedded, so use a sanitized logo intended for sharing.
 
 ## History
 

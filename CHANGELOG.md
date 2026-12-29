@@ -1,3 +1,9 @@
+# 3.0.3 · English First and Localization Consistency
+
+- Defaulted generated assessment narratives, new plan placeholders, integration summaries and the offline dashboard to English. Added independent report and dashboard options with per-run CLI precedence.
+- Retained Serbian Latin and the other 12 professional export locales. Retired the Cyrillic output selector and legacy dashboard shorthand. Follow the [migration guide](docs/languages.md) before reusing old policies or automation. Historical records and source text keep their original script.
+- Added 14 regression tests and extended offline browser checks for switching, accessibility and CSV labels. The Engine pin and draft-only delivery restrictions remain unchanged.
+
 # 3.0.2 · External Delivery Security Hardening
 
 - Removed outbound delivery for GitHub Issues, GitLab Issues, Jira, Slack and Microsoft Teams. The deprecated send command refuses delivery with exit code 3, even with a matching checksum. This intentionally stops existing delivery automation.

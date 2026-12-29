@@ -72,7 +72,6 @@
         "language": {
           "enum": [
             "sr-Latn",
-            "sr-Cyrl",
             "en",
             "de",
             "hr",
@@ -86,6 +85,9 @@
             "cs",
             "ro"
           ]
+        },
+        "dashboard_language": {
+          "enum": ["en", "sr-Latn"]
         },
         "formats": {
           "type": "array",

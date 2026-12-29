@@ -64,7 +64,7 @@ Use the [continuous review guide](references/continuous-review.md) for local cal
 
 ## Advanced reporting in 2.9.0
 
-Use the [report guide](references/portfolio.md) to select one of 18 audiences and 14 locales. Use CLIENT_REPORT with an explicit client for external review. Keep specialist views internal. Check client branding, approved inputs and every output before sharing. Treat empty sections as an absence of matching records. Preserve original assessment decisions and machine identifiers.
+Use the [report guide](references/portfolio.md) to select one of 18 audiences and 13 active locales. Use CLIENT_REPORT with an explicit client for external review. Keep specialist views internal. Check client branding, approved inputs and every output before sharing. Treat empty sections as an absence of matching records. Preserve original assessment decisions and machine identifiers.
 
 ## Stable SDK and portable installation in 3.0.0
 
@@ -77,3 +77,7 @@ Keep the [mode and command tables](SKILL.md#modes) aligned with the CLI, plan sc
 ## External delivery in v3.0.2
 
 Provider integrations support preview and local export only. Remove delivery credentials and migrate existing automation using the [draft-only guide](docs/draft-only.md). The deprecated send command fails closed. A digest cannot authenticate an approver.
+
+## Language settings in 3.0.3
+
+English is the default. Review the [language settings and migration guide](docs/languages.md) for independent dashboard preferences, CLI precedence and Serbian Latin. Preserve historical snapshots and original evidence.

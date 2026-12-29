@@ -30,13 +30,13 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 
 ## Quality and usability roadmap · v3.0.1 through v3.2.0
 
-The first two milestones are complete. The three remaining milestones are planned. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
+The first three milestones are complete. Two remain planned. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
 
 | Milestone | Priority | Acceptance |
 |---|---|---|
 | v3.0.1 · implemented · [Skill Clarity & Documentation Cleanup](docs/context-budget.md) | High | Every supported mode routes correctly. Measure the reduction in context with the same tasks and tokenizer. |
 | v3.0.2 · implemented · [External Delivery Security Hardening](docs/draft-only.md) | Critical | Default workflows produce local drafts. An agent-generated digest alone never permits delivery. |
-| v3.0.3 · English First & Localization Consistency | High | English is the default for generated text. Serbian Latin is the only Serbian output option. |
+| v3.0.3 · implemented · [English First & Localization Consistency](docs/languages.md) | High | English is the default for generated text. Serbian Latin is the only Serbian output option. |
 | v3.1.0 · Control Quality & Deduplication | High | Review all 455 controls and demonstrate stable scoring without double counting. |
 | v3.2.0 · Evidence Trust & Human Approval Boundaries | High | Untrusted content cannot change scope, authorize actions or override a decision. |
 
@@ -64,9 +64,9 @@ The first two milestones are complete. The three remaining milestones are planne
 
 ### v3.0.3 · English First & Localization Consistency
 
-- [ ] Separate conversation language, generated report language and dashboard language. Follow the user in conversation. Default narrative reports, CLI messages, HTML, Markdown, PDF, DOCX, XLSX, CSV labels and documentation to English. Keep the Serbian README and the dashboard switch to Serbian Latin.
-- [ ] Retain `--language sr-Latn` as the sole Serbian output choice. Retire `sr-Cyrl` from active selections, policy settings and examples with a documented migration and explicit guidance for legacy requests. Preserve historical files, source evidence in its original script, machine states, identifiers and other supported languages.
-- [ ] Align CLI overrides, policy defaults, templates, help, language counts and both READMEs. Test default English output for stray Serbian system text and test explicit Serbian Latin output separately. Exclude verbatim source evidence from translation checks.
+- [x] Separate conversation language, generated report language and dashboard language. Follow the user in conversation. Default narrative reports, CLI messages, HTML, Markdown, PDF, DOCX, XLSX, CSV labels and documentation to English. Keep the Serbian README and the dashboard switch to Serbian Latin.
+- [x] Retain `--language sr-Latn` as the sole Serbian output choice. Retire `sr-Cyrl` from active selections, policy settings and examples with a documented migration and explicit guidance for legacy requests. Preserve historical files, source evidence in its original script, machine states, identifiers and other supported languages.
+- [x] Align CLI overrides, policy defaults, templates, help, language counts and both READMEs. Test default English output for stray Serbian system text and test explicit Serbian Latin output separately. Exclude verbatim source evidence from translation checks.
 
 ### v3.1.0 · Control Quality & Deduplication
 

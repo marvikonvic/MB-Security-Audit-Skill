@@ -14,7 +14,7 @@
     "require_commit_match": true
   },
   "reporting": {
-    "language": "sr-Latn",
+    "language": "en",
     "formats": [
       "html",
       "pdf",

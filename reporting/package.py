@@ -14,8 +14,10 @@ def distribution(folder, result, rules, reviewer):
                 rows={r["id"]: r for r in result["input"]["rows"]}, rating=score(result, {}),
                 result=result, tasks={}, overdue=None)
     view = project_view("Internal", plan["project"], plan["env"], [item], "technical")
+    latin = rules["language"] == "sr-Latn"
     brand = dict(company=plan["project"], color="#14565b", font="sans", reviewer=reviewer,
-                 classification="Internal", watermark="REVIEW", number=plan["revision"])
+                 classification="Interno" if latin else "Internal",
+                 watermark="PREGLED" if latin else "REVIEW", number=plan["revision"])
     model = dict(kind="technical", language=rules["language"], brand=brand,
                  groups=[dict(client="Internal", views=[view])], history=[item["date"]])
     with TemporaryDirectory(dir=folder) as tmp:

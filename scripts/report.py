@@ -8,6 +8,7 @@ import sys
 from mb_engine.assessment import DONE, RANK, ROOT, evaluate, index, read, require, unique, validate
 import compliance
 import dashboard
+from report_languages import labels, language_option, translator
 import release_review
 from reliability import VERSION, CATALOG, check_evidence, group_issues, migrate, redact, update_history
 
@@ -16,69 +17,81 @@ def clean(value):
     return escape(" ".join(str(value).split()), quote=False).replace("|", "&#124;").replace("[", "&#91;")
 
 
-def write_reports(out, result, snapshot, exceptions, **preferences):
+def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", **preferences):
+    tr = translator(language)
     result, snapshot, exceptions = redact([result, snapshot, exceptions])
     validate("report", result)
     validate("baseline", snapshot)
     plan, data, cov = result["plan"], result["input"], result["coverage"]
     rows = data["rows"]
+    fields = labels(language)
+    fields.update(verification=tr("Verification", "Potvrda"), review=tr("Second review", "Druga ocena"),
+                  confidence=tr("Confidence", "Pouzdanost"), effort=tr("Effort", "Potreban rad"),
+                  location=tr("Location", "Lokacija"), review_note=tr("Review note", "Napomena"),
+                  retest_evidence=tr("Retest evidence", "Dokaz ponovne provere"))
+    coverage = tr("Coverage", "Obuhvat")
+    priorities = tr("## Priorities", "## Prioriteti")
+    if "release_review" in result:
+        release_review.localize(result, language)
     issues = sorted((r for r in rows if r["status"] in {"FAIL","WARN"}), key=lambda r: RANK.index(r["severity"]))
     issues = group_issues(issues, result["decisions"])
     summary = [f"# MB Security Audit · {plan['project']} / {plan['env']} / {plan['revision']}",
                f"{data['run_date']} · {plan['mode']} · {result['completion']} · CI {result['gate']}",
                clean(plan["scope"]), clean(data["limits"]),
-               f"Obuhvat {cov['evaluated']}/{cov['applicable']} ({cov['percent']}%)" if cov["applicable"] else "Obuhvat N/A",
-               " · ".join(f"{k} {v}" for k,v in cov["counts"].items()), "## Prioriteti"]
+               f"{coverage} {cov['evaluated']}/{cov['applicable']} ({cov['percent']}%)" if cov["applicable"] else coverage + " N/A",
+               " · ".join(f"{k} {v}" for k,v in cov["counts"].items()), priorities]
     for r in [r for r in issues if r["id"] not in result["decisions"]][:3]:
         summary.append(f"- {r['id']} · {r['severity']} · {clean(r['title'])}")
     gaps = [f"- {r['id']} · {clean(r['evidence'])}" for r in rows if r["status"] not in DONE | {"N/A"}]
-    changes = ["# Promene"] + [f"- {k} · {v}" for k,v in result["changes"].items()]
-    changes.append("## Otvoreni zapisi po ozbiljnosti (uključujući prenete)")
+    changes = [tr("# Changes", "# Promene")] + [f"- {k} · {v}" for k,v in result["changes"].items()]
+    changes.append(tr("## Open findings by severity (including carried findings)", "## Otvoreni zapisi po ozbiljnosti (uključujući prenete)"))
     for level, values in result["trend"].items():
         if values["before"] is None:
-            changes.append(f"- {level} · {values['after']} (bez prethodne osnove)")
+            changes.append(f"- {level} · {values['after']} " + tr("(no previous baseline)", "(bez prethodne osnove)"))
         else:
             changes.append(f"- {level} · {values['before']} → {values['after']} ({values['delta']:+d})")
-    changes += ["## Odluke"] + [f"- {k} · {v}" for k,v in result["decisions"].items()]
-    fixes, tests, details = ["# Plan ispravki"], ["# Ponovna potvrda"], ["## Nalazi"]
+    changes += [tr("## Decisions", "## Odluke")] + [f"- {k} · {v}" for k,v in result["decisions"].items()]
+    fixes, tests, details = [tr("# Remediation plan", "# Plan ispravki")], [tr("# Retest report", "# Ponovna potvrda")], [tr("## Findings", "## Nalazi")]
     for r in issues:
         key = r["id"]
         details.append("### " + key + " · " + clean(r["title"]))
-        details.extend(f"- {k} — {clean(v)}" for k,v in r.items() if k not in ("title","id"))
+        details.extend(f"- {fields.get(k, k)} — {clean(v)}" for k,v in r.items() if k not in ("title","id"))
         if key not in result["decisions"]:
             fixes.append(f"- {key} · {r['severity']} · {clean(r['owner'])} · {clean(r['fix'])} · {clean(r['effort'])} · {clean(r.get('deadline','—'))}")
             tests.append(f"- {key} · {clean(r['retest'])}")
     tests += [f"- {r['id']} · {clean(r['retest_evidence'])}" for r in rows if "retest_evidence" in r]
-    table = ["## Registar", "| ID | Status | Dokaz | Potvrda | Druga ocena |", "|---|---|---|---|---|"]
+    table = [tr("## Register", "## Registar"), tr("| ID | Status | Evidence | Verification | Second review |", "| ID | Status | Dokaz | Potvrda | Druga ocena |"), "|---|---|---|---|---|"]
     for r in rows:
         table.append("| " + " | ".join(clean(r[k]) for k in ("id","status","evidence","verification","review")) + " |")
-    changes.append("## Istorija po reviziji")
+    changes.append(tr("## Revision history", "## Istorija po reviziji"))
     for record in snapshot["records"]:
         trail = " → ".join(f"{e['revision']} {e['severity']} {e['state']}" for e in record["history"])
         changes.append(f"- {record['id']} · {trail}")
     if not gaps:
-        gaps.append("Nema otvorenih pitanja u izabranom obimu.")
-    if summary[-1] == "## Prioriteti":
-        summary.append("Nema rangiranih nalaza u ovom obimu.")
+        gaps.append(tr("No outstanding questions in scope.", "Nema otvorenih pitanja u izabranom obimu."))
+    if summary[-1] == priorities:
+        summary.append(tr("No ranked findings in scope.", "Nema rangiranih nalaza u ovom obimu."))
     if len(details) == 1:
-        details.append("Nema FAIL ili WARN zapisa.")
-    full = summary + ["## Otvorena pitanja"] + gaps + details + changes + ["\n".join(table)]
+        details.append(tr("No FAIL or WARN records.", "Nema FAIL ili WARN zapisa."))
+    full = summary + [tr("## Open questions", "## Otvorena pitanja")] + gaps + details + changes + ["\n".join(table)]
     full += [f"- {r['id']} · {clean(r['review_note'])}" for r in rows if "review_note" in r]
     full += [f"- {r['id']} · {clean(r[k])}" for r in rows for k in ("condition","standard") if k in r]
     matrix = result.get("compliance")
-    appendix = compliance.render(matrix, clean) if matrix else []
+    if matrix:
+        matrix["notice"] = compliance.notice(matrix["version"], language)
+    appendix = compliance.render(matrix, clean, language) if matrix else []
     if appendix:
         summary.append(matrix["notice"])
         full.extend(appendix)
-    page = dashboard.build(result, snapshot, exceptions, **preferences)
+    page = dashboard.build(result, snapshot, exceptions, language=dashboard_language, **preferences)
     out.mkdir(parents=True, exist_ok=False)
 
     def save(name, value):
         (out / name).write_text(value + "\n", encoding="utf-8")
 
     if "release_review" in result:
-        review = release_review.markdown(result, clean)
-        summary.extend(review[:review.index("## Dokazi i odgovornosti")])
+        review = release_review.markdown(result, clean, language)
+        summary.extend(review[:review.index(release_review.heading(language))])
         full.extend(review)
         save("RELEASE-REVIEW.md", "\n\n".join(review))
         packet = dict(result["release_review"], **data["release"], project=plan["project"],
@@ -94,7 +107,7 @@ def write_reports(out, result, snapshot, exceptions, **preferences):
              "results":[{"ruleId":r["id"],"level":"error" if r["severity"] in RANK[:2] else "warning",
                          "message":{"text":r["title"]},"properties":{"status":r["status"],"decision":result["decisions"].get(r["id"],"OPEN")}} for r in issues]}]}
     meta = {k:v for k,v in data.items() if k != "rows"}
-    meta.update(skill=VERSION, plan=plan, gate=result["gate"], completion=result["completion"])
+    meta.update(skill=VERSION, language=language, dashboard_language=dashboard_language, plan=plan, gate=result["gate"], completion=result["completion"])
     for name, value in [("final.json",result),("baseline.json",snapshot),("coverage.json",cov),
                         ("findings.json",issues),("run-metadata.json",meta),("results.sarif",sarif),
                         ("accepted-risks.json",exceptions.get("accepted",[])),("false-positives.json",exceptions.get("false_positives",[]))]:
@@ -110,7 +123,8 @@ def main():
     parser.add_argument("--history", type=Path, action="append", default=[])
     parser.add_argument("--organization", default="")
     parser.add_argument("--logo", type=Path)
-    parser.add_argument("--language", choices=("sr", "en"), default="sr")
+    language_option(parser)
+    language_option(parser, dashboard=True)
     parser.add_argument("--theme", choices=("light", "dark"), default="light")
     args = parser.parse_args()
     plan = read("plan",args.plan)
@@ -120,7 +134,8 @@ def main():
     result, snapshot = evaluate(plan,data,base,exceptions)
     previous = [read("report", path) for path in args.history]
     write_reports(args.out, result, snapshot, exceptions or {}, history=previous,
-                  organization=args.organization, logo=args.logo, language=args.language, theme=args.theme)
+                  organization=args.organization, logo=args.logo, language=args.language,
+                  dashboard_language=args.dashboard_language, theme=args.theme)
     if "release_review" in result:
         decision = result["release_review"]["decision"]
         print(result["completion"], result["gate"], decision)

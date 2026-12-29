@@ -18,6 +18,7 @@ import plan
 from reliability import VERSION, redact
 from report import ROOT, evaluate, require, validate, write_reports
 from reporting.package import distribution
+from report_languages import NARRATIVE, language_option
 
 ASSESS = ("report", "compliance", "release-review")
 COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
@@ -50,6 +51,8 @@ def parser_for(command):
         paths("plan", "input")
         paths("exceptions", "baseline", *LAYERS, optional=True)
         parser.add_argument("--preset", default="default")
+        language_option(parser, portfolio=True, default=None)
+        language_option(parser, dashboard=True, default=None)
         parser.add_argument("--as-of", help="Policy evaluation date YYYY-MM-DD")
         parser.add_argument("--plugin", action="append", default=[], help="Reviewed aggregate plugin ID")
         parser.add_argument("--ci", action="store_true")
@@ -101,7 +104,8 @@ def parser_for(command):
     if command in ("portfolio", "export"):
         paths("manifest")
         parser.add_argument("--mode", default="PORTFOLIO_REVIEW" if command == "portfolio" else "CLIENT_REPORT")
-        for key in ("client", "type", "language"):
+        language_option(parser, portfolio=True)
+        for key in ("client", "type"):
             parser.add_argument("--"+key)
     if command == "draft":
         parser.add_argument("--source", required=True)
@@ -126,13 +130,19 @@ def assessment(args, read):
     response, rules = sdk_assess(scope, data, base=base, exceptions=exceptions, preset=args.preset,
                                  layers=layers, as_of=as_of, plugins=args.plugin)
     result, snapshot, decision = response["report"], response["baseline"], response["policy"]
+    settings = rules["values"].copy()
+    if args.language:
+        settings["language"] = args.language
+    language = settings["language"]
+    dashboard_language = args.dashboard_language or settings.get("dashboard_language", "en")
     write_reports(args.out, result, snapshot, exceptions or {},
-                  language="sr" if rules["values"]["language"].startswith("sr") else "en")
+                  language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)
     save(args.out/"policy.json", decision)
-    distribution(args.out, redact(result), rules["values"], safe_label(args.reviewer))
+    distribution(args.out, redact(result), settings, safe_label(args.reviewer))
     if response["plugins"]:
         save(args.out/"plugins.json", response["plugins"])
-    events = [dict(action="policy", decision=decision, as_of=as_of, plugins=args.plugin),
+    events = [dict(action="policy", decision=decision, as_of=as_of, plugins=args.plugin,
+                   language=language, dashboard_language=dashboard_language),
               dict(action="assessment", project=scope["project"], env=scope["env"],
                    revision=scope["revision"], mode=scope["mode"])]
     for key, status in result["changes"].items():
@@ -178,7 +188,12 @@ def run(argv):
         raw = local_file(getattr(args, key))
         inputs[key] = digest(raw)
         if schema == "policy":
-            return load_policy(raw)
+            try:
+                return load_policy(raw)
+            except ValueError:
+                if b"language" in raw and b"sr" in raw:
+                    print("For Serbian use sr-Latn in reporting settings. English is en.", file=sys.stderr)
+                raise
         value = decode(raw.decode("utf-8-sig"))
         return validate(schema, value) if schema else value
 

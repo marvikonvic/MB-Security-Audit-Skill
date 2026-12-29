@@ -13,7 +13,7 @@ let language = data.language, theme = data.theme, tab = "all";
 let compared = Math.max(0, timeline.length - 2);
 let sortKey = "", ascending = true, visible = [];
 let expanded = new Set();
-const t = (sr,en) => language === "sr" ? sr : en;
+const t = (sr,en) => language === "sr-Latn" ? sr : en;
 const severity = key => t(["Kritična","Visoka","Srednja","Niska","Informativna"][levels.indexOf(key)], key) || "—";
 const component = row => row.component || row.id.split(".")[0];
 const deadline = row => accepted.get(row.id)?.expires || draft.get(row.id)?.deadline || row.deadline || "";
@@ -345,7 +345,9 @@ function csvCell(value) {
 }
 function exportCsv() {
     const defs=columns();
-    const extra=["component","evidence","decision","ticket","compensation","retest","deadline_status"];
+    const extra=[t("Komponenta","Component"),t("Dokaz","Evidence"),t("Odluka","Decision"),
+        t("Tiket","Ticket"),t("Kompenzacija","Compensation"),t("Ponovna provera","Retest"),
+        t("Stanje roka","Deadline status")];
     const lines=[[...defs.map(d=>d[1]),...extra]];
     for(const row of visible) {
         const risk=accepted.get(row.id);
@@ -387,7 +389,7 @@ function supportingTables() {
             }
         }
         panel("matrix",t("Usklađenost","Compliance"),
-            el("p",t(matrix.notice,"Evidence mapping only. No certification or overall compliance score.")),table,
+            el("p",t("Mapa dokaza bez sertifikacije ili ukupne ocene usklađenosti.","Evidence mapping only. No certification or overall compliance score.")),table,
             el("p",t("Bez mapiranja","Unmapped")+" · "+(matrix.unmapped_controls.join(", ")||"—")));
     }
     panel("about",t("Obim i ograničenja","Scope and limitations"),el("p",plan.scope),el("p",input.limits),el("p",input.tools),
@@ -419,7 +421,7 @@ function render() {
     text("note",t("Lokalni izveštaj · Bez mrežnih zahteva","Local report · No network requests"));
     metrics(); charts(); showTabs(); filters(); refresh(); supportingTables();
 }
-byId("language").onclick=()=>{ language=t("en","sr"); render(); };
+byId("language").onclick=()=>{ language=t("en","sr-Latn"); render(); };
 byId("theme").onclick=()=>{ theme=theme==="light"?"dark":"light"; render(); };
 byId("compare").onchange=event=>{ compared=Number(event.target.value); drawTrend(); };
 byId("print").onclick=()=>window.print();

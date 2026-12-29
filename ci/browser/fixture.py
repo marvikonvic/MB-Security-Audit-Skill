@@ -64,7 +64,7 @@ def generate(out):
             plan["base_ref"] = baseline["revision"]
         rows = sample_rows(day, codes, titles, failures)
         prepare(plan,rows,[])
-        data=dict(meta,run_date=str(day),rows=rows,tools="MB 3.0.2",limits="Synthetic evidence",stop="NONE")
+        data=dict(meta,run_date=str(day),rows=rows,tools="MB 3.0.3",limits="Synthetic evidence",stop="NONE")
         exceptions = dict(project=plan["project"],env=plan["env"],accepted=[],false_positives=[])
         if n==4:
             exceptions["accepted"].append(dict(id=codes[1],revision=revision,owner="Operations",
@@ -85,7 +85,7 @@ if __name__ == "__main__":
 
     manifest = Path(__file__).resolve().parents[2]/"assets/portfolio/manifest.json"
     export(Path(sys.argv[1])/"portfolio", *build(manifest, "PORTFOLIO_REVIEW"))
-    export(Path(sys.argv[1])/"client", *build(manifest, "CLIENT_REPORT", "Atlas", language="sr-Cyrl"))
+    export(Path(sys.argv[1])/"client", *build(manifest, "CLIENT_REPORT", "Atlas", language="sr-Latn"))
 
     folder = Path(sys.argv[1])/"audiences"
     folder.mkdir()

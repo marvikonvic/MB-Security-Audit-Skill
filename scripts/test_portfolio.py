@@ -233,14 +233,14 @@ class Reporting(unittest.TestCase):
             titles.add(t["portfolio"])
             self.assertIn(t["technology"], html(model, images, t))
             self.assertIn(t["history"], markdown(model, t))
-        self.assertEqual(len(titles), 14)
+        self.assertEqual(len(titles), 13)
 
-    def test_cyrillic(self):
+    def test_serbian_latin(self):
         self.only(1)
         self.m["brand"]["font"] = "serif"
-        export(self.out, *self.view(language="sr-Cyrl"))
-        for name in ("report.pdf", "report.docx", "report.xlsx"):
-            self.assertIn("Историја", text_of(self.out/name))
+        export(self.out, *self.view(language="sr-Latn"))
+        for name in ("report.pdf", "report.docx", "report.xlsx", "report.csv", "report.html", "report.md"):
+            self.assertIn("Istorija", text_of(self.out/name))
 
     def test_machine(self):
         self.only(1)
@@ -367,7 +367,7 @@ class Reporting(unittest.TestCase):
                       for field in policy["properties"].values() if "language" in field.get("properties", {})])
         for line in LABELS.strip().splitlines():
             key, *words = line.split("|")
-            self.assertEqual(len(words), 14, key)
+            self.assertEqual(len(words), 13, key)
             self.assertTrue(all(words), key)
 
     def test_all_templates(self):

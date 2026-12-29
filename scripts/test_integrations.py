@@ -71,7 +71,7 @@ class IntegrationTests(unittest.TestCase):
                 text = (out / name).read_text("utf8")
                 self.assertIn("[REDACTED]", text)
                 self.assertNotIn("EXAMPLE", text)
-            self.assertIn("Neslaganja (1)", text)
+            self.assertIn("Disagreements (1)", text)
             with self.assertRaises(FileExistsError):
                 export(PLAN, SAMPLES, out)
 

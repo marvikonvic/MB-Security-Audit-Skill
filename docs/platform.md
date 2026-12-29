@@ -46,7 +46,8 @@ evidence:
   max_age_days: 30
   require_commit_match: true
 reporting:
-  language: sr-Latn
+  language: en
+  dashboard_language: en
   formats: [html, pdf, json]
 ~~~
 
@@ -81,3 +82,7 @@ Use github, gitlab, jira (add --jira-key DEMO), slack or teams. Choose --preview
 ## Module boundaries
 
 Every module directory contains contract.json with its interface version, release, entry and supported input generation. Existing scripts remain valid migration entry points. Core owns policy evaluation, traceability and migration. Adapters normalize shared assignments. Profiles, policies, standards and schemas own data contracts. Evidence, risk, dashboard and localization retain their tested Python entry points under scripts. Reporting creates distribution subsets. Integrations own local drafts and runner templates. Tests, docs, licenses and templates declare package resources. See [contributor checks](../CONTRIBUTING.md) for compatibility and synthetic tests.
+
+## Language settings in 3.0.3
+
+English is the default. Review the [language settings and migration guide](languages.md) for independent dashboard preferences, CLI precedence and Serbian Latin. Preserve historical snapshots and original evidence.

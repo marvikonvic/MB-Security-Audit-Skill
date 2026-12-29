@@ -5,11 +5,11 @@ Start from the [synthetic manifest](../assets/portfolio/manifest.json) and the [
 ~~~sh
 python scripts/portfolio.py --manifest assets/portfolio/manifest.json --mode PORTFOLIO_REVIEW --out ../portfolio
 python scripts/portfolio.py --manifest assets/portfolio/manifest.json --mode EXECUTIVE_REPORT --language de --out ../management
-python scripts/portfolio.py --manifest assets/portfolio/manifest.json --mode CLIENT_REPORT --client Atlas --language sr-Cyrl --out ../atlas
+python scripts/portfolio.py --manifest assets/portfolio/manifest.json --mode CLIENT_REPORT --client Atlas --language sr-Latn --out ../atlas
 python scripts/portfolio.py --manifest assets/portfolio/manifest.json --mode PORTFOLIO_REVIEW --client Atlas --type technical --out ../technical
 ~~~
 
-Select en (CLI default), sr-Latn, sr-Cyrl, de, hr, bs, fr, es, it, pt, nl, pl, cs or ro with --language. The reporting.language policy field accepts the same 14 values for distribution exports. The separate assessment dashboard retains its English and Serbian switch. The same localized template labels appear throughout the portfolio dashboard and reports. Source text, product names, technical identifiers and machine states retain their original wording. Supply approved translated source text where needed.
+Select en (CLI default), sr-Latn, de, hr, bs, fr, es, it, pt, nl, pl, cs or ro with --language. The reporting.language policy field accepts the same 13 values for distribution exports. The separate assessment dashboard retains its English and Serbian Latin switch. The same localized template labels appear throughout the portfolio dashboard and reports. Source text, product names, technical identifiers and machine states retain their original wording. Supply approved translated source text where needed.
 
 ## Approve the bundle
 

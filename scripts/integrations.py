@@ -1,5 +1,6 @@
 """Reconcile approved, structured excerpts without modifying policy evidence."""
 import argparse
+from report_languages import language_option, translator
 from datetime import date
 import json
 from pathlib import Path
@@ -62,23 +63,27 @@ def reconcile(plan, reports):
     return redact(result)
 
 
-def export(plan, paths, out):
+def export(plan, paths, out, language="en"):
+    tr = translator(language)
     require(1 <= len(paths) <= 64, "Expected 1-64 files")
     require(sum(path.stat().st_size for path in paths) <= 8_388_608, "Input exceeds 8 MiB")
     result = reconcile(read("plan", plan), (read("integration", path) for path in paths))
     payload = json.dumps(result, ensure_ascii=False, indent=2).encode("utf8")
     out.mkdir(parents=True, exist_ok=False)
     (out / "integrations.json").write_bytes(payload)
-    lines = ["MB " + VERSION + " | Pregled izvora bez CI odluke",
+    lines = ["MB " + VERSION + tr(" | Source review without a CI decision", " | Pregled izvora bez CI odluke"),
              " / ".join(result[key] for key in CONTEXT)]
-    for key, title in (("conflicts", "Neslaganja"), ("unresolved", "Nepotpuni dokazi"),
-                       ("agreements", "Bez neslaganja")):
+    sections = (("conflicts", tr("Disagreements", "Neslaganja")),
+                ("unresolved", tr("Incomplete evidence", "Nepotpuni dokazi")),
+                ("agreements", tr("Agreements", "Bez neslaganja")))
+    template = ("  {source} {version} ({date}) | {label} -> {status} | {reference}"
+                + tr("\n    Evidence — {evidence}\n    Limits — {limits}",
+                     "\n    Dokaz — {evidence}\n    Ograničenja — {limits}"))
+    for key, title in sections:
         lines.append(f"\n{title} ({len(result[key])})")
         for group in result[key]:
             lines.append(f"{group['control']} / {group['subject']}")
-            for item in group["records"]:
-                lines.append("  {source} {version} ({date}) | {label} -> {status} | {reference}"
-                             "\n    Dokaz — {evidence}\n    Ograničenja — {limits}".format(**item))
+            lines.extend(template.format(**item) for item in group["records"])
     (out / "REVIEW.txt").write_text("\n".join(lines) + "\n", encoding="utf8")
 
 
@@ -87,9 +92,10 @@ def main():
     parser.add_argument("--plan", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("reports", type=Path, nargs="+")
+    language_option(parser)
     args = parser.parse_args()
     try:
-        export(args.plan, args.reports, args.out)
+        export(args.plan, args.reports, args.out, args.language)
     except (OSError, ValueError, RecursionError) as error:
         sys.exit(f"Import failed ({type(error).__name__}). Check plan, contract and output directory.")
 

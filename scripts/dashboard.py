@@ -56,8 +56,8 @@ def history_points(previous, current):
 
 
 def build(result, snapshot, exceptions, *, history=(), organization="", logo=None,
-          language="sr", theme="light"):
-    if language not in ("sr", "en") or theme not in ("light", "dark"):
+          language="en", theme="light"):
+    if language not in ("sr-Latn", "en") or theme not in ("light", "dark"):
         raise ValueError("Invalid dashboard preferences")
     if len(organization) > 100:
         raise ValueError("Organization name exceeds 100 characters")
@@ -76,5 +76,5 @@ def build(result, snapshot, exceptions, *, history=(), organization="", logo=Non
     digest = base64.b64encode(hashlib.sha256(script.encode("utf8")).digest()).decode("ascii")
     css = (TEMPLATES / "style.css").read_text("utf8")
     page = (TEMPLATES / "index.html").read_text("utf8")
-    return (page.replace("@@HASH@@", digest).replace("@@STYLE@@", css)
+    return (page.replace("@@LANG@@", language).replace("@@HASH@@", digest).replace("@@STYLE@@", css)
             .replace("@@LOGO@@", logo_attribute).replace("@@SCRIPT@@", script).replace("@@DATA@@", encoded))

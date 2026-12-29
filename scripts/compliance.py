@@ -5,6 +5,7 @@ import json
 import re
 
 from catalog import load_controls
+from report_languages import translator
 
 ROOT = Path(__file__).resolve().parents[1]
 REVISION = "2.5.0"
@@ -147,16 +148,25 @@ def assess(plan, rows, decisions):
                                 records=[dict(id=c, status=rows[c]["status"], evidence=rows[c]["evidence"],
                                               decision=decisions.get(c)) for c in codes if c in rows]))
         results[key].update(items=entries, counts=dict(Counter(e["status"] for e in entries)))
-    notice = NOTICE.replace(REVISION, plan["mapping_version"])
-    if plan["mapping_version"] == REVISION:
-        notice = ("Selected evidence links for MB 2.5.0. MB- identifiers are local topics. "
-                  "Verify applicability and editions independently. No certification or legal conclusion.")
-    return dict(version=plan["mapping_version"], notice=notice, frameworks=results, controls=details,
+    return dict(version=plan["mapping_version"], notice=notice(plan["mapping_version"], "en"),
+                frameworks=results, controls=details,
                 unmapped_controls=sorted(c for c, info in details.items() if info["references"] == "UNMAPPED"))
 
 
-def render(matrix, clean):
-    lines = ["# Compliance", matrix["notice"]]
+def notice(version, language):
+    tr = translator(language)
+    if version == REVISION:
+        return tr("Selected evidence links for MB 2.5.0. MB- identifiers are local topics. "
+                  "Verify applicability and editions independently. No certification or legal conclusion.",
+                  "Izabrane veze dokaza za MB 2.5.0. MB- oznake su lokalne teme. "
+                  "Proveri primenljivost i izdanja. Bez sertifikacije ili pravnog zaključka.")
+    return tr(f"MB {version} reference selection. Local evidence only. No certification or overall score.",
+              NOTICE.replace(REVISION, version))
+
+
+def render(matrix, clean, language="en"):
+    tr = translator(language)
+    lines = [tr("# Compliance", "# Usklađenost"), notice(matrix["version"], language)]
     for key, section in matrix["frameworks"].items():
         lines.append(f"## {section['name']} · {section['edition']} ({section['kind']})")
         lines.append(section["url"])
@@ -165,11 +175,11 @@ def render(matrix, clean):
             level = " " + item["level"] if "level" in item else ""
             lines.append(f"### {key} {item['id']}{level} · {item['topic']} · {item['status']}")
             if item["missing"]:
-                lines.append("Van plana — " + ", ".join(item["missing"]))
+                lines.append(tr("Outside plan — ", "Van plana — ") + ", ".join(item["missing"]))
             for record in item["records"]:
                 decision = " · " + record["decision"] if record["decision"] else ""
                 lines.append(f"- {record['id']} · {record['status']}{decision} · {clean(record['evidence'])}")
     if matrix["unmapped_controls"]:
-        lines.append("## Kontrole bez veze sa izabranim referencama")
+        lines.append(tr("## Controls without selected references", "## Kontrole bez veze sa izabranim referencama"))
         lines.append(", ".join(matrix["unmapped_controls"]))
     return lines
