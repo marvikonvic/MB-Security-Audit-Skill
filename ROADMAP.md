@@ -1,5 +1,177 @@
 # MB Security Audit Skill roadmap
 
+## Quality, precision and security · v3.0.6 through v3.2.0
+
+**Status: planned.** The baseline is v3.0.5. All checkboxes in this cycle describe future work. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+
+### Measurable goals for v3.2.0
+
+| Metric | v3.0.5 baseline | Acceptance target |
+|---|---:|---:|
+| Entry instructions in SKILL.md | 986 tokens | At most 750, aim for 700 |
+| QUICK instructions | 5,226 tokens | At most 2,500 |
+| COMPLIANCE instructions | 7,398 tokens | At most 3,500 |
+| Individually specified controls | 5 | 455 of 455 |
+| Controls with required evidence | 455 | 455 of 455 |
+| Automated tests | 702 | At least 1,000 passing, with distinct behavioral coverage |
+| Modes with token measurements | 20 | 20 of 20 |
+| CLI and SDK decision parity | Shared assessment tests | 100% of shared cases, including denials and incomplete evidence |
+| Unresolved confirmed security regressions | Establish a triaged baseline | 0 |
+| Unauthorized external deliveries | 0 in existing tests | 0 attempts reaching a transport in isolation tests |
+| Cross-client disclosure | 0 in existing tests | 0 across reports, caches, trails and resumed reviews |
+| Existing control ID compatibility | 455 of 455 | 100%, including prior plans, baselines and mappings |
+
+Aim for a further **40–50% reduction** across the four common workflows relative to v3.0.5. Report each result and the reduction in their combined instruction count. Keep the numerical limits below distinct from estimated savings in real sessions.
+
+| Instruction route | v3.0.5 tokens | Proposed budget | Approximate reduction |
+|---|---:|---:|---:|
+| SKILL.md | 986 | 700 | 29% |
+| QUICK | 5,226 | 2,500 | 52% |
+| FULL | 5,226 | 3,500 | 33% |
+| COMPLIANCE | 7,398 | 3,500 | 53% |
+| RELEASE_REVIEW | 4,996 | 2,500 | 50% |
+| CLIENT_REPORT | 3,017 | 1,800 | 40% |
+| EVIDENCE_IMPORT | 3,854 | 2,000 | 48% |
+| RISK_ASSESSMENT | 7,130 | 3,500 | 51% |
+
+| Reference file | v3.0.5 tokens | Proposed routine read |
+|---|---:|---:|
+| SKILL.md | 986 | 650–750 |
+| references/catalog.md | 1,687 | 350–550 |
+| references/decisions.md | 516 | 300–400 |
+| references/workflows.md | 820 | 300–450 |
+| references/safety.md | 357 | 300–350 |
+| references/reporting.md | 860 | 350–500 |
+| references/compliance.md | 2,992 | 400–700 |
+| profiles/APP.md, MAG.md and MEX.md | 722, 414 and 264 respectively | Read only selected controls and required shared rules |
+
+Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files, LF endings, o200k_base tokenizer and task fixtures. Measure cold and repeat reads separately. The FULL baseline covers common instructions only. Track selected profile text, evidence, tool output and response tokens separately. Keep all mandatory safety instructions even when a budget is exceeded.
+
+### v3.0.6 · Internal Security Hardening & Technical Debt
+
+**Priority: Critical**
+
+- [ ] Triage all 25 reported Skylos findings (5 security, 1 AI defect, 11 quality and 8 dead code). Recheck incomplete dependency and AI defect coverage. Fix confirmed issues, retain required Python re-exports and dashboard JavaScript, and document each justified exception with evidence, owner and review date. Flag new untriaged findings in CI.
+- [ ] Centralize local file reads and writes. Enforce private directory permissions, approved path boundaries, file size and nesting limits. Reject unsafe symbolic links, Windows junctions and overwrites. Test atomic creation, concurrent writers and interrupted exports.
+- [ ] Classify inputs as `TRUSTED_POLICY`, `VERIFIED_EVIDENCE`, `UNTRUSTED_EVIDENCE` or `QUARANTINED` from independent provenance. Never elevate trust from a document's own label. Cover JSON, YAML, Markdown, HTML, XML, SARIF, logs, comments, metadata, paths, third-party results and prior reports.
+- [ ] Add optional `--offline-strict` with verified process isolation, restricted permissions and installation integrity. Refuse strict execution if network isolation cannot be established. Python network hooks alone are insufficient.
+- [ ] Before sensitive operations verify the signed distribution against an independently pinned key, check module inventory, control and policy hashes and dependency versions. Distinguish official, development and locally modified installations. Test altered files and unexpected modules.
+
+### v3.0.7 · Token Optimization & Progressive Disclosure 2.0
+
+**Priority: High**
+
+- [ ] Let Python select the required procedures, sections, profile rows and mappings. Separate operational instructions from explanatory material. Load examples on demand and keep mandatory rules visible.
+- [ ] Offer `--context minimal`, `standard` and `detailed`. Vary presentation only. Require identical scope, evidence requirements, decisions, exceptions and gate results across all three levels.
+- [ ] Generate a small private `summary.json` with mode, completion, gate, evaluated and total controls, coverage, severity counts, missing evidence and priority IDs. Retain full local reports. Show short findings and references first, expanding conflicts, uncertainty or requested detail.
+- [ ] Design selective reads through `summary`, `findings --severity High`, `control APP.29`, `evidence --missing`, `changes --new` and `exceptions --expiring`. Verify that filters never hide mandatory blockers in the overall summary.
+- [ ] Add per-route CI budgets for all 20 modes. Use the published limits above and establish explicit limits for remaining routes from reproducible measurements. Report overruns and require decision parity and safety tests before accepting savings.
+
+### v3.0.8 · Evidence Precision & False Positive Management
+
+**Priority: High**
+
+- [ ] Standardize confidence independently of severity. Define Confirmed for directly verified proof, High for corroborating records, Medium for partial evidence, Low for weak indications and Unknown for insufficient information. Publish a compatible mapping for legacy values and test historical reads.
+- [ ] Track owner-confirmed false positives by control, evidence digest, rationale, reviewer and expiry. Invalidate decisions on material evidence changes, reopen on criterion changes and report rates by control and profile. Never suppress a finding solely from a previous match.
+- [ ] Evaluate proposed evidence weights of 25% relevance, 20% provenance and integrity, 20% freshness, 20% completeness and 15% independent confirmation. Show each contribution. Missing mandatory proof, a wrong revision or untrusted origin must still prevent PASS regardless of the score.
+
+### v3.0.9 · Assessment Accuracy & Scoring Reliability
+
+**Priority: High**
+
+- [ ] Show the weighted score alongside completeness, coverage, confidence, missing mandatory evidence and release advice. Prevent a green dashboard state for insufficient coverage or unresolved required checks.
+- [ ] Test a synthetic 100/100 result at 42% coverage with eight required gaps. Mark it INCOMPLETE and show why the release remains on hold. Preserve the separate CI decision.
+- [ ] Compare previous and proposed scoring on the same reviewed fixtures. Explain all changes, including excluded controls, partial evidence, shared findings and expired exceptions. Verify that repeated rows cannot increase a score.
+
+### v3.1.0 · Individual Control Specifications
+
+**Priority: High**
+
+- [ ] Define a structured, selectively loaded specification for each control. Include `id`, `objective`, `applicability`, `pass_criteria`, `fail_criteria`, `warn_criteria`, `required_evidence`, `insufficient_evidence`, `verification`, `remediation`, `retest`, `false_positive_conditions`, `related_controls` and `references`. State when MANUAL, BLOCKED, SKIPPED and N/A apply.
+- [ ] Version each control independently with `version`, `last_reviewed`, `status` and `review_required`. Distinguish a changed criterion from a project regression. Preserve prior versions and flag affected decisions for reassessment without rewriting history.
+- [ ] Start with P0 profiles AUTH, APP, SEC, DEP, PRIV and CI. Count a control as individually specified only after review of its specific criteria, evidence examples, correction and boundary retests. Track the remaining IDs by cohort. Shared template text alone does not qualify.
+
+### v3.1.1 · Magento & eCommerce Control Precision
+
+**Priority: High**
+
+- [ ] Complete P1 specifications for MAG, MEX, HYVA, MARKET and EC. Cover installation, extensions, themes, listings, checkout and order evidence. Keep provider, operator and extension responsibilities distinct.
+- [ ] Replay all 15 commerce scopes with synthetic fixtures. Check applicability, independent store and integration coverage, shared evidence and duplicate scoring across composite profiles.
+
+### v3.1.2 · PHP, WordPress & Framework Control Precision
+
+**Priority: High**
+
+- [ ] Complete P2 specifications for WP, WPL, WOO, LAR and SYMFONY. Distinguish site configuration, plugin obligations, application code and framework defaults.
+- [ ] For each profile test an applicable case, a justified exclusion, insufficient evidence, a known false-positive condition and a verified correction. Record when deployment evidence is required.
+
+### v3.1.3 · Infrastructure & Cloud Control Precision
+
+**Priority: High**
+
+- [ ] Complete P3 specifications for LINUX, DOCKER, DB, WEB and BACKUP. Distinguish host, tenant, provider and shared-service responsibilities. Test configuration drift, recovery evidence and service lifecycle boundaries.
+- [ ] Complete P4 for every remaining specialized profile, including the cloud and infrastructure catalog. Reconcile the reviewed ID inventory against all 455 controls. Keep a list of gaps until every control has an independent specification and review.
+
+### v3.1.4 · Compliance Mapping Quality & Traceability
+
+**Priority: High**
+
+- [ ] Reconcile all 36 frameworks, 238 selected references and 546 existing links against versioned control IDs. Record source edition, applicability, rationale, required proof, scope limitations and review date.
+- [ ] Test missing, obsolete, duplicate and contradictory mappings. Show uncovered requirements, retain historical mappings and distinguish a changed standard from a changed project. Never infer compliance or certification from a CI gate.
+
+### v3.1.5 · Advanced Testing & Regression Prevention
+
+**Priority: High**
+
+- [ ] Build an independently reviewed synthetic golden dataset with expected outcomes for complete evidence, missing mandatory proof, wrong revisions, expiry, conflicts, valid owner exceptions, altered archives, cross-client imports, embedded instructions and incomplete assessments.
+- [ ] Use mutation tests on CI decisions, scoring, coverage, expiry, exceptions, client isolation and access to results. Report surviving mutations and investigate gaps in meaningful assertions.
+- [ ] Use property-based tests for duplicate and reordered controls, missing evidence, expired approvals and unchanged decisions across languages, report formats and context levels.
+- [ ] Preserve a regression fixture for every confirmed bug. Track false positives, false negatives, incorrect scoring, data loss, CLI/SDK divergence, security regressions and token growth. Require scenario coverage alongside the test-count target.
+
+### v3.1.6 · Verified Cache & Incremental Context
+
+**Priority: Medium**
+
+- [ ] Scope cached results to client, project, environment, revision, approved scope, Skill and Engine versions, control and policy versions, evidence digests, validity windows, approval state and exceptions. Verify integrity and authorization on every reuse.
+- [ ] Invalidate affected entries and dependent results when inputs change. Recheck time-based expiry, revocation and permissions even on a cache hit. Refuse tampered or cross-client entries and fall back to a fresh review when verification fails.
+- [ ] Compare cold and resumed runs for identical decisions, coverage and isolation. Measure tokens saved by reading verified changes and open items only.
+
+### v3.1.7 · Simplified Workflows & User Experience
+
+**Priority: Medium**
+
+- [ ] Let users describe the task in plain language. Propose profiles, confirm authorized scope, request evidence, prepare a plan, review supplied records and summarize priorities. Test a Magento extension example without executing the target.
+- [ ] Produce a missing-evidence checklist with control ID, precise missing proof, priority, responsible owner and next step. Distinguish missing policy, deployment and independent verification records.
+- [ ] Design `resume --review REVIEW-ID` to verify anchors, scope, changed evidence, expiry and prior decisions before presenting open work and changes. Require a fresh assessment for incompatible scope changes.
+- [ ] Design `explain APP.29` to show status, decisive evidence references, unmet requirements, reason and next action. Test primary storage with missing backup encryption proof.
+
+### v3.1.8 · Report Accuracy & Data Minimization
+
+**Priority: High**
+
+- [ ] Offer `--redaction standard`, `strict` and `client`. Cover API keys, OAuth tokens, session IDs, connection strings, private keys, credentials, email addresses, phone numbers, user identifiers and usernames in local paths. Mask private IPs and internal hostnames for client exports.
+- [ ] Check filenames, errors, logs, metadata, attachments and every output format, including hidden workbook data, document XML, PDF text and embedded dashboard content. Use synthetic canaries to detect cross-client disclosure and accidental secret retention.
+- [ ] Require an additional pre-export check for client packages. Keep complete records private and ensure summaries, translations and redaction preserve decisions, coverage, limitations and traceable references.
+
+### v3.1.9 · Cross-platform Reliability & Performance
+
+**Priority: Medium**
+
+- [ ] Rehearse clean installation, signature verification, upgrades, rollback, strict isolation and safe output creation on Windows, macOS and Linux across supported Python versions. Cover path length, Unicode, permissions, links and interrupted writes.
+- [ ] Benchmark cold and warm startup, peak memory, report generation and large evidence bundles with fixed inputs. Record host details and comparable baselines. Review regressions without dropping tests or silently reducing coverage.
+
+### v3.2.0 · Quality & Security Validation
+
+**Priority: Critical**
+
+- [ ] Publish a pass, failure or documented gap for each measurable goal above. Reproduce token budgets across all modes and compare minimal, standard and detailed results on the same synthetic evidence.
+- [ ] Verify 455 individual specifications, ID stability, historical reads, score parity, mapping traceability, independent approvals, offline behavior and client isolation. Run the complete local suite, platform matrix, browser checks, static analysis and GitHub CI.
+- [ ] Resolve confirmed security regressions before release. Record remaining tool coverage limits, independently review exceptions and verify reproducible artifacts, signed checksums and rollback. Leave release approval with the owner.
+
+### Deferred during this cycle
+
+Defer new compliance frameworks, Magento profiles, languages and report formats. Keep MCP, mandatory Docker, cloud synchronization, direct external delivery and automatic target execution out of the standalone Skill. Avoid new mandatory Python dependencies without a documented need. Consider service-level capabilities separately for the Engine or Platform.
+
 ## v2.0.1 · Public Release Preparation
 
 Distribution checks, privacy and email review, attribution, community files and release verification. Follow the [publication checklist](docs/distribution.md) before accepting public contributions.
@@ -30,7 +202,7 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 
 ## Quality and usability roadmap · v3.0.1 through v3.0.5
 
-The first three milestones are complete. Two remain planned. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
+All five milestones are complete. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
 
 | Milestone | Priority | Acceptance |
 |---|---|---|
