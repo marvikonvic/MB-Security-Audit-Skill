@@ -30,12 +30,12 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 
 ## Quality and usability roadmap · v3.0.1 through v3.2.0
 
-The first milestone is complete. The four remaining milestones are planned. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
+The first two milestones are complete. The three remaining milestones are planned. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
 
 | Milestone | Priority | Acceptance |
 |---|---|---|
 | v3.0.1 · implemented · [Skill Clarity & Documentation Cleanup](docs/context-budget.md) | High | Every supported mode routes correctly. Measure the reduction in context with the same tasks and tokenizer. |
-| v3.0.2 · External Delivery Security Hardening | Critical | Default workflows produce local drafts. An agent-generated digest alone never permits delivery. |
+| v3.0.2 · implemented · [External Delivery Security Hardening](docs/draft-only.md) | Critical | Default workflows produce local drafts. An agent-generated digest alone never permits delivery. |
 | v3.0.3 · English First & Localization Consistency | High | English is the default for generated text. Serbian Latin is the only Serbian output option. |
 | v3.1.0 · Control Quality & Deduplication | High | Review all 455 controls and demonstrate stable scoring without double counting. |
 | v3.2.0 · Evidence Trust & Human Approval Boundaries | High | Untrusted content cannot change scope, authorize actions or override a decision. |
@@ -57,10 +57,10 @@ The first milestone is complete. The four remaining milestones are planned. Focu
 
 ### v3.0.2 · External Delivery Security Hardening
 
-- [ ] Make local generation, preview and export the default. Disable direct delivery and ticket creation by default for GitHub Issues, GitLab Issues, Jira, Slack and Microsoft Teams. Review adapters/drafts.py, the send command, CI examples and documentation together.
-- [ ] Treat the payload and destination hash as an integrity check only. Reject self-generated approval, absent approval and content or destination changes. Test with synthetic requests, mocked transports and blocked outbound access.
-- [ ] Define the standalone Skill as draft-only. Plan a separately installed, optional delivery service with independent credentials and human authorization. Keep policy evaluation in the Engine and user identity, approval workflows and integrations in the Platform.
-- [ ] Publish a compatibility and deprecation plan for existing send users. Preserve local drafts and exports. Schedule incompatible command removal for a major release if necessary. Do not retain an unsafe authorization path during transition.
+- [x] Make local generation, preview and export the default. Disable direct delivery and ticket creation by default for GitHub Issues, GitLab Issues, Jira, Slack and Microsoft Teams. Review adapters/drafts.py, the send command, CI examples and documentation together.
+- [x] Treat the payload and destination hash as an integrity check only. Reject self-generated approval, absent approval and content or destination changes. Test with synthetic requests, mocked transports and blocked outbound access.
+- [x] Define the standalone Skill as draft-only. Plan a separately installed, optional delivery service with independent credentials and human authorization. Keep policy evaluation in the Engine and user identity, approval workflows and integrations in the Platform.
+- [x] Publish a compatibility and deprecation plan for existing send users. Preserve local drafts and exports. Schedule incompatible command removal for a major release if necessary. Do not retain an unsafe authorization path during transition.
 
 ### v3.0.3 · English First & Localization Consistency
 

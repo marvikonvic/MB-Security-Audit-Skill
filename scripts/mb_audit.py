@@ -2,8 +2,6 @@
 import argparse
 import csv
 from datetime import date, datetime, timezone
-from http.client import HTTPException
-import os
 from pathlib import Path
 import sys
 import yaml
@@ -15,7 +13,7 @@ from core.policy import LAYERS, load_policy
 from sdk_runtime import assess as sdk_assess
 from core.records import compare, convert, digest, encoded, read_json, restore, save, seal, verify
 from evidence_io import artifact, decode, local_file, safe_label
-from adapters.drafts import DESTINATIONS, approval, deliver, draft
+from adapters.drafts import DESTINATIONS, draft
 import plan
 from reliability import VERSION, redact
 from report import ROOT, evaluate, require, validate, write_reports
@@ -28,14 +26,25 @@ COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "
             "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
 
 
+def draft_path(value):
+    normalized = value.replace("\\", "/")
+    if not value.strip() or normalized.startswith("//") or "://" in normalized:
+        raise ValueError("Use local draft paths")
+    return Path(value)
+
+
 def parser_for(command):
     parser = argparse.ArgumentParser(prog="mb-audit "+command, allow_abbrev=False)
+    if command == "send":
+        parser.description = "Deprecated. External delivery is disabled. Use draft --preview or draft --out."
+        return parser
+
     def paths(*names, optional=False):
         for key in names:
             parser.add_argument("--"+key, required=not optional, type=Path)
-    if command not in ("self-test", "validate", "verify", "rollback", "migrate", "send"):
+    if command not in ("self-test", "validate", "verify", "rollback", "migrate"):
         parser.add_argument("--reviewer", required=True)
-    if command not in ("self-test", "validate", "verify", "send", "migrate", "plan"):
+    if command not in ("self-test", "validate", "verify", "draft", "migrate", "plan"):
         paths("out")
     if command in ASSESS:
         paths("plan", "input")
@@ -44,7 +53,7 @@ def parser_for(command):
         parser.add_argument("--as-of", help="Policy evaluation date YYYY-MM-DD")
         parser.add_argument("--plugin", action="append", default=[], help="Reviewed aggregate plugin ID")
         parser.add_argument("--ci", action="store_true")
-    if command in ("validate", "migrate", "shared", "draft", "send"):
+    if command in ("validate", "migrate", "shared"):
         paths("source")
     if command == "validate":
         parser.add_argument("--schema", choices=[p.name.split(".")[0] for p in (ROOT/"schemas").glob("*.schema.json")], required=True)
@@ -94,10 +103,13 @@ def parser_for(command):
         parser.add_argument("--mode", default="PORTFOLIO_REVIEW" if command == "portfolio" else "CLIENT_REPORT")
         for key in ("client", "type", "language"):
             parser.add_argument("--"+key)
-    if command in ("send", "draft"):
+    if command == "draft":
+        parser.add_argument("--source", required=True)
+        output = parser.add_mutually_exclusive_group(required=True)
+        output.add_argument("--out", help="New private directory for draft.json and trail")
+        output.add_argument("--preview", action="store_true", help="Show provider, gate and count only")
         parser.add_argument("--provider", choices=DESTINATIONS, required=True)
         parser.add_argument("--jira-key")
-        parser.add_argument("--approve")
     return parser
 
 
@@ -141,6 +153,13 @@ def run(argv):
         print("mb-audit", VERSION, "|", " ".join((*COMMANDS, *readiness.COMMANDS)))
         return 0 if argv in (["--help"], ["-h"]) else 3
     command = argv[0]
+    # Reject legacy invocations before parsing user-supplied values or touching any source.
+    if command == "send" and argv[1:] not in (["--help"], ["-h"]):
+        print("send is disabled. Use draft --preview or draft --out locally.", file=sys.stderr)
+        return 3
+    if command == "draft" and any(arg.split("=", 1)[0] == "--approve" for arg in argv[1:]):
+        print("Drafts do not accept approval tokens.", file=sys.stderr)
+        return 3
     parser = parser_for(command)
     if command == "plan":
         if "--help" in argv or "-h" in argv:
@@ -279,17 +298,17 @@ def run(argv):
                         inputs[path] = digest(artifact(args.manifest.parent, path))
         model, images = build(args.manifest, args.mode, args.client, args.type, args.language or "en")
         export(args.out, model, images)
-    elif command in ("draft", "send"):
-        payload = draft(args.provider, read("source", "report"), args.jira_key)
-        if command == "send":
-            url = os.environ["MB_ENDPOINT"]
-            if not args.approve:
-                print("No request sent. Approval digest", approval(args.provider, url, payload))
-            else:
-                print("HTTP", deliver(args.provider, url, payload, args.approve))
+    elif command == "draft":
+        args.source = draft_path(args.source)
+        if not args.preview:
+            args.out = draft_path(args.out)
+        report = read("source", "report")
+        payload = draft(args.provider, report, args.jira_key)
+        if args.preview:
+            count = sum(row["status"] in ("FAIL", "WARN") for row in report["input"]["rows"])
+            print("Local preview", args.provider, report["gate"], count, "open")
             return 0
-        require(not args.approve, "Draft only")
-        args.out.mkdir(parents=True)
+        args.out.mkdir(mode=0o700, parents=True)
         save(args.out/"draft.json", payload)
     anchor = seal(args.out, args.reviewer, command, inputs, events, started)
     print("TRAIL", anchor)
@@ -300,7 +319,7 @@ def main():
     try:
         return run(sys.argv[1:])
     except (ValueError, OSError, csv.Error, IndexError, OverflowError, KeyError, AttributeError,
-            TypeError, RecursionError, HTTPException, yaml.YAMLError) as error:
+            TypeError, RecursionError, yaml.YAMLError) as error:
         print("Command rejected. Check scope, input contract and destination.", type(error).__name__, file=sys.stderr)
         return 3
 

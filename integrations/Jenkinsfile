@@ -1,3 +1,4 @@
+// Local assessment only. Keep delivery credentials off this runner and outputs private.
 pipeline {
   agent { label 'mb-audit' }
   options { skipDefaultCheckout(true) }

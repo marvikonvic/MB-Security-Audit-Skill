@@ -19,3 +19,7 @@ Our targets are acknowledgement within seven days and a triage update within fou
 Use only your own isolated local installation and synthetic data. Do not interact with third-party infrastructure, real accounts, private data or production systems. Stop if unexpected data appears. The project welcomes good-faith reports within these boundaries. This policy cannot authorize access to other systems or grant legal immunity. Report issues in third-party packages directly to their maintainers.
 
 Obtain plans, policies, prior baselines and approvals from trusted sources. Review every export before sharing. Follow the [operating rules](references/safety.md).
+
+## External delivery in v3.0.2
+
+Provider integrations support preview and local export only. Remove delivery credentials and migrate existing automation using the [draft-only guide](docs/draft-only.md). The deprecated send command fails closed. A digest cannot authenticate an approver.

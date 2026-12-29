@@ -1,3 +1,4 @@
+# Local assessment only. Keep delivery credentials off this runner and outputs private.
 mb-review:
   tags: [mb-audit]
   when: manual

@@ -73,3 +73,7 @@ Use the [SDK v1 guide](docs/sdk.md) for local integrations and verified installa
 ## Task routing and context use
 
 Keep the [mode and command tables](SKILL.md#modes) aligned with the CLI, plan schema and workflow guide. The entry document owns the mandatory safety rules. Load the smallest relevant procedure and approved evidence for each task. Keep full assessment artifacts available for independent review. See the [measurement protocol](docs/context-budget.md).
+
+## External delivery in v3.0.2
+
+Provider integrations support preview and local export only. Remove delivery credentials and migrate existing automation using the [draft-only guide](docs/draft-only.md). The deprecated send command fails closed. A digest cannot authenticate an approver.

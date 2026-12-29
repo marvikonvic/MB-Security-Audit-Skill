@@ -35,6 +35,14 @@ def smoke(work):
     info = json.loads(output)
     if not info["ok"] or info["version"] != meta["release"] or info["checks"]["sdk"]["api"] != 1:
         raise ValueError("Launcher mismatch")
+    preview = run(installed, "mb-audit", "draft", "--reviewer", "QA", "--provider", "github",
+                  "--source", "assets/portfolio/Atlas/sample-1.json", "--preview")
+    if preview.strip() != b"Local preview github BLOCK 1 open":
+        raise ValueError("Unexpected draft preview")
+    blocked = subprocess.run([sys.executable, "-B", "mb-audit", "send"], cwd=installed,
+                             capture_output=True, timeout=60)
+    if blocked.returncode != 3 or blocked.stdout or b"disabled" not in blocked.stderr:
+        raise ValueError("Delivery boundary failed")
     run(installed, "mb-audit", "ci", "--manifest-sha256", pin)
     print("PASS portable archive, launcher, SDK and offline CI", meta["release"])
 

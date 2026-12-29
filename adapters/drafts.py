@@ -1,6 +1,4 @@
-"""Create provider payloads locally. Delivery requires a destination-bound digest."""
-from http.client import HTTPSConnection
-import os
+"""Create provider drafts locally. No credentials or network transport."""
 import re
 from urllib.parse import urlsplit
 
@@ -37,7 +35,9 @@ def draft(provider, result, project=None):
     return {"title": title, "body" if provider == "github" else "description": body}
 
 
-def approval(provider, url, payload):
+def destination_digest(provider, url, payload):
+    """Legacy integrity calculation only. Never evidence of human authorization."""
+    require(provider in DESTINATIONS, "Unknown provider")
     parsed = urlsplit(url)
     host, path = DESTINATIONS[provider]
     require(parsed.scheme == "https" and parsed.netloc == parsed.hostname and not parsed.fragment
@@ -47,18 +47,10 @@ def approval(provider, url, payload):
     return digest(encoded([provider, url, payload]))
 
 
+# Retain the old import for integrations comparing archived checksums.
+approval = destination_digest
+
+
 def deliver(provider, url, payload, approved):
-    require(approved and approved == approval(provider, url, payload), "Approval mismatch")
-    parsed = urlsplit(url)
-    headers = {"Content-Type": "application/json"}
-    if provider in ("github", "gitlab", "jira"):
-        headers["Authorization"] = os.environ["MB_AUTHORIZATION"]
-    client = HTTPSConnection(parsed.hostname, timeout=15)
-    try:
-        target = parsed.path + ("?"+parsed.query if parsed.query else "")
-        client.request("POST", target, encoded(payload), headers)
-        response = client.getresponse()
-        require(200 <= response.status < 300, "Delivery failed")
-        return response.status
-    finally:
-        client.close()
+    """Deprecated compatibility boundary. Never inspect arguments or make a request."""
+    raise ValueError("External delivery disabled. Use a local draft.")

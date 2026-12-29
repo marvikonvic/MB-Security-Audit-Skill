@@ -1,3 +1,9 @@
+# 3.0.2 · External Delivery Security Hardening
+
+- Removed outbound delivery for GitHub Issues, GitLab Issues, Jira, Slack and Microsoft Teams. The deprecated send command refuses delivery with exit code 3, even with a matching checksum. This intentionally stops existing delivery automation.
+- Added a summary-only preview and preserved private draft exports and trail verification. No provider credentials are needed. See the [migration guide](docs/draft-only.md) before upgrading automated jobs.
+- Added 12 regression tests, strengthened the five provider checks and verified preview and rejection in the installed archive. Language defaults, assessment logic and the Engine pin remain unchanged.
+
 # 3.0.1 · Skill Clarity and Documentation Cleanup
 
 - Replaced version-specific instructions and the long mode selection paragraph with two routing tables. Kept safety, scope, explicit approvals and reporting rules in the startup instructions.

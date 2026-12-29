@@ -1,4 +1,4 @@
-# Upgrading to 3.0.1
+# Upgrading to 3.0.2
 
 Follow the [readiness checklist](../docs/readiness.md). Install the new package separately with pinned dependencies. Preserve the old runtime. Follow the [migration and rollback procedure](../docs/platform.md). Existing Python entry points remain available. Revalidate approved presets and keep the independent digest before using new policy outputs.
 
@@ -69,3 +69,7 @@ python scripts/resume.py --plan ../mb-plan/plan.json --report ../mb-result/final
 Compare pending.json, continue in the new input.json and supply valid baseline and exception records again during assessment. Keep policy and plan versions unchanged. The script checks plan and catalog equality. File authenticity requires separate verification. Finish data entry before setting stop to NONE.
 
 See the [SDK and portable installation guide](../docs/sdk.md) for verification, supported systems and rollback.
+
+## External delivery in v3.0.2
+
+Provider integrations support preview and local export only. Remove delivery credentials and migrate existing automation using the [draft-only guide](../docs/draft-only.md). The deprecated send command fails closed. A digest cannot authenticate an approver.

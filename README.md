@@ -4,9 +4,9 @@
 
 [![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
-[![v3.0.1](https://img.shields.io/badge/release-v3.0.1-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.1)
+[![v3.0.2](https://img.shields.io/badge/release-v3.0.2-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.2)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![648 tests](https://img.shields.io/badge/SELF__TEST-648_tests-08776c)
+![660 tests](https://img.shields.io/badge/SELF__TEST-660_tests-08776c)
 
 MB Security Audit Skill reviews security controls for PHP applications, extensions and infrastructure locally. It builds a register from approved evidence, tracks changes between releases and recommends a CI decision.
 
@@ -18,7 +18,7 @@ Based on [Cloudflare Security Audit Skill](https://github.com/cloudflare/securit
 
 ### Choose a workflow
 
-This repository contains **standalone Skill v3.0.1**. Once installed, it runs locally without Docker, a database or a web server. The first example uses bundled synthetic records. For your own project, prepare an approved scope, a release identifier and evidence for that release.
+This repository contains **standalone Skill v3.0.2**. Once installed, it runs locally without Docker, a database or a web server. The first example uses bundled synthetic records. For your own project, prepare an approved scope, a release identifier and evidence for that release.
 
 | I want to… | Start here |
 |---|---|
@@ -41,7 +41,7 @@ python mb-audit upgrade-check
 python mb-audit ci
 ~~~
 
-Skill v3.0.1 includes a [verified Engine bundle](docs/engine.md) from the 2.1.0 development snapshot. The engine-check command compares eight synthetic decision cases offline. Existing commands and all 455 controls remain available.
+Skill v3.0.2 includes a [verified Engine bundle](docs/engine.md) from the 2.1.0 development snapshot. The engine-check command compares eight synthetic decision cases offline. Existing commands and all 455 controls remain available.
 
 Use [evidence-review](references/evidence.md) to check a sealed import, inspect six quality factors, flag conflicts and expiry, and record independent decisions. Retention holds apply to all versions. Files stay in place.
 
@@ -69,7 +69,7 @@ The example intentionally returns `Assessment BLOCK Policy BLOCK`. The [CLI guid
 
 **How to read the results**
 
-1. SELF_TEST checks the package. Expect 648 passing tests.
+1. SELF_TEST checks the package. Expect 660 passing tests.
 2. Open `../demo-v2/report.html`. Control `BACKUP.01` passed, `BACKUP.02` awaits manual review and `BACKUP.03` records a missed recovery drill. Two of three controls were evaluated. This explains the 66.67% coverage even though only one control passed.
 3. Find the proposed fix in `../demo-v2/REMEDIATION-PLAN.md`. For the retest, obtain a new record of a successful restore.
 4. Open `../vps-v2/shared.json` to see why the decision is `REVIEW`. Shop and News share a backup scope and report different PHP versions. Ask the administrator whether both choices are intentional.
@@ -280,6 +280,13 @@ python scripts/self_test.py
 
 ### Usage
 
+**Local drafts only.** Review a summary with `--preview` or create a private draft and audit trail with `--out`. GitHub, GitLab, Jira, Slack and Teams formats are supported. The deprecated `send` command refuses delivery even with a matching digest. [Migrate existing automation](docs/draft-only.md).
+
+```sh
+python mb-audit draft --provider github --reviewer QA --source assets/portfolio/Atlas/sample-1.json --preview
+python mb-audit draft --provider github --reviewer QA --source assets/portfolio/Atlas/sample-1.json --out ../private-draft
+```
+
 Start with the [20-mode routing table](SKILL.md#modes). Open the procedure for your task and keep detailed evidence in private artifacts. For package checks, run only SELF_TEST. The [context benchmark](docs/context-budget.md) measures instruction text separately from actual session use.
 
 The [Python SDK v1 and portable installer](docs/sdk.md) work with the same verified ZIP on Windows, macOS and Linux. Run `python mb-audit sdk-info` to list reviewed plugins. Add `--plugin status-summary` to a report command for local status counts. Plugins are opt-in and cannot change assessment or policy decisions.
@@ -329,7 +336,7 @@ Both interactive reports were generated with v2.0.2. Each shows three synthetic 
 ### Upgrading
 
 1. Store the prior installation, approved baseline and private work files separately.
-2. Download the [v3.0.1 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.1), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
+2. Download the [v3.0.2 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.2), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
 3. Use a v1 or v2 baseline and matching base_ref. Check [migration](references/upgrade.md) before approving a catalog 1.2 snapshot.
 4. Replace the installation only after verification. Restore the saved copy with its original baseline for rollback. Version 1.4 retained previous baseline and plan formats.
 
@@ -359,11 +366,11 @@ Teams can review approved evidence locally and repeat a release decision with th
 
 ### Supported versions and release verification
 
-Use the latest supported 3.0.x patch. Download the ZIP and signed checksums from the [release](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.1). [Verify the signing key and signature](docs/distribution.md) first. Compare the entire ZIP digest with SHA256SUMS before extraction.
+Use the latest supported 3.0.x patch. Download the ZIP and signed checksums from the [release](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.2). [Verify the signing key and signature](docs/distribution.md) first. Compare the entire ZIP digest with SHA256SUMS before extraction.
 
-- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.0.1.zip -Algorithm SHA256`
-- macOS — `shasum -a 256 mb-security-audit-3.0.1.zip`
-- Linux — `sha256sum mb-security-audit-3.0.1.zip`
+- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.0.2.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 mb-security-audit-3.0.2.zip`
+- Linux — `sha256sum mb-security-audit-3.0.2.zip`
 
 ### Contributing and support
 

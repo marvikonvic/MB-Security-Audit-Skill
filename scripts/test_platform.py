@@ -184,7 +184,7 @@ class PlatformTests(unittest.TestCase):
         self.assertEqual(review(self.shared)["issues"][0]["status"], "MISSING")
 
     def test_draft_only(self):
-        with patch("adapters.drafts.HTTPSConnection") as connection:
+        with patch("http.client.HTTPSConnection") as connection:
             self.cli("draft", "--provider", "github", "--source", ASSETS/"portfolio/Atlas/sample-1.json",
                      "--reviewer", "QA", "--out", self.out)
             connection.assert_not_called()
@@ -193,7 +193,7 @@ class PlatformTests(unittest.TestCase):
         self.assertRaises(ValueError, approval, "github", "https://example.org/repos/a/b/issues", {})
 
     def test_confirmation_required(self):
-        with patch("adapters.drafts.HTTPSConnection") as connection:
+        with patch("http.client.HTTPSConnection") as connection:
             self.assertRaises(ValueError, deliver, "slack", ENDPOINTS["slack"], {}, "")
             connection.assert_not_called()
 
@@ -235,19 +235,18 @@ def provider_test(key):
         self.assertNotIn(self.data["rows"][-1]["evidence"], str(payload))
         url = ENDPOINTS[key]
         token = approval(key, url, payload)
-        with patch("adapters.drafts.HTTPSConnection") as connection, patch.dict("os.environ", MB_AUTHORIZATION="fixture"):
+        with patch("http.client.HTTPSConnection") as connection, patch.dict("os.environ", MB_AUTHORIZATION="fixture"):
             self.assertRaises(ValueError, deliver, key, url, {}, token)
+            self.assertRaises(ValueError, deliver, key, url, payload, token)
+            self.assertRaises(ValueError, deliver, key, url + "?changed", payload, token)
             connection.assert_not_called()
-            connection.return_value.getresponse.return_value.status = 201
-            self.assertEqual(deliver(key, url, payload, token), 201)
-            connection.return_value.request.assert_called_once()
     return test
 
 
 def module_test(name):
     def test(self):
         record = read_json(ROOT/name/"contract.json")
-        self.assertEqual((name, 1, "3.0.1"), (record["module"], record["interface"], record["release"]))
+        self.assertEqual((name, 1, "3.0.2"), (record["module"], record["interface"], record["release"]))
         self.assertTrue((ROOT/record["entry"]).is_file())
         self.assertIn("2.0", record["compatible"])
     return test
