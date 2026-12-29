@@ -1,0 +1,90 @@
+{
+  "trend": {
+    "Critical": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "High": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Medium": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Low": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    },
+    "Informational": {
+      "before": null,
+      "after": 0,
+      "delta": null
+    }
+  },
+  "plan": {
+    "project": "demo",
+    "env": "staging",
+    "revision": "release-1",
+    "mode": "QUICK",
+    "scope": "Primer evidencije oporavka",
+    "controls": [
+      "BACKUP.01",
+      "BACKUP.02",
+      "BACKUP.03"
+    ],
+    "required": [
+      "BACKUP.01",
+      "BACKUP.03"
+    ]
+  },
+  "input": {
+    "project": "demo",
+    "env": "staging",
+    "revision": "release-1",
+    "run_date": "2026-12-20",
+    "tools": "Sintetički primer, MB 2.0.0",
+    "limits": "Bez pristupa okruženju",
+    "stop": "NONE",
+    "rows": [
+      {
+        "id": "BACKUP.01",
+        "status": "PASS",
+        "verification": "TEST_VERIFIED",
+        "review": "NOT_REVIEWED",
+        "evidence": "DEMO / BACKUP.01"
+      },
+      {
+        "id": "BACKUP.02",
+        "status": "PASS",
+        "verification": "TEST_VERIFIED",
+        "review": "NOT_REVIEWED",
+        "evidence": "DEMO / BACKUP.02"
+      },
+      {
+        "id": "BACKUP.03",
+        "status": "PASS",
+        "verification": "TEST_VERIFIED",
+        "review": "NOT_REVIEWED",
+        "evidence": "DEMO / BACKUP.03"
+      }
+    ]
+  },
+  "coverage": {
+    "planned": 3,
+    "evaluated": 3,
+    "applicable": 3,
+    "percent": 100.0,
+    "counts": {
+      "PASS": 3
+    }
+  },
+  "completion": "COMPLETE",
+  "gate": "ALLOW",
+  "changes": {},
+  "decisions": {}
+}

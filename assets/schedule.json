@@ -1,0 +1,50 @@
+{
+  "contract": 1,
+  "id": "backup-review",
+  "project": "demo",
+  "env": "staging",
+  "owner": "QA",
+  "enabled": true,
+  "start": "2026-12-13",
+  "frequency": "WEEKLY",
+  "interval": 1,
+  "lookahead_days": 30,
+  "warning_days": 7,
+  "windows": [
+    7,
+    30,
+    90
+  ],
+  "job": {
+    "plan": {
+      "file": "plan.json",
+      "sha256": "52f499df632249fc78810acb85a5ceb847f6b03e6315cdf3a6ef60626489d405"
+    },
+    "input": {
+      "file": "input.json",
+      "sha256": "8c44d8a10127c7d274a6c4a7bfa66d166b9a843e4367706e87973a10a76ec561"
+    }
+  },
+  "history": [
+    {
+      "file": "schedule-history.json",
+      "sha256": "f76d274d486333310d94a588e92d03ffe37f78ee8923f9f71cf2958e7f12d4b7"
+    }
+  ],
+  "deadlines": [
+    {
+      "id": "EV-1",
+      "kind": "EVIDENCE",
+      "due": "2026-12-30",
+      "owner": "Operations",
+      "resolved": false
+    },
+    {
+      "id": "FIX-1",
+      "kind": "REMEDIATION",
+      "due": "2026-12-26",
+      "owner": "Recovery",
+      "resolved": false
+    }
+  ]
+}

@@ -247,7 +247,7 @@ def provider_test(key):
 def module_test(name):
     def test(self):
         record = read_json(ROOT/name/"contract.json")
-        self.assertEqual((name, 1, "2.7.0"), (record["module"], record["interface"], record["release"]))
+        self.assertEqual((name, 1, "2.8.0"), (record["module"], record["interface"], record["release"]))
         self.assertTrue((ROOT/record["entry"]).is_file())
         self.assertIn("2.0", record["compatible"])
     return test

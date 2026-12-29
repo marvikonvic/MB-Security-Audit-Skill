@@ -1,3 +1,9 @@
+# 2.8.0 · Continuous Review
+
+- Added offline daily, weekly and monthly scheduling for pinned local assessments. Explicit execution evaluates the latest due period and preserves earlier missed reviews.
+- Exported an iCalendar snapshot, local reminders for expiry and remediation, and comparable trend windows. Verified prior runs suppress duplicate notifications and executions.
+- Added 20 regression tests and a synthetic replay. No background service or external delivery is enabled. The bundled Engine remains at 2.1.0.
+
 # 2.7.0 · Cloud and Infrastructure
 
 - Added 20 composite profiles with 60 setting fingerprints across 99 existing controls. The planner records separate commerce and infrastructure scopes and deduplicates shared IDs.

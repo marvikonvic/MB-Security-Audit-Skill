@@ -57,3 +57,7 @@ For Magento commerce scopes, Extension Passports and Marketplace reviews follow 
 ## Cloud and infrastructure in 2.7.0
 
 For INFRA-ALL, individual infrastructure profiles and infrastructure-review follow the [offline guide](references/infrastructure.md). Require an independently pinned approval. Report configuration drift, inventory gaps, SBOM discrepancies, lifecycle, VEX and provenance separately. Never contact providers or infer deployment approval.
+
+## Continuous Review in 2.8.0
+
+Use the [continuous review guide](references/continuous-review.md) for local calendars, reminders and trend windows. Preview by default. Require an enabled schedule and --run-due for execution. Verify the previous anchor before resuming. Keep scheduler results separate from assessment gates. Do not install jobs or send notifications externally.
