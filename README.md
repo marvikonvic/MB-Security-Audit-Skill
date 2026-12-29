@@ -1,6 +1,6 @@
 # MB Security Audit Skill
 
-**English** · [Srpski](README-sr.md) · [Installation](#installation) · [Usage](#usage) · [Roadmap](ROADMAP.md)
+**English** · [Srpski](README-sr.md) · [Installation](#installation) · [Usage](#usage)
 
 [![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
@@ -8,13 +8,70 @@
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
 ![702 tests](https://img.shields.io/badge/SELF__TEST-702_tests-08776c)
 
-MB Security Audit Skill reviews security controls for PHP applications, extensions and infrastructure locally. It builds a register from approved evidence, tracks changes between releases and recommends a CI decision.
+Offline, evidence-based security control reviews for Magento 2, WordPress, Laravel, PHP and infrastructure. Built for Codex and Claude Code. Not a vulnerability scanner or penetration testing tool.
 
 Based on [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill), MB adapts the methodology to existing evidence. The repository preserves the [original Cloudflare MIT license](licenses/Cloudflare-MIT.txt).
 
 ### Contents
 
-[Choose a workflow](#choose-a-workflow) · [First review](#first-review) · [Policies and audit trail](#policies-and-audit-trail) · [Features](#features) · [Release review](#release-review) · [Portfolio reporting](#portfolio-reporting) · [Risk management](#risk-management) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test) · [Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq) · [Privacy](#privacy) · [Development](#development) · [Credits](#credits) · [License](#license)
+[Key characteristics](#key-characteristics) · [At a glance](#at-a-glance) · [How to use it](#how-to-use-it) · [Choose a workflow](#choose-a-workflow) · [First review](#first-review) · [Policies and audit trail](#policies-and-audit-trail) · [Features](#features)
+
+[Release review](#release-review) · [Portfolio reporting](#portfolio-reporting) · [Risk management](#risk-management) · [Evidence automation](#evidence-automation) · [Integrations](#integrations) · [Offline dashboard](#offline-dashboard) · [Compliance mapping](#compliance-mapping) · [Profiles](#profiles) · [Self-test](#self-test)
+
+[Comparison](#comparison) · [Technology](#technology) · [Requirements](#requirements) · [Installation](#installation) · [Usage](#usage) · [Reports and CI](#reports-and-ci) · [Sample reports](#sample-reports) · [Upgrading](#upgrading) · [FAQ](#faq)
+
+[Privacy](#privacy) · [Development](#development) · [Why use this Skill?](#why-use-this-skill) · [Supported versions and release verification](#supported-versions-and-release-verification) · [Contributing and support](#contributing-and-support) · [Credits](#credits) · [License](#license)
+
+### Key characteristics
+
+Use approved evidence to identify gaps, assign follow-up work and compare releases.
+
+| Area | Capabilities |
+|---|---|
+| [Token use](docs/context-budget.md) | Read only the procedure for the selected mode. Python processes evidence locally. Return short findings, control IDs and file references instead of repeating logs. Reuse verified results only when client, scope, environment, revision, policy and evidence match. Recheck expiry and authorization. The benchmark covers all 20 modes. |
+| [Control quality](docs/control-quality.md) | Each control identifies required evidence. Generate scoped verification, remediation and retest guidance. Group repeated findings by issue reference and decision. Distinguish PASS, FAIL, WARN, MANUAL, BLOCKED, SKIPPED and N/A. Share evidence across independent decisions, reject duplicate scoring and preserve IDs and baselines. Automated checks flag missing fields and invalid relationships. |
+| [Trust and privacy](docs/evidence-trust.md) | Flag possible instructions in logs, reports, comments and metadata. Mask known credential patterns, verify package integrity, keep client records separate and stay within the approved scope. Owners retain consequential decisions. Local approval claims are denied and external delivery is disabled. |
+| [Technology coverage](references/catalog.md) | Magento 2, Adobe Commerce, Hyvä, WordPress, WooCommerce, PHP, Laravel, Symfony, Laminas, REST, GraphQL, webhooks, AI applications, MFA and passkeys. Infrastructure includes Linux, Docker, Kubernetes, Nginx, Apache, MySQL, MariaDB, Redis, OpenSearch, Elasticsearch, Cloudflare, OVH, GitHub Actions and GitLab CI/CD. For Mage-OS, confirm which Magento controls apply. There is no dedicated Mage-OS profile. |
+| [Compliance and privacy](#compliance-mapping) | Map controls to selected requirements and show missing evidence. Review processing, retention and deletion records, sign-up age rules, marketing consent and unsubscribe handling. Separate privacy checks cover COPPA, CCPA/CPRA and Swiss FADP alongside GDPR. |
+| [Evidence automation](#evidence-automation) | Import existing reports, preserve provenance, SHA-256 digests and history, and identify duplicates, conflicts and expired evidence. Reconcile dependencies and review CycloneDX or SPDX inventories, configuration drift and end-of-support dates. |
+| [Risk and remediation](#risk-management) | Track a weighted 0–100 score alongside coverage and completeness. Prioritize by severity and business impact. Record critical assets, SLAs, overdue work, exceptions, accepted risks and remediation budgets. Compare progress and verify fixes. |
+| [Reporting](#reports-and-ci) | Filter and search the offline dashboard, inspect history and compare reviews. Customize logos and colors for client, executive and technical reports. Formats across workflows include HTML, Markdown, PDF, DOCX, XLSX, CSV, JSON, SARIF and JUnit. Reports and the dashboard default to English with independent Serbian Latin options. |
+| [Magento Professional](references/commerce.md) | Review extension passports, marketplace submissions, version compatibility, dependencies, checkout, payments, customer data, ACLs, CSP, APIs and configuration. Include Hyvä and Hyvä Checkout where applicable and assess release readiness. |
+| [Automation and integrations](#integrations) | Use the `mb-audit` CLI, Python SDK v1, verified modular Engine and reviewed opt-in plugins. Review calendars, schedules, local notifications and trends. Prepare GitHub Issues, GitLab Issues, Jira, Slack and Teams drafts. Keep assessment, policy, CI and release recommendations separate. |
+| [Portfolio management](#portfolio-reporting) | Compare projects and trends across releases, review shared infrastructure and VPS resources, and isolate each client export. Use incremental reviews and retests to track changes. |
+| [Installation and reliability](#installation) | Use Codex or Claude Code on Windows, macOS or Linux. The portable package runs without Docker, a database or a web server. Check signed checksums, reproducible builds and SELF_TEST. Preserve backups for migration and rollback. Based on [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill) under MIT. |
+
+### At a glance
+
+| Measure | Value |
+|---|---:|
+| Security controls | **455** |
+| Profiles and composite scopes | **96** (61 base + 15 commerce + 20 infrastructure) |
+| Compliance frameworks and laws | **36** |
+| Selected references | **238** |
+| Links between references and controls | **546** |
+| Review modes | **20** |
+| Professional report types | **18** |
+| Professional export languages | **13** |
+| Automated tests | **702** |
+| Entry instructions in `SKILL.md` | **986 tokens** |
+| Reduction in entry instructions since v3.0.0 | **40%** (1,644 → 986) |
+| Reduction in instructions for four common workflows | **39–61%** |
+| Supported operating systems | **3** |
+| Required external services at runtime | **0** |
+| License | **MIT** |
+
+The [benchmark](docs/context-budget.md) measures instruction files with `o200k_base`. The 39–61% range covers QUICK, COMPLIANCE, RELEASE_REVIEW and CLIENT_REPORT compared with v3.0.0. Actual session usage also depends on the evidence, tool output and conversation.
+
+### How to use it
+
+After [installation](#installation), open Codex or Claude Code and request a mode, an approved scope and the output you need. Start with the bundled synthetic data. For example, try any of these prompts.
+
+1. **Check installation** — “Run MB Security Audit Skill in SELF_TEST mode. Report the version, test count and any failures. Stop after the check.”
+2. **Try a review** — “Use QUICK with the bundled `assets/plan.json` and `assets/input.json`. Record QA as the reviewer. Save the report in a new private directory and explain the expected BLOCK result.”
+3. **Plan a Magento review** — “Prepare a plan for demo release r1 in staging using MAG, MEX and HYVA with `--guidance`. List the evidence I need for checkout and admin access. Leave unverified items open and do not run the store.”
+
+For terminal commands, see [First review](#first-review) and [Usage](#usage).
 
 ### Choose a workflow
 
@@ -28,7 +85,7 @@ This repository contains **standalone Skill v3.0.5**. Once installed, it runs lo
 | Review evidence across projects | [Portfolio reporting](#portfolio-reporting) for internal use and `CLIENT_REPORT` for one recipient |
 | Run the CLI in a container | Engine and Docker support are in development |
 
-Local checks run without Docker or an external Engine installation. See the [readiness and upgrade guide](docs/readiness.md) and the [Skill roadmap](ROADMAP.md).
+Local checks run without Docker or an external Engine installation. See the [readiness and upgrade guide](docs/readiness.md).
 
 After installation run these commands from the package root. Local CI checks installation integrity, rehearses upgrades and runs SELF_TEST. Assessment decisions remain independent.
 
@@ -174,7 +231,17 @@ Add a local PNG or JPEG with --logo. Include prior final.json reports with --his
 
 ### Compliance mapping
 
-Since 1.3.0, selected controls map to OWASP ASVS 5.0.0, OWASP Top 10 2025, API Security Top 10 2023, CWE 4.17, CIS Docker Benchmark 1.6.0, PCI DSS 4.0.1, GDPR (EU 2016/679), ISO/IEC 27001:2022 Annex A and NIST CSF 2.0.
+The catalog maps **36 frameworks and laws** to security controls through **238 selected references and 546 links**. Use the IDs below with `--standard`. See the [mapping guide](references/compliance.md) for exact editions and scope limits.
+
+| Area | Sources and CLI IDs |
+|---|---|
+| Applications and software assurance | OWASP ASVS `ASVS`, OWASP Top 10 `TOP10`, OWASP API Security Top 10 `API10`, MITRE CWE `CWE`, OWASP SAMM `SAMM`, OWASP MASVS `MASVS`, OWASP Top 10 for LLM Applications `LLM10` |
+| Development and supply chain | NIST SP 800-218 `SSDF`, `SLSA`, OpenSSF Scorecard `SCORECARD`, EU Cyber Resilience Act `CRA` |
+| Infrastructure and cloud | CIS Docker Benchmark `CIS`, CIS Critical Security Controls `CISCONTROLS`, CSA Cloud Controls Matrix `CSACCM`, ISO/IEC 27017 `ISO27017`, ISO/IEC 27018 `ISO27018` |
+| Security and resilience | ISO/IEC 27001 Annex A `ISO27001`, ISO/IEC 27002 `ISO27002`, ISO 22301 `ISO22301`, ISO/IEC 27005 `ISO27005`, ISO/IEC 27035-1 `ISO27035`, NIST CSF `NIST`, NIST SP 800-53 `SP80053`, NIST SP 800-171 `SP800171` |
+| Privacy | `GDPR`, ISO/IEC 27701 `ISO27701`, NIST Privacy Framework `NISTPF`, Serbian Law on Personal Data Protection `ZZPL` |
+| AI governance | ISO/IEC 42001 `ISO42001`, ISO/IEC 23894 `ISO23894`, NIST AI RMF `AIRMF`, EU AI Act `AIACT` |
+| Payments, assurance and regulation | PCI DSS `PCI`, AICPA Trust Services Criteria `SOC2`, EU Directive 2022/2555 `NIS2`, EU Regulation 2022/2554 `DORA` |
 
 [Scope and instructions](references/compliance.md) · [Crosswalk](standards/crosswalk.json) · [Report schema](schemas/compliance.schema.json)
 
@@ -182,7 +249,7 @@ Since 1.3.0, selected controls map to OWASP ASVS 5.0.0, OWASP Top 10 2025, API S
 python scripts/plan.py --project demo --env staging --revision v3 --scope "Access and recovery" --profiles AUTH PRIV BACKUP --mode COMPLIANCE --standard ALL --out ../mb-compliance
 ```
 
-Complete the register before reporting. Choose ALL or a subset such as GDPR,NIST. COMPLIANCE.md and compliance.json show evidence, deviations and missing items. The register contains 238 references and 546 mappings. The Web and API Top 10 lists include every category. Other sources have selective coverage. A CI decision cannot establish compliance or certification.
+Select `ALL` or a subset such as `--standard GDPR,NIST`. Complete the register before reporting. `COMPLIANCE.md` and `compliance.json` show evidence, deviations and missing items. OWASP Top 10 and API Security Top 10 include all ten categories. Other sources have selective coverage. A CI decision cannot establish compliance or certification.
 
 ### Profiles
 
@@ -364,7 +431,7 @@ Keep redacted records in private directories outside Git. Exclude real secrets, 
 
 ### Development
 
-[Roadmap](ROADMAP.md) · [Specification](PROJECT_SPECIFICATION.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+[Specification](PROJECT_SPECIFICATION.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 ### Why use this Skill?
 

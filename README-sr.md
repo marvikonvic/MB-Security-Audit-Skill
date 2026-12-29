@@ -1,6 +1,6 @@
 # MB Security Audit Skill
 
-**Srpski** · [English](README.md) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Plan razvoja](ROADMAP.md)
+**Srpski** · [English](README.md) · [Instalacija](#instalacija) · [Upotreba](#upotreba)
 
 [![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
@@ -8,13 +8,70 @@
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
 ![702 tests](https://img.shields.io/badge/SELF__TEST-702_tests-08776c)
 
-Lokalni pregled bezbednosnih kontrola za PHP aplikacije, ekstenzije i infrastrukturu. Iz odobrenih dokaza pravi registar, prati promene između izdanja i predlaže odluku za CI.
+Lokalni pregled bezbednosnih kontrola na osnovu dokaza za Magento 2, WordPress, Laravel, PHP i infrastrukturu. Napravljen za Codex i Claude Code. Ne služi za skeniranje ranjivosti ili penetraciono testiranje.
 
 Zasnovan je na projektu [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill). MB prilagođava metodologiju radu sa prethodno prikupljenim dokazima. [Originalna Cloudflare MIT licenca](licenses/Cloudflare-MIT.txt) sačuvana je u repozitorijumu.
 
 ### Sadržaj
 
-[Izbor načina rada](#izbor-načina-rada) · [Prvi pregled](#prvi-pregled) · [Pravila i evidencija](#pravila-i-evidencija) · [Ključne funkcije](#ključne-funkcije) · [RELEASE_REVIEW](#release_review) · [Portfolio](#portfolio) · [Upravljanje rizicima](#upravljanje-rizicima) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili) · [SELF_TEST](#self_test) · [Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja) · [Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zasluge](#zasluge) · [Licenca](#licenca)
+[Ključne karakteristike](#ključne-karakteristike) · [Ukratko u brojkama](#ukratko-u-brojkama) · [Kako se koristi](#kako-se-koristi) · [Izbor načina rada](#izbor-načina-rada) · [Prvi pregled](#prvi-pregled) · [Pravila i evidencija](#pravila-i-evidencija) · [Ključne funkcije](#ključne-funkcije)
+
+[RELEASE_REVIEW](#release_review) · [Portfolio](#portfolio) · [Upravljanje rizicima](#upravljanje-rizicima) · [Uvoz dokaza](#uvoz-dokaza) · [Integracije](#integracije) · [Dashboard](#dashboard) · [Compliance](#compliance) · [Profili](#profili) · [SELF_TEST](#self_test)
+
+[Poređenje](#poređenje) · [Tehnologije](#tehnologije) · [Preduslovi i kompatibilnost](#preduslovi-i-kompatibilnost) · [Instalacija](#instalacija) · [Upotreba](#upotreba) · [Izveštaji i CI](#izveštaji-i-ci) · [Primeri izveštaja](#primeri-izveštaja) · [Nadogradnja](#nadogradnja) · [Česta pitanja](#česta-pitanja)
+
+[Privatnost](#privatnost) · [Razvoj](#razvoj) · [Zašto koristiti ovaj Skill?](#zašto-koristiti-ovaj-skill) · [Podržane verzije i provera izdanja](#podržane-verzije-i-provera-izdanja) · [Doprinos i podrška](#doprinos-i-podrška) · [Zasluge](#zasluge) · [Licenca](#licenca)
+
+### Ključne karakteristike
+
+Koristi odobrene dokaze da utvrdiš šta nedostaje, odrediš odgovorne osobe i uporediš izdanja.
+
+| Oblast | Mogućnosti |
+|---|---|
+| [Potrošnja tokena](docs/context-budget.md) | Učitaj samo procedure potrebne za izabrani režim. Python lokalno obrađuje dokaze. Rezultati se sažimaju uz ID kontrola i reference na fajlove umesto ponavljanja logova. Verifikovane rezultate koristi ponovo samo ako su klijent, obim, okruženje, revizija, pravila i dokazi isti. Ponovo proveri rokove i ovlašćenja. Merenje obuhvata svih 20 režima. |
+| [Kvalitet kontrola](docs/control-quality.md) | Svaka kontrola navodi potrebne dokaze. Za izabrani obim dobijaš korake za proveru, ispravku i ponovni test. Ishodi su PASS, FAIL, WARN, MANUAL, BLOCKED, SKIPPED i N/A. Povezani nalazi sa istom odlukom mogu da se grupišu. Jedan dokaz može da podrži više nezavisnih odluka. Skill sprečava dvostruko bodovanje, čuva ID i prethodne rezultate i otkriva obavezna polja koja nedostaju i nevažeće veze. |
+| [Poverenje i privatnost](docs/evidence-trust.md) | Skill označava sumnjiva uputstva u logovima, izveštajima, komentarima i metapodacima. Maskira prepoznatljive obrasce pristupnih podataka, proverava integritet paketa i odvaja podatke klijenata. Pregled ostaje u odobrenom obimu. Važne odluke donose vlasnici. Lokalni zahtevi za odobrenje se odbijaju, a spoljno slanje je isključeno. |
+| [Tehnologije](references/catalog.md) | Magento 2, Adobe Commerce, Hyvä, WordPress, WooCommerce, PHP, Laravel, Symfony, Laminas, REST, GraphQL, webhook integracije, AI aplikacije, MFA i pristupni ključevi. Infrastruktura obuhvata Linux, Docker, Kubernetes, Nginx, Apache, MySQL, MariaDB, Redis, OpenSearch, Elasticsearch, Cloudflare, OVH, GitHub Actions i GitLab CI/CD. Za Mage-OS proveri koje Magento kontrole važe jer nema zasebnog profila. |
+| [Usklađenost i privatnost](#compliance) | Poveži kontrole sa odabranim zahtevima i utvrdi koji dokazi nedostaju. Pregledaj evidenciju obrade, čuvanja i brisanja podataka, starosna pravila pri registraciji, marketinške saglasnosti i odjavu sa liste. Uz GDPR postoje dodatne provere privatnosti za COPPA, CCPA/CPRA i švajcarski FADP. |
+| [Automatizacija dokaza](#uvoz-dokaza) | Uvezi postojeće izveštaje i sačuvaj poreklo, SHA-256 otiske i istoriju. Pronađi duplikate, neslaganja i zastarele dokaze. Uporedi podatke o zavisnostima, pregledaj SBOM u formatima CycloneDX ili SPDX, odstupanja konfiguracije i rokove prestanka podrške. |
+| [Rizici i sanacija](#upravljanje-rizicima) | Prati ponderisanu ocenu od 0 do 100 uz pokrivenost i kompletnost pregleda. Odredi prioritete prema ozbiljnosti i poslovnom uticaju. Evidentiraj kritične resurse, SLA rokove, kašnjenja, izuzetke, prihvaćene rizike i budžete. Uporedi napredak i proveri ispravke. |
+| [Izveštavanje](#izveštaji-i-ci) | Pretražuj i filtriraj offline dashboard, pregledaj istoriju i poredi rezultate. Prilagodi logo i boje izveštaja za klijente, upravu i tehničke timove. Formati obuhvataju HTML, Markdown, PDF, DOCX, XLSX, CSV, JSON, SARIF i JUnit. Izveštaji i dashboard podrazumevano su na engleskom. Za svaki zasebno možeš izabrati srpsku latinicu. |
+| [Magento Professional](references/commerce.md) | Pregledaj pasoše ekstenzija, Marketplace prijave, kompatibilnost verzija, zavisnosti, checkout, plaćanja, podatke kupaca, ACL, CSP, API dozvole i konfiguraciju. Uključi Hyvä i Hyvä Checkout gde se koriste i proceni spremnost za izdanje. |
+| [Automatizacija i integracije](#integracije) | Koristi `mb-audit` CLI, Python SDK v1, verifikovani modularni Engine i pregledane opcione dodatke. Prati kalendar, raspored provera, lokalna obaveštenja i trendove. Pripremi nacrte za GitHub Issues, GitLab Issues, Jira, Slack i Teams. Odvojeno prikaži procenu, pravila, odluku CI-a i preporuku za izdanje. |
+| [Portfolio](#portfolio) | Uporedi projekte i trendove kroz izdanja, pregledaj deljenu infrastrukturu i VPS resurse i izdvoji izveštaj za svakog klijenta. Prati promene kroz inkrementalne preglede i ponovne provere. |
+| [Instalacija i pouzdanost](#instalacija) | Koristi Codex ili Claude Code na Windowsu, macOS-u ili Linuxu. Prenosivi paket radi bez Docker-a, baze podataka i web servera. Proveri potpisane kontrolne sume, ponovljivost builda i SELF_TEST. Sačuvaj rezervne kopije za migraciju i povratak na prethodnu verziju. Osnova je [Cloudflare Security Audit Skill](https://github.com/cloudflare/security-audit-skill) sa MIT licencom. |
+
+### Ukratko u brojkama
+
+| Karakteristika | Vrednost |
+|---|---:|
+| Bezbednosne kontrole | **455** |
+| Profili i kombinovani obuhvati | **96** (61 osnovni + 15 za e-trgovinu + 20 za infrastrukturu) |
+| Okviri i propisi za proveru usklađenosti | **36** |
+| Odabrane reference | **238** |
+| Veze između referenci i kontrola | **546** |
+| Režimi rada | **20** |
+| Tipovi profesionalnih izveštaja | **18** |
+| Jezici profesionalnog izvoza | **13** |
+| Automatizovani testovi | **702** |
+| Početne instrukcije u `SKILL.md` | **986 tokena** |
+| Smanjenje početnih instrukcija od v3.0.0 | **40%** (1.644 → 986) |
+| Smanjenje obima instrukcija u četiri česta režima | **39–61%** |
+| Podržani operativni sistemi | **3** |
+| Obavezni eksterni servisi tokom rada | **0** |
+| Licenca | **MIT** |
+
+[Merenje](docs/context-budget.md) obuhvata fajlove sa instrukcijama uz `o200k_base`. Raspon od 39–61% odnosi se na QUICK, COMPLIANCE, RELEASE_REVIEW i CLIENT_REPORT u poređenju sa v3.0.0. Stvarna potrošnja sesije zavisi i od dokaza, izlaza alata i razgovora.
+
+### Kako se koristi
+
+Posle [instalacije](#instalacija) otvori Codex ili Claude Code i navedi režim, odobreni obim i željeni rezultat. Za početak koristi priložene sintetičke podatke. Možeš da isprobaš neki od sledećih zahteva.
+
+1. **Provera instalacije** — „Pokreni MB Security Audit Skill u režimu SELF_TEST. Prikaži verziju, broj testova i eventualne greške. Završi posle provere.“
+2. **Probni pregled** — „Pokreni QUICK sa priloženim fajlovima `assets/plan.json` i `assets/input.json`. Evidentiraj QA kao recenzenta. Sačuvaj izveštaj u novom privatnom direktorijumu i objasni očekivani rezultat BLOCK.“
+3. **Plan za Magento** — „Pripremi plan za demo izdanje r1 u staging okruženju sa profilima MAG, MEX i HYVA i opcijom `--guidance`. Navedi dokaze potrebne za checkout i administratorski pristup. Ostavi neproverene stavke otvorene i ne pokreći prodavnicu.“
+
+Komande za terminal pronaći ćeš u odeljcima [Prvi pregled](#prvi-pregled) i [Upotreba](#upotreba).
 
 ### Izbor načina rada
 
@@ -28,7 +85,7 @@ Ovaj repozitorijum sadrži **samostalni Skill v3.0.5**. Posle instalacije može�
 | Pregledam dokaze za više projekata | [Portfolio](#portfolio) za interni pregled i `CLIENT_REPORT` za jednog klijenta |
 | Pokrenem CLI u kontejneru | Engine i Docker su u razvoju |
 
-Komande za lokalnu proveru rade bez Docker-a i posebne Engine instalacije. Pogledaj [vodič za proveru i nadogradnju](docs/readiness.md) i [plan razvoja](ROADMAP.md).
+Komande za lokalnu proveru rade bez Docker-a i posebne Engine instalacije. Pogledaj [vodič za proveru i nadogradnju](docs/readiness.md).
 
 Posle instalacije pokreni sledeće komande iz korena paketa. Komanda ci proverava instalaciju, probnu migraciju i SELF_TEST. Rezultat je odvojen od odluke o projektu.
 
@@ -174,7 +231,17 @@ Za logotip dodaj --logo sa lokalnim PNG ili JPEG fajlom. Pomoću --history može
 
 ### Compliance
 
-Verzija 1.3.0 povezuje odabrane kontrole sa devet izvora. Uključeni su OWASP ASVS 5.0.0, OWASP Top 10 2025, API Security Top 10 2023, CWE 4.17, CIS Docker Benchmark 1.6.0, PCI DSS 4.0.1, GDPR (EU 2016/679), ISO/IEC 27001:2022 Annex A i NIST CSF 2.0.
+Katalog povezuje **36 okvira i propisa** sa bezbednosnim kontrolama kroz **238 odabranih referenci i 546 veza**. Tabela prikazuje oznake koje možeš da koristiš uz `--standard`. Tačna izdanja i ograničenja obuhvata nalaze se u [vodiču](references/compliance.md).
+
+| Oblast | Izvori i oznake za CLI |
+|---|---|
+| Aplikacije i kvalitet softvera | OWASP ASVS `ASVS`, OWASP Top 10 `TOP10`, OWASP API Security Top 10 `API10`, MITRE CWE `CWE`, OWASP SAMM `SAMM`, OWASP MASVS `MASVS`, OWASP Top 10 for LLM Applications `LLM10` |
+| Razvoj i lanac isporuke | NIST SP 800-218 `SSDF`, `SLSA`, OpenSSF Scorecard `SCORECARD`, EU Cyber Resilience Act `CRA` |
+| Infrastruktura i oblak | CIS Docker Benchmark `CIS`, CIS Critical Security Controls `CISCONTROLS`, CSA Cloud Controls Matrix `CSACCM`, ISO/IEC 27017 `ISO27017`, ISO/IEC 27018 `ISO27018` |
+| Bezbednost i otpornost | ISO/IEC 27001 Annex A `ISO27001`, ISO/IEC 27002 `ISO27002`, ISO 22301 `ISO22301`, ISO/IEC 27005 `ISO27005`, ISO/IEC 27035-1 `ISO27035`, NIST CSF `NIST`, NIST SP 800-53 `SP80053`, NIST SP 800-171 `SP800171` |
+| Privatnost | `GDPR`, ISO/IEC 27701 `ISO27701`, NIST Privacy Framework `NISTPF`, Zakon o zaštiti podataka o ličnosti Srbije `ZZPL` |
+| Upravljanje veštačkom inteligencijom | ISO/IEC 42001 `ISO42001`, ISO/IEC 23894 `ISO23894`, NIST AI RMF `AIRMF`, EU AI Act `AIACT` |
+| Plaćanja, revizija i regulativa | PCI DSS `PCI`, AICPA Trust Services Criteria `SOC2`, Direktiva EU 2022/2555 `NIS2`, Uredba EU 2022/2554 `DORA` |
 
 [Obim i uputstvo](references/compliance.md) · [Registar mapiranja](standards/crosswalk.json) · [Šema izveštaja](schemas/compliance.schema.json)
 
@@ -182,7 +249,7 @@ Verzija 1.3.0 povezuje odabrane kontrole sa devet izvora. Uključeni su OWASP AS
 python scripts/plan.py --project demo --env staging --revision v3 --scope "Pristup i oporavak" --profiles AUTH PRIV BACKUP --mode COMPLIANCE --standard ALL --out ../mb-compliance
 ```
 
-Popuni registar prema uputstvu pre generisanja izveštaja. Izaberi ALL ili podskup, na primer GDPR,NIST. Izlazi COMPLIANCE.md i compliance.json prikazuju dokaze, odstupanja i nepokrivene stavke. Registar sadrži 238 referenci i 546 veza. Liste Web i API Top 10 uključuju svih deset kategorija. Za ostale izvore obuhvat je selektivan. CI odluka ne potvrđuje usklađenost ili sertifikaciju.
+Izaberi `ALL` ili uži skup kao što je `--standard GDPR,NIST`. Pre izrade izveštaja popuni registar. Fajlovi `COMPLIANCE.md` i `compliance.json` prikazuju dokaze, odstupanja i nepokrivene stavke. OWASP Top 10 i API Security Top 10 obuhvataju svih deset kategorija. Ostali izvori su delimično pokriveni. Odluka CI-a ne potvrđuje usklađenost niti predstavlja sertifikat.
 
 ### Profili
 
@@ -364,7 +431,7 @@ Koristi redigovane zapise i privatne direktorijume van Git stabla. Ne prilaži s
 
 ### Razvoj
 
-[Roadmap](ROADMAP.md) · [Specifikacija](PROJECT_SPECIFICATION.md) · [Changelog](CHANGELOG.md) · [Doprinosi](CONTRIBUTING.md)
+[Specifikacija](PROJECT_SPECIFICATION.md) · [Changelog](CHANGELOG.md) · [Doprinosi](CONTRIBUTING.md)
 
 ### Zašto koristiti ovaj Skill?
 
