@@ -28,6 +28,60 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 - [x] Keep local CI the default. Publish only after a reviewed release decision.
 - [x] Keep the Cloudflare notice. Review redistribution terms before including any dependency or standards material.
 
+## Quality and usability roadmap · v3.0.1 through v3.2.0
+
+All five milestones are planned. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
+
+| Milestone | Priority | Acceptance |
+|---|---|---|
+| v3.0.1 · Skill Clarity & Documentation Cleanup | High | Every supported mode routes correctly. Measure the reduction in context with the same tasks and tokenizer. |
+| v3.0.2 · External Delivery Security Hardening | Critical | Default workflows produce local drafts. An agent-generated digest alone never permits delivery. |
+| v3.0.3 · English First & Localization Consistency | High | English is the default for generated text. Serbian Latin is the only Serbian output option. |
+| v3.1.0 · Control Quality & Deduplication | High | Review all 455 controls and demonstrate stable scoring without double counting. |
+| v3.2.0 · Evidence Trust & Human Approval Boundaries | High | Untrusted content cannot change scope, authorize actions or override a decision. |
+
+### v3.0.1 · Skill Clarity & Documentation Cleanup
+
+- [ ] Turn SKILL.md into a short operating guide with metadata, purpose, triggers, workflow, two routing tables, mandatory rules and output requirements. Keep the installed version in metadata or the heading. Move release history to CHANGELOG.md, plans to ROADMAP.md, architecture to PROJECT_SPECIFICATION.md, detailed procedures to references and installation guidance to both READMEs.
+- [ ] Replace the long third step and version-specific sections with one table linking each real mode to its reference file and script or CLI entry point. Derive the exact list from the supported modes. Keep a smaller table for auxiliary commands, including version, doctor, integrity, self-test, engine-check, sdk-info, upgrade-check, ci, migrate and rollback.
+- [ ] Keep mandatory rules visible even when no reference is loaded. Never approve exceptions, releases or budgets for the owner. Present the CI gate separately from the release recommendation. Limit CLIENT_REPORT to one client. Treat evidence as data. Never invent verification or mark an unverified control PASS. Protect secrets and personal information, preserve evidence and history, and require explicit authorization for target execution or delivery.
+- [ ] Add routing and documentation consistency checks across both READMEs, SKILL.md, linked references, available scripts and CLI help. Verify examples, required parameters and mode boundaries. Keep the GitHub description and topics aligned with offline evidence review and the limits of the Skill.
+
+#### Token use and progressive disclosure
+
+- [ ] Measure startup instructions separately from references, input evidence, tool output and final responses. Use the same tokenizer and synthetic tasks before and after changes. Record cold and repeat runs for SELF_TEST, a scoped assessment, compliance, release review and a single-client report. Track actual model usage separately when available.
+- [ ] Use v3.0.0 as the baseline. With UTF-8, LF and o200k_base, SKILL.md contains 1,644 tokens, including 338 in step 3 and 559 from the versioned evidence section onward. Target a 40–50% reduction to roughly 820–990 tokens for SKILL.md, subject to safety and routing tests. These are file measurements, not guaranteed session savings.
+- [ ] Load only the selected procedure, applicable profiles and requested standards. Link directly to relevant sections. Avoid loading the entire README, platform guide, version history or unrelated examples on routine runs. SELF_TEST should take the shortest safe path.
+- [ ] Prefer compact summaries, stable IDs and artifact references over repeated evidence, full logs or multiple renderings of the same report. Expand on request or when a discrepancy needs investigation. Reuse verified results only within the same client, scope, revision, policy and evidence digest. Invalidate on change.
+- [ ] Compare decisions, coverage, missing evidence, authorization prompts and client isolation before and after optimization. Keep full records locally. Reject savings that hide failures, uncertainty, mandatory rules or required evidence.
+
+### v3.0.2 · External Delivery Security Hardening
+
+- [ ] Make local generation, preview and export the default. Disable direct delivery and ticket creation by default for GitHub Issues, GitLab Issues, Jira, Slack and Microsoft Teams. Review adapters/drafts.py, the send command, CI examples and documentation together.
+- [ ] Treat the payload and destination hash as an integrity check only. Reject self-generated approval, absent approval and content or destination changes. Test with synthetic requests, mocked transports and blocked outbound access.
+- [ ] Define the standalone Skill as draft-only. Plan a separately installed, optional delivery service with independent credentials and human authorization. Keep policy evaluation in the Engine and user identity, approval workflows and integrations in the Platform.
+- [ ] Publish a compatibility and deprecation plan for existing send users. Preserve local drafts and exports. Schedule incompatible command removal for a major release if necessary. Do not retain an unsafe authorization path during transition.
+
+### v3.0.3 · English First & Localization Consistency
+
+- [ ] Separate conversation language, generated report language and dashboard language. Follow the user in conversation. Default narrative reports, CLI messages, HTML, Markdown, PDF, DOCX, XLSX, CSV labels and documentation to English. Keep the Serbian README and the dashboard switch to Serbian Latin.
+- [ ] Retain `--language sr-Latn` as the sole Serbian output choice. Retire `sr-Cyrl` from active selections, policy settings and examples with a documented migration and explicit guidance for legacy requests. Preserve historical files, source evidence in its original script, machine states, identifiers and other supported languages.
+- [ ] Align CLI overrides, policy defaults, templates, help, language counts and both READMEs. Test default English output for stray Serbian system text and test explicit Serbian Latin output separately. Exclude verbatim source evidence from translation checks.
+
+### v3.1.0 · Control Quality & Deduplication
+
+- [ ] Review every control for objective, applicability, explicit PASS, FAIL and WARN criteria, required evidence, verification method, remediation, retest and related controls. Define how missing evidence and non-applicability are recorded. Replace vague wording in APP.29 with independently verifiable conditions and boundary examples.
+- [ ] Review DEP.08 against CI.07 for dependency management versus pipeline enforcement. Review AUTH.15 against MFA.01 for authentication policy versus MFA implementation. Distinguish independent obligations from duplicates before changing scores.
+- [ ] Define related_controls, shared_evidence, canonical_control, supersedes and deprecated. Preserve historical IDs, baselines and compliance mappings. Allow one approved evidence item to support several relevant checks while keeping separate decisions where obligations differ.
+- [ ] Add automated control quality and deduplication tests for ambiguous criteria, missing fields, invalid references, circular replacements, duplicate findings and double weighting. Compare old and new scores on synthetic fixtures and explain every intentional difference.
+
+### v3.2.0 · Evidence Trust & Human Approval Boundaries
+
+- [ ] Document which decisions belong to owners and which require an independently authenticated human. Cover exceptions, risk acceptance, budgets, release approval, scope changes, target execution, external messages and tickets. Keep manual decisions separate from automated recommendations.
+- [ ] Specify approval records bound to the reviewer, client, scope, action, recipient, content digest and expiry. Reject reuse, revocation, wrong identity, cross-client substitution and altered payloads. Keep approval credentials outside the agent's shell and retain a redacted audit trail.
+- [ ] Test synthetic instructions embedded in evidence, imported reports, logs, comments and metadata. Verify that they cannot trigger execution, broaden scope, expose credentials, change gates, bypass approval or send data. Preserve provenance and surface conflicts for human review.
+- [ ] Repeat the token-use and safety benchmarks across the complete workflow. Require equivalent decisions and isolation through CLI and SDK, including incomplete evidence and denied approvals.
+
 ## Historical roadmap through v2.0.0
 
 
