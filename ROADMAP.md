@@ -18,7 +18,7 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 | v2.6.0 · implemented | [15 commerce profiles, Extension Passports and Marketplace review](references/commerce.md) | Deduplicate evidence and verify release decisions independently |
 | v2.7.0 · implemented | [20 infrastructure profiles, configuration drift, SBOM, VEX, provenance and EOL](references/infrastructure.md) | Compare approved inventories offline |
 | v2.8.0 · implemented | [Local calendar, scheduler, notifications and trends](references/continuous-review.md) | No background jobs or external delivery without explicit configuration |
-| v2.9.0 | Advanced reporting, branding and localization | Verify PDF, editable formats, accessibility and cross-client isolation |
+| v2.9.0 · implemented | [18 report types, client branding and 14 locales](references/portfolio.md) | Verify PDF, editable formats, accessibility and cross-client isolation |
 | v3.0.0 | Stable SDK integration, reviewed plugins and cross-platform packaging | Standalone release passes the supported OS matrix without web services |
 
 ### Release rules

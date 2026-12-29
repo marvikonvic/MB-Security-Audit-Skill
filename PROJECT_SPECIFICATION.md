@@ -61,3 +61,7 @@ For INFRA-ALL, individual infrastructure profiles and infrastructure-review foll
 ## Continuous Review in 2.8.0
 
 Use the [continuous review guide](references/continuous-review.md) for local calendars, reminders and trend windows. Preview by default. Require an enabled schedule and --run-due for execution. Verify the previous anchor before resuming. Keep scheduler results separate from assessment gates. Do not install jobs or send notifications externally.
+
+## Advanced reporting in 2.9.0
+
+Use the [report guide](references/portfolio.md) to select one of 18 audiences and 14 locales. Use CLIENT_REPORT with an explicit client for external review. Keep specialist views internal. Check client branding, approved inputs and every output before sharing. Treat empty sections as an absence of matching records. Preserve original assessment decisions and machine identifiers.

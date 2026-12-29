@@ -88,6 +88,9 @@
           "snapshots"
         ],
         "properties": {
+          "brand": {
+            "$ref": "#/properties/brand"
+          },
           "logo": {
             "type": "string",
             "maxLength": 120,

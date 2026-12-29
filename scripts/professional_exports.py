@@ -11,6 +11,8 @@ from xml.etree import ElementTree as ET
 
 from professional_pdf import pdf
 from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
 from docx.shared import Inches, RGBColor
 import xlsxwriter
 from report import clean, require
@@ -25,7 +27,9 @@ def sections(model, t):
     for group in model["groups"]:
         for view in group["views"]:
             for block in view["tables"]:
-                yield view, t[block["name"]], [t[k] for k in block["columns"]], block["rows"]
+                columns = [t[k] for k in block["columns"]]
+                placeholder = [t["empty"], *(["—"] * (len(columns) - 1))]
+                yield view, t[block["name"]], columns, block["rows"] or [placeholder]
 
 
 def cover(model, t):
@@ -42,8 +46,20 @@ for(const group of document.querySelectorAll('section')){
  }
  group.hidden=!group.querySelector('article:not([hidden])');
 }
+document.querySelector('[role="status"]').hidden=!!document.querySelector("article:not([hidden])");
 }
 document.querySelectorAll('select').forEach(s=>s.addEventListener('change',filter));"""
+
+
+def text_accent(color):
+    """Keep a minimum 4.5:1 contrast against white for text and headings."""
+    def linear(channel):
+        value = channel / 255
+        return value / 12.92 if value <= .04045 else ((value + .055) / 1.055) ** 2.4
+
+    red, green, blue = map(linear, bytes.fromhex(color[1:]))
+    luminance = .2126 * red + .7152 * green + .0722 * blue
+    return color if 1.05 / (luminance + .05) >= 4.5 else "#162E3D"
 
 
 def html(model, images, t):
@@ -58,37 +74,43 @@ def html(model, images, t):
 body{{margin:auto;padding:3vw;max-width:1200px;background:#f1f5f7;color:#192c39;font:1rem/1.5 {'system-ui' if b['font']=='sans' else 'serif'};overflow-wrap:anywhere}}
 header,article,nav{{background:white;padding:1.5rem;border-radius:12px;margin-bottom:1rem;border-top:5px solid {color}}}
 img{{max-width:38%;max-height:65px;margin-right:1rem}}
-nav{{position:sticky;top:0;box-shadow:0 6px 15px #12203312}}label,select{{margin-right:1rem}}select{{padding:.45rem;max-width:100%}}
+h1{{color:{text_accent(color)}}}:focus-visible{{outline:3px solid #162e3d;outline-offset:-3px}}nav{{box-shadow:0 6px 15px #12203312}}label,select{{margin-right:1rem}}select{{padding:.45rem;max-width:100%}}
 h1,h2,h3{{line-height:1.2}}h4{{margin:1.5rem 0 .4rem}}div{{overflow:auto}}
 table{{border-collapse:collapse;width:100%;font-size:.93rem}}th,td{{text-align:left;min-width:6rem;padding:.65rem;border-bottom:1px solid #dee5e9}}
 th{{background:#e6eff3}}tr:last-child td{{font-weight:600}}meter{{display:block;accent-color:{color}}}
-aside{{position:fixed;bottom:1rem;right:3vw;opacity:.18;font-size:2rem;pointer-events:none}}
-@media print{{nav{{display:none}}header{{break-after:page}}div{{overflow:visible}}td,th{{min-width:0;padding:3px}}table{{table-layout:fixed;font-size:9pt}}tr{{break-inside:avoid}}}}
+aside{{display:none;position:fixed;bottom:1rem;right:3vw;opacity:.18;font-size:2rem;pointer-events:none}}
+@media print{{aside{{display:block}}nav{{display:none}}header{{break-after:page}}div{{overflow:visible}}td,th{{min-width:0;padding:3px}}table{{table-layout:fixed;font-size:9pt}}tr{{break-inside:avoid}}}}
 </style><body><header>"""]
     for raw in images:
         output.append('<img alt="" src="data:image/png;base64,'+base64.b64encode(raw).decode()+'">')
     output.append(f"<h1>{title}</h1>")
     output.extend("<p>"+escape(line)+"</p>" for line in cover(model, t))
-    output.append("</header><aside>"+escape(b["watermark"])+"</aside><nav>")
+    output.append('</header><aside aria-hidden="true">'+escape(b["watermark"])+"</aside><nav>")
     views = [v for g in model["groups"] for v in g["views"]]
     for key, label in (("client", "account"), ("technology", "technology"), ("env", "env")):
         output.append(f'<label>{t[label]} <select id="{key}"><option value="">{t["all"]}</option>')
         output.extend("<option>"+escape(value)+"</option>" for value in sorted({v[key] for v in views}))
         output.append("</select></label>")
-    output.append("</nav><main>")
+    output.append('</nav><p role="status" hidden>'+t["empty"]+'</p><main>')
     for group in model["groups"]:
         output.append("<section><h2>"+escape(group["client"])+"</h2>")
         for view in group["views"]:
             attrs = " ".join(f'data-{k}="{escape(view[k])}"' for k in ("client", "technology", "env"))
             output.append(f'<article {attrs}><h3>{escape(heading(view))}</h3>')
             for block in view["tables"]:
-                output.append("<h4>"+t[block["name"]]+"</h4><div><table><thead><tr>")
-                output.extend("<th>"+t[k]+"</th>" for k in block["columns"])
+                label = t[block["name"]]
+                output.append(f'<h4>{label}</h4>')
+                if not block["rows"]:
+                    output.append(f'<p>{t["empty"]}</p>')
+                    continue
+                output.append(f'<div tabindex="0" role="group" aria-label="{label}">'
+                              f'<table aria-label="{label}"><thead><tr>')
+                output.extend('<th scope="col">'+t[k]+"</th>" for k in block["columns"])
                 output.append("</tr></thead><tbody>")
                 for row in block["rows"]:
                     output.append("<tr>")
                     for key, value in zip(block["columns"], row, strict=True):
-                        meter = f'<meter max="100" value="{value}"></meter>' if key == "score" and value != "—" else ""
+                        meter = f'<meter aria-hidden="true" max="100" value="{value}"></meter>' if key == "score" and value != "—" else ""
                         output.append("<td>"+escape(value)+meter+"</td>")
                     output.append("</tr>")
                 output.append("</tbody></table></div>")
@@ -113,10 +135,16 @@ def markdown(model, t):
 def office(out, model, images, t):
     doc = Document()
     b = model["brand"]
+    accent = text_accent(b["color"])
+    doc.core_properties.language = model["language"]
+    doc.core_properties.title = t[model["kind"]]
+    language = OxmlElement("w:lang")
+    language.set(qn("w:val"), model["language"])
+    doc.styles["Normal"].element.get_or_add_rPr().append(language)
     family = "Arial" if b["font"] == "sans" else "Times New Roman"
     doc.styles["Normal"].font.name = family
     for name in ("Title", "Heading 1", "Heading 2"):
-        doc.styles[name].font.color.rgb = RGBColor.from_string(b["color"][1:])
+        doc.styles[name].font.color.rgb = RGBColor.from_string(accent[1:])
         doc.styles[name].font.name = family
     doc.sections[0].footer.paragraphs[0].text = b["classification"]+" · "+b["watermark"]
     for raw in images:
@@ -126,7 +154,8 @@ def office(out, model, images, t):
         doc.add_paragraph(line)
     previous = None
     with xlsxwriter.Workbook(out/"report.xlsx", {"strings_to_formulas": False, "strings_to_urls": False}) as book:
-        header = book.add_format({"bg_color": b["color"], "font_color": "#FFFFFF", "bold": True, "font_name": family})
+        book.set_properties({"title": t[model["kind"]], "company": b["company"]})
+        header = book.add_format({"bg_color": accent, "font_color": "#FFFFFF", "bold": True, "font_name": family})
         sheets = {}
         with (out/"report.csv").open("w", encoding="utf-8-sig", newline="") as stream:
             writer = csv.writer(stream)
@@ -147,7 +176,10 @@ def office(out, model, images, t):
                 sheet, line = sheets[title]
                 writer.writerow([t["project"], title, *columns])
                 for n, row in enumerate([columns, *rows]):
-                    for target, value in zip(grid.add_row().cells, row, strict=True):
+                    document_row = grid.add_row()
+                    if not n:
+                        document_row._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+                    for target, value in zip(document_row.cells, row, strict=True):
                         target.text = value
                     if n:
                         values = [heading(view), *row]

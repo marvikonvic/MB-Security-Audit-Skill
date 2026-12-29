@@ -129,6 +129,17 @@ async function test() {
         assert.match(await page.title(), /Извештај/);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
         console.log("PASS portfolio filters, isolated client DOM and mobile layout");
+        const reports = path.join(folder, "audiences");
+        const files = (await fs.readdir(reports)).filter(name => name.endsWith(".html"));
+        assert.equal(files.length, 18);
+        for (const name of files) {
+            await page.goto(pathToFileURL(path.join(reports, name)).href);
+            assert.doesNotMatch(await page.content(), /Boreal|privateShop|QA-rollback/);
+            assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+            const result = await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+            assert.deepEqual(result.violations.map(v => [name, v.id, v.nodes[0].failureSummary]), []);
+        }
+        console.log("PASS 18 audience reports, mobile layout, isolation and axe");
         assert.deepEqual(errors,[]);
         console.log("PASS offline dashboard, filters, history, draft, export, mobile and axe");
     } finally {

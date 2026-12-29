@@ -14,10 +14,10 @@ from PySide6.QtGui import QImage
 from pypdf import PdfReader
 
 from compliance import prepare
-from portfolio import build, export
-from professional_exports import html, markdown
+from portfolio import MODES, DETAIL, FOCUSED, build, export
+from professional_exports import html, markdown, text_accent
 from report import ROOT, evaluate, read
-from report_languages import LANGUAGES, labels
+from report_languages import LABELS, LANGUAGES, labels
 from risk import assess
 
 
@@ -32,6 +32,31 @@ def text_of(path):
         with ZipFile(path) as z:
             return "".join(z.read(n).decode("utf8", "ignore") for n in z.namelist())
     return path.read_text("utf8")
+
+
+def audiences(root):
+    """Use a disposable copy so the compliance and release inputs stay independent."""
+    manifest = root/"manifest.json"
+    data = read("portfolio", manifest)
+    entries = data["clients"]["Atlas"]["snapshots"]
+    for mode in MODES:
+        yield build(manifest, mode, "Atlas")[0]
+    for kind in DETAIL:
+        if kind in ("release", "compliance"):
+            continue
+        yield build(manifest, "PORTFOLIO_REVIEW", "Atlas", kind)[0]
+    data["clients"]["Atlas"]["snapshots"] = [entries[2]]
+    save(manifest, data)
+    yield build(manifest, "PORTFOLIO_REVIEW", "Atlas", "release")[0]
+    data["clients"]["Atlas"]["snapshots"] = [entries[1]]
+    save(manifest, data)
+    snapshot = root/"Atlas"/entries[1]["file"]
+    result = read("report", snapshot)
+    plan, inputs = result["plan"], result["input"]
+    plan.update(mode="COMPLIANCE", catalog="1.2", standard="ALL")
+    prepare(plan, inputs["rows"], [])
+    save(snapshot, evaluate(plan, inputs)[0])
+    yield build(manifest, "PORTFOLIO_REVIEW", "Atlas", "compliance")[0]
 
 
 class Reporting(unittest.TestCase):
@@ -208,7 +233,7 @@ class Reporting(unittest.TestCase):
             titles.add(t["portfolio"])
             self.assertIn(t["technology"], html(model, images, t))
             self.assertIn(t["history"], markdown(model, t))
-        self.assertEqual(len(titles), 6)
+        self.assertEqual(len(titles), 14)
 
     def test_cyrillic(self):
         self.only(1)
@@ -262,3 +287,122 @@ class Reporting(unittest.TestCase):
     def test_no_overwrite(self):
         self.out.mkdir()
         self.assertRaises(ValueError, export, self.out, *self.view())
+
+    def test_focused_scope(self):
+        self.only(1)
+        for kind in FOCUSED:
+            with self.subTest(kind=kind):
+                model, _ = self.view(kind=kind)
+                view = model["groups"][0]["views"][0]
+                block = view["tables"][-1]
+                self.assertEqual(block["name"], kind)
+                ids = {row[block["columns"].index("ID")] for row in block["rows"]}
+                self.assertEqual(ids, {r["id"] for r in view["controls"]})
+                expected = {"evidence": 3, "warnings": 0}.get(kind, 1)
+                self.assertEqual(len(ids), expected)
+                if kind not in ("evidence", "gaps", "warnings"):
+                    self.assertEqual(ids, {"BACKUP.03"})
+
+    def test_scope_required_for_every_focus(self):
+        for kind in FOCUSED:
+            self.assertRaises(ValueError, self.view, "PORTFOLIO_REVIEW", None, kind)
+
+    def test_empty_machine(self):
+        self.only(1)
+        export(self.out, *self.view(kind="warnings", language="fr"))
+        self.assertIn("Aucun résultat", text_of(self.out/"report.html"))
+        self.assertEqual(len(ET.parse(self.out/"junit.xml").getroot()), 0)
+        self.assertEqual(json.loads(text_of(self.out/"results.sarif"))["runs"][0]["results"], [])
+
+    def test_priority_and_warning(self):
+        self.only(1)
+        self.row.update(status="WARN", severity="Medium")
+        self.assertFalse(self.tables("priority")[-1]["rows"])
+        self.assertEqual(self.tables("warnings")[-1]["rows"][0][0], self.row["id"])
+
+    def test_deadline_without_sla(self):
+        self.only(1)
+        self.assertEqual(self.tables("deadlines")[-1]["rows"][0],
+                         [self.row["deadline"], self.row["id"], self.row["owner"], "—"])
+
+    def test_retest_minimization(self):
+        self.only(1)
+        view = str(self.view(kind="retest"))
+        self.assertIn(self.row["retest"], view)
+        self.assertNotIn(self.row["evidence"], view)
+        self.assertNotIn(self.row["fix"], view)
+
+    def test_brand_replacement(self):
+        self.only(1)
+        self.m["clients"]["Atlas"]["brand"] = dict(self.m["brand"], company="UniqueBrand")
+        self.m["brand"].update(logo="absent.png", reviewer="OtherReviewer", history=["OtherHistory"])
+        export(self.out, *self.view("CLIENT_REPORT"))
+        for path in self.out.iterdir():
+            content = text_of(path)
+            self.assertNotRegex(content, "OtherReviewer|OtherHistory|Boreal")
+            if path.suffix not in (".csv", ".sarif", ".xml"):
+                self.assertIn("UniqueBrand", content)
+
+    def test_brand_private(self):
+        self.m["clients"]["Boreal"]["brand"] = dict(self.m["brand"], company="OnlyBoreal", logo="absent.png")
+        for account in (None, "Atlas"):
+            self.assertNotIn("OnlyBoreal", str(self.view(client=account)))
+
+    def test_brand_logo_boundary(self):
+        self.m["clients"]["Atlas"]["brand"] = dict(self.m["brand"], logo="../Boreal/logo.png")
+        self.assertRaises(ValueError, self.view)
+
+    def test_brand_required_fields(self):
+        self.m["clients"]["Atlas"]["brand"] = {"company": "Partial"}
+        self.assertRaises(ValueError, self.view)
+
+    def test_contrast(self):
+        for color in ("#FFFFFF", "#fefe00", "#808080"):
+            self.assertEqual(text_accent(color), "#162E3D")
+        self.assertEqual(text_accent("#14565b"), "#14565b")
+
+    def test_locale_schema(self):
+        policy = json.loads((ROOT/"schemas/policy.schema.json").read_text("utf8"))
+        self.assertIn(set(LANGUAGES), [set(field["properties"]["language"]["enum"])
+                      for field in policy["properties"].values() if "language" in field.get("properties", {})])
+        for line in LABELS.strip().splitlines():
+            key, *words = line.split("|")
+            self.assertEqual(len(words), 14, key)
+            self.assertTrue(all(words), key)
+
+    def test_all_templates(self):
+        models = list(audiences(self.root))
+        self.assertEqual(len({m["kind"] for m in models}), 18)
+        for model in models:
+            for lang in LANGUAGES:
+                with self.subTest(kind=model["kind"], lang=lang):
+                    template = dict(model, language=lang)
+                    t = labels(lang)
+                    page = html(template, [], t)
+                    self.assertIn(f'lang="{lang}"', page)
+                    self.assertIn('scope="col"', page)
+                    self.assertIn(t[model["kind"]], markdown(template, t))
+                    self.assertNotRegex(page, "Boreal|privateShop|QA-rollback")
+
+    def test_export_matrix(self):
+        for n, model in enumerate(audiences(self.root)):
+            lang = LANGUAGES[n % len(LANGUAGES)]
+            with self.subTest(kind=model["kind"], lang=lang):
+                folder = self.out/model["kind"]
+                export(folder, dict(model, language=lang), [])
+                title = labels(lang)[model["kind"]]
+                self.assertEqual(PdfReader(folder/"report.pdf").metadata.title, title)
+                doc = Document(folder/"report.docx")
+                self.assertEqual(doc.core_properties.language, lang)
+                self.assertTrue(doc.tables)
+                self.assertIn("w:tblHeader", doc.tables[0]._tbl.xml)
+                book = load_workbook(folder/"report.xlsx", read_only=True)
+                try:
+                    self.assertEqual(book.properties.title, title)
+                    self.assertIn(labels(lang)["history"], book.sheetnames)
+                finally:
+                    book.close()
+                for path in folder.iterdir():
+                    self.assertNotRegex(text_of(path), "Boreal|privateShop")
+                    if model["kind"] not in ("portfolio", "technical", "release"):
+                        self.assertNotIn("QA-rollback", text_of(path))

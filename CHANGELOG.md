@@ -1,3 +1,9 @@
+# 2.9.0 · Advanced Reporting, Branding and Localization
+
+- Added ten specialist reports, eight more locales and complete client branding profiles. Existing manifests retain the shared brand by default.
+- Improved keyboard access, contrast, empty results, language metadata and repeating table headings. Machine exports reflect each specialist selection. Assessment gates and the pinned Engine are unchanged.
+- Added 14 regression tests and offline browser checks for all 18 audiences. Automated accessibility checks cover HTML. Review print and editable documents before distribution.
+
 # 2.8.0 · Continuous Review
 
 - Added offline daily, weekly and monthly scheduling for pinned local assessments. Explicit execution evaluates the latest due period and preserves earlier missed reviews.

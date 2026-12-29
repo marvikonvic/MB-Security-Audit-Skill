@@ -13,7 +13,19 @@ from professional_exports import export
 from professional_pdf import logo
 
 MODES = {"PORTFOLIO_REVIEW": "portfolio", "CLIENT_REPORT": "client", "EXECUTIVE_REPORT": "executive"}
-DETAIL = ("technical", "infrastructure", "compliance", "developer", "release")
+FOCUSED = {
+    "evidence": "ID status evidence",
+    "gaps": "ID status evidence owner",
+    "remediation": "ID severity fix owner deadline",
+    "retest": "ID status retest owner",
+    "owners": "owner ID title deadline",
+    "deadlines": "deadline ID owner SLA",
+    "components": "component ID status severity",
+    "changes": "ID status changes",
+    "priority": "ID severity title impact",
+    "warnings": "ID severity title fix",
+}
+DETAIL = ("technical", "infrastructure", "compliance", "developer", "release") + tuple(FOCUSED)
 
 
 def cell(value):
@@ -52,16 +64,50 @@ def load_snapshot(root, client, entry):
                 date=date.fromisoformat(data["run_date"]).isoformat())
 
 
+def focused(item, kind, rows, issues):
+    """Select the same control IDs for human and machine outputs."""
+    if kind == "gaps":
+        return [r for r in rows if r["status"] not in ("PASS", "FAIL", "WARN", "N/A")]
+    if kind == "evidence":
+        return rows
+    if kind == "changes":
+        return [r for r in rows if r["id"] in item["result"]["changes"]]
+    if kind == "priority":
+        return [r for r in issues if r["severity"] in ("Critical", "High")]
+    if kind == "warnings":
+        return [r for r in issues if r["status"] == "WARN"]
+    return issues
+
+
+def focus_table(item, kind, rows):
+    columns = FOCUSED[kind]
+    values = []
+    for row in rows:
+        key = row["id"]
+        task = item["tasks"].get(key, {})
+        record = dict(row, ID=key, changes=item["result"]["changes"].get(key),
+                      owner=task.get("owner", row.get("owner")),
+                      deadline=task.get("due", row.get("deadline")), SLA=task.get("sla"))
+        values.append([record.get(k) for k in columns.split()])
+    if kind in ("owners", "components", "deadlines"):
+        values.sort(key=lambda v: (not v[0], v[0] or "", v[1]))
+    return table(kind, columns, values)
+
+
 def details(view, item, kind):
     result, tasks = item["result"], item["tasks"]
     rows = list(item["rows"].values())
     if kind == "infrastructure":
         rows = [r for r in rows if area_for(r["id"], {}) in ("infrastructure", "recovery", "deployment", "data")]
-    view["controls"] = [{k: cell(r.get(k)) for k in ("id", "status", "severity")} for r in rows]
     tables = view["tables"]
     issues = sorted((r for r in rows if r["status"] in ("FAIL", "WARN")),
                     key=lambda r: RANK.index(r["severity"]))
-    if kind == "technical":
+    if kind in FOCUSED:
+        rows = focused(item, kind, rows, issues)
+    view["controls"] = [{k: cell(r.get(k)) for k in ("id", "status", "severity")} for r in rows]
+    if kind in FOCUSED:
+        tables.append(focus_table(item, kind, rows))
+    elif kind == "technical":
         tables.append(table("register", "ID status severity title evidence retest",
                             ([r.get(k) for k in ("id", "status", "severity", "title", "evidence", "retest")]
                              for r in rows)))
@@ -127,7 +173,7 @@ def project_view(client, project, env, history, kind):
     counts = current["rating"]["severity"]
     view["tables"].append(table("severity", "critical high medium low informational",
                                 [[counts[k] for k in RANK]]))
-    if current["overdue"]:
+    if current["overdue"] and kind not in FOCUSED:
         view["tables"].append(table("overdue", "ID", [[k] for k in current["overdue"]]))
     details(view, current, kind)
     return view
@@ -141,12 +187,14 @@ def build(path, mode, client=None, detail=None, language="en"):
     clients = manifest["clients"]
     require(len(set(k.lower() for k in clients)) == len(clients), "Ambiguous clients")
     require(client in clients or (client is None and kind not in DETAIL + ("client",)), "Select one client")
-    brand = manifest["brand"].copy()
+    account = clients[client] if client else {}
+    custom = "brand" in account
+    brand = account.get("brand", manifest["brand"]).copy()
     images = []
     if "logo" in brand:
         name = brand.pop("logo")
         require("/" not in name, "Company logo must be at bundle root")
-        images.append(logo(artifact(path.parent, name)))
+        images.append(logo(artifact(path.parent, client + "/" + name if custom else name)))
     if client and "logo" in clients[client]:
         images.append(logo(artifact(path.parent, client + "/" + clients[client]["logo"])))
     history = [cell(x) for x in brand.pop("history")]

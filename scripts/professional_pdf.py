@@ -84,7 +84,7 @@ def pdf(path, model, images, t):
         painter.restore()
         return 38
 
-    def row(values, size=9, fill=False):
+    def row(values, size=9, fill=False, headers=None):
         nonlocal y
         font = QFont(family, size)
         col = (w-56)//len(values)
@@ -93,9 +93,13 @@ def pdf(path, model, images, t):
         height = max(map(len, cells))*gap + 10
         if y+height > h-42 and height < h-80:
             y = page()
+            if headers:
+                row(headers, fill=True)
         for i in range(max(map(len, cells))):
             if y+gap+10 > h-42:
                 y = page()
+                if headers:
+                    row(headers, fill=True)
             if fill:
                 painter.fillRect(28, y, w-56, gap+3, QColor("#e7eff4"))
             painter.setFont(font)
@@ -126,4 +130,4 @@ def pdf(path, model, images, t):
             row([title], 12)
             row(columns, fill=True)
             for values in rows:
-                row(values)
+                row(values, headers=columns)
