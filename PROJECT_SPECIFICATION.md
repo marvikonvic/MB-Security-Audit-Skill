@@ -49,3 +49,7 @@ Use [business-review](references/risk.md) to rank residual exposure across asset
 ## Compliance and privacy in 2.5.0
 
 Preserve the [crosswalk edition](references/compliance.md) and gaps. Use [privacy-review](references/privacy.md) with pseudonymous processing, ROPA and DPIA references for a scoped compliance plan. Report unresolved records and owner decisions separately. Never infer legal compliance or certification.
+
+## Magento Professional in 2.6.0
+
+For Magento commerce scopes, Extension Passports and Marketplace reviews follow the [commerce guide](references/commerce.md). Use M2-ALL or individual profiles, preserve evidence links and report compatibility, gate, release and Marketplace decisions separately. Require explicit exchange approval. Never install, run or submit an extension during this offline review.

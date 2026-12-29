@@ -1,0 +1,169 @@
+{
+  "M2-ADMIN": {
+    "name": "Administration",
+    "include": [
+      "MAG.03",
+      "MAG.04",
+      "MAG.07",
+      "MAG.08",
+      "MEX.03",
+      "MEX.04",
+      "MFA"
+    ],
+    "evidence": "Admin role matrix and enrollment record"
+  },
+  "M2-CUSTOMERS": {
+    "name": "Customer accounts",
+    "include": [
+      "AUTH",
+      "MEX.05",
+      "MEX.07",
+      "APP.21",
+      "EC.09",
+      "PRIV.04"
+    ],
+    "evidence": "Account ownership and customer section isolation tests"
+  },
+  "M2-CHECKOUT": {
+    "name": "Order placement",
+    "include": [
+      "EC",
+      "MAG.05",
+      "MEX.04",
+      "APP.24"
+    ],
+    "evidence": "Order retries, totals, inventory and CSP test results"
+  },
+  "M2-PAYMENTS": {
+    "name": "Payment operations",
+    "include": [
+      "PAY",
+      "EC.05",
+      "EC.06",
+      "EC.07",
+      "EC.08",
+      "EC.12",
+      "HOOK"
+    ],
+    "evidence": "Sandbox payment, webhook and refund reconciliation"
+  },
+  "M2-API": {
+    "name": "REST and GraphQL",
+    "include": [
+      "REST",
+      "GQL",
+      "MEX.01",
+      "MEX.05",
+      "AUTH.06"
+    ],
+    "evidence": "Role and store scoped API test matrix"
+  },
+  "M2-STORES": {
+    "name": "Website and store views",
+    "include": [
+      "MAG.06",
+      "MEX.06",
+      "MEX.07",
+      "EC.06",
+      "APP.21",
+      "SEARCH.02",
+      "VCL.03"
+    ],
+    "evidence": "Two-store configuration, currency and cache isolation results"
+  },
+  "M2-B2B": {
+    "name": "Adobe Commerce B2B",
+    "include": [
+      "ADOBE",
+      "EC.10",
+      "MEX.03",
+      "MEX.05"
+    ],
+    "evidence": "Company boundary, credit and purchase approvals"
+  },
+  "M2-TRANSFER": {
+    "name": "Import and export",
+    "include": [
+      "MEX.08",
+      "APP.06",
+      "APP.08",
+      "APP.26",
+      "PRIV.03",
+      "RET"
+    ],
+    "evidence": "Operator permissions and export disposal records"
+  },
+  "M2-JOBS": {
+    "name": "Cron and consumers",
+    "include": [
+      "QUEUE",
+      "AMQP",
+      "APP.24",
+      "APP.25",
+      "CPANEL.05"
+    ],
+    "evidence": "Schedule, worker identity and retry records"
+  },
+  "M2-ERP": {
+    "name": "ERP integration",
+    "include": [
+      "ERP",
+      "HOOK",
+      "EC.10",
+      "MEX.08"
+    ],
+    "evidence": "Field ownership, warehouse reconciliation and retry evidence"
+  },
+  "M2-HYVA": {
+    "name": "Hyvä Themes",
+    "include": [
+      "HYVA",
+      "MEX.02",
+      "MEX.07",
+      "MAG.05"
+    ],
+    "evidence": "Theme compatibility and private section tests"
+  },
+  "M2-HYVAC": {
+    "name": "Hyvä Checkout",
+    "include": [
+      "HYVAC",
+      "HYVA.04",
+      "MAG.05",
+      "EC.01",
+      "EC.05",
+      "EC.06",
+      "EC.07"
+    ],
+    "evidence": "Checkout compatibility and payment flow tests"
+  },
+  "M2-MARKET": {
+    "name": "Marketplace submission",
+    "include": [
+      "MEX",
+      "MARKET"
+    ],
+    "evidence": "Exact submission digest, listing and license review"
+  },
+  "M2-PRIVACY": {
+    "name": "Privacy and retention",
+    "include": [
+      "PRIV",
+      "RET",
+      "EMAIL",
+      "MEX.07",
+      "MEX.08"
+    ],
+    "evidence": "Redacted processing, retention and messaging decisions"
+  },
+  "M2-CONTINUITY": {
+    "name": "Business continuity",
+    "include": [
+      "BACKUP",
+      "DR",
+      "CI.10",
+      "MAG.02"
+    ],
+    "evidence": "Restore rehearsal and release rollback evidence"
+  }
+}

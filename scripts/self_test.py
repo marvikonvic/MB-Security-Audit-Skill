@@ -86,8 +86,8 @@ def main():
     check("v" + VERSION in template, "Dashboard version mismatch")
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 508 and not result.skipped,"Incomplete tests")
-    print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
+    check(result.wasSuccessful() and result.testsRun >= 543 and not result.skipped,"Incomplete tests")
+    print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} base profiles, 15 commerce profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
 
 
 if __name__ == "__main__":

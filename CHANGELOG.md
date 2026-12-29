@@ -1,3 +1,9 @@
+# 2.6.0 · Magento Professional
+
+- Added 15 composite profiles covering 177 unique existing controls. The planner records shared scope and evidence prompts without duplicating rows.
+- Added extension-passport and marketplace-review with ZIP identity checks, version-specific test evidence, approved offline summary exchange and independent release evaluation.
+- Added a synthetic walkthrough and 35 regression tests. Existing control IDs, mapping versions and the bundled Engine 2.1.0 pin remain unchanged.
+
 # 2.5.0 · Compliance Expansion and Privacy Registers
 
 - Added 15 sources with 45 selected references and 120 evidence links. The 36-source crosswalk covers 313 local controls and records 142 remaining gaps. Older ALL plans retain their original scope.

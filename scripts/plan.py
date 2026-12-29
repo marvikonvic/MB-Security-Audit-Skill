@@ -10,6 +10,35 @@ from reliability import VERSION, CATALOG, select_profiles
 from pathlib import Path
 
 
+def expand_profiles(requested, profiles, scopes=None):
+    """Resolve commerce selections in order and keep each evidence row once."""
+    commerce = json.loads((ROOT/"standards/commerce.json").read_text("utf8"), object_pairs_hook=unique)
+    ids = {}
+    loaded = {}
+    for name in dict.fromkeys(requested):
+        for key in commerce if name == "M2-ALL" else [name]:
+            if key not in commerce and key not in profiles:
+                raise ValueError("Unknown profile " + key)
+            selected = {}
+            for token in commerce[key]["include"] if key in commerce else [key]:
+                prefix = token.partition(".")[0]
+                if prefix not in profiles:
+                    raise ValueError("Missing commerce profile")
+                if prefix not in loaded:
+                    loaded[prefix] = load_controls(profiles[prefix])
+                if token == prefix:
+                    selected.update(loaded[prefix])
+                elif token in loaded[prefix]:
+                    selected[token] = loaded[prefix][token]
+                else:
+                    raise ValueError("Unknown commerce control")
+            ids.update(selected)
+            if key in commerce and scopes is not None:
+                scopes[key] = dict(name=commerce[key]["name"], controls=list(selected),
+                                   evidence=commerce[key]["evidence"])
+    return list(ids)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     for name in ("project","env","revision","scope","out"):
@@ -31,11 +60,11 @@ def main(argv=None):
         if not isinstance(metadata,dict):
             parser.error("Metadata must be an object")
         args.profiles = select_profiles(metadata, profiles)
-    ids = []
-    for profile in dict.fromkeys(args.profiles):
-        if profile not in profiles:
-            parser.error("Unknown profile. Choose from " + ", ".join(sorted(profiles)))
-        ids.extend(load_controls(profiles[profile]))
+    scopes = {}
+    try:
+        ids = expand_profiles(args.profiles, profiles, scopes)
+    except ValueError as error:
+        parser.error(str(error))
     if not set(args.required) <= set(ids):
         parser.error("Required control outside requested profiles")
     meta = dict(project=args.project,env=args.env,revision=args.revision)
@@ -67,6 +96,9 @@ def main(argv=None):
     dest.mkdir(parents=True,exist_ok=False)
     for name,obj in (("plan",plan),("input",data),("exceptions",dict(project=args.project,env=args.env,accepted=[],false_positives=[]))):
         (dest/(name+".json")).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n","utf-8")
+    if scopes:
+        with (dest/"commerce-scope.json").open("x", encoding="utf8") as output:
+            json.dump(dict(**meta, profiles=scopes), output, ensure_ascii=False, indent=2)
     print(len(ids),"controls")
     return dest
 

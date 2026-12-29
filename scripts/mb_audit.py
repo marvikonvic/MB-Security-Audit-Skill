@@ -22,7 +22,8 @@ from reporting.package import distribution
 
 ASSESS = ("report", "compliance", "release-review")
 COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
-            "privacy-review", "validate", "compare", "portfolio",
+            "privacy-review", "extension-passport", "marketplace-review",
+            "validate", "compare", "portfolio",
             "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
 
 
@@ -59,6 +60,10 @@ def parser_for(command):
         parser.add_argument("--reference", required=True)
     if command == "compare":
         paths("before", "after")
+    if command in ("extension-passport", "marketplace-review"):
+        paths("passport", "archive")
+    if command == "marketplace-review":
+        paths("plan", "input", "exchange", "summary")
     if command == "privacy-review":
         paths("plan", "input", "register")
         paths("baseline", "exceptions", optional=True)
@@ -170,6 +175,22 @@ def run(argv):
             if getattr(args, key):
                 read(key)
         evidence.export(args.bundle, args.plan, args.out, args.previous)
+    elif command in ("extension-passport", "marketplace-review"):
+        import commerce
+        passport = commerce.passport_review(read("passport"), args.archive)
+        inputs["archive"] = passport["sha256"]
+        if command == "marketplace-review":
+            exchange = read("exchange")
+            commerce.authorize(exchange, passport, args.reviewer, inputs)
+            raw = local_file(args.summary)
+            inputs["summary"] = digest(raw)
+            require(inputs["summary"] == exchange["summary_sha256"], "Unapproved summary bytes")
+            result = commerce.marketplace(passport, decode(raw.decode("utf-8-sig")),
+                                          read("plan", "plan"), read("input", "input"), exchange["reviews"])
+        args.out.mkdir(parents=True)
+        save(args.out / "extension-passport.json", passport)
+        if command == "marketplace-review":
+            save(args.out / "marketplace-review.json", result)
     elif command == "privacy-review":
         import privacy
         assessment_result, _ = evaluate(
