@@ -28,7 +28,7 @@ The Skill remains a local, offline package. It must run without Docker, an accou
 - [x] Keep local CI the default. Publish only after a reviewed release decision.
 - [x] Keep the Cloudflare notice. Review redistribution terms before including any dependency or standards material.
 
-## Quality and usability roadmap · v3.0.1 through v3.2.0
+## Quality and usability roadmap · v3.0.1 through v3.0.5
 
 The first three milestones are complete. Two remain planned. Focus on clarity, precision, safety and the cost of using the existing 455 controls. Defer new audit capabilities during this cycle. Preserve control IDs, existing evidence, baseline comparisons, independent gates and rollback. Document breaking changes and provide a transition before removing supported interfaces.
 
@@ -38,7 +38,7 @@ The first three milestones are complete. Two remain planned. Focus on clarity, p
 | v3.0.2 · implemented · [External Delivery Security Hardening](docs/draft-only.md) | Critical | Default workflows produce local drafts. An agent-generated digest alone never permits delivery. |
 | v3.0.3 · implemented · [English First & Localization Consistency](docs/languages.md) | High | English is the default for generated text. Serbian Latin is the only Serbian output option. |
 | v3.0.4 · implemented · [Control Quality & Deduplication](docs/control-quality.md) | High | Review all 455 controls and demonstrate stable scoring without double counting. |
-| v3.2.0 · Evidence Trust & Human Approval Boundaries | High | Untrusted content cannot change scope, authorize actions or override a decision. |
+| v3.0.5 · implemented · [Evidence Trust & Human Approval Boundaries](docs/evidence-trust.md) | High | Untrusted content cannot change scope, authorize actions or override a decision. |
 
 ### v3.0.1 · Skill Clarity & Documentation Cleanup
 
@@ -75,12 +75,12 @@ The first three milestones are complete. Two remain planned. Focus on clarity, p
 - [x] Define related_controls, shared_evidence, canonical_control, supersedes and deprecated. Preserve historical IDs, baselines and compliance mappings. Allow one approved evidence item to support several relevant checks while keeping separate decisions where obligations differ.
 - [x] Add automated control quality and deduplication tests for ambiguous criteria, missing fields, invalid references, circular replacements, duplicate findings and double weighting. Compare old and new scores on synthetic fixtures and explain every intentional difference.
 
-### v3.2.0 · Evidence Trust & Human Approval Boundaries
+### v3.0.5 · Evidence Trust & Human Approval Boundaries
 
-- [ ] Document which decisions belong to owners and which require an independently authenticated human. Cover exceptions, risk acceptance, budgets, release approval, scope changes, target execution, external messages and tickets. Keep manual decisions separate from automated recommendations.
-- [ ] Specify approval records bound to the reviewer, client, scope, action, recipient, content digest and expiry. Reject reuse, revocation, wrong identity, cross-client substitution and altered payloads. Keep approval credentials outside the agent's shell and retain a redacted audit trail.
-- [ ] Test synthetic instructions embedded in evidence, imported reports, logs, comments and metadata. Verify that they cannot trigger execution, broaden scope, expose credentials, change gates, bypass approval or send data. Preserve provenance and surface conflicts for human review.
-- [ ] Repeat the token-use and safety benchmarks across the complete workflow. Require equivalent decisions and isolation through CLI and SDK, including incomplete evidence and denied approvals.
+- [x] Document which decisions belong to owners and which require an independently authenticated human. Cover exceptions, risk acceptance, budgets, release approval, scope changes, target execution, external messages and tickets. Keep manual decisions separate from automated recommendations.
+- [x] Specify approval records bound to the reviewer, client, scope, action, recipient, content digest and expiry. Reject reuse, revocation, wrong identity, cross-client substitution and altered payloads. Keep approval credentials outside the agent's shell and retain a redacted audit trail.
+- [x] Test synthetic instructions embedded in evidence, imported reports, logs, comments and metadata. Verify that they cannot trigger execution, broaden scope, expose credentials, change gates, bypass approval or send data. Preserve provenance and surface conflicts for human review.
+- [x] Repeat the token-use and safety benchmarks across the complete workflow. Require equivalent decisions and isolation through CLI and SDK, including incomplete evidence and denied approvals.
 
 ## Historical roadmap through v2.0.0
 

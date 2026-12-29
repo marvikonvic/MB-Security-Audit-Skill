@@ -1,6 +1,6 @@
 # Skill SDK v1 and reviewed plugins
 
-The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.0.4 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
+The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.0.5 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
 
 ## Install and verify
 
@@ -66,3 +66,7 @@ python mb-audit report --reviewer QA --plan assets/plan.json --input assets/inpu
 Plugins are declarative projections computed by the host after both decisions. They have no executable entry point, file access, external delivery or gate override. No plugins run by default. Selection produces plugins.json alongside the CLI reports and records the selection in the audit trail. Unknown IDs, duplicate selections and modified registry bytes stop processing.
 
 Each registry addition needs review of scope, version, minimum permissions and aggregate output. Add synthetic privacy and decision parity tests. Review the registry diff and update its source pin together with the signed distribution inventory. Never load code from an assessment bundle. The SDK is a local interface for trusted callers and does not provide a sandbox for arbitrary Python.
+
+## Evidence and authority
+
+The optional evidence_conflicts list identifies flagged sources and row digests. Passing an approval_request JSON object to assess adds a separate approval refusal. Never interpret an assessment, a claimed owner or an exception as permission to act. SDK output applies the same known credential masks as CLI exports. Inspect sensitive content manually before retention. See [decision boundaries](evidence-trust.md).

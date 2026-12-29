@@ -24,3 +24,22 @@ These counts measure UTF-8 instruction files with LF endings. Cold means one ful
 - Keep complete records privately. Summarize with stable IDs, gaps and artifact locations. Inspect detailed rows for conflicts, missing evidence or explicit requests. Reuse previously verified records only within an identical client, environment, scope, revision, policy and evidence digest. Recheck expiry and authorization. Never share cached records across clients or skip mandatory review.
 
 The optional benchmark rejects entry files above 990 tokens or routes without a reduction against v3.0.0. Offline routing tests check the 20 modes, procedure files, CLI help and examples in both READMEs without executing target code.
+
+## 3.0.5 workflow replay
+
+The same benchmark now covers all 20 routes. Each row groups modes that read the same files. Compare the same procedures for both versions, with the common platform, upgrade and workflow reads added to the original baseline. Conditional deep dives such as a receipt investigation are excluded.
+
+| Modes | Cold 3.0.0 | Cold 3.0.5 |
+|---|---:|---:|
+| SELF_TEST | 1,644 | 986 |
+| QUICK, FULL, DIFF, PR_REVIEW, INCREMENTAL, RETEST | 9,105 | 5,226 |
+| COMPLIANCE | 12,097 | 7,398 |
+| RELEASE_REVIEW | 9,695 | 4,996 |
+| CLIENT_REPORT, PORTFOLIO_REVIEW, EXECUTIVE_REPORT | 7,757 | 3,017 |
+| GUIDANCE | 6,079 | 2,163 |
+| THREAT_MODEL | 6,210 | 1,474 |
+| REPORT_ONLY | 6,922 | 2,203 |
+| EVIDENCE_IMPORT, DEPENDENCY_REVIEW | 8,590 | 3,854 |
+| RISK_ASSESSMENT, REMEDIATION_REVIEW, SLA_REVIEW | 11,829 | 7,130 |
+
+Repeated entry costs 986 tokens for every route, unchanged from 3.0.4. The safety note adds 38 tokens to cold non-test routes. The file benchmark measures instructions only. The safety suite compares the three shared CLI and SDK assessment commands, including incomplete coverage, redaction and denied requests. CLI-only modes retain their separate workflow tests. Compare release reasons after applying the CLI export language to a copy of the SDK result. No live credentials or external service are used.

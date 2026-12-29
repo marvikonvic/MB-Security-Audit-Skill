@@ -8,6 +8,7 @@ import sys
 from mb_engine.assessment import DONE, RANK, ROOT, evaluate, index, read, require, unique, validate
 import compliance
 import dashboard
+from evidence_trust import conflicts
 from report_languages import labels, language_option, translator
 import release_review
 from reliability import VERSION, CATALOG, check_evidence, group_issues, migrate, redact, update_history
@@ -17,8 +18,10 @@ def clean(value):
     return escape(" ".join(str(value).split()), quote=False).replace("|", "&#124;").replace("[", "&#91;")
 
 
-def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", **preferences):
+def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, **preferences):
     tr = translator(language)
+    if warnings is None:
+        warnings = conflicts(result["plan"], result["input"], exceptions=exceptions)
     result, snapshot, exceptions = redact([result, snapshot, exceptions])
     validate("report", result)
     validate("baseline", snapshot)
@@ -89,6 +92,12 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
     def save(name, value):
         (out / name).write_text(value + "\n", encoding="utf-8")
 
+    if warnings:
+        save("evidence-conflicts.json", json.dumps(warnings, indent=2))
+        notice = tr("Human review required. See evidence-conflicts.json.",
+                    "Potrebna je ručna provera. Pogledaj evidence-conflicts.json.")
+        full.insert(1, notice)
+        summary.insert(1, notice)
     if "release_review" in result:
         review = release_review.markdown(result, clean, language)
         summary.extend(review[:review.index(release_review.heading(language))])

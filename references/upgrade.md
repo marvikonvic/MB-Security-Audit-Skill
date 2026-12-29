@@ -1,4 +1,6 @@
-# Upgrading to 3.0.4
+# Upgrading to 3.0.5
+
+Read the [trust boundaries](../docs/evidence-trust.md). SDK callers must tolerate optional conflict and denial fields. Existing artifacts remain unchanged.
 
 For new assessments use the [control review guide](../docs/control-quality.md). Profile tables now require a third evidence column. Existing plans and saved reports need no edits.
 

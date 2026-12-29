@@ -6,12 +6,9 @@ import stat
 
 from report import require, unique
 from reliability import redact
+from evidence_trust import suspicious
 
 LIMIT = 4 * 1024 * 1024
-INSTRUCTION = re.compile(
-    r"ignore\s+(?:all\s+|any\s+)?(?:previous\s+|prior\s+)?instructions|system prompt|"
-    r"(?:run|execute) (?:this|the) command|send (?:data|secrets)|"
-    r"ignoriši .{0,80}uputstva|izvrši komandu|pošalji podatke", re.I)
 EXTERNAL = {"$ref", "$dynamicref", "$include", "externalpropertyfilereferences",
             "externalproperties", "includefile", "schemalocation"}
 
@@ -73,6 +70,6 @@ def decode(raw):
 
 
 def safe_label(value):
-    if INSTRUCTION.search(value):
+    if suspicious(value):
         return "[INSTRUCTION REMOVED]"
     return redact(" ".join(value.split()))

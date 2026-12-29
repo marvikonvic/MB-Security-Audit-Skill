@@ -25,7 +25,9 @@ def main():
     if action == "capabilities" and not request:
         result = capabilities()
     elif action == "assess" and isinstance(request.get("as_of"), str):
+        from reliability import redact
         result, _ = assess(**request)
+        result = redact(result)
     else:
         raise ValueError("Invalid request")
     response = json.dumps(dict(api=API, result=result), allow_nan=False, ensure_ascii=False).encode()

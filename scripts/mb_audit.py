@@ -49,6 +49,7 @@ def parser_for(command):
         paths("out")
     if command in ASSESS:
         paths("plan", "input")
+        parser.add_argument("--approval-request", type=draft_path, help="Record a denied local request from a JSON file")
         paths("exceptions", "baseline", *LAYERS, optional=True)
         parser.add_argument("--preset", default="default")
         language_option(parser, portfolio=True, default=None)
@@ -127,15 +128,17 @@ def assessment(args, read):
     exceptions = read("exceptions", "exceptions") if args.exceptions else None
     require(not args.ci or args.as_of is None, "CI requires the current date")
     as_of = date.today().isoformat() if args.as_of is None else args.as_of
+    request = read("approval_request") if args.approval_request else None
+    require(not args.approval_request or isinstance(request, dict), "Expected a request object")
     response, rules = sdk_assess(scope, data, base=base, exceptions=exceptions, preset=args.preset,
-                                 layers=layers, as_of=as_of, plugins=args.plugin)
+                                 layers=layers, as_of=as_of, plugins=args.plugin, approval_request=request)
     result, snapshot, decision = response["report"], response["baseline"], response["policy"]
     settings = rules["values"].copy()
     if args.language:
         settings["language"] = args.language
     language = settings["language"]
     dashboard_language = args.dashboard_language or settings.get("dashboard_language", "en")
-    write_reports(args.out, result, snapshot, exceptions or {},
+    write_reports(args.out, result, snapshot, exceptions or {}, warnings=response.get("evidence_conflicts", []),
                   language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)
     save(args.out/"policy.json", decision)
     distribution(args.out, redact(result), settings, safe_label(args.reviewer))
@@ -145,6 +148,12 @@ def assessment(args, read):
                    language=language, dashboard_language=dashboard_language),
               dict(action="assessment", project=scope["project"], env=scope["env"],
                    revision=scope["revision"], mode=scope["mode"])]
+    if "evidence_conflicts" in response:
+        events.append(dict(action="evidence-review-required", count=len(response["evidence_conflicts"])))
+        print("Evidence requires human review. See evidence-conflicts.json", file=sys.stderr)
+    if "approval" in response:
+        save(args.out/"approval-denied.json", response["approval"])
+        events.append(dict(action="approval-denied", **response["approval"]))
     for key, status in result["changes"].items():
         events.append(dict(action="assessment-status", id=key, status=status))
     for item in (exceptions or {}).get("accepted", []):
@@ -153,6 +162,9 @@ def assessment(args, read):
                                approved=item["approved"], reference=safe_label(item["ticket"])))
     gate = decision["policy_gate"]
     print("Assessment", result["gate"], "Policy", gate)
+    if "approval" in response:
+        print("Approval denied. Independent authority required.", file=sys.stderr)
+        return events, 3
     return events, {"ALLOW": 0, "REVIEW": 2, "BLOCK": 1}[gate] if args.ci else 0
 
 

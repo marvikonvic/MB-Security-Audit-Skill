@@ -36,8 +36,8 @@ def capabilities(*, manifest_sha256=None):
 
 
 def assess(plan, data, *, as_of, preset="default", layers=None, base=None,
-           exceptions=None, plugins=(), manifest_sha256=None):
+           exceptions=None, plugins=(), manifest_sha256=None, approval_request=None):
     """Evaluate one approved local scope at an explicit ISO date. No files are created."""
     return _request("assess", manifest_sha256, plan=plan, data=data, base=base,
                     exceptions=exceptions, preset=preset, layers={} if layers is None else layers,
-                    as_of=as_of, plugins=plugins)
+                    as_of=as_of, plugins=plugins, approval_request=approval_request)

@@ -1,3 +1,9 @@
+# 3.0.5 · Evidence Trust & Human Approval Boundaries
+
+- Add [owner responsibilities and independent receipt checks](docs/evidence-trust.md). Local claims always receive a denial with a redacted request digest. No external authority or transport is installed.
+- Surface evidence conflicts with provenance through the CLI and SDK. Extend import checks to parsed fields and metadata. Apply existing secret masking to SDK responses.
+- Exercise all 20 instruction routes and 15 new regression tests covering client isolation, replay, concurrency, denied approvals and CLI/SDK decisions.
+
 # 3.0.4 · Control Quality & Deduplication
 
 - Add row-level evidence across all 455 controls and optional [scoped guidance](docs/control-quality.md).

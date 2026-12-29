@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from engine_bundle import installed_engine
+from evidence_trust import conflicts, refusal
 from reliability import VERSION, SUPPORTED_CATALOGS
 
 API = 1
@@ -61,7 +62,7 @@ def histogram(permission, report):
     return dict(sorted(Counter(values).items()))
 
 
-def assess(plan, data, *, as_of, preset="default", layers=None, base=None, exceptions=None, plugins=()):
+def assess(plan, data, *, as_of, preset="default", layers=None, base=None, exceptions=None, plugins=(), approval_request=None):
     installed_engine()
     selected = select(plugins)
     from core.policy import decide, effective
@@ -75,4 +76,10 @@ def assess(plan, data, *, as_of, preset="default", layers=None, base=None, excep
     summaries = {key: dict(version=record["version"], permission=record["permission"],
                            counts=histogram(record["permission"], report))
                  for key, record in selected.items()}
-    return dict(report=report, baseline=baseline, policy=policy, plugins=summaries), rules
+    result = dict(report=report, baseline=baseline, policy=policy, plugins=summaries)
+    warnings = conflicts(plan, data, base, exceptions)
+    if warnings:
+        result["evidence_conflicts"] = warnings
+    if approval_request is not None:
+        result["approval"] = refusal(approval_request)
+    return result, rules

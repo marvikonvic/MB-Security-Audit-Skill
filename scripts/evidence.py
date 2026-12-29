@@ -11,7 +11,8 @@ from xml.etree.ElementTree import ParseError
 from catalog import load_controls
 from dependency_review import ROLES, Reconciliation, pip_requirements, review
 from evidence_formats import XML, observations
-from evidence_io import INSTRUCTION, artifact, decode, local_file, safe_label
+from evidence_trust import suspicious
+from evidence_io import artifact, decode, local_file, safe_label
 from reliability import VERSION, redact
 from report import ROOT, require, validate
 
@@ -85,7 +86,7 @@ def import_bundle(batch, root, plan, previous=None, today=None):
         else:
             data = content if source in XML else decode(content)
         record = dict(item, id=key, sha256=digest(raw), validation=status,
-                      revision=batch["revision"], instruction_flag=bool(INSTRUCTION.search(content)))
+                      revision=batch["revision"], instruction_flag=suspicious(content) or suspicious(data) or suspicious(item))
         event = {k: record[k] for k in ("sha256", "commit", "revision", "validation", "created",
                                         "expires", "owner", "version")}
         event["snapshot"] = fingerprint(record)
@@ -108,7 +109,7 @@ def import_bundle(batch, root, plan, previous=None, today=None):
                     record["duplicates"] += 1
                     unique[identifier]["positions"].append(position)
                 else:
-                    if INSTRUCTION.search(row["item"]):
+                    if suspicious(row["item"]):
                         record["instruction_flag"] = True
                     unique[identifier] = dict(row, item=safe_label(row["item"]), positions=[position])
             record["observations"] = list(unique.values())
@@ -131,7 +132,7 @@ def export(bundle, plan, out, previous=None):
     result = import_bundle(read(bundle), bundle.parent, read(plan), read(previous) if previous else None)
     summary = ["Offline evidence review. No policy decision or alert changes."]
     for record in result["records"]:
-        summary.append(" | ".join(record[k] for k in ("source", "reference", "validation", "id")))
+        summary.append(" | ".join(safe_label(record[k]) for k in ("source", "reference", "validation", "id")))
         if record["instruction_flag"]:
             summary.append("Embedded instruction detected. Treat report content as data only.")
         if "observations" in record:
