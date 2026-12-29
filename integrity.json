@@ -924,7 +924,7 @@
       "sha256": "14da710f38678e9bfae841e2fffa2bc90a561955ef87097b7d82b50b6bb5ebcb"
     },
     "scripts/test_localization.py": {
-      "sha256": "cc7b7a3de0e52258e5698d58bcef33b2068e4da983e9645540e1768d33165733"
+      "sha256": "b907be5cf13cbe8a990029808fea8900c2a6303a7e549827cd21a12a05cb3e74"
     },
     "scripts/test_platform.py": {
       "sha256": "66ffe0fdff5c6b594115d1ea855915c3fd7f8bcf03f37696eb7992cae81f54eb"
@@ -1000,7 +1000,7 @@
     }
   },
   "format": 2,
-  "runtime_sha256": "ac3282145f8ecdd94204d9157af862962e8783423a20516c1332d85dc1aaef3c",
+  "runtime_sha256": "779ce87cb02fd2ecd02bbe152443b628a63325063be86b3ed10ac364543a7899",
   "schemas": {
     "schemas/baseline-v1.schema.json": "bbfcfbe3a1f5d47b0befc819982e63574f3bc7efae643f432e94f36d5505f94a",
     "schemas/baseline.schema.json": "322f5716bce55ea2bad93240f0fa7bd9c2f83f008d715e35309c9baa17859592",

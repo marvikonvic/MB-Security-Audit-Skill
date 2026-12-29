@@ -147,6 +147,9 @@ class LocalizationTests(unittest.TestCase):
                           "--manifest", str(ASSETS/"portfolio/manifest.json"), "--out", str(self.out)])
         for suffix in ("docx", "xlsx", "pdf", "csv", "md", "html"):
             content = text_of(self.out / ("report." + suffix))
+            if suffix == "pdf":
+                # Qt text extraction can separate words with tabs on Linux.
+                content = " ".join(content.split())
             self.assertIn(labels("en")["history"], content)
             self.assertNotIn(labels("sr-Latn")["history"], content)
 
