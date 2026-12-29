@@ -1,4 +1,6 @@
-# Upgrading to 3.0.3
+# Upgrading to 3.0.4
+
+For new assessments use the [control review guide](../docs/control-quality.md). Profile tables now require a third evidence column. Existing plans and saved reports need no edits.
 
 Follow the [readiness checklist](../docs/readiness.md). Install the new package separately with pinned dependencies. Preserve the old runtime. Follow the [migration and rollback procedure](../docs/platform.md). Existing Python entry points remain available. Revalidate approved presets and keep the independent digest before using new policy outputs.
 

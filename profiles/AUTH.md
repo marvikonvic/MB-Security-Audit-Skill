@@ -1,27 +1,29 @@
 # Identity and access
 
-Suggested evidence — Role matrix, redacted session policy and identity test records. For each criterion, cite a separate reference, version and date or describe the specific gap.
+Suggested evidence — Role matrix, redacted session policy and identity test records.
 
-| ID | PASS criterion |
-|---|---|
-| AUTH.01 | Public and private APIs have approved identity policies |
-| AUTH.02 | Session cookies use Secure, HttpOnly and a justified SameSite setting |
-| AUTH.03 | Rate limits cover login, OTP, reset, registration and expensive calls |
-| AUTH.04 | Passwords follow approved length and secure storage policies or identity is managed |
-| AUTH.05 | Administration requires an appropriate role |
-| AUTH.06 | Object permissions respect ownership or explicit delegation |
-| AUTH.07 | State changes use appropriate methods and CSRF protection for cookie sessions |
-| AUTH.08 | Recovery uses a single-use expiring confirmation invalidated by password changes |
-| AUTH.09 | Token issuance uses a standard secure generator |
-| AUTH.10 | Failed logins trigger controlled throttling |
-| AUTH.11 | Session IDs change on login and privilege changes |
-| AUTH.12 | Logout revokes the server session |
-| AUTH.13 | Sessions have absolute and idle timeouts |
-| AUTH.14 | Password changes allow users to terminate other sessions |
-| AUTH.15 | Privileged accounts require MFA |
-| AUTH.16 | Changing MFA, passwords or primary contacts requires reauthentication |
-| AUTH.17 | Recovery responses preserve account privacy |
-| AUTH.18 | API tokens have limited scope, expiry and revocation |
-| AUTH.19 | Organizations have isolated data |
-| AUTH.20 | Administrative privileges are minimal and periodically reapproved |
-| AUTH.21 | JWT policy defines permitted algorithms, issuer, audience, expiry and rotation |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
+|---|---|---|
+| AUTH.01 | Public and private APIs have approved identity policies | Endpoint identity matrix |
+| AUTH.02 | Session cookies use Secure, HttpOnly and a justified SameSite setting | Redacted Set-Cookie samples and cross-site rationale |
+| AUTH.03 | Rate limits cover login, OTP, reset, registration and expensive calls | Route limit configuration and approved thresholds |
+| AUTH.04 | Local passwords meet approved length and password hashing parameters or all logins use the designated identity provider | Password policy and storage settings or identity provider coverage |
+| AUTH.05 | Every admin route denies identities outside its approved role list | Admin route grants and role matrix |
+| AUTH.06 | Object permissions respect ownership or explicit delegation | Owner and delegate authorization tests |
+| AUTH.07 | State changes reject read-only methods and verify CSRF tokens or approved equivalents for cookie sessions | Route methods and CSRF rejection results |
+| AUTH.08 | Recovery uses a single-use expiring confirmation invalidated by password changes | Recovery expiry and invalidation tests |
+| AUTH.09 | Tokens come from a platform cryptographic random generator with the policy minimum entropy | Token generation API reference and reviewed call site |
+| AUTH.10 | Failed logins enforce the configured delay or lockout at the approved attempt threshold | Failed login counters and throttle test timestamps |
+| AUTH.11 | Session IDs change on login and privilege changes | Session rotation test results |
+| AUTH.12 | Logout revokes the server session | Server logout invalidation record |
+| AUTH.13 | Sessions have absolute and idle timeouts | Idle and absolute expiry settings |
+| AUTH.14 | Password changes allow users to terminate other sessions | Session termination test after credential change |
+| AUTH.15 | The approved access policy mandates MFA for every privileged role in the role inventory | Approved privileged role inventory and MFA policy revision |
+| AUTH.16 | Changing MFA, passwords or primary contacts requires reauthentication | Reauthentication tests for account changes |
+| AUTH.17 | Recovery responses return the same status and public message for registered and unregistered identifiers | Matched recovery response samples |
+| AUTH.18 | API tokens have limited scope, expiry and revocation | Token grant register and revocation records |
+| AUTH.19 | Organizations have isolated data | Cross-organization denial tests |
+| AUTH.20 | Administrative privileges are minimal and periodically reapproved | Dated entitlement reviews and role justifications |
+| AUTH.21 | JWT policy defines permitted algorithms, issuer, audience, expiry and rotation | Token verification settings and key rotation schedule |

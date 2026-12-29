@@ -4,7 +4,9 @@
 
 **Applicability** — Artifact provenance and integrity. DEP covers package inventories and CI covers workflow permissions.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | SUPPLY.01 | Each distribution channel has a verified publisher | Approved source register |
 | SUPPLY.02 | Download rules separate internal and public packages | Approved registry map |

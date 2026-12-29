@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using PHP-FPM. Retain [LINUX](../profiles/LINUX.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | FPM.01 | Pool users are unique per application | Pool roster |
 | FPM.02 | Socket groups match the intended web worker | Socket policy |

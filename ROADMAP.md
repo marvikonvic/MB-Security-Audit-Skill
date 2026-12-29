@@ -37,7 +37,7 @@ The first three milestones are complete. Two remain planned. Focus on clarity, p
 | v3.0.1 · implemented · [Skill Clarity & Documentation Cleanup](docs/context-budget.md) | High | Every supported mode routes correctly. Measure the reduction in context with the same tasks and tokenizer. |
 | v3.0.2 · implemented · [External Delivery Security Hardening](docs/draft-only.md) | Critical | Default workflows produce local drafts. An agent-generated digest alone never permits delivery. |
 | v3.0.3 · implemented · [English First & Localization Consistency](docs/languages.md) | High | English is the default for generated text. Serbian Latin is the only Serbian output option. |
-| v3.1.0 · Control Quality & Deduplication | High | Review all 455 controls and demonstrate stable scoring without double counting. |
+| v3.0.4 · implemented · [Control Quality & Deduplication](docs/control-quality.md) | High | Review all 455 controls and demonstrate stable scoring without double counting. |
 | v3.2.0 · Evidence Trust & Human Approval Boundaries | High | Untrusted content cannot change scope, authorize actions or override a decision. |
 
 ### v3.0.1 · Skill Clarity & Documentation Cleanup
@@ -68,12 +68,12 @@ The first three milestones are complete. Two remain planned. Focus on clarity, p
 - [x] Retain `--language sr-Latn` as the sole Serbian output choice. Retire `sr-Cyrl` from active selections, policy settings and examples with a documented migration and explicit guidance for legacy requests. Preserve historical files, source evidence in its original script, machine states, identifiers and other supported languages.
 - [x] Align CLI overrides, policy defaults, templates, help, language counts and both READMEs. Test default English output for stray Serbian system text and test explicit Serbian Latin output separately. Exclude verbatim source evidence from translation checks.
 
-### v3.1.0 · Control Quality & Deduplication
+### v3.0.4 · Control Quality & Deduplication
 
-- [ ] Review every control for objective, applicability, explicit PASS, FAIL and WARN criteria, required evidence, verification method, remediation, retest and related controls. Define how missing evidence and non-applicability are recorded. Replace vague wording in APP.29 with independently verifiable conditions and boundary examples.
-- [ ] Review DEP.08 against CI.07 for dependency management versus pipeline enforcement. Review AUTH.15 against MFA.01 for authentication policy versus MFA implementation. Distinguish independent obligations from duplicates before changing scores.
-- [ ] Define related_controls, shared_evidence, canonical_control, supersedes and deprecated. Preserve historical IDs, baselines and compliance mappings. Allow one approved evidence item to support several relevant checks while keeping separate decisions where obligations differ.
-- [ ] Add automated control quality and deduplication tests for ambiguous criteria, missing fields, invalid references, circular replacements, duplicate findings and double weighting. Compare old and new scores on synthetic fixtures and explain every intentional difference.
+- [x] Review every control for objective, applicability, explicit PASS, FAIL and WARN criteria, required evidence, verification method, remediation, retest and related controls. Define how missing evidence and non-applicability are recorded. Replace vague wording in APP.29 with independently verifiable conditions and boundary examples.
+- [x] Review DEP.08 against CI.07 for dependency management versus pipeline enforcement. Review AUTH.15 against MFA.01 for authentication policy versus MFA implementation. Distinguish independent obligations from duplicates before changing scores.
+- [x] Define related_controls, shared_evidence, canonical_control, supersedes and deprecated. Preserve historical IDs, baselines and compliance mappings. Allow one approved evidence item to support several relevant checks while keeping separate decisions where obligations differ.
+- [x] Add automated control quality and deduplication tests for ambiguous criteria, missing fields, invalid references, circular replacements, duplicate findings and double weighting. Compare old and new scores on synthetic fixtures and explain every intentional difference.
 
 ### v3.2.0 · Evidence Trust & Human Approval Boundaries
 

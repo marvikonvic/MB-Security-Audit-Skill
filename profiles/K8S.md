@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Kubernetes. Retain [DOCKER](../profiles/DOCKER.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | K8S.01 | Namespace permissions match tenant assignments | Role bindings |
 | K8S.02 | Service accounts have workload owners | Account register |

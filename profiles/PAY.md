@@ -4,7 +4,9 @@
 
 **Applicability** — Payment processor integrations. EC covers amounts, orders and refunds.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | PAY.01 | Merchant accounts match approved channels and legal entities | Store and merchant map |
 | PAY.02 | Payment data collection follows agreed responsibilities | Payment data flow diagram |

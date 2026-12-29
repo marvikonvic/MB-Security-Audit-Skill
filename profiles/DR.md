@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Disaster Recovery. Retain [BACKUP](../profiles/BACKUP.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | DR.01 | Service dependencies determine recovery sequence | Dependency graph |
 | DR.02 | Recovery roles have trained alternates | Exercise roster |

@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using OVH Infrastructure. Retain [LINUX](../profiles/LINUX.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | OVH.01 | Provider contacts include a recovery delegate | Contact roster |
 | OVH.02 | Console rescue access has an approver | Rescue procedure |

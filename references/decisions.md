@@ -1,5 +1,7 @@
 # Assessment rules
 
+Use [plan --guidance](../docs/control-quality.md) for scoped criteria and retests.
+
 Keep a separate plan with unique IDs, project, environment, revision and required controls. Record a result for each ID. Evidence is a redacted reference with date, version and location in a document, configuration or test. For MANUAL, BLOCKED and SKIPPED specify the gap, requested proof and owner. Explain N/A. A silent tool report cannot establish PASS.
 
 | Status | Criterion |

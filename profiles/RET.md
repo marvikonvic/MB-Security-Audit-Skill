@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Data Retention. Retain [PRIV](../profiles/PRIV.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | RET.01 | Each record class has an expiry trigger | Retention schedule |
 | RET.02 | Deletion tasks produce reconciliation totals | Deletion summary |

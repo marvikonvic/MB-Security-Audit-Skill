@@ -4,7 +4,9 @@
 
 **Applicability** — REST interfaces. AUTH covers basic user and object permissions.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | REST.01 | Published specifications match approved service versions | OpenAPI document version and release |
 | REST.02 | Public contract changes have compatibility decisions | Version change record |

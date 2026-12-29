@@ -4,7 +4,9 @@
 
 **Applicability** — Catalog, stock or order synchronization. Use AUTH for network permissions.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | ERP.01 | Each field has an authoritative system | Approved source matrix |
 | ERP.02 | Product identifiers and units map unambiguously | Versioned SKU and unit map |

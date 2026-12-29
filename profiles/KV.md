@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Redis and Valkey. Retain [REDIS](../profiles/REDIS.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | KV.01 | Key patterns are allocated per tenant | Namespace map |
 | KV.02 | Command groups follow workload roles | ACL summary |

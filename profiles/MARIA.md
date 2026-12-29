@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using MariaDB. Retain [DB](../profiles/DB.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | MARIA.01 | Administrative authentication plugins have approval | Plugin inventory |
 | MARIA.02 | Galera members match approved nodes | Membership record |

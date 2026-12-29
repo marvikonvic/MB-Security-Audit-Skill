@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using OAuth2 and OpenID Connect. Retain [AUTH](../profiles/AUTH.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | OIDC.01 | Clients register exact callback destinations | Client metadata |
 | OIDC.02 | Issuer relationships have named approvers | Trust registry |

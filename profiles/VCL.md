@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Varnish. Retain [VARNISH](../profiles/VARNISH.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | VCL.01 | Cache keys account for language and tenant | Variation matrix |
 | VCL.02 | Grace windows respect content expiry | Grace policy |

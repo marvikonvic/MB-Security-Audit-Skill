@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Webhooks. Retain [REST](../profiles/REST.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | HOOK.01 | Delivery identity is verified per sender | Authenticity policy |
 | HOOK.02 | Event timestamps have an acceptance window | Freshness policy |

@@ -4,9 +4,11 @@
 
 **Applicability** — Deployments using MFA and Passkeys. Retain [AUTH](../profiles/AUTH.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
-| MFA.01 | Privileged roles require a second factor | Enrollment coverage |
+| MFA.01 | Each active privileged identity is enrolled and enforced MFA rejects single-factor access on every privileged sign-in path | Enrollment roster and single-factor denial results by path |
 | MFA.02 | Passkey relying parties have verified domains | Domain register |
 | MFA.03 | Factor replacement requires identity verification | Replacement record |
 | MFA.04 | Recovery codes are individually revocable | Recovery procedure |

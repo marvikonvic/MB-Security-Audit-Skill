@@ -78,6 +78,6 @@ Keep the [mode and command tables](SKILL.md#modes) aligned with the CLI, plan sc
 
 Provider integrations support preview and local export only. Remove delivery credentials and migrate existing automation using the [draft-only guide](docs/draft-only.md). The deprecated send command fails closed. A digest cannot authenticate an approver.
 
-## Language settings in 3.0.3
+## Language settings in 3.0.4
 
 English is the default. Review the [language settings and migration guide](docs/languages.md) for independent dashboard preferences, CLI precedence and Serbian Latin. Preserve historical snapshots and original evidence.

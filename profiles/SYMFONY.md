@@ -4,7 +4,9 @@
 
 **Applicability** — Projects using Symfony components. AUTH defines general session rules.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | SYMFONY.01 | Application security zones have documented boundaries and order | Approved firewall configuration map |
 | SYMFONY.02 | access_control rules map to route groups | Rule and route matrix |

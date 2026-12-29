@@ -5,7 +5,7 @@ import re
 
 from catalog import SPECIALIZED
 
-VERSION = "3.0.3"
+VERSION = "3.0.4"
 CATALOG = "2.0"
 SUPPORTED_CATALOGS = {"1.1", "1.2", CATALOG}
 COMMON = ["AUTH", "APP", "DEP", "SEC", "PRIV", "CI"]
@@ -96,6 +96,9 @@ def update_history(records, previous):
 
 def group_issues(issues, decisions):
     """Group by explicit shared reference, keeping independent control decisions."""
+    from control_quality import distinct
+    issues = list(issues)
+    distinct([row["id"] for row in issues])
     groups = {}
     for row in issues:
         key = (row.get("issue_ref", row["id"]), "issue_ref" in row,

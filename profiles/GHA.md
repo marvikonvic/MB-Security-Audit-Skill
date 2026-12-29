@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using GitHub Actions. Retain [CI](../profiles/CI.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | GHA.01 | Environment reviewers are independent of contributors | Reviewer matrix |
 | GHA.02 | Federated identities constrain repository and ref | Trust summary |

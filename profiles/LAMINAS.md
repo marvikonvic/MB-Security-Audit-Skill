@@ -4,7 +4,9 @@
 
 **Applicability** — Laminas MVC or middleware applications. Include only components in use.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | LAMINAS.01 | Configuration merge order is reproducible per environment | Module order manifest |
 | LAMINAS.02 | Service aliases resolve to approved implementations | ServiceManager map excerpt |

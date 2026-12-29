@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Nginx. Retain [NGINX](../profiles/NGINX.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | NGPOL.01 | Default listeners reject unknown host names | Listener policy |
 | NGPOL.02 | Upstream timeout budgets reflect service limits | Timeout matrix |

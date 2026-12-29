@@ -1,11 +1,13 @@
 # WordPress plugin
 
-Suggested evidence — Plugin permission contract and approved test results. For each criterion, cite a separate reference, version and date or describe the specific gap.
+Suggested evidence — Plugin permission contract and approved test results.
 
-| ID | PASS criterion |
-|---|---|
-| WPL.01 | Privileged actions verify capabilities and appropriate CSRF confirmation |
-| WPL.02 | REST routes have a justified permission_callback |
-| WPL.03 | Variable SQL parameters use prepared statements |
-| WPL.04 | Input is validated and output encoded for its context |
-| WPL.05 | Direct access to internal PHP components is restricted |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
+|---|---|---|
+| WPL.01 | Privileged actions verify capabilities and validate a nonce for cookie-authenticated state changes | Capability and nonce validation records |
+| WPL.02 | REST routes have a justified permission_callback | Route permission callback inventory |
+| WPL.03 | Variable SQL parameters use prepared statements | Query placeholders and binding examples |
+| WPL.04 | Input is validated and output encoded for its context | Input schema and output context matrix |
+| WPL.05 | Direct access to internal PHP components is restricted | Public entry point list and internal file guards |

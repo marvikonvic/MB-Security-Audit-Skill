@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using GitLab CI/CD. Retain [CI](../profiles/CI.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | GLCI.01 | Protected variables have environment scope | Variable metadata |
 | GLCI.02 | Runner tags separate project trust levels | Runner assignment |

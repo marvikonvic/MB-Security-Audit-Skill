@@ -1,3 +1,9 @@
+# 3.0.4 · Control Quality & Deduplication
+
+- Add row-level evidence across all 455 controls and optional [scoped guidance](docs/control-quality.md).
+- Clarify storage, dependency changes, pipeline checks, privileged role policy and MFA enforcement. Preserve all IDs, baselines and compliance mappings.
+- Reject duplicate scoring identities and validate relationships. Keep independent decisions for shared evidence. Compare 12 synthetic scores with 3.0.3.
+
 # 3.0.3 · English First and Localization Consistency
 
 - Defaulted generated assessment narratives, new plan placeholders, integration summaries and the offline dashboard to English. Added independent report and dashboard options with per-run CLI precedence.

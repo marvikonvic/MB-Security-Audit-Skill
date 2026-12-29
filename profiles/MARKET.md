@@ -4,7 +4,9 @@
 
 **Applicability** — Extensions submitted to Marketplace. Use MEX for module functionality.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | MARKET.01 | Publisher identity matches the package and listing | Approved publisher profile and manifest |
 | MARKET.02 | The submitted ZIP matches the approved revision | Submission record and archive digest |

@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using OpenSearch. Retain [SEARCH](../profiles/SEARCH.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | OSIDX.01 | Index templates have ownership records | Template list |
 | OSIDX.02 | Dashboard tenants reflect organization roles | Tenant matrix |

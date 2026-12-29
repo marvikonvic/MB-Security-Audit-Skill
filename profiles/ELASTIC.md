@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Elasticsearch. Retain [SEARCH](../profiles/SEARCH.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | ELASTIC.01 | Data streams have a lifecycle owner | Stream inventory |
 | ELASTIC.02 | Cold tier access matches live tier restrictions | Tier comparison |

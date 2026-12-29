@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 
 from catalog import load_controls
+from control_quality import distinct
 from evidence_io import decode, local_file
 from reliability import VERSION, redact
 from report import ROOT, DONE, RANK, clean, evaluate, index, require, validate
@@ -43,6 +44,7 @@ def area_for(key, overrides):
 
 
 def score(result, config):
+    distinct([row["id"] for row in result["input"]["rows"]])
     weights = {**WEIGHTS, **config.get("weights", {})}
     require(sum(weights.values()) == 100, "Area weights must sum to 100")
     overrides = config.get("areas", {})

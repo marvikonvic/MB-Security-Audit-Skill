@@ -45,7 +45,11 @@ CONTROL_COUNT = 455
 
 
 def load_controls(path: Path):
-    """Return ordered IDs and criteria. New profiles also require per-row evidence."""
+    return {key: row[0] for key, row in load_rows(path).items()}
+
+
+def load_rows(path: Path):
+    """Return ordered IDs and criteria. Require evidence for each row."""
     code = path.stem
     text = path.read_text("utf-8")
     specialized = code in NEW_CODES
@@ -59,12 +63,12 @@ def load_controls(path: Path):
         if not line.startswith("| ") or line.startswith("| ID "):
             continue
         fields = [field.strip() for field in line.strip("|").split("|")]
-        if len(fields) != (3 if specialized else 2) or not all(fields):
+        if len(fields) != 3 or not all(fields):
             raise ValueError(f"Invalid control or missing evidence in {code}")
         key, criterion = fields[:2]
         if not re.fullmatch(rf"{re.escape(code)}\.\d{{2}}", key) or key in controls:
             raise ValueError(f"Invalid or duplicate control in {code}")
-        controls[key] = criterion
+        controls[key] = (criterion, fields[2])
     expected = 10 if code == "EMAIL" else 7
     if not controls or (specialized and len(controls) != expected):
         raise ValueError(f"Incomplete control table in {code}")

@@ -1,10 +1,12 @@
 # Cloudflare and CDN
 
-Suggested evidence — Edge policy excerpt and assigned responsibilities. For each criterion, cite a separate reference, version and date or describe the specific gap.
+Suggested evidence — Edge policy excerpt and assigned responsibilities.
 
-| ID | PASS criterion |
-|---|---|
-| CF.01 | Domain and token administration follows least privilege |
-| CF.02 | Origin connections provide authentication and protection |
-| CF.03 | Shared cache rules respect private routes and sessions |
-| CF.04 | DNS and CDN rule changes leave an audit trail |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
+|---|---|---|
+| CF.01 | Domain and token administration follows least privilege | Zone and token grant matrix |
+| CF.02 | Origin connections verify the origin certificate and encrypt traffic | Origin authentication and transport settings |
+| CF.03 | Shared cache rules respect private routes and sessions | Cache bypass rules and session tests |
+| CF.04 | DNS and CDN rule changes leave an audit trail | Dated DNS and CDN change log |

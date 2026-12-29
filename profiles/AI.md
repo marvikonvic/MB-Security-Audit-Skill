@@ -4,7 +4,9 @@
 
 **Applicability** — Features using models and connected tools. See PRIV for general retention periods.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | AI.01 | Data allowed in model inputs is classified by purpose | Input class and provider matrix |
 | AI.02 | Training data use matches approved terms | Provider settings confirmation |

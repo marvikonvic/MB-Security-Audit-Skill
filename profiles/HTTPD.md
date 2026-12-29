@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Apache. Retain [APACHE](../profiles/APACHE.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | HTTPD.01 | Enabled modules have business justification | Module inventory |
 | HTTPD.02 | Directory indexes require explicit publication | Directory approval |

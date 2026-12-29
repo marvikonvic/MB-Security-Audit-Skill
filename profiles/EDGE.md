@@ -4,7 +4,9 @@
 
 **Applicability** — Deployments using Cloudflare. Retain [CF](../profiles/CF.md) controls for the base assessment. Evaluate these additional criteria only in the named scope.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | EDGE.01 | DNSSEC changes include registrar coordination | Delegation ticket |
 | EDGE.02 | WAF exceptions have expiry dates | Exception register |

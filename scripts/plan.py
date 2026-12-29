@@ -5,6 +5,7 @@ import release_review
 from datetime import date
 import json
 from catalog import load_controls
+from control_quality import guidance
 from compliance import prepare
 from report import ROOT, validate, unique
 from reliability import VERSION, CATALOG, select_profiles
@@ -50,6 +51,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser()
     for name in ("project","env","revision","scope","out"):
         parser.add_argument("--"+name,required=True)
+    parser.add_argument("--guidance", action="store_true", help="Write control-guidance.json for selected controls")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--profiles",nargs="+")
     source.add_argument("--metadata",type=Path)
@@ -101,10 +103,14 @@ def main(argv=None):
         data["release"] = release_review.prepare(args.revision, args.language)
     validate("plan",plan)
     validate("input",data)
+    guides = guidance(profiles, ids) if args.guidance else None
     dest = Path(args.out)
     dest.mkdir(parents=True,exist_ok=False)
     for name,obj in (("plan",plan),("input",data),("exceptions",dict(project=args.project,env=args.env,accepted=[],false_positives=[]))):
         (dest/(name+".json")).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n","utf-8")
+    if guides:
+        with (dest / "control-guidance.json").open("x", encoding="utf8") as output:
+            json.dump(guides, output, ensure_ascii=False, indent=2)
     if scopes:
         with (dest/"commerce-scope.json").open("x", encoding="utf8") as output:
             json.dump(dict(**meta, profiles=scopes), output, ensure_ascii=False, indent=2)

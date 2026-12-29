@@ -4,7 +4,9 @@
 
 **Applicability** — GraphQL services. Use AUTH.06 and, where relevant, MEX.05 for object ownership.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | GQL.01 | Published schemas match consumer versions | Schema diff review |
 | GQL.02 | Field access follows approved business purposes | Type and field matrix |

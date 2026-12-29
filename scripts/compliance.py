@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 import re
 
-from catalog import load_controls
+from catalog import load_rows
 from report_languages import translator
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,20 +87,13 @@ def control_metadata(plan, book):
             continue
         lines = path.read_text("utf8").splitlines()
         category = lines[0].removeprefix("# ")
-        default = next((line.split(" — ", 1)[1].split(". For each criterion")[0]
-                        for line in lines if line.startswith("Suggested evidence — ")), "")
-        evidence = {}
-        for line in lines:
-            if line.startswith("| ") and not line.startswith("| ID "):
-                fields = [s.strip() for s in line.strip("|").split("|")]
-                evidence[fields[0]] = fields[2] if len(fields) == 3 else default
-        for code, title in load_controls(path).items():
+        for code, (title, evidence) in load_rows(path).items():
             if code not in wanted:
                 continue
             settings = policy[path.stem]
             details[code] = dict(title=title, category=category, required=code in required,
                                  environment=plan["env"], suggested_severity=settings["severity"],
-                                 evidence_type=settings["type"], evidence=evidence[code],
+                                 evidence_type=settings["type"], evidence=evidence,
                                  max_age_days=plan.get("max_age_days", {}).get(code),
                                  references=links.get(code, "UNMAPPED"))
     if set(details) != wanted:

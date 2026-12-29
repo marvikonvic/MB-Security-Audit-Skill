@@ -4,7 +4,9 @@
 
 **Applicability** — Managed or shared hosting. Separate provider system controls from account settings.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | CPANEL.01 | Provider and customer responsibilities are distinct | Contract and escalation contact |
 | CPANEL.02 | Additional domains have approved document roots | Account domain map |

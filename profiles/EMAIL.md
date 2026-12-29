@@ -4,7 +4,9 @@
 
 **Applicability** — Sending domains. Use redacted owner records without sending mail or accessing DNS.
 
-| ID | PASS criterion | Suggested evidence |
+Apply the [decision and retest rules](../docs/control-quality.md) to each row.
+
+| ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
 | EMAIL.01 | Sending domains and services have an approved inventory | Sender inventory |
 | EMAIL.02 | SPF policy matches approved sources | SPF record owner confirmation |
