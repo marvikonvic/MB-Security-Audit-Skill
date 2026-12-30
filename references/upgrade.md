@@ -1,4 +1,8 @@
-# Upgrading to 3.1.3
+# Upgrading to 3.1.4
+
+Edition 1.1.0 replaces 249 provisional P4 entries. MFA.01 is unchanged. Preserve historical artifacts, regenerate affected plans in new directories and reassess changed criteria before reusing decisions. See [specialized review](../docs/specifications.md#specialized-review).
+
+## Changes in 3.1.3
 
 The 32 LINUX, DOCKER, DB, WEB and BACKUP controls now use edition 1.1.0. Retain previous plans and baselines. Generate fresh affected plans and reassess decisions under the [infrastructure criteria](../docs/specifications.md#infrastructure-review), including those selected through composite profiles.
 

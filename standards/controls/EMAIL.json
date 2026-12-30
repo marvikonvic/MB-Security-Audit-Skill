@@ -32,6 +32,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.01.",
       "legacy_binding": "580f9d06d494945c4551d8ef6a77e0095fb2d9c203f3f094e2383728913326a6"
+    },
+    {
+      "objective": "Reconcile each observed sending channel with its owner and domain.",
+      "applicability": "Email in the approved scope. Include applicable instances covering primary and fallback senders.",
+      "pass_criteria": "Sending domains and services have an approved inventory. Reconcile each observed sending channel with its owner and domain.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for sender aliases is missed.",
+      "fail_criteria": "An unregistered service sends on a production domain.",
+      "required_evidence": "Sender inventory with dated outcomes for primary and fallback senders",
+      "verification": "Reconcile each observed sending channel with its owner and domain. Confirm revision and scope against this record — Sender inventory. Compare expected and actual outcomes for primary and fallback senders.",
+      "remediation": "Disable unapproved senders and reconcile channel ownership.",
+      "retest": "Obtain fresh results for primary and fallback senders after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary and fallback senders conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Sender inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary and fallback senders was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Sending domains and services have an approved inventory.",
+      "id": "EMAIL.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "PRIV.13",
+        "EMAIL.08"
+      ],
+      "evidence_example": "Sender inventory for revision R7 with dated, redacted comparisons of primary and fallback senders.",
+      "insufficient_evidence": "Sender inventory without a matching scope, date or outcome for primary and fallback senders cannot establish a pass.",
+      "false_positive_conditions": "A vendor alias belongs to a registered service. Verify the explanation independently before dismissal.",
+      "review_digest": "ae057782b7cb96ae8954e652811da1c8fb248c59a2e150229686b35cef4bf484"
     }
   ],
   "EMAIL.02": [
@@ -64,6 +97,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.02.",
       "legacy_binding": "ad8c4cbd8f94aa446cf97af9e9ba5974775093179dc77cd07e2ef7fde61af2c9"
+    },
+    {
+      "objective": "Resolve included sender policies to the approved service set.",
+      "applicability": "Email in the approved scope. Include applicable instances covering active and retired sender records.",
+      "pass_criteria": "SPF policy matches approved sources. Resolve included sender policies to the approved service set.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for source inventory ordering is missed.",
+      "fail_criteria": "A retired vendor remains authorized by an include.",
+      "required_evidence": "SPF record owner confirmation with dated outcomes for active and retired sender records",
+      "verification": "Resolve included sender policies to the approved service set. Confirm revision and scope against this record — SPF record owner confirmation. Compare expected and actual outcomes for active and retired sender records.",
+      "remediation": "Remove obsolete authorization and reconcile delegated sources.",
+      "retest": "Obtain fresh results for active and retired sender records after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for active and retired sender records conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for SPF record owner confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of active and retired sender records was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — SPF policy matches approved sources.",
+      "id": "EMAIL.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "SPF record owner confirmation for revision R7 with dated, redacted comparisons of active and retired sender records.",
+      "insufficient_evidence": "SPF record owner confirmation without a matching scope, date or outcome for active and retired sender records cannot establish a pass.",
+      "false_positive_conditions": "An included range is still required by another approved sender. Verify the explanation independently before dismissal.",
+      "review_digest": "3edf0d4fe67fa196f53d1e1be5bdb2838116e606225e3e39c6420472adbbb779"
     }
   ],
   "EMAIL.03": [
@@ -96,6 +159,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.03.",
       "legacy_binding": "d22a678ea574d9e6a368150f862dcf748cd7c20ca6ede8a094fa1d49473d757d"
+    },
+    {
+      "objective": "Tie each active signing selector to its owner and due date.",
+      "applicability": "Email in the approved scope. Include applicable instances covering new signing and old selector withdrawal.",
+      "pass_criteria": "DKIM signing has named selectors and rotation deadlines. Tie each active signing selector to its owner and due date.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for selector rotation reminders is missed.",
+      "fail_criteria": "A selector remains active beyond rotation deadline.",
+      "required_evidence": "Selector register without keys with dated outcomes for new signing and old selector withdrawal",
+      "verification": "Tie each active signing selector to its owner and due date. Confirm revision and scope against this record — Selector register without keys. Compare expected and actual outcomes for new signing and old selector withdrawal.",
+      "remediation": "Rotate the overdue selector and retire the prior assignment.",
+      "retest": "Obtain fresh results for new signing and old selector withdrawal after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for new signing and old selector withdrawal conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Selector register without keys or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of new signing and old selector withdrawal was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — DKIM signing has named selectors and rotation deadlines.",
+      "id": "EMAIL.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Selector register without keys for revision R7 with dated, redacted comparisons of new signing and old selector withdrawal.",
+      "insufficient_evidence": "Selector register without keys without a matching scope, date or outcome for new signing and old selector withdrawal cannot establish a pass.",
+      "false_positive_conditions": "An approved overlap window covers both selectors. Verify the explanation independently before dismissal.",
+      "review_digest": "0964eb39e0fdac49eba5dbd028d1f3f76a9fadce816c91a7d1f98a84dfbb8631"
     }
   ],
   "EMAIL.04": [
@@ -128,6 +221,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.04.",
       "legacy_binding": "f9916f2c525725e0dc3bf432c93a4a095e9d0eb8bf92a04fac9f932c927df5ea"
+    },
+    {
+      "objective": "Resolve inherited and explicit domain modes against owner decisions.",
+      "applicability": "Email in the approved scope. Include applicable instances covering parent and overridden subdomain modes.",
+      "pass_criteria": "DMARC matches each domain's approved mode. Resolve inherited and explicit domain modes against owner decisions.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for subdomain report grouping is missed.",
+      "fail_criteria": "An inherited monitoring mode replaces required enforcement.",
+      "required_evidence": "Domain and subdomain policy excerpt with dated outcomes for parent and overridden subdomain modes",
+      "verification": "Resolve inherited and explicit domain modes against owner decisions. Confirm revision and scope against this record — Domain and subdomain policy excerpt. Compare expected and actual outcomes for parent and overridden subdomain modes.",
+      "remediation": "Correct the affected domain policy.",
+      "retest": "Obtain fresh results for parent and overridden subdomain modes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for parent and overridden subdomain modes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Domain and subdomain policy excerpt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of parent and overridden subdomain modes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — DMARC matches each domain's approved mode.",
+      "id": "EMAIL.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Domain and subdomain policy excerpt for revision R7 with dated, redacted comparisons of parent and overridden subdomain modes.",
+      "insufficient_evidence": "Domain and subdomain policy excerpt without a matching scope, date or outcome for parent and overridden subdomain modes cannot establish a pass.",
+      "false_positive_conditions": "A documented subdomain exception permits monitoring. Verify the explanation independently before dismissal.",
+      "review_digest": "2e0189cd48af3a1a710446a49515f337f84381e948257ef24952b2687574a8e1"
     }
   ],
   "EMAIL.05": [
@@ -160,6 +283,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.05.",
       "legacy_binding": "e1a7f22ad3e7ed5eb904bfd4f5cb55147a87fd50bb1f7882bb663a7ac7ef5ff2"
+    },
+    {
+      "objective": "Match visible sender identity to approved authentication alignment.",
+      "applicability": "Email in the approved scope. Include applicable instances covering transactional and campaign samples.",
+      "pass_criteria": "Sender domain alignment is verified for each channel. Match visible sender identity to approved authentication alignment.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for channel alignment summaries is missed.",
+      "fail_criteria": "A sending channel has no aligned authenticated domain.",
+      "required_evidence": "Redacted Authentication-Results with dated outcomes for transactional and campaign samples",
+      "verification": "Match visible sender identity to approved authentication alignment. Confirm revision and scope against this record — Redacted Authentication-Results. Compare expected and actual outcomes for transactional and campaign samples.",
+      "remediation": "Correct channel domain assignments and validate alignment.",
+      "retest": "Obtain fresh results for transactional and campaign samples after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for transactional and campaign samples conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted Authentication-Results or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of transactional and campaign samples was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Sender domain alignment is verified for each channel.",
+      "id": "EMAIL.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted Authentication-Results for revision R7 with dated, redacted comparisons of transactional and campaign samples.",
+      "insufficient_evidence": "Redacted Authentication-Results without a matching scope, date or outcome for transactional and campaign samples cannot establish a pass.",
+      "false_positive_conditions": "One approved aligned mechanism succeeds despite another failing. Verify the explanation independently before dismissal.",
+      "review_digest": "7f2fa02afd6e54136215901e89470b95019c9a553c8707bf2eeef3c5100b0462"
     }
   ],
   "EMAIL.06": [
@@ -192,6 +345,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.06.",
       "legacy_binding": "f535e2ee669000221f8bd51661406818fd5591f572c6c62b3496061f8c3f5e93"
+    },
+    {
+      "objective": "Confirm aggregate reports reach assigned reviewers on schedule.",
+      "applicability": "Email in the approved scope. Include applicable instances covering normal review and overdue escalation.",
+      "pass_criteria": "Aggregate reports have named recipients and review deadlines. Confirm aggregate reports reach assigned reviewers on schedule.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for aggregate trend charts is missed.",
+      "fail_criteria": "Reports accumulate past the review interval.",
+      "required_evidence": "DMARC review log with dated outcomes for normal review and overdue escalation",
+      "verification": "Confirm aggregate reports reach assigned reviewers on schedule. Confirm revision and scope against this record — DMARC review log. Compare expected and actual outcomes for normal review and overdue escalation.",
+      "remediation": "Route reports to an accountable review queue.",
+      "retest": "Obtain fresh results for normal review and overdue escalation after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal review and overdue escalation conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for DMARC review log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal review and overdue escalation was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Aggregate reports have named recipients and review deadlines.",
+      "id": "EMAIL.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "DMARC review log for revision R7 with dated, redacted comparisons of normal review and overdue escalation.",
+      "insufficient_evidence": "DMARC review log without a matching scope, date or outcome for normal review and overdue escalation cannot establish a pass.",
+      "false_positive_conditions": "A central service records reviews under a group identity. Verify the explanation independently before dismissal.",
+      "review_digest": "a36853a32d99df1381a11978bb6f5fda69cb7e1ae0209a6ae33e6b13df6a2873"
     }
   ],
   "EMAIL.07": [
@@ -224,6 +407,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.07.",
       "legacy_binding": "94b7f5b71a96bd9757d103c16e81032f1d3c16f3b67c8eb2ca7a26642191e88a"
+    },
+    {
+      "objective": "Remove delegated credentials and domain grants at retirement.",
+      "applicability": "Email in the approved scope. Include applicable instances covering retired and remaining provider permissions.",
+      "pass_criteria": "Service retirement revokes sending permissions. Remove delegated credentials and domain grants at retirement.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for offboarding checklist layout is missed.",
+      "fail_criteria": "An offboarded mail provider retains sending authority.",
+      "required_evidence": "Sender removal confirmation with dated outcomes for retired and remaining provider permissions",
+      "verification": "Remove delegated credentials and domain grants at retirement. Confirm revision and scope against this record — Sender removal confirmation. Compare expected and actual outcomes for retired and remaining provider permissions.",
+      "remediation": "Revoke provider rights and obsolete domain entries.",
+      "retest": "Obtain fresh results for retired and remaining provider permissions after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for retired and remaining provider permissions conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Sender removal confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of retired and remaining provider permissions was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Service retirement revokes sending permissions.",
+      "id": "EMAIL.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Sender removal confirmation for revision R7 with dated, redacted comparisons of retired and remaining provider permissions.",
+      "insufficient_evidence": "Sender removal confirmation without a matching scope, date or outcome for retired and remaining provider permissions cannot establish a pass.",
+      "false_positive_conditions": "A successor provider owns the reassigned identifier. Verify the explanation independently before dismissal.",
+      "review_digest": "3eedb15cf62b8f4b66791eaac75b428a716c53c1ee8e65f2c8308be378688357"
     }
   ],
   "EMAIL.08": [
@@ -259,6 +472,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.08.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.08.",
       "legacy_binding": "20fe62581311026dae783e091a08dadfe3fed883c314e6147e8a5a5744e40bf0"
+    },
+    {
+      "objective": "Match each message class to current recipient eligibility.",
+      "applicability": "Email in the approved scope. Include applicable instances covering permitted service notice and excluded promotion.",
+      "pass_criteria": "Each sending purpose has an approved eligibility rule, with separate marketing permission or an applicable documented exception where required. Match each message class to current recipient eligibility.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for purpose descriptions is missed.",
+      "fail_criteria": "A promotion uses only order notification permission.",
+      "required_evidence": "Message inventory and redacted permission record with dated outcomes for permitted service notice and excluded promotion",
+      "verification": "Match each message class to current recipient eligibility. Confirm revision and scope against this record — Message inventory and redacted permission record. Compare expected and actual outcomes for permitted service notice and excluded promotion.",
+      "remediation": "Separate marketing selection from transactional delivery.",
+      "retest": "Obtain fresh results for permitted service notice and excluded promotion after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for permitted service notice and excluded promotion conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Message inventory and redacted permission record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of permitted service notice and excluded promotion was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Each sending purpose has an approved eligibility rule, with separate marketing permission or an applicable documented exception where required.",
+      "id": "EMAIL.08",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "PRIV.13",
+        "EMAIL.01"
+      ],
+      "evidence_example": "Message inventory and redacted permission record for revision R7 with dated, redacted comparisons of permitted service notice and excluded promotion.",
+      "insufficient_evidence": "Message inventory and redacted permission record without a matching scope, date or outcome for permitted service notice and excluded promotion cannot establish a pass.",
+      "false_positive_conditions": "A receipt contains only essential order information. Verify the explanation independently before dismissal.",
+      "review_digest": "f053cf4165472c4c4e86e0b432fcf9cd9f59e676151582ed84b9640072f95438"
     }
   ],
   "EMAIL.09": [
@@ -291,6 +537,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.09.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.09.",
       "legacy_binding": "b9c7e890bb4f4fa56db48dca692cf82dae024edf2dd8ebb452be1c8482bff1a8"
+    },
+    {
+      "objective": "Check each rendered campaign variant and destination.",
+      "applicability": "Email in the approved scope. Include applicable instances covering mobile and localized opt-out outcomes.",
+      "pass_criteria": "Every marketing template includes a prominent working unsubscribe link without login or fees, or a documented lawful equivalent where a link is impracticable. Check each rendered campaign variant and destination.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for footer layout consistency is missed.",
+      "fail_criteria": "A localized footer requires login to opt out.",
+      "required_evidence": "Redacted rendered templates and existing opt-out test results with dated outcomes for mobile and localized opt-out outcomes",
+      "verification": "Check each rendered campaign variant and destination. Confirm revision and scope against this record — Redacted rendered templates and existing opt-out test results. Compare expected and actual outcomes for mobile and localized opt-out outcomes.",
+      "remediation": "Restore direct accessible opt-out in every variant.",
+      "retest": "Obtain fresh results for mobile and localized opt-out outcomes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for mobile and localized opt-out outcomes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted rendered templates and existing opt-out test results or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of mobile and localized opt-out outcomes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Every marketing template includes a prominent working unsubscribe link without login or fees, or a documented lawful equivalent where a link is impracticable.",
+      "id": "EMAIL.09",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted rendered templates and existing opt-out test results for revision R7 with dated, redacted comparisons of mobile and localized opt-out outcomes.",
+      "insufficient_evidence": "Redacted rendered templates and existing opt-out test results without a matching scope, date or outcome for mobile and localized opt-out outcomes cannot establish a pass.",
+      "false_positive_conditions": "A documented equivalent applies to a link-incompatible channel. Verify the explanation independently before dismissal.",
+      "review_digest": "1aa5ec3deff112d180f01e11bb776e6a02682d69a50746b5e841dcc4164c1de4"
     }
   ],
   "EMAIL.10": [
@@ -323,6 +599,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EMAIL.10.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EMAIL.10.",
       "legacy_binding": "84bf67308d3fd9c2a0b365c01383624f606d7d0ea596fde8316eb94c9ca3dbb2"
+    },
+    {
+      "objective": "Reconcile suppression timestamps with every downstream send attempt.",
+      "applicability": "Email in the approved scope. Include applicable instances covering queued campaign and later list reimport.",
+      "pass_criteria": "Opt-outs stop marketing within the applicable deadline across senders, queues and reimports while necessary non-promotional service messages remain separate. Reconcile suppression timestamps with every downstream send attempt.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for suppression trend timing is missed.",
+      "fail_criteria": "A reimport reactivates marketing after the cutoff.",
+      "required_evidence": "Dated synthetic suppression and service delivery results with dated outcomes for queued campaign and later list reimport",
+      "verification": "Reconcile suppression timestamps with every downstream send attempt. Confirm revision and scope against this record — Dated synthetic suppression and service delivery results. Compare expected and actual outcomes for queued campaign and later list reimport.",
+      "remediation": "Propagate suppression before enqueue and dispatch.",
+      "retest": "Obtain fresh results for queued campaign and later list reimport after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for queued campaign and later list reimport conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Dated synthetic suppression and service delivery results or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of queued campaign and later list reimport was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Opt-outs stop marketing within the applicable deadline across senders, queues and reimports while necessary non-promotional service messages remain separate.",
+      "id": "EMAIL.10",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EMAIL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated synthetic suppression and service delivery results for revision R7 with dated, redacted comparisons of queued campaign and later list reimport.",
+      "insufficient_evidence": "Dated synthetic suppression and service delivery results without a matching scope, date or outcome for queued campaign and later list reimport cannot establish a pass.",
+      "false_positive_conditions": "A later message is a necessary non-promotional service alert. Verify the explanation independently before dismissal.",
+      "review_digest": "f6b4a87c6a79c2ed0902d7c07673990d2eac6fe7e781448194e6cc9697b2b074"
     }
   ]
 }

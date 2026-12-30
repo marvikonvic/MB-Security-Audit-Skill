@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.01.",
       "legacy_binding": "3d5a54afce75cdfe51fd6df3f2017788882a09923c63e4381fa3ac74c8c594b8"
+    },
+    {
+      "objective": "Match protected variable availability to approved deployment environments.",
+      "applicability": "GitLab CI/CD in the approved scope. Include applicable instances covering production release and staging pipeline.",
+      "pass_criteria": "Protected variables have environment scope. Match protected variable availability to approved deployment environments.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for scope descriptions is missed.",
+      "fail_criteria": "A production variable reaches a staging job.",
+      "required_evidence": "Variable metadata with dated outcomes for production release and staging pipeline",
+      "verification": "Match protected variable availability to approved deployment environments. Confirm revision and scope against this record — Variable metadata. Compare expected and actual outcomes for production release and staging pipeline.",
+      "remediation": "Restrict variable scope and protected references.",
+      "retest": "Obtain fresh results for production release and staging pipeline after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for production release and staging pipeline conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Variable metadata or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of production release and staging pipeline was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Protected variables have environment scope.",
+      "id": "GLCI.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variable metadata for revision R7 with dated, redacted comparisons of production release and staging pipeline.",
+      "insufficient_evidence": "Variable metadata without a matching scope, date or outcome for production release and staging pipeline cannot establish a pass.",
+      "false_positive_conditions": "The staging variable shares a name but uses separate storage. Verify the explanation independently before dismissal.",
+      "review_digest": "f41801bfd81ab1cdf907dd56bacc58357a332346dcc66fa807a009fc0af9b646"
     }
   ],
   "GLCI.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.02.",
       "legacy_binding": "93aabc5ddeee89319059143c0806fda56303fbc36a54fe06b8e826a5fd180cca"
+    },
+    {
+      "objective": "Reconcile actual runner assignments with project trust classes.",
+      "applicability": "GitLab CI/CD in the approved scope. Include applicable instances covering internal and external project scheduling.",
+      "pass_criteria": "Runner tags separate project trust levels. Reconcile actual runner assignments with project trust classes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for runner tag naming is missed.",
+      "fail_criteria": "A public project reaches a restricted runner.",
+      "required_evidence": "Runner assignment with dated outcomes for internal and external project scheduling",
+      "verification": "Reconcile actual runner assignments with project trust classes. Confirm revision and scope against this record — Runner assignment. Compare expected and actual outcomes for internal and external project scheduling.",
+      "remediation": "Separate runner assignment and protected job eligibility.",
+      "retest": "Obtain fresh results for internal and external project scheduling after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for internal and external project scheduling conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Runner assignment or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of internal and external project scheduling was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Runner tags separate project trust levels.",
+      "id": "GLCI.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Runner assignment for revision R7 with dated, redacted comparisons of internal and external project scheduling.",
+      "insufficient_evidence": "Runner assignment without a matching scope, date or outcome for internal and external project scheduling cannot establish a pass.",
+      "false_positive_conditions": "Identical tags resolve to isolated project runners. Verify the explanation independently before dismissal.",
+      "review_digest": "75221375036a2ff68d54d0284548a4eae0103bde468b84cbd01bb7b6542c8df5"
     }
   ],
   "GLCI.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.03.",
       "legacy_binding": "f7bcb44b61498574d9640735194a91acdf51772ff4c4d077de9c4679e84cea41"
+    },
+    {
+      "objective": "Verify effective inbound project grants and inherited memberships.",
+      "applicability": "GitLab CI/CD in the approved scope. Include applicable instances covering allowed caller and removed project.",
+      "pass_criteria": "Job token access has an explicit project list. Verify effective inbound project grants and inherited memberships.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for project list grouping is missed.",
+      "fail_criteria": "An unrelated project retains job token access.",
+      "required_evidence": "Project authorization with dated outcomes for allowed caller and removed project",
+      "verification": "Verify effective inbound project grants and inherited memberships. Confirm revision and scope against this record — Project authorization. Compare expected and actual outcomes for allowed caller and removed project.",
+      "remediation": "Narrow inbound authorization to approved projects.",
+      "retest": "Obtain fresh results for allowed caller and removed project after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for allowed caller and removed project conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Project authorization or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of allowed caller and removed project was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Job token access has an explicit project list.",
+      "id": "GLCI.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Project authorization for revision R7 with dated, redacted comparisons of allowed caller and removed project.",
+      "insufficient_evidence": "Project authorization without a matching scope, date or outcome for allowed caller and removed project cannot establish a pass.",
+      "false_positive_conditions": "A registered group explicitly includes the apparent extra project. Verify the explanation independently before dismissal.",
+      "review_digest": "15f959f2085340cd590f4baf0f3198b7fabac7f500d21b84a0e4234168f16c84"
     }
   ],
   "GLCI.04": [
@@ -127,6 +217,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.04.",
       "legacy_binding": "61ed59336cbd1e0fe8ed3447af7d931babf15ebbf5d8bfd078fa34134578fe43"
+    },
+    {
+      "objective": "Resolve nested includes to reviewed immutable content.",
+      "applicability": "GitLab CI/CD in the approved scope. Include applicable instances covering approved include and updated upstream reference.",
+      "pass_criteria": "Remote includes have approved revisions. Resolve nested includes to reviewed immutable content.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for include inventory layout is missed.",
+      "fail_criteria": "A pipeline loads an unreviewed remote revision.",
+      "required_evidence": "Include inventory with dated outcomes for approved include and updated upstream reference",
+      "verification": "Resolve nested includes to reviewed immutable content. Confirm revision and scope against this record — Include inventory. Compare expected and actual outcomes for approved include and updated upstream reference.",
+      "remediation": "Pin includes to reviewed revisions and reconcile nested sources.",
+      "retest": "Obtain fresh results for approved include and updated upstream reference after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved include and updated upstream reference conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Include inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved include and updated upstream reference was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Remote includes have approved revisions.",
+      "id": "GLCI.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "CI.03"
+      ],
+      "evidence_example": "Include inventory for revision R7 with dated, redacted comparisons of approved include and updated upstream reference.",
+      "insufficient_evidence": "Include inventory without a matching scope, date or outcome for approved include and updated upstream reference cannot establish a pass.",
+      "false_positive_conditions": "An internal mirror fixes the exact reviewed content. Verify the explanation independently before dismissal.",
+      "review_digest": "4e718ebe3ef9d8caba7c9f0dccbc9235140959db77df5f20779749ad4af37222"
     }
   ],
   "GLCI.05": [
@@ -159,6 +281,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.05.",
       "legacy_binding": "53826c50b8152a6649f5913a464e3c3ccb49b02c3bdb62abbbea8037dc8f0b4d"
+    },
+    {
+      "objective": "Compare production scheduling with protected freeze periods.",
+      "applicability": "GitLab CI/CD in the approved scope. Include applicable instances covering the first frozen minute and permitted reopening.",
+      "pass_criteria": "Deployment freezes cover protected environments. Compare production scheduling with protected freeze periods.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for freeze reminders is missed.",
+      "fail_criteria": "A deployment proceeds during an active freeze without exception.",
+      "required_evidence": "Freeze calendar with dated outcomes for the first frozen minute and permitted reopening",
+      "verification": "Compare production scheduling with protected freeze periods. Confirm revision and scope against this record — Freeze calendar. Compare expected and actual outcomes for the first frozen minute and permitted reopening.",
+      "remediation": "Enforce freeze checks on all deployment routes.",
+      "retest": "Obtain fresh results for the first frozen minute and permitted reopening after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for the first frozen minute and permitted reopening conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Freeze calendar or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of the first frozen minute and permitted reopening was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Deployment freezes cover protected environments.",
+      "id": "GLCI.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Freeze calendar for revision R7 with dated, redacted comparisons of the first frozen minute and permitted reopening.",
+      "insufficient_evidence": "Freeze calendar without a matching scope, date or outcome for the first frozen minute and permitted reopening cannot establish a pass.",
+      "false_positive_conditions": "The calendar and runner timestamps use different zones. Verify the explanation independently before dismissal.",
+      "review_digest": "8537b56a2db52ad72c3350263a17654998c16bdd633d464a857b0b155d57f062"
     }
   ],
   "GLCI.06": [
@@ -191,6 +343,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.06.",
       "legacy_binding": "bf236a7dbbfac5cefc799800a639f51993ac07f941bc259075030420516cef8d"
+    },
+    {
+      "objective": "Bound forwarded variables and grants to child job needs.",
+      "applicability": "GitLab CI/CD in the approved scope. Include applicable instances covering authorized child and unrelated downstream job.",
+      "pass_criteria": "Child pipelines inherit approved permissions. Bound forwarded variables and grants to child job needs.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for child graph annotations is missed.",
+      "fail_criteria": "A child pipeline receives unrelated release permissions.",
+      "required_evidence": "Pipeline review with dated outcomes for authorized child and unrelated downstream job",
+      "verification": "Bound forwarded variables and grants to child job needs. Confirm revision and scope against this record — Pipeline review. Compare expected and actual outcomes for authorized child and unrelated downstream job.",
+      "remediation": "Limit inherited credentials and delegated job rights.",
+      "retest": "Obtain fresh results for authorized child and unrelated downstream job after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized child and unrelated downstream job conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Pipeline review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized child and unrelated downstream job was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Child pipelines inherit approved permissions.",
+      "id": "GLCI.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Pipeline review for revision R7 with dated, redacted comparisons of authorized child and unrelated downstream job.",
+      "insufficient_evidence": "Pipeline review without a matching scope, date or outcome for authorized child and unrelated downstream job cannot establish a pass.",
+      "false_positive_conditions": "A forwarded variable is a nonsecret build label. Verify the explanation independently before dismissal.",
+      "review_digest": "74a01d2a55f496660085ff556f1d876507a714e3cb5fc0533ed0405c2232f658"
     }
   ],
   "GLCI.07": [
@@ -223,6 +405,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.07.",
       "legacy_binding": "0e421ead2f7fa1430c95bd72c565675f43d8e29e99997d38cf61eea552516ed3"
+    },
+    {
+      "objective": "Check download rights against active project entitlement.",
+      "applicability": "GitLab CI/CD in the approved scope. Include applicable instances covering current and offboarded readers.",
+      "pass_criteria": "Artifact readers match project membership. Check download rights against active project entitlement.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for artifact readership reports is missed.",
+      "fail_criteria": "A removed member can retrieve restricted build output.",
+      "required_evidence": "Access export with dated outcomes for current and offboarded readers",
+      "verification": "Check download rights against active project entitlement. Confirm revision and scope against this record — Access export. Compare expected and actual outcomes for current and offboarded readers.",
+      "remediation": "Revoke stale membership and restrict artifact access.",
+      "retest": "Obtain fresh results for current and offboarded readers after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current and offboarded readers conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Access export or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current and offboarded readers was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Artifact readers match project membership.",
+      "id": "GLCI.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Access export for revision R7 with dated, redacted comparisons of current and offboarded readers.",
+      "insufficient_evidence": "Access export without a matching scope, date or outcome for current and offboarded readers cannot establish a pass.",
+      "false_positive_conditions": "An approved audit identity has separate read authorization. Verify the explanation independently before dismissal.",
+      "review_digest": "3ef3cd50986b0c93fc21c2a640e2ee3458d2be081cfac62aaae7885cfd424b4f"
     }
   ]
 }

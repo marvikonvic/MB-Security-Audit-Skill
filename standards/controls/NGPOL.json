@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.01.",
       "legacy_binding": "68f187868c8111975be8c3f855489e3f4570016c5b9cebff683ccb0ab740a7f9"
+    },
+    {
+      "objective": "Verify unmatched names receive the approved rejection outcome.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering registered host and unmatched name.",
+      "pass_criteria": "Default listeners reject unknown host names. Verify unmatched names receive the approved rejection outcome.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for listener naming is missed.",
+      "fail_criteria": "An unknown hostname serves a tenant application.",
+      "required_evidence": "Listener policy with dated outcomes for registered host and unmatched name",
+      "verification": "Verify unmatched names receive the approved rejection outcome. Confirm revision and scope against this record — Listener policy. Compare expected and actual outcomes for registered host and unmatched name.",
+      "remediation": "Set a rejecting default for each listener.",
+      "retest": "Obtain fresh results for registered host and unmatched name after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for registered host and unmatched name conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Listener policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of registered host and unmatched name was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Default listeners reject unknown host names.",
+      "id": "NGPOL.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Listener policy for revision R7 with dated, redacted comparisons of registered host and unmatched name.",
+      "insufficient_evidence": "Listener policy without a matching scope, date or outcome for registered host and unmatched name cannot establish a pass.",
+      "false_positive_conditions": "An explicit wildcard covers the tested hostname. Verify the explanation independently before dismissal.",
+      "review_digest": "43c1437a4ce7d818e86021f365886d3ac63ae691ab8a6330f46c8a3162255b29"
     }
   ],
   "NGPOL.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.02.",
       "legacy_binding": "ea8cc7b5ded23881d8df5be9cc7f63aae322028aeb453996701b67a1eaecba70"
+    },
+    {
+      "objective": "Compare connection and response windows with end-to-end service limits.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering normal response and delayed upstream.",
+      "pass_criteria": "Upstream timeout budgets reflect service limits. Compare connection and response windows with end-to-end service limits.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for latency trend reporting is missed.",
+      "fail_criteria": "A retry chain exceeds the approved response deadline.",
+      "required_evidence": "Timeout matrix with dated outcomes for normal response and delayed upstream",
+      "verification": "Compare connection and response windows with end-to-end service limits. Confirm revision and scope against this record — Timeout matrix. Compare expected and actual outcomes for normal response and delayed upstream.",
+      "remediation": "Bound timeouts and retries to the service budget.",
+      "retest": "Obtain fresh results for normal response and delayed upstream after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal response and delayed upstream conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Timeout matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal response and delayed upstream was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Upstream timeout budgets reflect service limits.",
+      "id": "NGPOL.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Timeout matrix for revision R7 with dated, redacted comparisons of normal response and delayed upstream.",
+      "insufficient_evidence": "Timeout matrix without a matching scope, date or outcome for normal response and delayed upstream cannot establish a pass.",
+      "false_positive_conditions": "A long-running route has an independently approved budget. Verify the explanation independently before dismissal.",
+      "review_digest": "d1be7ca8e109becc88219a59f4dd85d0c10372e8087566ab34ca3d4f2dc3da8f"
     }
   ],
   "NGPOL.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.03.",
       "legacy_binding": "cd6536bbde3ace89bb0cd8b4dfe3f4c0e79fdfa2557f3a5b53028309031e6b88"
+    },
+    {
+      "objective": "Apply the approved request size at each upload route.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering a request at the limit and one above.",
+      "pass_criteria": "Upload limits match route requirements. Apply the approved request size at each upload route.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for size limit descriptions is missed.",
+      "fail_criteria": "A general route inherits an unrestricted upload limit.",
+      "required_evidence": "Route size table with dated outcomes for a request at the limit and one above",
+      "verification": "Apply the approved request size at each upload route. Confirm revision and scope against this record — Route size table. Compare expected and actual outcomes for a request at the limit and one above.",
+      "remediation": "Constrain body limits per route and upstream.",
+      "retest": "Obtain fresh results for a request at the limit and one above after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for a request at the limit and one above conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Route size table or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a request at the limit and one above was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Upload limits match route requirements.",
+      "id": "NGPOL.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Route size table for revision R7 with dated, redacted comparisons of a request at the limit and one above.",
+      "insufficient_evidence": "Route size table without a matching scope, date or outcome for a request at the limit and one above cannot establish a pass.",
+      "false_positive_conditions": "An upstream gateway enforces the same lower limit. Verify the explanation independently before dismissal.",
+      "review_digest": "a250c25e0dfb73b9ae51ae69fcf110514030dc1417617745fd9c97fd2e5b64cc"
     }
   ],
   "NGPOL.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.04.",
       "legacy_binding": "45ede88e21a52a5ad7daa67acfd68ca0e794535ab812299508fc72fea4a80299"
+    },
+    {
+      "objective": "Restrict temporary body files to designated worker identities.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering buffered request and cleanup after interruption.",
+      "pass_criteria": "Temporary request files use restricted storage. Restrict temporary body files to designated worker identities.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for buffer occupancy charts is missed.",
+      "fail_criteria": "Unrelated processes can read buffered uploads.",
+      "required_evidence": "Storage policy with dated outcomes for buffered request and cleanup after interruption",
+      "verification": "Restrict temporary body files to designated worker identities. Confirm revision and scope against this record — Storage policy. Compare expected and actual outcomes for buffered request and cleanup after interruption.",
+      "remediation": "Move request buffers to isolated storage.",
+      "retest": "Obtain fresh results for buffered request and cleanup after interruption after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for buffered request and cleanup after interruption conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Storage policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of buffered request and cleanup after interruption was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Temporary request files use restricted storage.",
+      "id": "NGPOL.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Storage policy for revision R7 with dated, redacted comparisons of buffered request and cleanup after interruption.",
+      "insufficient_evidence": "Storage policy without a matching scope, date or outcome for buffered request and cleanup after interruption cannot establish a pass.",
+      "false_positive_conditions": "The visible path is private inside the worker namespace. Verify the explanation independently before dismissal.",
+      "review_digest": "075b8c8c393be2540d700cf2edf352229fe35cba952960f0fab201a2d0494010"
     }
   ],
   "NGPOL.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.05.",
       "legacy_binding": "ba0f6cc92979177617a525e0417074c6f06aec168c33bc5ea98057b59f0863f9"
+    },
+    {
+      "objective": "Bind a verified previous configuration to each reload.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering normal reload and rejected candidate.",
+      "pass_criteria": "Reloads retain a tested fallback configuration. Bind a verified previous configuration to each reload.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for rollback rehearsal frequency is missed.",
+      "fail_criteria": "A reload replaces the only recoverable configuration.",
+      "required_evidence": "Change rehearsal with dated outcomes for normal reload and rejected candidate",
+      "verification": "Bind a verified previous configuration to each reload. Confirm revision and scope against this record — Change rehearsal. Compare expected and actual outcomes for normal reload and rejected candidate.",
+      "remediation": "Retain a tested rollback artifact and rehearse activation.",
+      "retest": "Obtain fresh results for normal reload and rejected candidate after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal reload and rejected candidate conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Change rehearsal or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal reload and rejected candidate was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Reloads retain a tested fallback configuration.",
+      "id": "NGPOL.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Change rehearsal for revision R7 with dated, redacted comparisons of normal reload and rejected candidate.",
+      "insufficient_evidence": "Change rehearsal without a matching scope, date or outcome for normal reload and rejected candidate cannot establish a pass.",
+      "false_positive_conditions": "An external release store holds the prior configuration. Verify the explanation independently before dismissal.",
+      "review_digest": "c354e5b4e8fe0783a9e2d847ed837de1d707fdb04e799d9f51d70f8fce72e368"
     }
   ],
   "NGPOL.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.06.",
       "legacy_binding": "6c2ba83dc9cb1963133845c5cb5a9f6af33a6ec420f5924c1549b406d1a5f45d"
+    },
+    {
+      "objective": "Check every active access log format for private query values.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering successful request and error logging.",
+      "pass_criteria": "Access logs omit sensitive query fields. Check every active access log format for private query values.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for log field labels is missed.",
+      "fail_criteria": "A fallback log retains a private query parameter.",
+      "required_evidence": "Log sample with dated outcomes for successful request and error logging",
+      "verification": "Check every active access log format for private query values. Confirm revision and scope against this record — Log sample. Compare expected and actual outcomes for successful request and error logging.",
+      "remediation": "Omit or redact sensitive parameters before logging.",
+      "retest": "Obtain fresh results for successful request and error logging after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for successful request and error logging conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Log sample or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of successful request and error logging was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Access logs omit sensitive query fields.",
+      "id": "NGPOL.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Log sample for revision R7 with dated, redacted comparisons of successful request and error logging.",
+      "insufficient_evidence": "Log sample without a matching scope, date or outcome for successful request and error logging cannot establish a pass.",
+      "false_positive_conditions": "Only the parameter name appears in the record. Verify the explanation independently before dismissal.",
+      "review_digest": "356d56be4835e0bf88a1f87deab67def2d762c238580bae1b53e167f9ac02e5f"
     }
   ],
   "NGPOL.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.07.",
       "legacy_binding": "c41d006708e5a6cc8407d44b564dbb1e2eaea9877ac24a0f73da1f5f95efdbe7"
+    },
+    {
+      "objective": "Review resolved directives across nested request locations.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering parent route and nested override.",
+      "pass_criteria": "Inherited location policies have review records. Review resolved directives across nested request locations.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for location tree diagrams is missed.",
+      "fail_criteria": "A nested location loses a mandatory parent restriction.",
+      "required_evidence": "Inheritance review with dated outcomes for parent route and nested override",
+      "verification": "Review resolved directives across nested request locations. Confirm revision and scope against this record — Inheritance review. Compare expected and actual outcomes for parent route and nested override.",
+      "remediation": "Restore the required directive at the effective location.",
+      "retest": "Obtain fresh results for parent route and nested override after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for parent route and nested override conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Inheritance review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of parent route and nested override was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Inherited location policies have review records.",
+      "id": "NGPOL.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Inheritance review for revision R7 with dated, redacted comparisons of parent route and nested override.",
+      "insufficient_evidence": "Inheritance review without a matching scope, date or outcome for parent route and nested override cannot establish a pass.",
+      "false_positive_conditions": "A generated include restores the equivalent restriction. Verify the explanation independently before dismissal.",
+      "review_digest": "e9cbc9111a45305365be112b4d1738c39bd4e2868283245adf9ce932524423c1"
     }
   ]
 }

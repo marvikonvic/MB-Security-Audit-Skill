@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.01.",
       "legacy_binding": "253527ae86250f83bd90343459af4c8e0b2c898e97a8228652c79095e964e3ee"
+    },
+    {
+      "objective": "Compare release authors and actual environment approvers.",
+      "applicability": "GitHub Actions in the approved scope. Include applicable instances covering self-review denial and independent approval.",
+      "pass_criteria": "Environment reviewers are independent of contributors. Compare release authors and actual environment approvers.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for reviewer directory labels is missed.",
+      "fail_criteria": "A contributor approves their own deployment.",
+      "required_evidence": "Reviewer matrix with dated outcomes for self-review denial and independent approval",
+      "verification": "Compare release authors and actual environment approvers. Confirm revision and scope against this record — Reviewer matrix. Compare expected and actual outcomes for self-review denial and independent approval.",
+      "remediation": "Require a distinct authorized environment reviewer.",
+      "retest": "Obtain fresh results for self-review denial and independent approval after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for self-review denial and independent approval conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Reviewer matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of self-review denial and independent approval was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Environment reviewers are independent of contributors.",
+      "id": "GHA.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reviewer matrix for revision R7 with dated, redacted comparisons of self-review denial and independent approval.",
+      "insufficient_evidence": "Reviewer matrix without a matching scope, date or outcome for self-review denial and independent approval cannot establish a pass.",
+      "false_positive_conditions": "Two similar display names have different verified identities. Verify the explanation independently before dismissal.",
+      "review_digest": "a221873e13f5df7fef7764efe67ae5225b7add183426b256938ec22c9e645cc6"
     }
   ],
   "GHA.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.02.",
       "legacy_binding": "bb252875e3967e77bed7738f0989b9c52a49a5880d18f516d13ecf87aad248fe"
+    },
+    {
+      "objective": "Match effective trust conditions to repository and approved revision selectors.",
+      "applicability": "GitHub Actions in the approved scope. Include applicable instances covering approved ref and unrelated repository.",
+      "pass_criteria": "Federated identities constrain repository and ref. Match effective trust conditions to repository and approved revision selectors.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for trust policy annotations is missed.",
+      "fail_criteria": "A deployment identity accepts unrelated repositories.",
+      "required_evidence": "Trust summary with dated outcomes for approved ref and unrelated repository",
+      "verification": "Match effective trust conditions to repository and approved revision selectors. Confirm revision and scope against this record — Trust summary. Compare expected and actual outcomes for approved ref and unrelated repository.",
+      "remediation": "Restrict trust to approved repository and release contexts.",
+      "retest": "Obtain fresh results for approved ref and unrelated repository after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved ref and unrelated repository conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Trust summary or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved ref and unrelated repository was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Federated identities constrain repository and ref.",
+      "id": "GHA.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Trust summary for revision R7 with dated, redacted comparisons of approved ref and unrelated repository.",
+      "insufficient_evidence": "Trust summary without a matching scope, date or outcome for approved ref and unrelated repository cannot establish a pass.",
+      "false_positive_conditions": "A separately verified environment rule already constrains the ref. Verify the explanation independently before dismissal.",
+      "review_digest": "dc9f7d8a6db883fb18163ba8f96c7de2ece3d24d1e6d615f542977569ce2630c"
     }
   ],
   "GHA.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.03.",
       "legacy_binding": "4bf68beab2f4ebc247ce0f7f4727e9d99adaf7af466e8e8a272a5135689f4960"
+    },
+    {
+      "objective": "Resolve every invoking workflow to the approved caller register.",
+      "applicability": "GitHub Actions in the approved scope. Include applicable instances covering known caller and unapproved project.",
+      "pass_criteria": "Reusable workflows have approved callers. Resolve every invoking workflow to the approved caller register.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for caller register layout is missed.",
+      "fail_criteria": "An unlisted project invokes a privileged workflow.",
+      "required_evidence": "Caller list with dated outcomes for known caller and unapproved project",
+      "verification": "Resolve every invoking workflow to the approved caller register. Confirm revision and scope against this record — Caller list. Compare expected and actual outcomes for known caller and unapproved project.",
+      "remediation": "Limit reusable workflow access to named callers.",
+      "retest": "Obtain fresh results for known caller and unapproved project after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for known caller and unapproved project conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Caller list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of known caller and unapproved project was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Reusable workflows have approved callers.",
+      "id": "GHA.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Caller list for revision R7 with dated, redacted comparisons of known caller and unapproved project.",
+      "insufficient_evidence": "Caller list without a matching scope, date or outcome for known caller and unapproved project cannot establish a pass.",
+      "false_positive_conditions": "A renamed repository retains its registered immutable identity. Verify the explanation independently before dismissal.",
+      "review_digest": "c7df179b72846bf8b95cecf14dd7a5b03679a06a11c897f7c94eaf616c839a6e"
     }
   ],
   "GHA.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.04.",
       "legacy_binding": "58b5f8cc480df5a35805c5a2ca471b1dc89bb290379326e82a81d98b07b69688"
+    },
+    {
+      "objective": "Keep untrusted cache writes outside trusted restore scopes.",
+      "applicability": "GitHub Actions in the approved scope. Include applicable instances covering fork cache and protected build restore.",
+      "pass_criteria": "Cache sharing follows branch trust levels. Keep untrusted cache writes outside trusted restore scopes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cache usage summaries is missed.",
+      "fail_criteria": "A protected build restores unreviewed branch content.",
+      "required_evidence": "Cache scope table with dated outcomes for fork cache and protected build restore",
+      "verification": "Keep untrusted cache writes outside trusted restore scopes. Confirm revision and scope against this record — Cache scope table. Compare expected and actual outcomes for fork cache and protected build restore.",
+      "remediation": "Partition cache publication and restore permissions.",
+      "retest": "Obtain fresh results for fork cache and protected build restore after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for fork cache and protected build restore conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Cache scope table or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of fork cache and protected build restore was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cache sharing follows branch trust levels.",
+      "id": "GHA.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Cache scope table for revision R7 with dated, redacted comparisons of fork cache and protected build restore.",
+      "insufficient_evidence": "Cache scope table without a matching scope, date or outcome for fork cache and protected build restore cannot establish a pass.",
+      "false_positive_conditions": "An identical cache label is isolated by repository scope. Verify the explanation independently before dismissal.",
+      "review_digest": "672a1bc65a6eb0b8d39a4f570291c8bfc53551dbe9910ab882c0ec87cd65de65"
     }
   ],
   "GHA.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.05.",
       "legacy_binding": "dc9b31a4fa462c8e48f71cc9413ac9e4410cd227955755f35d79c1f5236bf27b"
+    },
+    {
+      "objective": "Map effective labels to approved execution groups.",
+      "applicability": "GitHub Actions in the approved scope. Include applicable instances covering trusted workload and general project assignment.",
+      "pass_criteria": "Self hosted labels match runner groups. Map effective labels to approved execution groups.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for runner naming is missed.",
+      "fail_criteria": "A restricted workload lands on a shared runner.",
+      "required_evidence": "Runner roster with dated outcomes for trusted workload and general project assignment",
+      "verification": "Map effective labels to approved execution groups. Confirm revision and scope against this record — Runner roster. Compare expected and actual outcomes for trusted workload and general project assignment.",
+      "remediation": "Restrict runner groups and reconcile selection labels.",
+      "retest": "Obtain fresh results for trusted workload and general project assignment after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for trusted workload and general project assignment conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Runner roster or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of trusted workload and general project assignment was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Self hosted labels match runner groups.",
+      "id": "GHA.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Runner roster for revision R7 with dated, redacted comparisons of trusted workload and general project assignment.",
+      "insufficient_evidence": "Runner roster without a matching scope, date or outcome for trusted workload and general project assignment cannot establish a pass.",
+      "false_positive_conditions": "Matching labels belong to segregated runner groups. Verify the explanation independently before dismissal.",
+      "review_digest": "f411ed8af0503dd928dcaa7af622747da0195e984879b6d35c9d86f96f90aa7a"
     }
   ],
   "GHA.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.06.",
       "legacy_binding": "30c3552b173c8fcdbfdd28bcb096a042944bf6702ae489569d18c783802fd363"
+    },
+    {
+      "objective": "Bind each artifact digest to the originating run and revision.",
+      "applicability": "GitHub Actions in the approved scope. Include applicable instances covering matching artifact and superseded build.",
+      "pass_criteria": "Artifact provenance names the triggering workflow. Bind each artifact digest to the originating run and revision.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for provenance display formatting is missed.",
+      "fail_criteria": "A release artifact references a different workflow run.",
+      "required_evidence": "Attestation record with dated outcomes for matching artifact and superseded build",
+      "verification": "Bind each artifact digest to the originating run and revision. Confirm revision and scope against this record — Attestation record. Compare expected and actual outcomes for matching artifact and superseded build.",
+      "remediation": "Regenerate provenance from the producing job.",
+      "retest": "Obtain fresh results for matching artifact and superseded build after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for matching artifact and superseded build conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Attestation record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of matching artifact and superseded build was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Artifact provenance names the triggering workflow.",
+      "id": "GHA.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Attestation record for revision R7 with dated, redacted comparisons of matching artifact and superseded build.",
+      "insufficient_evidence": "Attestation record without a matching scope, date or outcome for matching artifact and superseded build cannot establish a pass.",
+      "false_positive_conditions": "A reusable job records its approved parent invocation. Verify the explanation independently before dismissal.",
+      "review_digest": "f3388e9cb36c7a15a7ac1712907ade55a05bd5b7dea79d1defbfa310c224260e"
     }
   ],
   "GHA.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.07.",
       "legacy_binding": "46e0737d98dbecb333fdb1163e4eff1fc363ad6d071f2679aa57b5a12b67cfb6"
+    },
+    {
+      "objective": "Verify approval covers the exact external revision executed.",
+      "applicability": "GitHub Actions in the approved scope. Include applicable instances covering approved commit and changed fork head.",
+      "pass_criteria": "Fork executions require documented authorization. Verify approval covers the exact external revision executed.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for fork review timing is missed.",
+      "fail_criteria": "A replacement fork revision inherits obsolete approval.",
+      "required_evidence": "Run approval with dated outcomes for approved commit and changed fork head",
+      "verification": "Verify approval covers the exact external revision executed. Confirm revision and scope against this record — Run approval. Compare expected and actual outcomes for approved commit and changed fork head.",
+      "remediation": "Require renewed authorization after material revision changes.",
+      "retest": "Obtain fresh results for approved commit and changed fork head after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved commit and changed fork head conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Run approval or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved commit and changed fork head was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Fork executions require documented authorization.",
+      "id": "GHA.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Run approval for revision R7 with dated, redacted comparisons of approved commit and changed fork head.",
+      "insufficient_evidence": "Run approval without a matching scope, date or outcome for approved commit and changed fork head cannot establish a pass.",
+      "false_positive_conditions": "A documented policy authorizes this exact restricted execution class. Verify the explanation independently before dismissal.",
+      "review_digest": "03076108e06e35abdf0f841bc9427e0ab0e0abe6a78f3f86f884f11e37a04917"
     }
   ]
 }

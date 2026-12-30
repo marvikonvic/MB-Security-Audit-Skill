@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.01.",
       "legacy_binding": "5a214c243106dc059022467e91d54ba048e2145c8e41ac55151e0566217e3a13"
+    },
+    {
+      "objective": "Compare resolved precedence across builds of the same release.",
+      "applicability": "Laminas in the approved scope. Include applicable instances covering clean build and cached configuration.",
+      "pass_criteria": "Configuration merge order is reproducible per environment. Compare resolved precedence across builds of the same release.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for module graph layout is missed.",
+      "fail_criteria": "A later module changes an approved production setting unexpectedly.",
+      "required_evidence": "Module order manifest with dated outcomes for clean build and cached configuration",
+      "verification": "Compare resolved precedence across builds of the same release. Confirm revision and scope against this record — Module order manifest. Compare expected and actual outcomes for clean build and cached configuration.",
+      "remediation": "Fix module order and regenerate merged configuration.",
+      "retest": "Obtain fresh results for clean build and cached configuration after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for clean build and cached configuration conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Module order manifest or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of clean build and cached configuration was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Configuration merge order is reproducible per environment.",
+      "id": "LAMINAS.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Module order manifest for revision R7 with dated, redacted comparisons of clean build and cached configuration.",
+      "insufficient_evidence": "Module order manifest without a matching scope, date or outcome for clean build and cached configuration cannot establish a pass.",
+      "false_positive_conditions": "An environment-specific override is explicitly authorized. Verify the explanation independently before dismissal.",
+      "review_digest": "e3e6a1c5f0b6ed7079a0704d30272cf516a49d7a8a07a92c78ada607b8305a59"
     }
   ],
   "LAMINAS.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.02.",
       "legacy_binding": "6830e4674ccbba5788ea64d0df4ed0af56f93d142130f0fcc99888f2eccca5c5"
+    },
+    {
+      "objective": "Trace aliases through factories to the instantiated service.",
+      "applicability": "Laminas in the approved scope. Include applicable instances covering primary alias and delegated factory.",
+      "pass_criteria": "Service aliases resolve to approved implementations. Trace aliases through factories to the instantiated service.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for factory descriptions is missed.",
+      "fail_criteria": "A production alias resolves to a test implementation.",
+      "required_evidence": "ServiceManager map excerpt with dated outcomes for primary alias and delegated factory",
+      "verification": "Trace aliases through factories to the instantiated service. Confirm revision and scope against this record — ServiceManager map excerpt. Compare expected and actual outcomes for primary alias and delegated factory.",
+      "remediation": "Correct the service mapping and rebuild the container.",
+      "retest": "Obtain fresh results for primary alias and delegated factory after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary alias and delegated factory conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for ServiceManager map excerpt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary alias and delegated factory was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Service aliases resolve to approved implementations.",
+      "id": "LAMINAS.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "ServiceManager map excerpt for revision R7 with dated, redacted comparisons of primary alias and delegated factory.",
+      "insufficient_evidence": "ServiceManager map excerpt without a matching scope, date or outcome for primary alias and delegated factory cannot establish a pass.",
+      "false_positive_conditions": "A documented decorator wraps the approved implementation. Verify the explanation independently before dismissal.",
+      "review_digest": "079d40c8880df2ab29706036d9e77c6b447055a5837f4fdb7a11a55af8247274"
     }
   ],
   "LAMINAS.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.03.",
       "legacy_binding": "46354e3b12df86a9cbd9f11dc15ad5732186dfda71a6c74c81eadd4c67d203a6"
+    },
+    {
+      "objective": "Confirm access checks occur before protected processing.",
+      "applicability": "Laminas in the approved scope. Include applicable instances covering allowed and rejected request timelines.",
+      "pass_criteria": "Middleware or MVC event order follows the approved flow. Confirm access checks occur before protected processing.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for listener diagrams is missed.",
+      "fail_criteria": "A listener mutates data before authorization runs.",
+      "required_evidence": "Request lifecycle diagram with dated outcomes for allowed and rejected request timelines",
+      "verification": "Confirm access checks occur before protected processing. Confirm revision and scope against this record — Request lifecycle diagram. Compare expected and actual outcomes for allowed and rejected request timelines.",
+      "remediation": "Reorder listeners and enforce authorization before dispatch.",
+      "retest": "Obtain fresh results for allowed and rejected request timelines after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for allowed and rejected request timelines conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Request lifecycle diagram or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of allowed and rejected request timelines was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Middleware or MVC event order follows the approved flow.",
+      "id": "LAMINAS.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Request lifecycle diagram for revision R7 with dated, redacted comparisons of allowed and rejected request timelines.",
+      "insufficient_evidence": "Request lifecycle diagram without a matching scope, date or outcome for allowed and rejected request timelines cannot establish a pass.",
+      "false_positive_conditions": "A delegating handler completes authorization upstream. Verify the explanation independently before dismissal.",
+      "review_digest": "bcd82ce3ce7a1724701e8740ccff0913da6eb6942d3e8ec64bc596c78a1e71fc"
     }
   ],
   "LAMINAS.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.04.",
       "legacy_binding": "a489f89bf1b1b13ff11f13b83d04caceca66acaf33b24af464aafc3efff6da19"
+    },
+    {
+      "objective": "Resolve route defaults and overrides to authorized handlers.",
+      "applicability": "Laminas in the approved scope. Include applicable instances covering named route and unmatched path.",
+      "pass_criteria": "Routes specify target controllers or handlers. Resolve route defaults and overrides to authorized handlers.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for route aliases is missed.",
+      "fail_criteria": "A fallback route dispatches to an unintended controller.",
+      "required_evidence": "Registered route records with dated outcomes for named route and unmatched path",
+      "verification": "Resolve route defaults and overrides to authorized handlers. Confirm revision and scope against this record — Registered route records. Compare expected and actual outcomes for named route and unmatched path.",
+      "remediation": "Constrain route targets and handler selection.",
+      "retest": "Obtain fresh results for named route and unmatched path after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for named route and unmatched path conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Registered route records or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of named route and unmatched path was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Routes specify target controllers or handlers.",
+      "id": "LAMINAS.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Registered route records for revision R7 with dated, redacted comparisons of named route and unmatched path.",
+      "insufficient_evidence": "Registered route records without a matching scope, date or outcome for named route and unmatched path cannot establish a pass.",
+      "false_positive_conditions": "Two controller aliases resolve to the same reviewed handler. Verify the explanation independently before dismissal.",
+      "review_digest": "79d0b81132fe4309ff07bf73e39c159c2a93d0ba9832630057e6c64ce29bf4ff"
     }
   ],
   "LAMINAS.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.05.",
       "legacy_binding": "ecf3e39cbe47b5ee28c3faa5ff3b6029f0a7f6eb3de1563eb6e848858fc1991b"
+    },
+    {
+      "objective": "Apply required validators to every field used by the selected operation.",
+      "applicability": "Laminas in the approved scope. Include applicable instances covering create and partial update inputs.",
+      "pass_criteria": "InputFilter groups match form purpose. Apply required validators to every field used by the selected operation.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for form documentation examples is missed.",
+      "fail_criteria": "An edit group omits validation for a writable field.",
+      "required_evidence": "Field and validation group contract with dated outcomes for create and partial update inputs",
+      "verification": "Apply required validators to every field used by the selected operation. Confirm revision and scope against this record — Field and validation group contract. Compare expected and actual outcomes for create and partial update inputs.",
+      "remediation": "Align validation groups with accepted fields.",
+      "retest": "Obtain fresh results for create and partial update inputs after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for create and partial update inputs conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Field and validation group contract or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of create and partial update inputs was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — InputFilter groups match form purpose.",
+      "id": "LAMINAS.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Field and validation group contract for revision R7 with dated, redacted comparisons of create and partial update inputs.",
+      "insufficient_evidence": "Field and validation group contract without a matching scope, date or outcome for create and partial update inputs cannot establish a pass.",
+      "false_positive_conditions": "An absent validator applies only to an immutable display field. Verify the explanation independently before dismissal.",
+      "review_digest": "a6aa77ec921531ca36476c4cfb40bce47212c7d168aff3ec3e18bba00bab5ea2"
     }
   ],
   "LAMINAS.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.06.",
       "legacy_binding": "3a3efef95bb6278e675ec300de77cc019c643e05d075de2c8e80bc0ace0d9ec4"
+    },
+    {
+      "objective": "Limit writable object properties by actor and operation.",
+      "applicability": "Laminas in the approved scope. Include applicable instances covering permitted edit and protected attribute.",
+      "pass_criteria": "Hydrators document writable property mappings. Limit writable object properties by actor and operation.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for property mapping notes is missed.",
+      "fail_criteria": "A public form updates a restricted property.",
+      "required_evidence": "Object mapping with dated outcomes for permitted edit and protected attribute",
+      "verification": "Limit writable object properties by actor and operation. Confirm revision and scope against this record — Object mapping. Compare expected and actual outcomes for permitted edit and protected attribute.",
+      "remediation": "Restrict hydration to the approved writable subset.",
+      "retest": "Obtain fresh results for permitted edit and protected attribute after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for permitted edit and protected attribute conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Object mapping or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of permitted edit and protected attribute was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Hydrators document writable property mappings.",
+      "id": "LAMINAS.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Object mapping for revision R7 with dated, redacted comparisons of permitted edit and protected attribute.",
+      "insufficient_evidence": "Object mapping without a matching scope, date or outcome for permitted edit and protected attribute cannot establish a pass.",
+      "false_positive_conditions": "The property appears only in extraction output. Verify the explanation independently before dismissal.",
+      "review_digest": "e12bedfdcb36dcf4fbfa3179f20daeddaa07053323f45d38d7b54d5460896ef4"
     }
   ],
   "LAMINAS.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.07.",
       "legacy_binding": "6941c7872f4da5b7b7edb9753ca19ff7e3bf7fe7e84ce41df2e294db4b69e36b"
+    },
+    {
+      "objective": "Match the active cache artifact to the deployment revision.",
+      "applicability": "Laminas in the approved scope. Include applicable instances covering fresh deployment and rollback revision.",
+      "pass_criteria": "Generated configuration identifies the correct release. Match the active cache artifact to the deployment revision.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cache revision labels is missed.",
+      "fail_criteria": "A retired revision supplies active configuration.",
+      "required_evidence": "Configuration cache refresh record with dated outcomes for fresh deployment and rollback revision",
+      "verification": "Match the active cache artifact to the deployment revision. Confirm revision and scope against this record — Configuration cache refresh record. Compare expected and actual outcomes for fresh deployment and rollback revision.",
+      "remediation": "Rebuild and activate configuration with each release.",
+      "retest": "Obtain fresh results for fresh deployment and rollback revision after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for fresh deployment and rollback revision conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Configuration cache refresh record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of fresh deployment and rollback revision was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Generated configuration identifies the correct release.",
+      "id": "LAMINAS.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Configuration cache refresh record for revision R7 with dated, redacted comparisons of fresh deployment and rollback revision.",
+      "insufficient_evidence": "Configuration cache refresh record without a matching scope, date or outcome for fresh deployment and rollback revision cannot establish a pass.",
+      "false_positive_conditions": "Identical generated bytes are independently tied to both builds. Verify the explanation independently before dismissal.",
+      "review_digest": "b0088537b2c622d7a98fd0a2ee02943398e09f4638395c09a1b35df9b6d38a44"
     }
   ]
 }

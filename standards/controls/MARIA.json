@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.01.",
       "legacy_binding": "c9aaa79d754d8b8f956e8ff6e844b975872af17baed9328ea5b9f11e5bd0561a"
+    },
+    {
+      "objective": "Match enabled administrative login methods to approved accounts.",
+      "applicability": "MariaDB in the approved scope. Include applicable instances covering primary and fallback administrator paths.",
+      "pass_criteria": "Administrative authentication plugins have approval. Match enabled administrative login methods to approved accounts.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for login method labels is missed.",
+      "fail_criteria": "An admin account retains an unapproved fallback method.",
+      "required_evidence": "Plugin inventory with dated outcomes for primary and fallback administrator paths",
+      "verification": "Match enabled administrative login methods to approved accounts. Confirm revision and scope against this record — Plugin inventory. Compare expected and actual outcomes for primary and fallback administrator paths.",
+      "remediation": "Remove the obsolete method after confirming approved access.",
+      "retest": "Obtain fresh results for primary and fallback administrator paths after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary and fallback administrator paths conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Plugin inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary and fallback administrator paths was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Administrative authentication plugins have approval.",
+      "id": "MARIA.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Plugin inventory for revision R7 with dated, redacted comparisons of primary and fallback administrator paths.",
+      "insufficient_evidence": "Plugin inventory without a matching scope, date or outcome for primary and fallback administrator paths cannot establish a pass.",
+      "false_positive_conditions": "The installed plugin is unused by administrative accounts. Verify the explanation independently before dismissal.",
+      "review_digest": "fd380d3272c0077668003f292be23e5fcf5d3d58cfc598678c74e8dbbe2b8ef9"
     }
   ],
   "MARIA.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.02.",
       "legacy_binding": "6cc97b61f913be8b97b0b85aba0fb1143561032bd1fac9942006c6fea1c23c0a"
+    },
+    {
+      "objective": "Reconcile cluster membership and joining nodes with approved identities.",
+      "applicability": "MariaDB in the approved scope. Include applicable instances covering planned replacement and retired node.",
+      "pass_criteria": "Galera members match approved nodes. Reconcile cluster membership and joining nodes with approved identities.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cluster topology diagrams is missed.",
+      "fail_criteria": "A retired node rejoins the cluster.",
+      "required_evidence": "Membership record with dated outcomes for planned replacement and retired node",
+      "verification": "Reconcile cluster membership and joining nodes with approved identities. Confirm revision and scope against this record — Membership record. Compare expected and actual outcomes for planned replacement and retired node.",
+      "remediation": "Remove stale membership and restrict node admission.",
+      "retest": "Obtain fresh results for planned replacement and retired node after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for planned replacement and retired node conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Membership record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of planned replacement and retired node was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Galera members match approved nodes.",
+      "id": "MARIA.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Membership record for revision R7 with dated, redacted comparisons of planned replacement and retired node.",
+      "insufficient_evidence": "Membership record without a matching scope, date or outcome for planned replacement and retired node cannot establish a pass.",
+      "false_positive_conditions": "The new hostname represents an authorized replacement identity. Verify the explanation independently before dismissal.",
+      "review_digest": "3164512d1e2f115466ad01da8e268c459fd96fc698bef940de0af6628f8e855b"
     }
   ],
   "MARIA.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.03.",
       "legacy_binding": "1aab2dbd9ea4b9731f40424e32dd39fd4027ba6b436f86e4bc8349de1aafd050"
+    },
+    {
+      "objective": "Bind each replication relationship to an accountable principal.",
+      "applicability": "MariaDB in the approved scope. Include applicable instances covering two independent replica connections.",
+      "pass_criteria": "Replication users have distinct identities. Bind each replication relationship to an accountable principal.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for channel account naming is missed.",
+      "fail_criteria": "Unrelated replica channels share an untraceable account.",
+      "required_evidence": "User register with dated outcomes for two independent replica connections",
+      "verification": "Bind each replication relationship to an accountable principal. Confirm revision and scope against this record — User register. Compare expected and actual outcomes for two independent replica connections.",
+      "remediation": "Separate replication identities and record channel ownership.",
+      "retest": "Obtain fresh results for two independent replica connections after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for two independent replica connections conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for User register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of two independent replica connections was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Replication users have distinct identities.",
+      "id": "MARIA.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "User register for revision R7 with dated, redacted comparisons of two independent replica connections.",
+      "insufficient_evidence": "User register without a matching scope, date or outcome for two independent replica connections cannot establish a pass.",
+      "false_positive_conditions": "A coordinated failover preserves the same logical channel. Verify the explanation independently before dismissal.",
+      "review_digest": "cce4dc7bb7ef06813585fb81a726634727f96a2e008d6ecac90874de85074bec"
     }
   ],
   "MARIA.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.04.",
       "legacy_binding": "061b94942f7cc3ddaac9d1dc0d5bf15aec38d927baf0b1225c4bd5bcd6895538"
+    },
+    {
+      "objective": "Correlate role grants and withdrawals with attributable events.",
+      "applicability": "MariaDB in the approved scope. Include applicable instances covering grant and revocation records.",
+      "pass_criteria": "Audit events include privilege changes. Correlate role grants and withdrawals with attributable events.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for grant summary timing is missed.",
+      "fail_criteria": "A completed privilege withdrawal leaves no audit record.",
+      "required_evidence": "Audit sample with dated outcomes for grant and revocation records",
+      "verification": "Correlate role grants and withdrawals with attributable events. Confirm revision and scope against this record — Audit sample. Compare expected and actual outcomes for grant and revocation records.",
+      "remediation": "Enable role-change capture and reconcile event delivery.",
+      "retest": "Obtain fresh results for grant and revocation records after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for grant and revocation records conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Audit sample or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of grant and revocation records was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Audit events include privilege changes.",
+      "id": "MARIA.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Audit sample for revision R7 with dated, redacted comparisons of grant and revocation records.",
+      "insufficient_evidence": "Audit sample without a matching scope, date or outcome for grant and revocation records cannot establish a pass.",
+      "false_positive_conditions": "An audit collector records role changes in a second stream. Verify the explanation independently before dismissal.",
+      "review_digest": "add765c5a5ceca0c365993bfacc1a1761674f16b82ad9c981d7113144078fca4"
     }
   ],
   "MARIA.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.05.",
       "legacy_binding": "45172cdcb834aed49c0827c0ad3217acba888391de0042ea5a32f455b82c6a24"
+    },
+    {
+      "objective": "Match active table engines to approved recovery guarantees.",
+      "applicability": "MariaDB in the approved scope. Include applicable instances covering persistent ledger and approved temporary table.",
+      "pass_criteria": "Storage engines meet durability policy. Match active table engines to approved recovery guarantees.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for engine inventory grouping is missed.",
+      "fail_criteria": "A durable ledger uses an excluded storage engine.",
+      "required_evidence": "Engine matrix with dated outcomes for persistent ledger and approved temporary table",
+      "verification": "Match active table engines to approved recovery guarantees. Confirm revision and scope against this record — Engine matrix. Compare expected and actual outcomes for persistent ledger and approved temporary table.",
+      "remediation": "Migrate the affected tables to a supported durable engine.",
+      "retest": "Obtain fresh results for persistent ledger and approved temporary table after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for persistent ledger and approved temporary table conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Engine matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of persistent ledger and approved temporary table was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Storage engines meet durability policy.",
+      "id": "MARIA.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Engine matrix for revision R7 with dated, redacted comparisons of persistent ledger and approved temporary table.",
+      "insufficient_evidence": "Engine matrix without a matching scope, date or outcome for persistent ledger and approved temporary table cannot establish a pass.",
+      "false_positive_conditions": "The flagged table is disposable staging data. Verify the explanation independently before dismissal.",
+      "review_digest": "e6c15534ade14234c7a91ddbc12e3a3dafdb65824af757a09ef87a0b7de37a42"
     }
   ],
   "MARIA.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.06.",
       "legacy_binding": "eb52fe95c2057276dd452fdc6b4f331a62da4e61bee9ab17dfed9e74247a502a"
+    },
+    {
+      "objective": "Compare effective grants across migration boundaries.",
+      "applicability": "MariaDB in the approved scope. Include applicable instances covering pre-migration and post-migration permissions.",
+      "pass_criteria": "Schema changes preserve role assignments. Compare effective grants across migration boundaries.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for migration report layout is missed.",
+      "fail_criteria": "A schema migration broadens runtime permissions.",
+      "required_evidence": "Migration review with dated outcomes for pre-migration and post-migration permissions",
+      "verification": "Compare effective grants across migration boundaries. Confirm revision and scope against this record — Migration review. Compare expected and actual outcomes for pre-migration and post-migration permissions.",
+      "remediation": "Restore the approved role set after schema deployment.",
+      "retest": "Obtain fresh results for pre-migration and post-migration permissions after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for pre-migration and post-migration permissions conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Migration review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of pre-migration and post-migration permissions was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Schema changes preserve role assignments.",
+      "id": "MARIA.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Migration review for revision R7 with dated, redacted comparisons of pre-migration and post-migration permissions.",
+      "insufficient_evidence": "Migration review without a matching scope, date or outcome for pre-migration and post-migration permissions cannot establish a pass.",
+      "false_positive_conditions": "Renamed roles preserve identical effective grants. Verify the explanation independently before dismissal.",
+      "review_digest": "be957c35b0a5829929d8e8abbbfc66349599a92ef7ba03f19041d83a71a63974"
     }
   ],
   "MARIA.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.07.",
       "legacy_binding": "c5306ec3e0ed7d8efeecce0ee3213c1b6f3e3c6aa5a747d14be9f6a69640cc49"
+    },
+    {
+      "objective": "Apply deletion schedules to version history as well as current rows.",
+      "applicability": "MariaDB in the approved scope. Include applicable instances covering a removed record and a retained historical version.",
+      "pass_criteria": "Historical table versions respect deletion deadlines. Apply deletion schedules to version history as well as current rows.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for history purge trends is missed.",
+      "fail_criteria": "Expired history remains queryable after required deletion.",
+      "required_evidence": "History policy with dated outcomes for a removed record and a retained historical version",
+      "verification": "Apply deletion schedules to version history as well as current rows. Confirm revision and scope against this record — History policy. Compare expected and actual outcomes for a removed record and a retained historical version.",
+      "remediation": "Include historical partitions in the deletion procedure.",
+      "retest": "Obtain fresh results for a removed record and a retained historical version after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for a removed record and a retained historical version conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for History policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a removed record and a retained historical version was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Historical table versions respect deletion deadlines.",
+      "id": "MARIA.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "History policy for revision R7 with dated, redacted comparisons of a removed record and a retained historical version.",
+      "insufficient_evidence": "History policy without a matching scope, date or outcome for a removed record and a retained historical version cannot establish a pass.",
+      "false_positive_conditions": "An active documented hold suspends disposal. Verify the explanation independently before dismissal.",
+      "review_digest": "9fa1cc24bb369bfb865e89190095eaa8e4f8414985b5cfbbed8181e5d44621ec"
     }
   ]
 }

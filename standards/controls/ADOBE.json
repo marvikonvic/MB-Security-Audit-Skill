@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.01.",
       "legacy_binding": "96b371246848d029b4be1e6b7256fb235bf9f718a714639966ccb469f55df43a"
+    },
+    {
+      "objective": "Limit authority to assigned company memberships.",
+      "applicability": "Adobe Commerce in the approved scope. Include applicable instances covering owned and unrelated member changes.",
+      "pass_criteria": "Company administrators have approved responsibility for their members. Limit authority to assigned company memberships.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for hierarchy labels is missed.",
+      "fail_criteria": "A manager edits another firm's members.",
+      "required_evidence": "Company role matrix with dated outcomes for owned and unrelated member changes",
+      "verification": "Limit authority to assigned company memberships. Confirm revision and scope against this record — Company role matrix. Compare expected and actual outcomes for owned and unrelated member changes.",
+      "remediation": "Restrict membership administration by company.",
+      "retest": "Obtain fresh results for owned and unrelated member changes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for owned and unrelated member changes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Company role matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of owned and unrelated member changes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Company administrators have approved responsibility for their members.",
+      "id": "ADOBE.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Company role matrix for revision R7 with dated, redacted comparisons of owned and unrelated member changes.",
+      "insufficient_evidence": "Company role matrix without a matching scope, date or outcome for owned and unrelated member changes cannot establish a pass.",
+      "false_positive_conditions": "An approved parent manages both divisions. Verify the explanation independently before dismissal.",
+      "review_digest": "c3781b1011629450817ecbb505cda04317dbd3980adec9feccf5da454c06ba3e"
     }
   ],
   "ADOBE.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.02.",
       "legacy_binding": "5bdef90a213e5e5a7d1bbca70516c02f03449b2f23871715cb4ec298ac34c462"
+    },
+    {
+      "objective": "Compare actual company IDs with catalog entitlements.",
+      "applicability": "Adobe Commerce in the approved scope. Include applicable instances covering retained and removed company views.",
+      "pass_criteria": "Shared catalog assignments match the approved company list. Compare actual company IDs with catalog entitlements.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for catalog comparison frequency is missed.",
+      "fail_criteria": "A removed company retains catalog access.",
+      "required_evidence": "Redacted assignment records with dated outcomes for retained and removed company views",
+      "verification": "Compare actual company IDs with catalog entitlements. Confirm revision and scope against this record — Redacted assignment records. Compare expected and actual outcomes for retained and removed company views.",
+      "remediation": "Reconcile catalog grants and invalidate old assignments.",
+      "retest": "Obtain fresh results for retained and removed company views after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for retained and removed company views conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted assignment records or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of retained and removed company views was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Shared catalog assignments match the approved company list.",
+      "id": "ADOBE.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted assignment records for revision R7 with dated, redacted comparisons of retained and removed company views.",
+      "insufficient_evidence": "Redacted assignment records without a matching scope, date or outcome for retained and removed company views cannot establish a pass.",
+      "false_positive_conditions": "A public fallback catalog has the same title. Verify the explanation independently before dismissal.",
+      "review_digest": "c6924781e5286f23fadb5794a4841dd26866e5c539a06a1e843f7d7c93d10330"
     }
   ],
   "ADOBE.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.03.",
       "legacy_binding": "7f6410074e3f92c1d59844cf28f354ebb89bae2abd246145057fd48feb9b678d"
+    },
+    {
+      "objective": "Enforce both actor authority and expiry at acceptance.",
+      "applicability": "Adobe Commerce in the approved scope. Include applicable instances covering authorized acceptance before and after expiry.",
+      "pass_criteria": "Negotiable quotes have verified deadlines and permissions. Enforce both actor authority and expiry at acceptance.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for quote expiry reminders is missed.",
+      "fail_criteria": "An expired quote converts to an order.",
+      "required_evidence": "Quote approval history with dated outcomes for authorized acceptance before and after expiry",
+      "verification": "Enforce both actor authority and expiry at acceptance. Confirm revision and scope against this record — Quote approval history. Compare expected and actual outcomes for authorized acceptance before and after expiry.",
+      "remediation": "Recheck status and actor before conversion.",
+      "retest": "Obtain fresh results for authorized acceptance before and after expiry after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized acceptance before and after expiry conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Quote approval history or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized acceptance before and after expiry was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Negotiable quotes have verified deadlines and permissions.",
+      "id": "ADOBE.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Quote approval history for revision R7 with dated, redacted comparisons of authorized acceptance before and after expiry.",
+      "insufficient_evidence": "Quote approval history without a matching scope, date or outcome for authorized acceptance before and after expiry cannot establish a pass.",
+      "false_positive_conditions": "A documented extension preceded acceptance. Verify the explanation independently before dismissal.",
+      "review_digest": "e6fd1557f679044ef0790eaf9819a40586b17d584db43e7c52e74c20a1868a22"
     }
   ],
   "ADOBE.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.04.",
       "legacy_binding": "5bcf0cbb778eef018ca9d3eabdc51cb3d97d858269a70e96aa9956a3300ff2c2"
+    },
+    {
+      "objective": "Apply approval tiers to the final purchase amount.",
+      "applicability": "Adobe Commerce in the approved scope. Include applicable instances covering purchases at and above the threshold.",
+      "pass_criteria": "Purchase approvals reflect company limits. Apply approval tiers to the final purchase amount.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for approval summary timing is missed.",
+      "fail_criteria": "An edited total skips the higher tier.",
+      "required_evidence": "Purchase approval matrix with dated outcomes for purchases at and above the threshold",
+      "verification": "Apply approval tiers to the final purchase amount. Confirm revision and scope against this record — Purchase approval matrix. Compare expected and actual outcomes for purchases at and above the threshold.",
+      "remediation": "Recompute approvals after total changes.",
+      "retest": "Obtain fresh results for purchases at and above the threshold after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for purchases at and above the threshold conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Purchase approval matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of purchases at and above the threshold was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Purchase approvals reflect company limits.",
+      "id": "ADOBE.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Purchase approval matrix for revision R7 with dated, redacted comparisons of purchases at and above the threshold.",
+      "insufficient_evidence": "Purchase approval matrix without a matching scope, date or outcome for purchases at and above the threshold cannot establish a pass.",
+      "false_positive_conditions": "Tax is excluded by the approved threshold definition. Verify the explanation independently before dismissal.",
+      "review_digest": "686e2875e61cadf71920ad534fa6fc9883f2fd402dcb7412f0da4d11940bff3e"
     }
   ],
   "ADOBE.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.05.",
       "legacy_binding": "b2d78ab38d20d1fa8a6b31a14a08ca3df684a9da0f1fdfa608b49f04840c830d"
+    },
+    {
+      "objective": "Link old and new amounts to prior authorization.",
+      "applicability": "Adobe Commerce in the approved scope. Include applicable instances covering approved increase and denied excess request.",
+      "pass_criteria": "Company credit limit changes are documented and approved. Link old and new amounts to prior authorization.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for credit trend annotations is missed.",
+      "fail_criteria": "A credit increase precedes approval.",
+      "required_evidence": "Limit change ledger with dated outcomes for approved increase and denied excess request",
+      "verification": "Link old and new amounts to prior authorization. Confirm revision and scope against this record — Limit change ledger. Compare expected and actual outcomes for approved increase and denied excess request.",
+      "remediation": "Require authorization before posting a limit change.",
+      "retest": "Obtain fresh results for approved increase and denied excess request after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved increase and denied excess request conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Limit change ledger or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved increase and denied excess request was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Company credit limit changes are documented and approved.",
+      "id": "ADOBE.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Limit change ledger for revision R7 with dated, redacted comparisons of approved increase and denied excess request.",
+      "insufficient_evidence": "Limit change ledger without a matching scope, date or outcome for approved increase and denied excess request cannot establish a pass.",
+      "false_positive_conditions": "Currency translation explains the displayed difference. Verify the explanation independently before dismissal.",
+      "review_digest": "0f2fbde55d2ed9fd752d70a24566a39e1f2cb07a7ffea6380319deb119238b8b"
     }
   ],
   "ADOBE.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.06.",
       "legacy_binding": "71b1a6016ef97f96b6d4965da52fb62daffce65d8e8ba868f7364d9be19e60ed"
+    },
+    {
+      "objective": "Bind each campaign to an owner and start and stop times.",
+      "applicability": "Adobe Commerce in the approved scope. Include applicable instances covering publication and withdrawal boundaries.",
+      "pass_criteria": "Scheduled content changes have owners and active periods. Bind each campaign to an owner and start and stop times.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for campaign preview timing is missed.",
+      "fail_criteria": "An expired promotion remains published.",
+      "required_evidence": "Publishing calendar with dated outcomes for publication and withdrawal boundaries",
+      "verification": "Bind each campaign to an owner and start and stop times. Confirm revision and scope against this record — Publishing calendar. Compare expected and actual outcomes for publication and withdrawal boundaries.",
+      "remediation": "Restore scheduled withdrawal and assign ownership.",
+      "retest": "Obtain fresh results for publication and withdrawal boundaries after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for publication and withdrawal boundaries conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Publishing calendar or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of publication and withdrawal boundaries was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Scheduled content changes have owners and active periods.",
+      "id": "ADOBE.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Publishing calendar for revision R7 with dated, redacted comparisons of publication and withdrawal boundaries.",
+      "insufficient_evidence": "Publishing calendar without a matching scope, date or outcome for publication and withdrawal boundaries cannot establish a pass.",
+      "false_positive_conditions": "The calendar uses a different timezone. Verify the explanation independently before dismissal.",
+      "review_digest": "7d6c0c74a4ff51aaf7d83c784f01fb3338e10a33906e06f6b5b04fefa3a67067"
     }
   ],
   "ADOBE.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.07.",
       "legacy_binding": "e7c870b5baef9e7cb8e345402c76d0d3db46f3845420a88ef6f8ef45c7401d2c"
+    },
+    {
+      "objective": "Tie each active attribute to an approved purpose.",
+      "applicability": "Adobe Commerce in the approved scope. Include applicable instances covering included customers and an excluded cohort.",
+      "pass_criteria": "Customer segment rules have documented business purposes. Tie each active attribute to an approved purpose.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for segment purpose labels is missed.",
+      "fail_criteria": "A segment uses an unrelated customer attribute.",
+      "required_evidence": "Segmentation criteria register with dated outcomes for included customers and an excluded cohort",
+      "verification": "Tie each active attribute to an approved purpose. Confirm revision and scope against this record — Segmentation criteria register. Compare expected and actual outcomes for included customers and an excluded cohort.",
+      "remediation": "Remove unapproved selection criteria.",
+      "retest": "Obtain fresh results for included customers and an excluded cohort after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for included customers and an excluded cohort conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Segmentation criteria register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of included customers and an excluded cohort was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Customer segment rules have documented business purposes.",
+      "id": "ADOBE.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Segmentation criteria register for revision R7 with dated, redacted comparisons of included customers and an excluded cohort.",
+      "insufficient_evidence": "Segmentation criteria register without a matching scope, date or outcome for included customers and an excluded cohort cannot establish a pass.",
+      "false_positive_conditions": "The attribute belongs to a disabled segment. Verify the explanation independently before dismissal.",
+      "review_digest": "9ed9c90a36b7f68b4604ff5eb0f1899e936fd165da6e6c3d51567774a70594d8"
     }
   ]
 }

@@ -32,6 +32,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.01.",
       "legacy_binding": "327a896442d3e2ba3b39f6053080636be04149ef2c3253c6e58b2cd868e2a8b2"
+    },
+    {
+      "objective": "Tie each record class to a measurable lifetime start and duration.",
+      "applicability": "Data Retention in the approved scope. Include applicable instances covering new record and migrated historical record.",
+      "pass_criteria": "Each record class has an expiry trigger. Tie each record class to a measurable lifetime start and duration.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for retention class labels is missed.",
+      "fail_criteria": "A retained record class has no expiry start event.",
+      "required_evidence": "Retention schedule with dated outcomes for new record and migrated historical record",
+      "verification": "Tie each record class to a measurable lifetime start and duration. Confirm revision and scope against this record — Retention schedule. Compare expected and actual outcomes for new record and migrated historical record.",
+      "remediation": "Assign a lifecycle trigger and backfill missing timestamps.",
+      "retest": "Obtain fresh results for new record and migrated historical record after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for new record and migrated historical record conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Retention schedule or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of new record and migrated historical record was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Each record class has an expiry trigger.",
+      "id": "RET.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "PRIV.02",
+        "RET.04"
+      ],
+      "evidence_example": "Retention schedule for revision R7 with dated, redacted comparisons of new record and migrated historical record.",
+      "insufficient_evidence": "Retention schedule without a matching scope, date or outcome for new record and migrated historical record cannot establish a pass.",
+      "false_positive_conditions": "An approved indefinite class has a documented periodic review event. Verify the explanation independently before dismissal.",
+      "review_digest": "52e5bae97618df6615de6031fc746fe00f76c8f8e8a3258e0721b797692e2c47"
     }
   ],
   "RET.02": [
@@ -64,6 +97,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.02.",
       "legacy_binding": "677e0c67f042cc83c5a535fc270059494aab0c673220c772fe65e63e6ed2140e"
+    },
+    {
+      "objective": "Balance eligible counts against removed, deferred and failed records.",
+      "applicability": "Data Retention in the approved scope. Include applicable instances covering partial batch and resumed deletion.",
+      "pass_criteria": "Deletion tasks produce reconciliation totals. Balance eligible counts against removed, deferred and failed records.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for disposal trend charts is missed.",
+      "fail_criteria": "A deletion batch loses records from its outcome totals.",
+      "required_evidence": "Deletion summary with dated outcomes for partial batch and resumed deletion",
+      "verification": "Balance eligible counts against removed, deferred and failed records. Confirm revision and scope against this record — Deletion summary. Compare expected and actual outcomes for partial batch and resumed deletion.",
+      "remediation": "Capture per-outcome counts and reconcile unmatched rows.",
+      "retest": "Obtain fresh results for partial batch and resumed deletion after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for partial batch and resumed deletion conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Deletion summary or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of partial batch and resumed deletion was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Deletion tasks produce reconciliation totals.",
+      "id": "RET.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Deletion summary for revision R7 with dated, redacted comparisons of partial batch and resumed deletion.",
+      "insufficient_evidence": "Deletion summary without a matching scope, date or outcome for partial batch and resumed deletion cannot establish a pass.",
+      "false_positive_conditions": "Approved holds explain the difference in deleted totals. Verify the explanation independently before dismissal.",
+      "review_digest": "76f365e838bb25a9551e131b7c7cfe3d8f89668255fa943c691b690b6afcf218"
     }
   ],
   "RET.03": [
@@ -96,6 +159,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.03.",
       "legacy_binding": "c08ee19f0ca974c81d5bb68da5ecbd744b30d1a017a30e701d146bd36ba4a977"
+    },
+    {
+      "objective": "Recalculate deletion eligibility after the last applicable hold ends.",
+      "applicability": "Data Retention in the approved scope. Include applicable instances covering one remaining hold and release of the last hold.",
+      "pass_criteria": "Legal hold releases restart expiry processing. Recalculate deletion eligibility after the last applicable hold ends.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for hold release reminders is missed.",
+      "fail_criteria": "A released record never returns to the expiry queue.",
+      "required_evidence": "Release ticket with dated outcomes for one remaining hold and release of the last hold",
+      "verification": "Recalculate deletion eligibility after the last applicable hold ends. Confirm revision and scope against this record — Release ticket. Compare expected and actual outcomes for one remaining hold and release of the last hold.",
+      "remediation": "Resume retention processing on final hold release.",
+      "retest": "Obtain fresh results for one remaining hold and release of the last hold after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for one remaining hold and release of the last hold conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Release ticket or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of one remaining hold and release of the last hold was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Legal hold releases restart expiry processing.",
+      "id": "RET.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Release ticket for revision R7 with dated, redacted comparisons of one remaining hold and release of the last hold.",
+      "insufficient_evidence": "Release ticket without a matching scope, date or outcome for one remaining hold and release of the last hold cannot establish a pass.",
+      "false_positive_conditions": "Another active hold still covers the same record. Verify the explanation independently before dismissal.",
+      "review_digest": "921c6847cbf2f6578535c62a76c25bd75de11bab09be0a06e38e8af7449a783c"
     }
   ],
   "RET.04": [
@@ -131,6 +224,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.04.",
       "legacy_binding": "bc989f9c6aef4a53f92a40fcc9e81bb4b97a41d59c48924cc826ca75f355488e"
+    },
+    {
+      "objective": "Reconcile restored records against completed deletion requests before reuse.",
+      "applicability": "Data Retention in the approved scope. Include applicable instances covering previously deleted and still eligible records.",
+      "pass_criteria": "Restores reapply prior deletion requests. Reconcile restored records against completed deletion requests before reuse.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for restore reconciliation layout is missed.",
+      "fail_criteria": "A restored record reappears despite prior deletion.",
+      "required_evidence": "Restore ledger with dated outcomes for previously deleted and still eligible records",
+      "verification": "Reconcile restored records against completed deletion requests before reuse. Confirm revision and scope against this record — Restore ledger. Compare expected and actual outcomes for previously deleted and still eligible records.",
+      "remediation": "Apply the deletion ledger before restoring access.",
+      "retest": "Obtain fresh results for previously deleted and still eligible records after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for previously deleted and still eligible records conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Restore ledger or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of previously deleted and still eligible records was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Restores reapply prior deletion requests.",
+      "id": "RET.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "PRIV.02",
+        "RET.01"
+      ],
+      "evidence_example": "Restore ledger for revision R7 with dated, redacted comparisons of previously deleted and still eligible records.",
+      "insufficient_evidence": "Restore ledger without a matching scope, date or outcome for previously deleted and still eligible records cannot establish a pass.",
+      "false_positive_conditions": "The recovered copy is isolated pending mandatory cleanup. Verify the explanation independently before dismissal.",
+      "review_digest": "8de846daad85292ec6f83a0c30d950529b56b63b4edd425cdf46db7dd508f7fe"
     }
   ],
   "RET.05": [
@@ -163,6 +289,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.05.",
       "legacy_binding": "11a9008d17269265fec8666f291ef26e7fbf36f96d355174244d8214679275ff"
+    },
+    {
+      "objective": "Link each external deletion request to processor completion.",
+      "applicability": "Data Retention in the approved scope. Include applicable instances covering accepted request and final disposal confirmation.",
+      "pass_criteria": "Processor deletion is confirmed by receipt. Link each external deletion request to processor completion.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for receipt grouping is missed.",
+      "fail_criteria": "An acknowledgment of receipt is treated as completed erasure.",
+      "required_evidence": "Processor confirmation with dated outcomes for accepted request and final disposal confirmation",
+      "verification": "Link each external deletion request to processor completion. Confirm revision and scope against this record — Processor confirmation. Compare expected and actual outcomes for accepted request and final disposal confirmation.",
+      "remediation": "Collect completion receipts and escalate incomplete requests.",
+      "retest": "Obtain fresh results for accepted request and final disposal confirmation after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for accepted request and final disposal confirmation conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Processor confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of accepted request and final disposal confirmation was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Processor deletion is confirmed by receipt.",
+      "id": "RET.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Processor confirmation for revision R7 with dated, redacted comparisons of accepted request and final disposal confirmation.",
+      "insufficient_evidence": "Processor confirmation without a matching scope, date or outcome for accepted request and final disposal confirmation cannot establish a pass.",
+      "false_positive_conditions": "A batch receipt enumerates the individual request reference. Verify the explanation independently before dismissal.",
+      "review_digest": "315e3abee5012bddd8052a2d18e465d0778f6a36aa2174bfad8fe83cde31c7e3"
     }
   ],
   "RET.06": [
@@ -195,6 +351,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.06.",
       "legacy_binding": "8ace112a1c98b3405ad68ec100d0d7526531cff1f3ed250b3da5e443381347db"
+    },
+    {
+      "objective": "Trace derivative expiry to source retention decisions.",
+      "applicability": "Data Retention in the approved scope. Include applicable instances covering source deletion and downstream refresh.",
+      "pass_criteria": "Derived datasets inherit retention deadlines. Trace derivative expiry to source retention decisions.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for lineage diagrams is missed.",
+      "fail_criteria": "An analytics copy outlives the authorized source period.",
+      "required_evidence": "Lineage table with dated outcomes for source deletion and downstream refresh",
+      "verification": "Trace derivative expiry to source retention decisions. Confirm revision and scope against this record — Lineage table. Compare expected and actual outcomes for source deletion and downstream refresh.",
+      "remediation": "Propagate expiry to derived stores and scheduled exports.",
+      "retest": "Obtain fresh results for source deletion and downstream refresh after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for source deletion and downstream refresh conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Lineage table or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of source deletion and downstream refresh was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Derived datasets inherit retention deadlines.",
+      "id": "RET.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Lineage table for revision R7 with dated, redacted comparisons of source deletion and downstream refresh.",
+      "insufficient_evidence": "Lineage table without a matching scope, date or outcome for source deletion and downstream refresh cannot establish a pass.",
+      "false_positive_conditions": "A separately classified anonymous aggregate has its own approved schedule. Verify the explanation independently before dismissal.",
+      "review_digest": "32b9a5860654db4332eb10a2e751feebbf58e55aa816a0b7f06570182d3bdb8d"
     }
   ],
   "RET.07": [
@@ -227,6 +413,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.07.",
       "legacy_binding": "025573acd5552500da6f332ad0b0de8309d2c7ff9bd70ceb8b283570af102024"
+    },
+    {
+      "objective": "Assign unresolved removals to a named escalation path at deadline.",
+      "applicability": "Data Retention in the approved scope. Include applicable instances covering deadline crossing and escalated retry.",
+      "pass_criteria": "Overdue deletions have escalation owners. Assign unresolved removals to a named escalation path at deadline.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for escalation summary frequency is missed.",
+      "fail_criteria": "An overdue removal remains in an unmonitored queue.",
+      "required_evidence": "Escalation register with dated outcomes for deadline crossing and escalated retry",
+      "verification": "Assign unresolved removals to a named escalation path at deadline. Confirm revision and scope against this record — Escalation register. Compare expected and actual outcomes for deadline crossing and escalated retry.",
+      "remediation": "Route overdue items to assigned owners and track closure.",
+      "retest": "Obtain fresh results for deadline crossing and escalated retry after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for deadline crossing and escalated retry conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Escalation register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of deadline crossing and escalated retry was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Overdue deletions have escalation owners.",
+      "id": "RET.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Escalation register for revision R7 with dated, redacted comparisons of deadline crossing and escalated retry.",
+      "insufficient_evidence": "Escalation register without a matching scope, date or outcome for deadline crossing and escalated retry cannot establish a pass.",
+      "false_positive_conditions": "An approved pause changes the recorded due date. Verify the explanation independently before dismissal.",
+      "review_digest": "f7522d395e2d7c1785671e3df1420414e50306ee675678a6b9524799b1c62b92"
     }
   ]
 }

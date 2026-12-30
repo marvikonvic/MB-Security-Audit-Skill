@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.01.",
       "legacy_binding": "f9fc92efbd3ecd69de7d0f68b66dd306ff9d40703dec6e2a43adf9c399342a1a"
+    },
+    {
+      "objective": "Resolve namespace grants including inherited cluster roles.",
+      "applicability": "Kubernetes in the approved scope. Include applicable instances covering assigned namespace and neighboring tenant.",
+      "pass_criteria": "Namespace permissions match tenant assignments. Resolve namespace grants including inherited cluster roles.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for namespace naming is missed.",
+      "fail_criteria": "A tenant can change unrelated namespace resources.",
+      "required_evidence": "Role bindings with dated outcomes for assigned namespace and neighboring tenant",
+      "verification": "Resolve namespace grants including inherited cluster roles. Confirm revision and scope against this record — Role bindings. Compare expected and actual outcomes for assigned namespace and neighboring tenant.",
+      "remediation": "Remove cross-tenant grants and narrow role bindings.",
+      "retest": "Obtain fresh results for assigned namespace and neighboring tenant after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for assigned namespace and neighboring tenant conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Role bindings or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of assigned namespace and neighboring tenant was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Namespace permissions match tenant assignments.",
+      "id": "K8S.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Role bindings for revision R7 with dated, redacted comparisons of assigned namespace and neighboring tenant.",
+      "insufficient_evidence": "Role bindings without a matching scope, date or outcome for assigned namespace and neighboring tenant cannot establish a pass.",
+      "false_positive_conditions": "A platform operator has explicit cross-namespace duties. Verify the explanation independently before dismissal.",
+      "review_digest": "f6f2c9a228b4625942b52a55223cc9c70cbaa31ea86c1b8455cf65b2a5975aca"
     }
   ],
   "K8S.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.02.",
       "legacy_binding": "b46e1b8018db33f4030559267a2ccd3183dd3ce6b65fdb2842883a2ebee19a75"
+    },
+    {
+      "objective": "Tie each active workload identity to a service owner.",
+      "applicability": "Kubernetes in the approved scope. Include applicable instances covering new deployment and retired service.",
+      "pass_criteria": "Service accounts have workload owners. Tie each active workload identity to a service owner.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for account owner aliases is missed.",
+      "fail_criteria": "A retired team retains an active service account.",
+      "required_evidence": "Account register with dated outcomes for new deployment and retired service",
+      "verification": "Tie each active workload identity to a service owner. Confirm revision and scope against this record — Account register. Compare expected and actual outcomes for new deployment and retired service.",
+      "remediation": "Reassign ownership or remove unused workload identities.",
+      "retest": "Obtain fresh results for new deployment and retired service after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for new deployment and retired service conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Account register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of new deployment and retired service was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Service accounts have workload owners.",
+      "id": "K8S.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Account register for revision R7 with dated, redacted comparisons of new deployment and retired service.",
+      "insufficient_evidence": "Account register without a matching scope, date or outcome for new deployment and retired service cannot establish a pass.",
+      "false_positive_conditions": "An operator-managed identity inherits a registered platform owner. Verify the explanation independently before dismissal.",
+      "review_digest": "210fb195efce87f4694c04690a402eb5ee148fb93691e70f8ef7f8920fef4c1f"
     }
   ],
   "K8S.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.03.",
       "legacy_binding": "83d26273c79e489785d794bc41775598a4112980b68a0a1531431b11d739c44e"
+    },
+    {
+      "objective": "Compare effective traffic paths with approved namespace flows.",
+      "applicability": "Kubernetes in the approved scope. Include applicable instances covering intended peer and unrelated namespace.",
+      "pass_criteria": "Network policies cover namespace boundaries. Compare effective traffic paths with approved namespace flows.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for flow diagrams is missed.",
+      "fail_criteria": "An unrelated namespace reaches a restricted service.",
+      "required_evidence": "Policy inventory with dated outcomes for intended peer and unrelated namespace",
+      "verification": "Compare effective traffic paths with approved namespace flows. Confirm revision and scope against this record — Policy inventory. Compare expected and actual outcomes for intended peer and unrelated namespace.",
+      "remediation": "Constrain inbound and outbound paths at the namespace boundary.",
+      "retest": "Obtain fresh results for intended peer and unrelated namespace after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for intended peer and unrelated namespace conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Policy inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of intended peer and unrelated namespace was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Network policies cover namespace boundaries.",
+      "id": "K8S.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Policy inventory for revision R7 with dated, redacted comparisons of intended peer and unrelated namespace.",
+      "insufficient_evidence": "Policy inventory without a matching scope, date or outcome for intended peer and unrelated namespace cannot establish a pass.",
+      "false_positive_conditions": "A separately enforced cluster policy covers the apparent gap. Verify the explanation independently before dismissal.",
+      "review_digest": "7bc896a42a2fe0a1454434978d96485f5392ef1b4299c2a0b12b42d1526ea851"
     }
   ],
   "K8S.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.04.",
       "legacy_binding": "5da92a4772fd2c6b812b811a4888053e210215130ab02c17e18893fc2645a127"
+    },
+    {
+      "objective": "Verify automatic withdrawal at the authorized deadline.",
+      "applicability": "Kubernetes in the approved scope. Include applicable instances covering a workload before and after the cutoff.",
+      "pass_criteria": "Admission exceptions expire automatically. Verify automatic withdrawal at the authorized deadline.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for waiver reminder timing is missed.",
+      "fail_criteria": "A temporary admission waiver persists past expiry.",
+      "required_evidence": "Exception schedule with dated outcomes for a workload before and after the cutoff",
+      "verification": "Verify automatic withdrawal at the authorized deadline. Confirm revision and scope against this record — Exception schedule. Compare expected and actual outcomes for a workload before and after the cutoff.",
+      "remediation": "Enforce expiration and reconcile active exceptions.",
+      "retest": "Obtain fresh results for a workload before and after the cutoff after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for a workload before and after the cutoff conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Exception schedule or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a workload before and after the cutoff was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Admission exceptions expire automatically.",
+      "id": "K8S.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exception schedule for revision R7 with dated, redacted comparisons of a workload before and after the cutoff.",
+      "insufficient_evidence": "Exception schedule without a matching scope, date or outcome for a workload before and after the cutoff cannot establish a pass.",
+      "false_positive_conditions": "A renewed waiver has an independent approval. Verify the explanation independently before dismissal.",
+      "review_digest": "d92b56f5f03e9bb9aa8f3c8c3176b96af7b12f5a242f977ca9632cfe1445914f"
     }
   ],
   "K8S.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.05.",
       "legacy_binding": "50ffd3b14b6b38f4012513d795295e8dbb434caef0c08f142013fef83b6f1656"
+    },
+    {
+      "objective": "Check effective limits across every shared namespace.",
+      "applicability": "Kubernetes in the approved scope. Include applicable instances covering ordinary allocation and over-quota request.",
+      "pass_criteria": "Resource quotas cover shared namespaces. Check effective limits across every shared namespace.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for quota reporting is missed.",
+      "fail_criteria": "A shared namespace has no approved consumption bound.",
+      "required_evidence": "Quota export with dated outcomes for ordinary allocation and over-quota request",
+      "verification": "Check effective limits across every shared namespace. Confirm revision and scope against this record — Quota export. Compare expected and actual outcomes for ordinary allocation and over-quota request.",
+      "remediation": "Set quotas for the governed resource classes.",
+      "retest": "Obtain fresh results for ordinary allocation and over-quota request after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for ordinary allocation and over-quota request conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Quota export or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of ordinary allocation and over-quota request was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Resource quotas cover shared namespaces.",
+      "id": "K8S.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Quota export for revision R7 with dated, redacted comparisons of ordinary allocation and over-quota request.",
+      "insufficient_evidence": "Quota export without a matching scope, date or outcome for ordinary allocation and over-quota request cannot establish a pass.",
+      "false_positive_conditions": "A parent policy imposes an equivalent enforced bound. Verify the explanation independently before dismissal.",
+      "review_digest": "35447acaeaaafa7f84688e860dcdcb510f6e049e9179baf74905a933ebeb1c28"
     }
   ],
   "K8S.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.06.",
       "legacy_binding": "1c2a1cb6750f75d2cd6ce41d7a89926413b50c0f967acdcc0af68f7b6facf5d9"
+    },
+    {
+      "objective": "Resolve each mounted secret to approved container identities.",
+      "applicability": "Kubernetes in the approved scope. Include applicable instances covering main container and nonconsumer sidecar.",
+      "pass_criteria": "Secret volume access follows pod roles. Resolve each mounted secret to approved container identities.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for mount annotations is missed.",
+      "fail_criteria": "An unrelated sidecar receives a private volume.",
+      "required_evidence": "Mount matrix with dated outcomes for main container and nonconsumer sidecar",
+      "verification": "Resolve each mounted secret to approved container identities. Confirm revision and scope against this record — Mount matrix. Compare expected and actual outcomes for main container and nonconsumer sidecar.",
+      "remediation": "Limit mounts to intended containers and identities.",
+      "retest": "Obtain fresh results for main container and nonconsumer sidecar after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for main container and nonconsumer sidecar conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Mount matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of main container and nonconsumer sidecar was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Secret volume access follows pod roles.",
+      "id": "K8S.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Mount matrix for revision R7 with dated, redacted comparisons of main container and nonconsumer sidecar.",
+      "insufficient_evidence": "Mount matrix without a matching scope, date or outcome for main container and nonconsumer sidecar cannot establish a pass.",
+      "false_positive_conditions": "The similarly named volume contains public configuration. Verify the explanation independently before dismissal.",
+      "review_digest": "5799d7fd8e4eb89963ec055f008eb6bea2dba4e768183dba41d9b3616d19d263"
     }
   ],
   "K8S.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.07.",
       "legacy_binding": "163f56b329bf210027e89b9597c2611ebd129f0cb0020a293fb4dbbe697dc6ca"
+    },
+    {
+      "objective": "Compare permitted simultaneous disruptions with minimum healthy replicas.",
+      "applicability": "Kubernetes in the approved scope. Include applicable instances covering steady state and maintenance at minimum scale.",
+      "pass_criteria": "Disruption budgets match service objectives. Compare permitted simultaneous disruptions with minimum healthy replicas.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for disruption forecast frequency is missed.",
+      "fail_criteria": "Planned disruption permits fewer healthy replicas than required.",
+      "required_evidence": "Availability plan with dated outcomes for steady state and maintenance at minimum scale",
+      "verification": "Compare permitted simultaneous disruptions with minimum healthy replicas. Confirm revision and scope against this record — Availability plan. Compare expected and actual outcomes for steady state and maintenance at minimum scale.",
+      "remediation": "Align disruption limits with replica targets.",
+      "retest": "Obtain fresh results for steady state and maintenance at minimum scale after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for steady state and maintenance at minimum scale conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Availability plan or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of steady state and maintenance at minimum scale was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Disruption budgets match service objectives.",
+      "id": "K8S.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Availability plan for revision R7 with dated, redacted comparisons of steady state and maintenance at minimum scale.",
+      "insufficient_evidence": "Availability plan without a matching scope, date or outcome for steady state and maintenance at minimum scale cannot establish a pass.",
+      "false_positive_conditions": "The workload is explicitly outside the continuous-service tier. Verify the explanation independently before dismissal.",
+      "review_digest": "312b6500eb7f806aebcb76c9150744c5e804482398efcb657fe6c5ef8b9156e0"
     }
   ]
 }

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.01.",
       "legacy_binding": "1f791aecdbc13b8001c9a39bd3303ce1dbff066c89b7ca7fe3a041930d5a2fa6"
+    },
+    {
+      "objective": "Resolve inherited checkout settings per active store view.",
+      "applicability": "Hyvä Checkout in the approved scope. Include applicable instances covering default and overridden store views.",
+      "pass_criteria": "The active checkout flow is approved for each store view. Resolve inherited checkout settings per active store view.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for flow version labels is missed.",
+      "fail_criteria": "A child view activates an unapproved checkout.",
+      "required_evidence": "Store and flow map with dated outcomes for default and overridden store views",
+      "verification": "Resolve inherited checkout settings per active store view. Confirm revision and scope against this record — Store and flow map. Compare expected and actual outcomes for default and overridden store views.",
+      "remediation": "Assign the reviewed flow at the intended scope.",
+      "retest": "Obtain fresh results for default and overridden store views after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for default and overridden store views conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Store and flow map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of default and overridden store views was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — The active checkout flow is approved for each store view.",
+      "id": "HYVAC.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Store and flow map for revision R7 with dated, redacted comparisons of default and overridden store views.",
+      "insufficient_evidence": "Store and flow map without a matching scope, date or outcome for default and overridden store views cannot establish a pass.",
+      "false_positive_conditions": "The apparent second flow is an inactive configuration record. Verify the explanation independently before dismissal.",
+      "review_digest": "86513c996020ba7e8b9c89b17d26fe20ccfa0f5625b57f3373ff0877d57d21e0"
     }
   ],
   "HYVAC.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.02.",
       "legacy_binding": "e069a816eb8c10df7395e27a9cf46ea3acd492f826aba875005f2e02ea390525"
+    },
+    {
+      "objective": "Match rendered components to approved packages and steps.",
+      "applicability": "Hyvä Checkout in the approved scope. Include applicable instances covering initial rendering and a conditional step.",
+      "pass_criteria": "Additional components have verified versions and rendering stages. Match rendered components to approved packages and steps.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for step inventory ordering is missed.",
+      "fail_criteria": "A payment component appears before its approved step.",
+      "required_evidence": "Step and extension inventory with dated outcomes for initial rendering and a conditional step",
+      "verification": "Match rendered components to approved packages and steps. Confirm revision and scope against this record — Step and extension inventory. Compare expected and actual outcomes for initial rendering and a conditional step.",
+      "remediation": "Align component registration and version constraints.",
+      "retest": "Obtain fresh results for initial rendering and a conditional step after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for initial rendering and a conditional step conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Step and extension inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of initial rendering and a conditional step was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Additional components have verified versions and rendering stages.",
+      "id": "HYVAC.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Step and extension inventory for revision R7 with dated, redacted comparisons of initial rendering and a conditional step.",
+      "insufficient_evidence": "Step and extension inventory without a matching scope, date or outcome for initial rendering and a conditional step cannot establish a pass.",
+      "false_positive_conditions": "A preloaded asset never activates on the earlier step. Verify the explanation independently before dismissal.",
+      "review_digest": "a4b3b1e2b84e865cf7e38a6e1071038decfc99383f4a0776d466878735203204"
     }
   ],
   "HYVAC.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.03.",
       "legacy_binding": "d9a8c80f5ee558ac7b5702927da48a4dc260960f525f797ebfc8c3e757fa5b28"
+    },
+    {
+      "objective": "Enforce the same mandatory fields at display and submission.",
+      "applicability": "Hyvä Checkout in the approved scope. Include applicable instances covering guest and signed-in submissions with missing values.",
+      "pass_criteria": "Required fields match across display and final processing. Enforce the same mandatory fields at display and submission.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for validation message consistency is missed.",
+      "fail_criteria": "Final processing accepts a missing mandatory field.",
+      "required_evidence": "Guest and customer validation records with dated outcomes for guest and signed-in submissions with missing values",
+      "verification": "Enforce the same mandatory fields at display and submission. Confirm revision and scope against this record — Guest and customer validation records. Compare expected and actual outcomes for guest and signed-in submissions with missing values.",
+      "remediation": "Share field requirements across form and server validation.",
+      "retest": "Obtain fresh results for guest and signed-in submissions with missing values after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for guest and signed-in submissions with missing values conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Guest and customer validation records or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of guest and signed-in submissions with missing values was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Required fields match across display and final processing.",
+      "id": "HYVAC.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Guest and customer validation records for revision R7 with dated, redacted comparisons of guest and signed-in submissions with missing values.",
+      "insufficient_evidence": "Guest and customer validation records without a matching scope, date or outcome for guest and signed-in submissions with missing values cannot establish a pass.",
+      "false_positive_conditions": "An authenticated profile supplies a previously verified value. Verify the explanation independently before dismissal.",
+      "review_digest": "4e198a111f7b483bf037409bb4000d341bd4e11bd38c648254a7654695e6aef9"
     }
   ],
   "HYVAC.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.04.",
       "legacy_binding": "cde457d0136f046071c68b4c4e6ff4fff11251f072d96a47a0568066a2e0deac"
+    },
+    {
+      "objective": "Invalidate obsolete shipping selections on address changes.",
+      "applicability": "Hyvä Checkout in the approved scope. Include applicable instances covering a supported address and a newly excluded region.",
+      "pass_criteria": "Address changes refresh shipping options. Invalidate obsolete shipping selections on address changes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for rate refresh timing is missed.",
+      "fail_criteria": "A changed destination retains an ineligible rate.",
+      "required_evidence": "Shipping regression report with dated outcomes for a supported address and a newly excluded region",
+      "verification": "Invalidate obsolete shipping selections on address changes. Confirm revision and scope against this record — Shipping regression report. Compare expected and actual outcomes for a supported address and a newly excluded region.",
+      "remediation": "Recalculate eligible methods before order acceptance.",
+      "retest": "Obtain fresh results for a supported address and a newly excluded region after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for a supported address and a newly excluded region conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Shipping regression report or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a supported address and a newly excluded region was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Address changes refresh shipping options.",
+      "id": "HYVAC.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Shipping regression report for revision R7 with dated, redacted comparisons of a supported address and a newly excluded region.",
+      "insufficient_evidence": "Shipping regression report without a matching scope, date or outcome for a supported address and a newly excluded region cannot establish a pass.",
+      "false_positive_conditions": "Both destinations legitimately share the same rate. Verify the explanation independently before dismissal.",
+      "review_digest": "421aeacc3b4309522dce018754e66deb3c040bf5ff42603bc2016a62c306ae6c"
     }
   ],
   "HYVAC.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.05.",
       "legacy_binding": "2d5f31be23af40f3d479e9069800ca6ec7455179dad6ce3b2b3d496b3ccfc6a6"
+    },
+    {
+      "objective": "Recalculate payment eligibility after each shipping selection.",
+      "applicability": "Hyvä Checkout in the approved scope. Include applicable instances covering delivery and pickup transitions.",
+      "pass_criteria": "Shipping method changes refresh available payment methods. Recalculate payment eligibility after each shipping selection.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for payment method ordering is missed.",
+      "fail_criteria": "A disallowed payment method survives a shipping change.",
+      "required_evidence": "Shipping and payment matrix with dated outcomes for delivery and pickup transitions",
+      "verification": "Recalculate payment eligibility after each shipping selection. Confirm revision and scope against this record — Shipping and payment matrix. Compare expected and actual outcomes for delivery and pickup transitions.",
+      "remediation": "Clear invalid payment choices and recompute eligibility.",
+      "retest": "Obtain fresh results for delivery and pickup transitions after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for delivery and pickup transitions conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Shipping and payment matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of delivery and pickup transitions was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Shipping method changes refresh available payment methods.",
+      "id": "HYVAC.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Shipping and payment matrix for revision R7 with dated, redacted comparisons of delivery and pickup transitions.",
+      "insufficient_evidence": "Shipping and payment matrix without a matching scope, date or outcome for delivery and pickup transitions cannot establish a pass.",
+      "false_positive_conditions": "Both shipping options explicitly allow the same provider. Verify the explanation independently before dismissal.",
+      "review_digest": "ea928edc833834ce58229afa1da9851841eb99a84924c7552f6f655f1920da91"
     }
   ],
   "HYVAC.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.06.",
       "legacy_binding": "b89cc72ad1e568962cc9cf85d2638ed3de7a12612b03e278426a05760a86d581"
+    },
+    {
+      "objective": "Bind returned state to the authorized active quote.",
+      "applicability": "Hyvä Checkout in the approved scope. Include applicable instances covering original session and a replaced cart.",
+      "pass_criteria": "Returning from an external step preserves the correct cart association. Bind returned state to the authorized active quote.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for return journey diagrams is missed.",
+      "fail_criteria": "A returning checkout resumes another cart.",
+      "required_evidence": "Return flow record with dated outcomes for original session and a replaced cart",
+      "verification": "Bind returned state to the authorized active quote. Confirm revision and scope against this record — Return flow record. Compare expected and actual outcomes for original session and a replaced cart.",
+      "remediation": "Reconcile quote ownership and expiry before resuming.",
+      "retest": "Obtain fresh results for original session and a replaced cart after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for original session and a replaced cart conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Return flow record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of original session and a replaced cart was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Returning from an external step preserves the correct cart association.",
+      "id": "HYVAC.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Return flow record for revision R7 with dated, redacted comparisons of original session and a replaced cart.",
+      "insufficient_evidence": "Return flow record without a matching scope, date or outcome for original session and a replaced cart cannot establish a pass.",
+      "false_positive_conditions": "A documented quote merge changed the cart identifier. Verify the explanation independently before dismissal.",
+      "review_digest": "69450be6a6db1ed02764584354f68bf8e09ba55b0d6707467977cf53786b3c6c"
     }
   ],
   "HYVAC.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.07.",
       "legacy_binding": "39f98587c3b4caa8a4a8752a439910168acf0361d614ef86d760efc5c46fa094"
+    },
+    {
+      "objective": "Persist the terms edition accepted for the placed order.",
+      "applicability": "Hyvä Checkout in the approved scope. Include applicable instances covering an existing order and a newly published edition.",
+      "pass_criteria": "Final confirmation records the accepted terms version. Persist the terms edition accepted for the placed order.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for terms receipt layout is missed.",
+      "fail_criteria": "The order references terms published after acceptance.",
+      "required_evidence": "Redacted order confirmation with dated outcomes for an existing order and a newly published edition",
+      "verification": "Persist the terms edition accepted for the placed order. Confirm revision and scope against this record — Redacted order confirmation. Compare expected and actual outcomes for an existing order and a newly published edition.",
+      "remediation": "Store the accepted version at confirmation time.",
+      "retest": "Obtain fresh results for an existing order and a newly published edition after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for an existing order and a newly published edition conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted order confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of an existing order and a newly published edition was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Final confirmation records the accepted terms version.",
+      "id": "HYVAC.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted order confirmation for revision R7 with dated, redacted comparisons of an existing order and a newly published edition.",
+      "insufficient_evidence": "Redacted order confirmation without a matching scope, date or outcome for an existing order and a newly published edition cannot establish a pass.",
+      "false_positive_conditions": "The visible timestamp is a translation update for the same terms. Verify the explanation independently before dismissal.",
+      "review_digest": "784d0106fedaa759f38eb6ca4ff934d0139c586236c36d149d72f564c8d69984"
     }
   ]
 }

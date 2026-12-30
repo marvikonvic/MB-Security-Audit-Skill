@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.01.",
       "legacy_binding": "68e930b88e51a286767f19deef56c74036ada2ac7a1cbf8d777372a0e834cd18"
+    },
+    {
+      "objective": "Resolve effective role privileges separately for each schema.",
+      "applicability": "MySQL in the approved scope. Include applicable instances covering application schema and unrelated reporting schema.",
+      "pass_criteria": "Server roles are reviewed by schema. Resolve effective role privileges separately for each schema.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for schema role descriptions is missed.",
+      "fail_criteria": "A shared role grants writes on a reporting schema.",
+      "required_evidence": "Role export with dated outcomes for application schema and unrelated reporting schema",
+      "verification": "Resolve effective role privileges separately for each schema. Confirm revision and scope against this record — Role export. Compare expected and actual outcomes for application schema and unrelated reporting schema.",
+      "remediation": "Split grants by schema and operation.",
+      "retest": "Obtain fresh results for application schema and unrelated reporting schema after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for application schema and unrelated reporting schema conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Role export or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of application schema and unrelated reporting schema was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Server roles are reviewed by schema.",
+      "id": "MYSQL.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Role export for revision R7 with dated, redacted comparisons of application schema and unrelated reporting schema.",
+      "insufficient_evidence": "Role export without a matching scope, date or outcome for application schema and unrelated reporting schema cannot establish a pass.",
+      "false_positive_conditions": "The broad role is absent from effective assignments. Verify the explanation independently before dismissal.",
+      "review_digest": "23f084a3d15451a81f3c38648161232a35deb91b4b104dfab8601bca37b1330c"
     }
   ],
   "MYSQL.02": [
@@ -63,6 +93,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.02.",
       "legacy_binding": "70ec2e4762c721de5b42312c81d4438bedae4adba439529e6eb9998245ea76b2"
+    },
+    {
+      "objective": "Confirm actual replication transport on every channel.",
+      "applicability": "MySQL in the approved scope. Include applicable instances covering primary replication and alternate channel.",
+      "pass_criteria": "Transport policy covers replication links. Confirm actual replication transport on every channel.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for replica transport diagrams is missed.",
+      "fail_criteria": "A failover channel lacks required transport protection.",
+      "required_evidence": "Channel policy with dated outcomes for primary replication and alternate channel",
+      "verification": "Confirm actual replication transport on every channel. Confirm revision and scope against this record — Channel policy. Compare expected and actual outcomes for primary replication and alternate channel.",
+      "remediation": "Apply the approved channel policy to all replica connections.",
+      "retest": "Obtain fresh results for primary replication and alternate channel after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary replication and alternate channel conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Channel policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary replication and alternate channel was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Transport policy covers replication links.",
+      "id": "MYSQL.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "DB.04"
+      ],
+      "evidence_example": "Channel policy for revision R7 with dated, redacted comparisons of primary replication and alternate channel.",
+      "insufficient_evidence": "Channel policy without a matching scope, date or outcome for primary replication and alternate channel cannot establish a pass.",
+      "false_positive_conditions": "The local connection uses an approved isolated transport. Verify the explanation independently before dismissal.",
+      "review_digest": "1c7c43df71504dc217573ddd1251dda9ac7bd661042bda56a99eca8afee38828"
     }
   ],
   "MYSQL.03": [
@@ -95,6 +157,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.03.",
       "legacy_binding": "cf22bc7ec50744e14a11bc6669852cf94738043b78b72e4f1008b9724a288335"
+    },
+    {
+      "objective": "Compare actual retained binary logs with recovery and deletion limits.",
+      "applicability": "MySQL in the approved scope. Include applicable instances covering oldest recoverable point and disposal deadline.",
+      "pass_criteria": "Binary logs have an approved lifetime. Compare actual retained binary logs with recovery and deletion limits.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for log volume forecasts is missed.",
+      "fail_criteria": "Logs expire before the required recovery horizon.",
+      "required_evidence": "Rotation schedule with dated outcomes for oldest recoverable point and disposal deadline",
+      "verification": "Compare actual retained binary logs with recovery and deletion limits. Confirm revision and scope against this record — Rotation schedule. Compare expected and actual outcomes for oldest recoverable point and disposal deadline.",
+      "remediation": "Align purge settings with the approved retention window.",
+      "retest": "Obtain fresh results for oldest recoverable point and disposal deadline after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for oldest recoverable point and disposal deadline conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Rotation schedule or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of oldest recoverable point and disposal deadline was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Binary logs have an approved lifetime.",
+      "id": "MYSQL.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rotation schedule for revision R7 with dated, redacted comparisons of oldest recoverable point and disposal deadline.",
+      "insufficient_evidence": "Rotation schedule without a matching scope, date or outcome for oldest recoverable point and disposal deadline cannot establish a pass.",
+      "false_positive_conditions": "A separate approved archive covers the recovery interval. Verify the explanation independently before dismissal.",
+      "review_digest": "1a23d65ef00e1d7fc16cd42c47e1b8cc4ca1afe1d0c32c59db577a1571e5840f"
     }
   ],
   "MYSQL.04": [
@@ -127,6 +219,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.04.",
       "legacy_binding": "683398fe4c68b89139db3bc4cfbb8ff50241b17c75541569e67e4f536ce16b03"
+    },
+    {
+      "objective": "Limit bulk loading rights to assigned identities and sources.",
+      "applicability": "MySQL in the approved scope. Include applicable instances covering approved import job and ordinary application role.",
+      "pass_criteria": "Bulk import capability is restricted. Limit bulk loading rights to assigned identities and sources.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for import ticket grouping is missed.",
+      "fail_criteria": "A runtime reader can initiate an unauthorized bulk import.",
+      "required_evidence": "Privilege review with dated outcomes for approved import job and ordinary application role",
+      "verification": "Limit bulk loading rights to assigned identities and sources. Confirm revision and scope against this record — Privilege review. Compare expected and actual outcomes for approved import job and ordinary application role.",
+      "remediation": "Restrict import grants to designated workflows.",
+      "retest": "Obtain fresh results for approved import job and ordinary application role after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved import job and ordinary application role conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Privilege review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved import job and ordinary application role was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Bulk import capability is restricted.",
+      "id": "MYSQL.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Privilege review for revision R7 with dated, redacted comparisons of approved import job and ordinary application role.",
+      "insufficient_evidence": "Privilege review without a matching scope, date or outcome for approved import job and ordinary application role cannot establish a pass.",
+      "false_positive_conditions": "A managed loader performs the import with separate credentials. Verify the explanation independently before dismissal.",
+      "review_digest": "7392e6648d3d6a2e80d69b6fd564e455c55892d6e4485fcba6eb9c32bd1d0f30"
     }
   ],
   "MYSQL.05": [
@@ -159,6 +281,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.05.",
       "legacy_binding": "ec0cacecdd6c556add40fc12f13d0b1e6b7068c7f21fe11dfe6fabcf9a846da8"
+    },
+    {
+      "objective": "Resolve each active routine definer to an accountable maintained identity.",
+      "applicability": "MySQL in the approved scope. Include applicable instances covering current routine and migrated definition.",
+      "pass_criteria": "Definer accounts have active owners. Resolve each active routine definer to an accountable maintained identity.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for definer owner aliases is missed.",
+      "fail_criteria": "A production routine references an abandoned account.",
+      "required_evidence": "Routine inventory with dated outcomes for current routine and migrated definition",
+      "verification": "Resolve each active routine definer to an accountable maintained identity. Confirm revision and scope against this record — Routine inventory. Compare expected and actual outcomes for current routine and migrated definition.",
+      "remediation": "Assign a managed definer with reviewed privileges.",
+      "retest": "Obtain fresh results for current routine and migrated definition after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current routine and migrated definition conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Routine inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current routine and migrated definition was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Definer accounts have active owners.",
+      "id": "MYSQL.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Routine inventory for revision R7 with dated, redacted comparisons of current routine and migrated definition.",
+      "insufficient_evidence": "Routine inventory without a matching scope, date or outcome for current routine and migrated definition cannot establish a pass.",
+      "false_positive_conditions": "A noninteractive service identity has an active team owner. Verify the explanation independently before dismissal.",
+      "review_digest": "92e39c15fa9666f1d1405fb0d58221a90710b1290840a8746913dc0d303a9669"
     }
   ],
   "MYSQL.06": [
@@ -194,6 +346,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.06.",
       "legacy_binding": "287390983535bc9518f0955817485d3921ab732c6d4c0970e8bfb07f141bc5c8"
+    },
+    {
+      "objective": "Verify staging encryption and effective export reader grants.",
+      "applicability": "MySQL in the approved scope. Include applicable instances covering initial export and an interrupted transfer.",
+      "pass_criteria": "Temporary exports use encrypted volumes restricted to approved export operators. Verify staging encryption and effective export reader grants.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for export register ordering is missed.",
+      "fail_criteria": "An intermediate export lands on unprotected shared storage.",
+      "required_evidence": "Export log with dated outcomes for initial export and an interrupted transfer",
+      "verification": "Verify staging encryption and effective export reader grants. Confirm revision and scope against this record — Export log. Compare expected and actual outcomes for initial export and an interrupted transfer.",
+      "remediation": "Move temporary output to restricted encrypted storage.",
+      "retest": "Obtain fresh results for initial export and an interrupted transfer after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for initial export and an interrupted transfer conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Export log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of initial export and an interrupted transfer was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Temporary exports use encrypted volumes restricted to approved export operators.",
+      "id": "MYSQL.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.29",
+        "BACKUP.02"
+      ],
+      "evidence_example": "Export log for revision R7 with dated, redacted comparisons of initial export and an interrupted transfer.",
+      "insufficient_evidence": "Export log without a matching scope, date or outcome for initial export and an interrupted transfer cannot establish a pass.",
+      "false_positive_conditions": "The apparent plaintext path resides on a verified encrypted volume. Verify the explanation independently before dismissal.",
+      "review_digest": "07f7c70735bc19cc418a13f86574f04ed608022e88adad451aefc543cc914ff0"
     }
   ],
   "MYSQL.07": [
@@ -226,6 +411,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.07.",
       "legacy_binding": "16c98b9d724844c8355dd20fda152aa092ffe4512e1dcbbd49ad10d4e00c74cc"
+    },
+    {
+      "objective": "Compare effective privileges before and after primary changes.",
+      "applicability": "MySQL in the approved scope. Include applicable instances covering failover and return to the former primary.",
+      "pass_criteria": "Failover includes grant reconciliation. Compare effective privileges before and after primary changes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for grant change summaries is missed.",
+      "fail_criteria": "A promoted server enables an obsolete role.",
+      "required_evidence": "Failover record with dated outcomes for failover and return to the former primary",
+      "verification": "Compare effective privileges before and after primary changes. Confirm revision and scope against this record — Failover record. Compare expected and actual outcomes for failover and return to the former primary.",
+      "remediation": "Reconcile grants before returning application traffic.",
+      "retest": "Obtain fresh results for failover and return to the former primary after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for failover and return to the former primary conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Failover record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of failover and return to the former primary was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Failover includes grant reconciliation.",
+      "id": "MYSQL.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Failover record for revision R7 with dated, redacted comparisons of failover and return to the former primary.",
+      "insufficient_evidence": "Failover record without a matching scope, date or outcome for failover and return to the former primary cannot establish a pass.",
+      "false_positive_conditions": "Different role names yield the same approved permissions. Verify the explanation independently before dismissal.",
+      "review_digest": "77535e46946a43bb0d9fc0243e69fbae758d3296864fcd3d2aaf96e05b5a78d9"
     }
   ]
 }

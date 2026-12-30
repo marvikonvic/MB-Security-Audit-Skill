@@ -33,7 +33,7 @@ class InfrastructurePrecision(unittest.TestCase):
         self.assertEqual(len(set(tracked)), 455)
         self.assertEqual({key for key in ids if edition(key)["review_required"]},
                          set(groups["P4"]["pending"]))
-        self.assertEqual(len(groups["P4"]["pending"]), 249)
+        self.assertFalse(groups["P4"]["pending"])
 
     def test_responsibility_and_editions(self):
         keys = [f"{code}.{i:02}" for code, size in P3.items() for i in range(1, size + 1)]

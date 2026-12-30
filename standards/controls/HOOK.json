@@ -31,6 +31,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.01.",
       "legacy_binding": "49a81a5c9b2e950fee0f0b0b5a724a94141fb7027b8fea91701ae7c8b6c79f6b"
+    },
+    {
+      "objective": "Bind accepted deliveries to the registered sender identity.",
+      "applicability": "Webhooks in the approved scope. Include applicable instances covering registered sender and mismatched identity.",
+      "pass_criteria": "Delivery identity is verified per sender. Bind accepted deliveries to the registered sender identity.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for sender display names is missed.",
+      "fail_criteria": "An event is credited to an unrelated sender.",
+      "required_evidence": "Authenticity policy with dated outcomes for registered sender and mismatched identity",
+      "verification": "Bind accepted deliveries to the registered sender identity. Confirm revision and scope against this record — Authenticity policy. Compare expected and actual outcomes for registered sender and mismatched identity.",
+      "remediation": "Enforce sender-specific verification before processing.",
+      "retest": "Obtain fresh results for registered sender and mismatched identity after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for registered sender and mismatched identity conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Authenticity policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of registered sender and mismatched identity was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Delivery identity is verified per sender.",
+      "id": "HOOK.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.23"
+      ],
+      "evidence_example": "Authenticity policy for revision R7 with dated, redacted comparisons of registered sender and mismatched identity.",
+      "insufficient_evidence": "Authenticity policy without a matching scope, date or outcome for registered sender and mismatched identity cannot establish a pass.",
+      "false_positive_conditions": "A delegated relay carries independently verified sender attribution. Verify the explanation independently before dismissal.",
+      "review_digest": "f4fe0cc70a5d49a2a9ae6d0e49528983b2760d8a42d79abfca5438c8b0cd864e"
     }
   ],
   "HOOK.02": [
@@ -63,6 +95,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.02.",
       "legacy_binding": "29f00b96d9f3abd7608642cac10f07291f7fd2945989475f958c8cfce01255b0"
+    },
+    {
+      "objective": "Compare accepted event age and clock tolerance to policy.",
+      "applicability": "Webhooks in the approved scope. Include applicable instances covering the allowed cutoff and a later delivery.",
+      "pass_criteria": "Event timestamps have an acceptance window. Compare accepted event age and clock tolerance to policy.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for clock drift summaries is missed.",
+      "fail_criteria": "A delivery outside the permitted window is processed.",
+      "required_evidence": "Freshness policy with dated outcomes for the allowed cutoff and a later delivery",
+      "verification": "Compare accepted event age and clock tolerance to policy. Confirm revision and scope against this record — Freshness policy. Compare expected and actual outcomes for the allowed cutoff and a later delivery.",
+      "remediation": "Apply freshness checks before business effects.",
+      "retest": "Obtain fresh results for the allowed cutoff and a later delivery after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for the allowed cutoff and a later delivery conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Freshness policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of the allowed cutoff and a later delivery was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Event timestamps have an acceptance window.",
+      "id": "HOOK.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Freshness policy for revision R7 with dated, redacted comparisons of the allowed cutoff and a later delivery.",
+      "insufficient_evidence": "Freshness policy without a matching scope, date or outcome for the allowed cutoff and a later delivery cannot establish a pass.",
+      "false_positive_conditions": "Approved clock tolerance accounts for the apparent delay. Verify the explanation independently before dismissal.",
+      "review_digest": "071059062a3d2875c71d84327d84112574aded1a0ffd75de919deb775db7b417"
     }
   ],
   "HOOK.03": [
@@ -98,6 +160,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.03.",
       "legacy_binding": "03de0045916f9f8e395bb7f16f0c4e6d3e1f4fb91177d145a4097205a299227f"
+    },
+    {
+      "objective": "Reconcile repeated event IDs with durable business effects.",
+      "applicability": "Webhooks in the approved scope. Include applicable instances covering immediate duplicate and delayed redelivery.",
+      "pass_criteria": "Duplicate deliveries preserve business state. Reconcile repeated event IDs with durable business effects.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for duplicate ratio reporting is missed.",
+      "fail_criteria": "A redelivery creates a second financial entry.",
+      "required_evidence": "Reconciliation record with dated outcomes for immediate duplicate and delayed redelivery",
+      "verification": "Reconcile repeated event IDs with durable business effects. Confirm revision and scope against this record — Reconciliation record. Compare expected and actual outcomes for immediate duplicate and delayed redelivery.",
+      "remediation": "Persist event processing state with the business update.",
+      "retest": "Obtain fresh results for immediate duplicate and delayed redelivery after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for immediate duplicate and delayed redelivery conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Reconciliation record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of immediate duplicate and delayed redelivery was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Duplicate deliveries preserve business state.",
+      "id": "HOOK.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.24",
+        "EC.07"
+      ],
+      "evidence_example": "Reconciliation record for revision R7 with dated, redacted comparisons of immediate duplicate and delayed redelivery.",
+      "insufficient_evidence": "Reconciliation record without a matching scope, date or outcome for immediate duplicate and delayed redelivery cannot establish a pass.",
+      "false_positive_conditions": "Separate legitimate events share one transaction reference. Verify the explanation independently before dismissal.",
+      "review_digest": "de60ea6498032f811a3f54bba62a25bd48b76846e8c217cecfc43af0b78f2c61"
     }
   ],
   "HOOK.04": [
@@ -130,6 +225,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.04.",
       "legacy_binding": "daffa0c7783fe8eca2df5b8b6c5b27478b9c73a6f83edc420d01cacbeb6d6350"
+    },
+    {
+      "objective": "Bound retry count and spacing to the downstream agreement.",
+      "applicability": "Webhooks in the approved scope. Include applicable instances covering recipient outage and service recovery.",
+      "pass_criteria": "Retry limits match recipient capacity. Bound retry count and spacing to the downstream agreement.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for retry trend charts is missed.",
+      "fail_criteria": "Retries exceed the recipient's agreed rate.",
+      "required_evidence": "Retry schedule with dated outcomes for recipient outage and service recovery",
+      "verification": "Bound retry count and spacing to the downstream agreement. Confirm revision and scope against this record — Retry schedule. Compare expected and actual outcomes for recipient outage and service recovery.",
+      "remediation": "Apply bounded scheduling and terminal handling.",
+      "retest": "Obtain fresh results for recipient outage and service recovery after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for recipient outage and service recovery conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Retry schedule or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of recipient outage and service recovery was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Retry limits match recipient capacity.",
+      "id": "HOOK.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Retry schedule for revision R7 with dated, redacted comparisons of recipient outage and service recovery.",
+      "insufficient_evidence": "Retry schedule without a matching scope, date or outcome for recipient outage and service recovery cannot establish a pass.",
+      "false_positive_conditions": "Aggregated metrics combine independent destinations. Verify the explanation independently before dismissal.",
+      "review_digest": "8e29388a8e5005012bcf7f619ec5c829b90b640b95fcdc70ed696e091b5c36f4"
     }
   ],
   "HOOK.05": [
@@ -162,6 +287,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.05.",
       "legacy_binding": "71f428f7b5db72795e9ea08b912eea8fdea5e87f39e7acc5b6a71b75fbf36e81"
+    },
+    {
+      "objective": "Tie the approved endpoint and owner to the effective routing record.",
+      "applicability": "Webhooks in the approved scope. Include applicable instances covering previous endpoint and newly approved endpoint.",
+      "pass_criteria": "Destination changes require confirmation. Tie the approved endpoint and owner to the effective routing record.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for destination owner aliases is missed.",
+      "fail_criteria": "A changed destination receives events before approval.",
+      "required_evidence": "Endpoint approval with dated outcomes for previous endpoint and newly approved endpoint",
+      "verification": "Tie the approved endpoint and owner to the effective routing record. Confirm revision and scope against this record — Endpoint approval. Compare expected and actual outcomes for previous endpoint and newly approved endpoint.",
+      "remediation": "Hold new routes until destination confirmation.",
+      "retest": "Obtain fresh results for previous endpoint and newly approved endpoint after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for previous endpoint and newly approved endpoint conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Endpoint approval or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of previous endpoint and newly approved endpoint was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Destination changes require confirmation.",
+      "id": "HOOK.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Endpoint approval for revision R7 with dated, redacted comparisons of previous endpoint and newly approved endpoint.",
+      "insufficient_evidence": "Endpoint approval without a matching scope, date or outcome for previous endpoint and newly approved endpoint cannot establish a pass.",
+      "false_positive_conditions": "An approved alias resolves to the same recipient. Verify the explanation independently before dismissal.",
+      "review_digest": "d537335948c628a39157a61d09be2f89c8116c87e94d7b33ffd0d54930af030d"
     }
   ],
   "HOOK.06": [
@@ -194,6 +349,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.06.",
       "legacy_binding": "00e255720fb6b0f6ba1482ab44a5310be1101876e7d911a66dda9e251a4fc98a"
+    },
+    {
+      "objective": "Review error and success records for prohibited fields.",
+      "applicability": "Webhooks in the approved scope. Include applicable instances covering success receipt and provider rejection log.",
+      "pass_criteria": "Delivery logs omit payload secrets. Review error and success records for prohibited fields.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for receipt formatting is missed.",
+      "fail_criteria": "A failure receipt stores a payload credential.",
+      "required_evidence": "Redacted receipt with dated outcomes for success receipt and provider rejection log",
+      "verification": "Review error and success records for prohibited fields. Confirm revision and scope against this record — Redacted receipt. Compare expected and actual outcomes for success receipt and provider rejection log.",
+      "remediation": "Redact delivery metadata before persistence.",
+      "retest": "Obtain fresh results for success receipt and provider rejection log after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for success receipt and provider rejection log conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted receipt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of success receipt and provider rejection log was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Delivery logs omit payload secrets.",
+      "id": "HOOK.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted receipt for revision R7 with dated, redacted comparisons of success receipt and provider rejection log.",
+      "insufficient_evidence": "Redacted receipt without a matching scope, date or outcome for success receipt and provider rejection log cannot establish a pass.",
+      "false_positive_conditions": "The stored reference is an opaque delivery ID. Verify the explanation independently before dismissal.",
+      "review_digest": "644f0d64457cacb49ae52a8db222eb4d967e6a61ec99d62ae86c494d7cd68854"
     }
   ],
   "HOOK.07": [
@@ -226,6 +411,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.07.",
       "legacy_binding": "aeaae5974ffa6a5c87499134fcd85a738642b8bee0befd1b88564c64681a88ec"
+    },
+    {
+      "objective": "Verify exhausted attempts create tracked work for a named owner.",
+      "applicability": "Webhooks in the approved scope. Include applicable instances covering last retry and subsequent operator resolution.",
+      "pass_criteria": "Failed deliveries enter an assigned work queue. Verify exhausted attempts create tracked work for a named owner.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for failure queue age summaries is missed.",
+      "fail_criteria": "A terminal failure disappears without assignment.",
+      "required_evidence": "Queue sample with dated outcomes for last retry and subsequent operator resolution",
+      "verification": "Verify exhausted attempts create tracked work for a named owner. Confirm revision and scope against this record — Queue sample. Compare expected and actual outcomes for last retry and subsequent operator resolution.",
+      "remediation": "Route terminal failures to a monitored work queue.",
+      "retest": "Obtain fresh results for last retry and subsequent operator resolution after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for last retry and subsequent operator resolution conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Queue sample or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of last retry and subsequent operator resolution was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Failed deliveries enter an assigned work queue.",
+      "id": "HOOK.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Queue sample for revision R7 with dated, redacted comparisons of last retry and subsequent operator resolution.",
+      "insufficient_evidence": "Queue sample without a matching scope, date or outcome for last retry and subsequent operator resolution cannot establish a pass.",
+      "false_positive_conditions": "A matching incident already aggregates the failed events. Verify the explanation independently before dismissal.",
+      "review_digest": "5d3710eab18930c9a88b52832571ee9ecd82c108fb13aea9ebae5e7f058d6ad9"
     }
   ]
 }

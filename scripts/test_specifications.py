@@ -19,9 +19,9 @@ class CatalogTests(unittest.TestCase):
     def test_cohorts(self):
         groups = specs.inventory()
         self.assertEqual(groups, json.loads((ROOT / "standards/control-cohorts.json").read_bytes()))
-        self.assertEqual([len(g["reviewed"]) for g in groups.values()], [89, 49, 35, 32, 1])
-        self.assertEqual([len(g["pending"]) for g in groups.values()], [0, 0, 0, 0, 249])
-        self.assertEqual(groups["P4"]["reviewed"], ["MFA.01"])
+        self.assertEqual([len(g["reviewed"]) for g in groups.values()], [89, 49, 35, 32, 250])
+        self.assertEqual([len(g["pending"]) for g in groups.values()], [0, 0, 0, 0, 0])
+        self.assertIn("MFA.01", groups["P4"]["reviewed"])
 
     def test_profile_parity(self):
         files = list((ROOT / "profiles").glob("*.md"))
@@ -41,7 +41,7 @@ class CatalogTests(unittest.TestCase):
         for field in ("fail_criteria", "warn_criteria", "evidence_example", "false_positive_conditions",
                       "verification", "remediation", "retest", "applicability"):
             values = [specs.edition(key)[field] for group in groups.values() for key in group["reviewed"]]
-            self.assertEqual(len(set(values)), 206, field)
+            self.assertEqual(len(set(values)), 455, field)
 
     def test_all_editions(self):
         for path in specs.ROOT.glob("*.json"):
@@ -53,7 +53,7 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(numbers, sorted(set(numbers)), key)
 
     def test_no_template_promotion(self):
-        item = specs.edition("MFA.02")
+        item = specs.edition("MFA.02", "1.0.0")
         item.update(status="reviewed", review_required=False, last_reviewed="2026-12-30")
         self.assertRaises(ValueError, specs.validate, item, "MFA.02")
 
@@ -156,8 +156,8 @@ class EditionTests(unittest.TestCase):
     def test_previous_bindings(self):
         old = specs.edition(self.key, "1.0.0")
         self.assertNotEqual(old["legacy_binding"], binding(self.row)["criterion_sha256"])
-        legacy = specs.edition("MFA.02")
-        self.assertEqual(legacy["legacy_binding"], binding({"id": "MFA.02"})["criterion_sha256"])
+        legacy = specs.edition("MFA.02", "1.0.0")
+        self.assertNotEqual(legacy["legacy_binding"], binding({"id": "MFA.02"})["criterion_sha256"])
 
     def test_unversioned_base(self):
         del self.base["criteria"]

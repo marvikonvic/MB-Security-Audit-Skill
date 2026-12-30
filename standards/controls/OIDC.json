@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.01.",
       "legacy_binding": "b0ed3e1bc4f4517383a5b224b26f6bf147973bcf2b79f07df51a410852a2ba93"
+    },
+    {
+      "objective": "Compare registered destinations with the exact approved callback set.",
+      "applicability": "OAuth2 and OpenID Connect in the approved scope. Include applicable instances covering approved callback and retired destination.",
+      "pass_criteria": "Clients register exact callback destinations. Compare registered destinations with the exact approved callback set.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for callback descriptions is missed.",
+      "fail_criteria": "An unregistered destination is accepted on return.",
+      "required_evidence": "Client metadata with dated outcomes for approved callback and retired destination",
+      "verification": "Compare registered destinations with the exact approved callback set. Confirm revision and scope against this record — Client metadata. Compare expected and actual outcomes for approved callback and retired destination.",
+      "remediation": "Limit client callbacks to reviewed destinations.",
+      "retest": "Obtain fresh results for approved callback and retired destination after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved callback and retired destination conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Client metadata or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved callback and retired destination was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Clients register exact callback destinations.",
+      "id": "OIDC.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client metadata for revision R7 with dated, redacted comparisons of approved callback and retired destination.",
+      "insufficient_evidence": "Client metadata without a matching scope, date or outcome for approved callback and retired destination cannot establish a pass.",
+      "false_positive_conditions": "Two aliases are separately registered for the same application. Verify the explanation independently before dismissal.",
+      "review_digest": "832d6b5d81d4bb0e6948c5b7f5e420dffa5d75a1924e6b54ac55d1b54f7df277"
     }
   ],
   "OIDC.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.02.",
       "legacy_binding": "42b0b68adb11302b191c0776bb2523e5301f5b65464be80b3164a0be9abcd9ea"
+    },
+    {
+      "objective": "Tie each active issuer relationship to a named trust decision.",
+      "applicability": "OAuth2 and OpenID Connect in the approved scope. Include applicable instances covering current issuer and decommissioned tenant.",
+      "pass_criteria": "Issuer relationships have named approvers. Tie each active issuer relationship to a named trust decision.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for issuer owner aliases is missed.",
+      "fail_criteria": "An unapproved issuer remains enabled.",
+      "required_evidence": "Trust registry with dated outcomes for current issuer and decommissioned tenant",
+      "verification": "Tie each active issuer relationship to a named trust decision. Confirm revision and scope against this record — Trust registry. Compare expected and actual outcomes for current issuer and decommissioned tenant.",
+      "remediation": "Remove the unapproved relationship and reconcile delegated trust.",
+      "retest": "Obtain fresh results for current issuer and decommissioned tenant after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current issuer and decommissioned tenant conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Trust registry or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current issuer and decommissioned tenant was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Issuer relationships have named approvers.",
+      "id": "OIDC.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Trust registry for revision R7 with dated, redacted comparisons of current issuer and decommissioned tenant.",
+      "insufficient_evidence": "Trust registry without a matching scope, date or outcome for current issuer and decommissioned tenant cannot establish a pass.",
+      "false_positive_conditions": "The issuer alias maps to an independently approved tenant. Verify the explanation independently before dismissal.",
+      "review_digest": "fc078b95ef06507d4ce7754e56c324778181f8c1d81295d9de726ca616fa1763"
     }
   ],
   "OIDC.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.03.",
       "legacy_binding": "61e842e41a00c67b7cb1735e36afe4d9d35ec4bb97c763a64a3971bec4adcd30"
+    },
+    {
+      "objective": "Check the intended service against each effective audience grant.",
+      "applicability": "OAuth2 and OpenID Connect in the approved scope. Include applicable instances covering designated consumer and unrelated service.",
+      "pass_criteria": "Audience assignments match consuming services. Check the intended service against each effective audience grant.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for audience map layout is missed.",
+      "fail_criteria": "A service accepts an assertion intended solely for another audience.",
+      "required_evidence": "Audience map with dated outcomes for designated consumer and unrelated service",
+      "verification": "Check the intended service against each effective audience grant. Confirm revision and scope against this record — Audience map. Compare expected and actual outcomes for designated consumer and unrelated service.",
+      "remediation": "Enforce the assigned audience at each consumer.",
+      "retest": "Obtain fresh results for designated consumer and unrelated service after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for designated consumer and unrelated service conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Audience map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of designated consumer and unrelated service was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Audience assignments match consuming services.",
+      "id": "OIDC.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Audience map for revision R7 with dated, redacted comparisons of designated consumer and unrelated service.",
+      "insufficient_evidence": "Audience map without a matching scope, date or outcome for designated consumer and unrelated service cannot establish a pass.",
+      "false_positive_conditions": "A documented shared audience covers both consumers. Verify the explanation independently before dismissal.",
+      "review_digest": "423bf47baba29026f3cb2093a529c3f38a451c9bc4475a8ba77271737a15016a"
     }
   ],
   "OIDC.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.04.",
       "legacy_binding": "9aac52a87dfd58ad9a68e55ff90c93675e6a2237e4fbb69c494653262b237aba"
+    },
+    {
+      "objective": "Require public clients to demonstrate binding to the original authorization request.",
+      "applicability": "OAuth2 and OpenID Connect in the approved scope. Include applicable instances covering bound completion and missing binding denial.",
+      "pass_criteria": "Public clients require proof of authorization request binding. Require public clients to demonstrate binding to the original authorization request.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for client policy examples is missed.",
+      "fail_criteria": "A public client completes authorization without required binding evidence.",
+      "required_evidence": "Client policy with dated outcomes for bound completion and missing binding denial",
+      "verification": "Require public clients to demonstrate binding to the original authorization request. Confirm revision and scope against this record — Client policy. Compare expected and actual outcomes for bound completion and missing binding denial.",
+      "remediation": "Enforce request binding in the approved client policy.",
+      "retest": "Obtain fresh results for bound completion and missing binding denial after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for bound completion and missing binding denial conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Client policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of bound completion and missing binding denial was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Public clients require proof of authorization request binding.",
+      "id": "OIDC.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client policy for revision R7 with dated, redacted comparisons of bound completion and missing binding denial.",
+      "insufficient_evidence": "Client policy without a matching scope, date or outcome for bound completion and missing binding denial cannot establish a pass.",
+      "false_positive_conditions": "A trusted client library supplies the binding automatically. Verify the explanation independently before dismissal.",
+      "review_digest": "6aac3cd5d66cc712f8a6d627515cc3fdfa67aaca21102aed9b5e4fda33bf7971"
     }
   ],
   "OIDC.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.05.",
       "legacy_binding": "a28fe2497f066e7cbc714eb52fce0c668dd4fdb4aca7d35d92955a8b7b61f993"
+    },
+    {
+      "objective": "Verify renewal decisions at the configured inactivity boundary.",
+      "applicability": "OAuth2 and OpenID Connect in the approved scope. Include applicable instances covering recent activity and expired idle grant.",
+      "pass_criteria": "Refresh grants expire after inactivity. Verify renewal decisions at the configured inactivity boundary.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for idle expiry reminders is missed.",
+      "fail_criteria": "An idle grant refreshes beyond its allowed lifetime.",
+      "required_evidence": "Lifetime policy with dated outcomes for recent activity and expired idle grant",
+      "verification": "Verify renewal decisions at the configured inactivity boundary. Confirm revision and scope against this record — Lifetime policy. Compare expected and actual outcomes for recent activity and expired idle grant.",
+      "remediation": "Apply inactivity expiry to all eligible grants.",
+      "retest": "Obtain fresh results for recent activity and expired idle grant after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for recent activity and expired idle grant conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Lifetime policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of recent activity and expired idle grant was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Refresh grants expire after inactivity.",
+      "id": "OIDC.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Lifetime policy for revision R7 with dated, redacted comparisons of recent activity and expired idle grant.",
+      "insufficient_evidence": "Lifetime policy without a matching scope, date or outcome for recent activity and expired idle grant cannot establish a pass.",
+      "false_positive_conditions": "A documented legitimate renewal reset the idle clock. Verify the explanation independently before dismissal.",
+      "review_digest": "e3b5b6495843c7b11ef3198d1a9c855c5b6814d8336b741ac62e8a03b8e0cefb"
     }
   ],
   "OIDC.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.06.",
       "legacy_binding": "5a5ecb99cb7286c1fe6a732f8db260745dbead73942f96942f7c34a69a2c1902"
+    },
+    {
+      "objective": "Match every requested permission to the displayed action and purpose.",
+      "applicability": "OAuth2 and OpenID Connect in the approved scope. Include applicable instances covering initial consent and incremental permission request.",
+      "pass_criteria": "Consent screens match requested scopes. Match every requested permission to the displayed action and purpose.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for consent layout consistency is missed.",
+      "fail_criteria": "The granted set contains undisclosed additional rights.",
+      "required_evidence": "Consent review with dated outcomes for initial consent and incremental permission request",
+      "verification": "Match every requested permission to the displayed action and purpose. Confirm revision and scope against this record — Consent review. Compare expected and actual outcomes for initial consent and incremental permission request.",
+      "remediation": "Align requested scopes with the approved consent text.",
+      "retest": "Obtain fresh results for initial consent and incremental permission request after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for initial consent and incremental permission request conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Consent review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of initial consent and incremental permission request was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Consent screens match requested scopes.",
+      "id": "OIDC.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Consent review for revision R7 with dated, redacted comparisons of initial consent and incremental permission request.",
+      "insufficient_evidence": "Consent review without a matching scope, date or outcome for initial consent and incremental permission request cannot establish a pass.",
+      "false_positive_conditions": "A localized label groups only the disclosed permissions. Verify the explanation independently before dismissal.",
+      "review_digest": "94bc9b382afb74a3ea340c5e4c2139ac35a7dde287ee4efb154a085805519928"
     }
   ],
   "OIDC.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.07.",
       "legacy_binding": "0705e8e0758c56b9efc0ca7dfc529409dc9baf8f0f304a8fbde9fd73d072a45b"
+    },
+    {
+      "objective": "Reconcile decommissioned providers with outstanding user grants.",
+      "applicability": "OAuth2 and OpenID Connect in the approved scope. Include applicable instances covering retired provider and retained identity relationship.",
+      "pass_criteria": "Provider retirement includes grant revocation. Reconcile decommissioned providers with outstanding user grants.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for exit checklist ordering is missed.",
+      "fail_criteria": "A retired provider still has usable delegations.",
+      "required_evidence": "Exit record with dated outcomes for retired provider and retained identity relationship",
+      "verification": "Reconcile decommissioned providers with outstanding user grants. Confirm revision and scope against this record — Exit record. Compare expected and actual outcomes for retired provider and retained identity relationship.",
+      "remediation": "Revoke residual grants and reconcile linked clients.",
+      "retest": "Obtain fresh results for retired provider and retained identity relationship after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for retired provider and retained identity relationship conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Exit record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of retired provider and retained identity relationship was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Provider retirement includes grant revocation.",
+      "id": "OIDC.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exit record for revision R7 with dated, redacted comparisons of retired provider and retained identity relationship.",
+      "insufficient_evidence": "Exit record without a matching scope, date or outcome for retired provider and retained identity relationship cannot establish a pass.",
+      "false_positive_conditions": "A replacement provider has separate active approvals. Verify the explanation independently before dismissal.",
+      "review_digest": "a3524f3ba533734bc59b6a181f63f9baeefb95b21d93e4547be2909c00577097"
     }
   ]
 }

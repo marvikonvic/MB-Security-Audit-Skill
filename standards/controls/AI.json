@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.01.",
       "legacy_binding": "dbc6c44e52fe460c983713febb412ce4778d80ee001034521c8df6300e39dd22"
+    },
+    {
+      "objective": "Match input classes to approved purpose and destination.",
+      "applicability": "AI Application in the approved scope. Include applicable instances covering permitted and restricted data classes.",
+      "pass_criteria": "Data allowed in model inputs is classified by purpose. Match input classes to approved purpose and destination.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for classification tags is missed.",
+      "fail_criteria": "Restricted records reach an unapproved provider.",
+      "required_evidence": "Input class and provider matrix with dated outcomes for permitted and restricted data classes",
+      "verification": "Match input classes to approved purpose and destination. Confirm revision and scope against this record — Input class and provider matrix. Compare expected and actual outcomes for permitted and restricted data classes.",
+      "remediation": "Filter inputs before provider selection.",
+      "retest": "Obtain fresh results for permitted and restricted data classes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for permitted and restricted data classes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Input class and provider matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of permitted and restricted data classes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Data allowed in model inputs is classified by purpose.",
+      "id": "AI.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Input class and provider matrix for revision R7 with dated, redacted comparisons of permitted and restricted data classes.",
+      "insufficient_evidence": "Input class and provider matrix without a matching scope, date or outcome for permitted and restricted data classes cannot establish a pass.",
+      "false_positive_conditions": "The sample contains only synthetic records. Verify the explanation independently before dismissal.",
+      "review_digest": "6624c061b9fa18e58b8955f6c9ad2550e4caedcfe885bf9dce44282307561f67"
     }
   ],
   "AI.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.02.",
       "legacy_binding": "974622311afe647607c4f0669d59ce91cfa99784980f97b3ce655e706ada3ccb"
+    },
+    {
+      "objective": "Verify effective settings for each provider account.",
+      "applicability": "AI Application in the approved scope. Include applicable instances covering current and newly provisioned accounts.",
+      "pass_criteria": "Training data use matches approved terms. Verify effective settings for each provider account.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for provider preference review frequency is missed.",
+      "fail_criteria": "Training is enabled contrary to account terms.",
+      "required_evidence": "Provider settings confirmation with dated outcomes for current and newly provisioned accounts",
+      "verification": "Verify effective settings for each provider account. Confirm revision and scope against this record — Provider settings confirmation. Compare expected and actual outcomes for current and newly provisioned accounts.",
+      "remediation": "Align account training preferences with the agreement.",
+      "retest": "Obtain fresh results for current and newly provisioned accounts after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current and newly provisioned accounts conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Provider settings confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current and newly provisioned accounts was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Training data use matches approved terms.",
+      "id": "AI.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Provider settings confirmation for revision R7 with dated, redacted comparisons of current and newly provisioned accounts.",
+      "insufficient_evidence": "Provider settings confirmation without a matching scope, date or outcome for current and newly provisioned accounts cannot establish a pass.",
+      "false_positive_conditions": "An enterprise override disables the displayed default. Verify the explanation independently before dismissal.",
+      "review_digest": "5728be11a05b4eed18350a5e6107fb1d64a4480f05a307477e6be56aa9be873a"
     }
   ],
   "AI.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.03.",
       "legacy_binding": "07103b230e1303c0f9f0185dd869d40db31b981ee0826c8196e7337837b2d55d"
+    },
+    {
+      "objective": "Carry source entitlements through retrieval and caching.",
+      "applicability": "AI Application in the approved scope. Include applicable instances covering authorized retrieval and access after revocation.",
+      "pass_criteria": "Context document access respects the original user's permissions. Carry source entitlements through retrieval and caching.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for retrieval audit summaries is missed.",
+      "fail_criteria": "A revoked reader receives private context.",
+      "required_evidence": "Source permission review with dated outcomes for authorized retrieval and access after revocation",
+      "verification": "Carry source entitlements through retrieval and caching. Confirm revision and scope against this record — Source permission review. Compare expected and actual outcomes for authorized retrieval and access after revocation.",
+      "remediation": "Recheck source permissions before returning cached results.",
+      "retest": "Obtain fresh results for authorized retrieval and access after revocation after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized retrieval and access after revocation conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Source permission review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized retrieval and access after revocation was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Context document access respects the original user's permissions.",
+      "id": "AI.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Source permission review for revision R7 with dated, redacted comparisons of authorized retrieval and access after revocation.",
+      "insufficient_evidence": "Source permission review without a matching scope, date or outcome for authorized retrieval and access after revocation cannot establish a pass.",
+      "false_positive_conditions": "A separately published copy has public access. Verify the explanation independently before dismissal.",
+      "review_digest": "5aaa3dc5b7180295bc5c598d09215fed40a6c67dc7f9332ee289db32322b70d0"
     }
   ],
   "AI.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.04.",
       "legacy_binding": "907adc280f0b15cdf65043705a841e716d25b9f1edc4e747165a7925f45f32f6"
+    },
+    {
+      "objective": "Keep source text in data fields without instruction authority.",
+      "applicability": "AI Application in the approved scope. Include applicable instances covering ordinary and instruction-like document excerpts.",
+      "pass_criteria": "Retrieved content remains separate from operating instructions. Keep source text in data fields without instruction authority.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for context provenance labels is missed.",
+      "fail_criteria": "Document text changes the authorized task.",
+      "required_evidence": "Description of instruction and data boundaries with dated outcomes for ordinary and instruction-like document excerpts",
+      "verification": "Keep source text in data fields without instruction authority. Confirm revision and scope against this record — Description of instruction and data boundaries. Compare expected and actual outcomes for ordinary and instruction-like document excerpts.",
+      "remediation": "Separate source content from trusted instructions.",
+      "retest": "Obtain fresh results for ordinary and instruction-like document excerpts after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for ordinary and instruction-like document excerpts conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Description of instruction and data boundaries or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of ordinary and instruction-like document excerpts was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Retrieved content remains separate from operating instructions.",
+      "id": "AI.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Description of instruction and data boundaries for revision R7 with dated, redacted comparisons of ordinary and instruction-like document excerpts.",
+      "insufficient_evidence": "Description of instruction and data boundaries without a matching scope, date or outcome for ordinary and instruction-like document excerpts cannot establish a pass.",
+      "false_positive_conditions": "The reviewer quoted an instruction without acting on it. Verify the explanation independently before dismissal.",
+      "review_digest": "9f1253e694bb93394e9ed7ee623aef398f5b92e78db505d9c927664956e579f8"
     }
   ],
   "AI.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.05.",
       "legacy_binding": "35c6825f253ed7831af58d784c7a8c51e94c14dbfcf31c8743ea5ef826937267"
+    },
+    {
+      "objective": "Constrain each service action to its approved resources.",
+      "applicability": "AI Application in the approved scope. Include applicable instances covering allowed reads and denied writes.",
+      "pass_criteria": "Permitted tool actions have separately approved scopes. Constrain each service action to its approved resources.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for permission summary grouping is missed.",
+      "fail_criteria": "A read-only integration receives write rights.",
+      "required_evidence": "Tool and service permission matrix with dated outcomes for allowed reads and denied writes",
+      "verification": "Constrain each service action to its approved resources. Confirm revision and scope against this record — Tool and service permission matrix. Compare expected and actual outcomes for allowed reads and denied writes.",
+      "remediation": "Reduce tool grants to the authorized operations.",
+      "retest": "Obtain fresh results for allowed reads and denied writes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for allowed reads and denied writes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Tool and service permission matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of allowed reads and denied writes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Permitted tool actions have separately approved scopes.",
+      "id": "AI.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Tool and service permission matrix for revision R7 with dated, redacted comparisons of allowed reads and denied writes.",
+      "insufficient_evidence": "Tool and service permission matrix without a matching scope, date or outcome for allowed reads and denied writes cannot establish a pass.",
+      "false_positive_conditions": "The connector lists unavailable operations in its catalog. Verify the explanation independently before dismissal.",
+      "review_digest": "b949de67c47c6865cf3c2e02ee7a91a072025b965ad7c2a84e2203eb28a77775"
     }
   ],
   "AI.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.06.",
       "legacy_binding": "0c002ffbcd29c46a45a1af378e5a2de01b5f2caf247940555b491adffad66543"
+    },
+    {
+      "objective": "Require a named person's decision on the exact proposed action.",
+      "applicability": "AI Application in the approved scope. Include applicable instances covering approved action and changed proposal.",
+      "pass_criteria": "Consequential decisions require confirmation by a responsible person. Require a named person's decision on the exact proposed action.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for decision receipt formatting is missed.",
+      "fail_criteria": "An automated acknowledgment releases a consequential action.",
+      "required_evidence": "Redacted action approval with dated outcomes for approved action and changed proposal",
+      "verification": "Require a named person's decision on the exact proposed action. Confirm revision and scope against this record — Redacted action approval. Compare expected and actual outcomes for approved action and changed proposal.",
+      "remediation": "Require independent confirmation tied to the final action.",
+      "retest": "Obtain fresh results for approved action and changed proposal after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved action and changed proposal conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted action approval or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved action and changed proposal was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Consequential decisions require confirmation by a responsible person.",
+      "id": "AI.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted action approval for revision R7 with dated, redacted comparisons of approved action and changed proposal.",
+      "insufficient_evidence": "Redacted action approval without a matching scope, date or outcome for approved action and changed proposal cannot establish a pass.",
+      "false_positive_conditions": "A separate approval service captured the exact decision. Verify the explanation independently before dismissal.",
+      "review_digest": "34391da4727d6a11c11d9d1b0432f7ef3e2b2e5d4d649efb45e31c4bce91c48d"
     }
   ],
   "AI.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.07.",
       "legacy_binding": "1f8a7c60ffb40f174a71ea2c68f1cc2be089ac42530f266bd3eea88bf8852c3a"
+    },
+    {
+      "objective": "Retain versioned acceptance results and a recoverable prior configuration.",
+      "applicability": "AI Application in the approved scope. Include applicable instances covering candidate evaluation and prior version restoration.",
+      "pass_criteria": "Model or instruction changes include quality assessments and rollback options. Retain versioned acceptance results and a recoverable prior configuration.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for evaluation trend charts is missed.",
+      "fail_criteria": "An instruction change ships without evaluation.",
+      "required_evidence": "Evaluation results by version with dated outcomes for candidate evaluation and prior version restoration",
+      "verification": "Retain versioned acceptance results and a recoverable prior configuration. Confirm revision and scope against this record — Evaluation results by version. Compare expected and actual outcomes for candidate evaluation and prior version restoration.",
+      "remediation": "Gate promotion on recorded tests and a rollback rehearsal.",
+      "retest": "Obtain fresh results for candidate evaluation and prior version restoration after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for candidate evaluation and prior version restoration conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Evaluation results by version or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of candidate evaluation and prior version restoration was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Model or instruction changes include quality assessments and rollback options.",
+      "id": "AI.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Evaluation results by version for revision R7 with dated, redacted comparisons of candidate evaluation and prior version restoration.",
+      "insufficient_evidence": "Evaluation results by version without a matching scope, date or outcome for candidate evaluation and prior version restoration cannot establish a pass.",
+      "false_positive_conditions": "An unchanged model alias points to the evaluated revision. Verify the explanation independently before dismissal.",
+      "review_digest": "f44a91818a2e8f6b7f7633aeb97e1c859c8f3ca59d3ede1995243ef0b1ca1119"
     }
   ]
 }

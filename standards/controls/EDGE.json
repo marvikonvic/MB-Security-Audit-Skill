@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.01.",
       "legacy_binding": "8600733ec21f531820a55dc1fbc3e8c468ed7038810bb21b933dcfc2b6c1271e"
+    },
+    {
+      "objective": "Match zone changes to approved registrar updates and completion records.",
+      "applicability": "Cloudflare in the approved scope. Include applicable instances covering planned change and registrar completion.",
+      "pass_criteria": "DNSSEC changes include registrar coordination. Match zone changes to approved registrar updates and completion records.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for registrar ticket links is missed.",
+      "fail_criteria": "Delegation changes proceed without registrar coordination.",
+      "required_evidence": "Delegation ticket with dated outcomes for planned change and registrar completion",
+      "verification": "Match zone changes to approved registrar updates and completion records. Confirm revision and scope against this record — Delegation ticket. Compare expected and actual outcomes for planned change and registrar completion.",
+      "remediation": "Coordinate the change window and reconcile both completion records.",
+      "retest": "Obtain fresh results for planned change and registrar completion after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for planned change and registrar completion conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Delegation ticket or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of planned change and registrar completion was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — DNSSEC changes include registrar coordination.",
+      "id": "EDGE.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Delegation ticket for revision R7 with dated, redacted comparisons of planned change and registrar completion.",
+      "insufficient_evidence": "Delegation ticket without a matching scope, date or outcome for planned change and registrar completion cannot establish a pass.",
+      "false_positive_conditions": "A managed registrar performs both steps under one ticket. Verify the explanation independently before dismissal.",
+      "review_digest": "d2603f7a6158d4f689865cc9abde859b2ac5b0f11d40ab5575ebc4c2e41cc0ba"
     }
   ],
   "EDGE.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.02.",
       "legacy_binding": "f97df9c50fd75954dbd80785f571f58d6f510c6099ccf1cfb6605fefc10426f8"
+    },
+    {
+      "objective": "Require bounded exception scope and automatic or verified removal.",
+      "applicability": "Cloudflare in the approved scope. Include applicable instances covering the exception before and after its deadline.",
+      "pass_criteria": "WAF exceptions have expiry dates. Require bounded exception scope and automatic or verified removal.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for waiver reminders is missed.",
+      "fail_criteria": "An exception remains effective after expiry.",
+      "required_evidence": "Exception register with dated outcomes for the exception before and after its deadline",
+      "verification": "Require bounded exception scope and automatic or verified removal. Confirm revision and scope against this record — Exception register. Compare expected and actual outcomes for the exception before and after its deadline.",
+      "remediation": "Withdraw expired exceptions and enforce removal dates.",
+      "retest": "Obtain fresh results for the exception before and after its deadline after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for the exception before and after its deadline conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Exception register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of the exception before and after its deadline was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — WAF exceptions have expiry dates.",
+      "id": "EDGE.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exception register for revision R7 with dated, redacted comparisons of the exception before and after its deadline.",
+      "insufficient_evidence": "Exception register without a matching scope, date or outcome for the exception before and after its deadline cannot establish a pass.",
+      "false_positive_conditions": "An active replacement has a separately approved scope. Verify the explanation independently before dismissal.",
+      "review_digest": "bd62e45febeb606cac6b0ac17f014beb287e904c5f1ea5740ed82e9a594c9326"
     }
   ],
   "EDGE.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.03.",
       "legacy_binding": "370b342a2887acdf76878fbd3eaf535cb46d9e15794dfb38f6bb70ba318be134"
+    },
+    {
+      "objective": "Record two distinct authorized custodians per transfer.",
+      "applicability": "Cloudflare in the approved scope. Include applicable instances covering dual approval and repeated single identity.",
+      "pass_criteria": "Zone transfers have two custodians. Record two distinct authorized custodians per transfer.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for custodian directory ordering is missed.",
+      "fail_criteria": "One identity approves both transfer roles.",
+      "required_evidence": "Transfer approval with dated outcomes for dual approval and repeated single identity",
+      "verification": "Record two distinct authorized custodians per transfer. Confirm revision and scope against this record — Transfer approval. Compare expected and actual outcomes for dual approval and repeated single identity.",
+      "remediation": "Require separate custodian confirmations.",
+      "retest": "Obtain fresh results for dual approval and repeated single identity after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for dual approval and repeated single identity conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Transfer approval or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of dual approval and repeated single identity was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Zone transfers have two custodians.",
+      "id": "EDGE.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Transfer approval for revision R7 with dated, redacted comparisons of dual approval and repeated single identity.",
+      "insufficient_evidence": "Transfer approval without a matching scope, date or outcome for dual approval and repeated single identity cannot establish a pass.",
+      "false_positive_conditions": "One account label represents two independently recorded signers. Verify the explanation independently before dismissal.",
+      "review_digest": "02ed6dd30d51fdbe256a287b590838bb54af4fbc8ae88df2eb079fb8fb02f3ed"
     }
   ],
   "EDGE.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.04.",
       "legacy_binding": "c4d0a77a33f5ccf6ba9dd67678bad908bc08999503690b2e5628c1a0ab1ddba4"
+    },
+    {
+      "objective": "Compare effective upstream hostnames to approved routes.",
+      "applicability": "Cloudflare in the approved scope. Include applicable instances covering default route and an overridden path.",
+      "pass_criteria": "Origin host overrides match routing policy. Compare effective upstream hostnames to approved routes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for origin map layout is missed.",
+      "fail_criteria": "An override sends traffic to the wrong origin.",
+      "required_evidence": "Route map with dated outcomes for default route and an overridden path",
+      "verification": "Compare effective upstream hostnames to approved routes. Confirm revision and scope against this record — Route map. Compare expected and actual outcomes for default route and an overridden path.",
+      "remediation": "Restore the approved host mapping.",
+      "retest": "Obtain fresh results for default route and an overridden path after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for default route and an overridden path conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Route map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of default route and an overridden path was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Origin host overrides match routing policy.",
+      "id": "EDGE.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Route map for revision R7 with dated, redacted comparisons of default route and an overridden path.",
+      "insufficient_evidence": "Route map without a matching scope, date or outcome for default route and an overridden path cannot establish a pass.",
+      "false_positive_conditions": "A canonical alias maps to the intended origin. Verify the explanation independently before dismissal.",
+      "review_digest": "2662c33979b0e9dec76aabf36481424c01cdf944ff786cac00a662077ce4be3e"
     }
   ],
   "EDGE.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.05.",
       "legacy_binding": "d21359e8b89360ffab07985f93baf6a23b825b3cd2b8e10ad33d8b08552c22bd"
+    },
+    {
+      "objective": "Limit exclusions to named traffic classes and routes.",
+      "applicability": "Cloudflare in the approved scope. Include applicable instances covering approved automation and unrelated traffic.",
+      "pass_criteria": "Bot exclusions have documented scope. Limit exclusions to named traffic classes and routes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for exclusion category labels is missed.",
+      "fail_criteria": "An exclusion extends to unrelated endpoints.",
+      "required_evidence": "Exclusion list with dated outcomes for approved automation and unrelated traffic",
+      "verification": "Limit exclusions to named traffic classes and routes. Confirm revision and scope against this record — Exclusion list. Compare expected and actual outcomes for approved automation and unrelated traffic.",
+      "remediation": "Reduce the exclusion to documented traffic.",
+      "retest": "Obtain fresh results for approved automation and unrelated traffic after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved automation and unrelated traffic conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Exclusion list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved automation and unrelated traffic was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Bot exclusions have documented scope.",
+      "id": "EDGE.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exclusion list for revision R7 with dated, redacted comparisons of approved automation and unrelated traffic.",
+      "insufficient_evidence": "Exclusion list without a matching scope, date or outcome for approved automation and unrelated traffic cannot establish a pass.",
+      "false_positive_conditions": "A broader displayed group is narrowed by a mandatory condition. Verify the explanation independently before dismissal.",
+      "review_digest": "88da431ba82787b34aae34c5b7f9055fc44d799f60fad8168b1d5d38caae9e52"
     }
   ],
   "EDGE.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.06.",
       "legacy_binding": "cbec1c73c52f257066e45a38cd8167fabd64d1ba369ef59a6638d65d2fb3c908"
+    },
+    {
+      "objective": "Review exported fields and nested settings before distribution.",
+      "applicability": "Cloudflare in the approved scope. Include applicable instances covering normal export and nested integration settings.",
+      "pass_criteria": "Zone exports omit credential values. Review exported fields and nested settings before distribution.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for export field descriptions is missed.",
+      "fail_criteria": "An exported configuration contains a live credential.",
+      "required_evidence": "Export review with dated outcomes for normal export and nested integration settings",
+      "verification": "Review exported fields and nested settings before distribution. Confirm revision and scope against this record — Export review. Compare expected and actual outcomes for normal export and nested integration settings.",
+      "remediation": "Exclude secret fields and rotate exposed credentials.",
+      "retest": "Obtain fresh results for normal export and nested integration settings after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal export and nested integration settings conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Export review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal export and nested integration settings was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Zone exports omit credential values.",
+      "id": "EDGE.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Export review for revision R7 with dated, redacted comparisons of normal export and nested integration settings.",
+      "insufficient_evidence": "Export review without a matching scope, date or outcome for normal export and nested integration settings cannot establish a pass.",
+      "false_positive_conditions": "The displayed string is a credential reference only. Verify the explanation independently before dismissal.",
+      "review_digest": "4f12c375edab012f82d432b5c18a5026f2216cf4ecd7bf6b257be24b8ffb96de"
     }
   ],
   "EDGE.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.07.",
       "legacy_binding": "c872b96fd71301f5e74527e2d173249c337e6274915899ec860f5a2193c13968"
+    },
+    {
+      "objective": "Confirm removal and owner review when the incident ends.",
+      "applicability": "Cloudflare in the approved scope. Include applicable instances covering incident closure and a later policy snapshot.",
+      "pass_criteria": "Emergency bypasses undergo closure review. Confirm removal and owner review when the incident ends.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for incident review timing is missed.",
+      "fail_criteria": "An emergency bypass survives incident closure.",
+      "required_evidence": "Incident timeline with dated outcomes for incident closure and a later policy snapshot",
+      "verification": "Confirm removal and owner review when the incident ends. Confirm revision and scope against this record — Incident timeline. Compare expected and actual outcomes for incident closure and a later policy snapshot.",
+      "remediation": "Restore normal rules and record owner verification.",
+      "retest": "Obtain fresh results for incident closure and a later policy snapshot after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for incident closure and a later policy snapshot conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Incident timeline or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of incident closure and a later policy snapshot was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Emergency bypasses undergo closure review.",
+      "id": "EDGE.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Incident timeline for revision R7 with dated, redacted comparisons of incident closure and a later policy snapshot.",
+      "insufficient_evidence": "Incident timeline without a matching scope, date or outcome for incident closure and a later policy snapshot cannot establish a pass.",
+      "false_positive_conditions": "A separate permanent rule was independently approved. Verify the explanation independently before dismissal.",
+      "review_digest": "95c2772fabc2b9e8477053356ec048eeec10140e6e1382c908d5037ae4ec6527"
     }
   ]
 }

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.01.",
       "legacy_binding": "66b33d0a2d2ebbe7deb219882e676f07af73203aadcc0c7315f64989ed62503d"
+    },
+    {
+      "objective": "Bind each package namespace and channel to an authorized publisher.",
+      "applicability": "Supply Chain in the approved scope. Include applicable instances covering primary channel and alternate mirror.",
+      "pass_criteria": "Each distribution channel has a verified publisher. Bind each package namespace and channel to an authorized publisher.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for publisher naming is missed.",
+      "fail_criteria": "A release comes from a publisher outside the approved registry.",
+      "required_evidence": "Approved source register with dated outcomes for primary channel and alternate mirror",
+      "verification": "Bind each package namespace and channel to an authorized publisher. Confirm revision and scope against this record — Approved source register. Compare expected and actual outcomes for primary channel and alternate mirror.",
+      "remediation": "Restore verified publisher assignments and hold unmatched artifacts.",
+      "retest": "Obtain fresh results for primary channel and alternate mirror after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary channel and alternate mirror conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Approved source register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary channel and alternate mirror was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Each distribution channel has a verified publisher.",
+      "id": "SUPPLY.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved source register for revision R7 with dated, redacted comparisons of primary channel and alternate mirror.",
+      "insufficient_evidence": "Approved source register without a matching scope, date or outcome for primary channel and alternate mirror cannot establish a pass.",
+      "false_positive_conditions": "The mirror retains independently verified publisher provenance. Verify the explanation independently before dismissal.",
+      "review_digest": "f6a57090144cc5f43abbfe7aae4991e56a4cbb07344bd2c5b7da796ec93eb5e7"
     }
   ],
   "SUPPLY.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.02.",
       "legacy_binding": "d618cdcefa67ba05627aa226403e96734dc5e0f47d85b74615b6b87ac375d7bf"
+    },
+    {
+      "objective": "Resolve private names exclusively through authorized internal sources.",
+      "applicability": "Supply Chain in the approved scope. Include applicable instances covering private package and similarly named public dependency.",
+      "pass_criteria": "Download rules separate internal and public packages. Resolve private names exclusively through authorized internal sources.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for registry priority diagrams is missed.",
+      "fail_criteria": "An internal dependency resolves from a public registry.",
+      "required_evidence": "Approved registry map with dated outcomes for private package and similarly named public dependency",
+      "verification": "Resolve private names exclusively through authorized internal sources. Confirm revision and scope against this record — Approved registry map. Compare expected and actual outcomes for private package and similarly named public dependency.",
+      "remediation": "Pin private namespaces to the internal registry.",
+      "retest": "Obtain fresh results for private package and similarly named public dependency after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for private package and similarly named public dependency conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Approved registry map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of private package and similarly named public dependency was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Download rules separate internal and public packages.",
+      "id": "SUPPLY.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved registry map for revision R7 with dated, redacted comparisons of private package and similarly named public dependency.",
+      "insufficient_evidence": "Approved registry map without a matching scope, date or outcome for private package and similarly named public dependency cannot establish a pass.",
+      "false_positive_conditions": "A public-looking endpoint is an approved internal proxy. Verify the explanation independently before dismissal.",
+      "review_digest": "6a348a3d1401d7a6bb987d8582ef537ba004fcdf33c503ca957038d4c9d869c8"
     }
   ],
   "SUPPLY.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.03.",
       "legacy_binding": "691240530a27201fc0114df84ffd7411d12948106cfe29d985c4a89cc4647ea6"
+    },
+    {
+      "objective": "Compare build inputs against independently approved artifact identities.",
+      "applicability": "Supply Chain in the approved scope. Include applicable instances covering approved artifact and changed artifact rejection.",
+      "pass_criteria": "Input artifact integrity is verified before building. Compare build inputs against independently approved artifact identities.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for verification summary timing is missed.",
+      "fail_criteria": "A mismatched input proceeds into the build.",
+      "required_evidence": "Digest verification record with dated outcomes for approved artifact and changed artifact rejection",
+      "verification": "Compare build inputs against independently approved artifact identities. Confirm revision and scope against this record — Digest verification record. Compare expected and actual outcomes for approved artifact and changed artifact rejection.",
+      "remediation": "Reject unmatched inputs before starting the build.",
+      "retest": "Obtain fresh results for approved artifact and changed artifact rejection after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved artifact and changed artifact rejection conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Digest verification record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved artifact and changed artifact rejection was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Input artifact integrity is verified before building.",
+      "id": "SUPPLY.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Digest verification record for revision R7 with dated, redacted comparisons of approved artifact and changed artifact rejection.",
+      "insufficient_evidence": "Digest verification record without a matching scope, date or outcome for approved artifact and changed artifact rejection cannot establish a pass.",
+      "false_positive_conditions": "The digest describes a separately approved platform variant. Verify the explanation independently before dismissal.",
+      "review_digest": "cc9795acf919613a8f62e5a720b6fa155014c8f4175dae1fedfe920414be1eab"
     }
   ],
   "SUPPLY.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.04.",
       "legacy_binding": "b9414995efa8164f1fe57928babf8bc7b544a5883c51aa93329250acef1fd98f"
+    },
+    {
+      "objective": "Bind output to source revision, tool versions and build environment.",
+      "applicability": "Supply Chain in the approved scope. Include applicable instances covering clean rebuild and alternate builder.",
+      "pass_criteria": "Builds link revisions, tools and environment origins. Bind output to source revision, tool versions and build environment.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for builder display names is missed.",
+      "fail_criteria": "A release cannot be traced to its producing revision.",
+      "required_evidence": "Build provenance attestation with dated outcomes for clean rebuild and alternate builder",
+      "verification": "Bind output to source revision, tool versions and build environment. Confirm revision and scope against this record — Build provenance attestation. Compare expected and actual outcomes for clean rebuild and alternate builder.",
+      "remediation": "Capture build inputs and environment identity at publication.",
+      "retest": "Obtain fresh results for clean rebuild and alternate builder after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for clean rebuild and alternate builder conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Build provenance attestation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of clean rebuild and alternate builder was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Builds link revisions, tools and environment origins.",
+      "id": "SUPPLY.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Build provenance attestation for revision R7 with dated, redacted comparisons of clean rebuild and alternate builder.",
+      "insufficient_evidence": "Build provenance attestation without a matching scope, date or outcome for clean rebuild and alternate builder cannot establish a pass.",
+      "false_positive_conditions": "A documented parent record supplies the missing environment details. Verify the explanation independently before dismissal.",
+      "review_digest": "9adc6c97b6b256a6cc41d63a0925598a19c4df895c3ba67e58271f1aa6462770"
     }
   ],
   "SUPPLY.05": [
@@ -160,6 +280,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.05.",
       "legacy_binding": "1060199e0a9453a951545093cdacf72727659f34e8e8ce16cd471fcdfbe7f532"
+    },
+    {
+      "objective": "Verify the inventory identifies the exact distributed package digest.",
+      "applicability": "Supply Chain in the approved scope. Include applicable instances covering current package and superseded inventory.",
+      "pass_criteria": "Published packages link to the correct component inventory. Verify the inventory identifies the exact distributed package digest.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for inventory index layout is missed.",
+      "fail_criteria": "A component inventory belongs to the previous release.",
+      "required_evidence": "SBOM reference and package digest with dated outcomes for current package and superseded inventory",
+      "verification": "Verify the inventory identifies the exact distributed package digest. Confirm revision and scope against this record — SBOM reference and package digest. Compare expected and actual outcomes for current package and superseded inventory.",
+      "remediation": "Generate and bind the inventory to the final distribution.",
+      "retest": "Obtain fresh results for current package and superseded inventory after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current package and superseded inventory conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for SBOM reference and package digest or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current package and superseded inventory was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Published packages link to the correct component inventory.",
+      "id": "SUPPLY.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "DEP.04",
+        "MARKET.02"
+      ],
+      "evidence_example": "SBOM reference and package digest for revision R7 with dated, redacted comparisons of current package and superseded inventory.",
+      "insufficient_evidence": "SBOM reference and package digest without a matching scope, date or outcome for current package and superseded inventory cannot establish a pass.",
+      "false_positive_conditions": "An aggregate inventory includes a matching child artifact entry. Verify the explanation independently before dismissal.",
+      "review_digest": "aff8791af881e22fee89053c645a86a24071004c5b4277676e20f7b59a0edbb6"
     }
   ],
   "SUPPLY.06": [
@@ -192,6 +345,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.06.",
       "legacy_binding": "22130f19154115ae595a17e0ceb1ca5d083ccf17634105b68d6138ec78cec170"
+    },
+    {
+      "objective": "Compare the same artifact identity at every promotion boundary.",
+      "applicability": "Supply Chain in the approved scope. Include applicable instances covering staging candidate and production receipt.",
+      "pass_criteria": "Promotion across environments preserves artifact identity. Compare the same artifact identity at every promotion boundary.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for promotion timeline annotations is missed.",
+      "fail_criteria": "A rebuilt artifact silently replaces the tested candidate.",
+      "required_evidence": "Published digest comparison with dated outcomes for staging candidate and production receipt",
+      "verification": "Compare the same artifact identity at every promotion boundary. Confirm revision and scope against this record — Published digest comparison. Compare expected and actual outcomes for staging candidate and production receipt.",
+      "remediation": "Promote the verified artifact without rebuilding.",
+      "retest": "Obtain fresh results for staging candidate and production receipt after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for staging candidate and production receipt conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Published digest comparison or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of staging candidate and production receipt was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Promotion across environments preserves artifact identity.",
+      "id": "SUPPLY.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Published digest comparison for revision R7 with dated, redacted comparisons of staging candidate and production receipt.",
+      "insufficient_evidence": "Published digest comparison without a matching scope, date or outcome for staging candidate and production receipt cannot establish a pass.",
+      "false_positive_conditions": "A transport wrapper differs while the verified payload remains unchanged. Verify the explanation independently before dismissal.",
+      "review_digest": "bfb6beafb023c7432a6f3c1fa2f3da21050a8c3aed6c9a57578840e01cbefc37"
     }
   ],
   "SUPPLY.07": [
@@ -224,6 +407,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.07.",
       "legacy_binding": "0a0d3878695d81891e3a02e8f8bd4f01ff82b6f827579fe4544c4f366468d843"
+    },
+    {
+      "objective": "Trace affected package versions to owners and recipient notifications.",
+      "applicability": "Supply Chain in the approved scope. Include applicable instances covering direct distribution and downstream mirror.",
+      "pass_criteria": "Package withdrawal has an owner and list of notified recipients. Trace affected package versions to owners and recipient notifications.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for recall drill frequency is missed.",
+      "fail_criteria": "A withdrawn package remains available through an untracked mirror.",
+      "required_evidence": "Recall drill record with dated outcomes for direct distribution and downstream mirror",
+      "verification": "Trace affected package versions to owners and recipient notifications. Confirm revision and scope against this record — Recall drill record. Compare expected and actual outcomes for direct distribution and downstream mirror.",
+      "remediation": "Coordinate removal and reconcile recipient receipts.",
+      "retest": "Obtain fresh results for direct distribution and downstream mirror after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for direct distribution and downstream mirror conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Recall drill record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of direct distribution and downstream mirror was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Package withdrawal has an owner and list of notified recipients.",
+      "id": "SUPPLY.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Recall drill record for revision R7 with dated, redacted comparisons of direct distribution and downstream mirror.",
+      "insufficient_evidence": "Recall drill record without a matching scope, date or outcome for direct distribution and downstream mirror cannot establish a pass.",
+      "false_positive_conditions": "An archived version is inaccessible to ordinary consumers. Verify the explanation independently before dismissal.",
+      "review_digest": "24273cf309dc97789228487220989a8ac6c37a19a481dfb813fb11aa5ac07890"
     }
   ]
 }

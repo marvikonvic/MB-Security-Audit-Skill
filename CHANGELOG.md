@@ -1,3 +1,10 @@
+# 3.1.4 · Specialized Control Precision
+
+- Complete the 249 pending P4 specifications across 40 profiles. Retain the existing MFA.01 edition. All 455 stable IDs now have individually reviewed specifications.
+- Preserve historical entries and the bundled Engine. Regenerate plans covering changed criteria and reassess older exemptions under the [new guidance](docs/specifications.md#specialized-review).
+- Add seven regression tests covering historical editions, evidence bindings, mixed comparisons, selective reads, overlapping profiles and correction evidence.
+- Move the next planned 3.1 milestones forward one patch number, starting with compliance mapping in 3.1.5.
+
 # 3.1.3 · Infrastructure & Cloud Control Precision
 
 - Publish edition 1.1.0 for the 32 P3 controls across Linux, Docker, database, web and backup profiles. Retain earlier editions and stable IDs.

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.01.",
       "legacy_binding": "8031e8a6f7f4db3147e08acbc9a5efcf1620b0ee41fcc4d6bb7241d6c6c56af0"
+    },
+    {
+      "objective": "Assign owners to effective templates and inherited components.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering existing index and newly created index.",
+      "pass_criteria": "Index templates have ownership records. Assign owners to effective templates and inherited components.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for template ownership labels is missed.",
+      "fail_criteria": "A high-priority template overrides mappings without ownership.",
+      "required_evidence": "Template list with dated outcomes for existing index and newly created index",
+      "verification": "Assign owners to effective templates and inherited components. Confirm revision and scope against this record — Template list. Compare expected and actual outcomes for existing index and newly created index.",
+      "remediation": "Register an owner for the effective template chain.",
+      "retest": "Obtain fresh results for existing index and newly created index after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for existing index and newly created index conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Template list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of existing index and newly created index was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Index templates have ownership records.",
+      "id": "OSIDX.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Template list for revision R7 with dated, redacted comparisons of existing index and newly created index.",
+      "insufficient_evidence": "Template list without a matching scope, date or outcome for existing index and newly created index cannot establish a pass.",
+      "false_positive_conditions": "A component template inherits an explicitly documented team owner. Verify the explanation independently before dismissal.",
+      "review_digest": "700080f1bf1dcf396eb809422bdc4aa3600fb565db50656c4382f718d34df059"
     }
   ],
   "OSIDX.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.02.",
       "legacy_binding": "8c3c54d119a99dbc62a48b7ae39074c3c9fff281b2d77546e212f9df895c2748"
+    },
+    {
+      "objective": "Match dashboard spaces to current organization assignments.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering assigned user and transferred employee.",
+      "pass_criteria": "Dashboard tenants reflect organization roles. Match dashboard spaces to current organization assignments.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for space naming is missed.",
+      "fail_criteria": "An offboarded team retains a private space.",
+      "required_evidence": "Tenant matrix with dated outcomes for assigned user and transferred employee",
+      "verification": "Match dashboard spaces to current organization assignments. Confirm revision and scope against this record — Tenant matrix. Compare expected and actual outcomes for assigned user and transferred employee.",
+      "remediation": "Reconcile tenant roles with current membership.",
+      "retest": "Obtain fresh results for assigned user and transferred employee after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for assigned user and transferred employee conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Tenant matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of assigned user and transferred employee was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Dashboard tenants reflect organization roles.",
+      "id": "OSIDX.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Tenant matrix for revision R7 with dated, redacted comparisons of assigned user and transferred employee.",
+      "insufficient_evidence": "Tenant matrix without a matching scope, date or outcome for assigned user and transferred employee cannot establish a pass.",
+      "false_positive_conditions": "A shared read-only dashboard has wider approved access. Verify the explanation independently before dismissal.",
+      "review_digest": "12aefabf7083b38c5a58f2047e63647468f4b15757f6d51e354e238797999fa7"
     }
   ],
   "OSIDX.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.03.",
       "legacy_binding": "f6fbb6a3d99bdc7d4a050f43cddb5d770cf0930ca9e6c7032b7dcafd1b5624fa"
+    },
+    {
+      "objective": "Restrict snapshot creation and overwrite rights to approved jobs.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering scheduled writer and ordinary reader.",
+      "pass_criteria": "Snapshot repositories have scoped writers. Restrict snapshot creation and overwrite rights to approved jobs.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for repository diagrams is missed.",
+      "fail_criteria": "A routine search account can overwrite snapshots.",
+      "required_evidence": "Repository policy with dated outcomes for scheduled writer and ordinary reader",
+      "verification": "Restrict snapshot creation and overwrite rights to approved jobs. Confirm revision and scope against this record — Repository policy. Compare expected and actual outcomes for scheduled writer and ordinary reader.",
+      "remediation": "Separate repository writers from search readers.",
+      "retest": "Obtain fresh results for scheduled writer and ordinary reader after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for scheduled writer and ordinary reader conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Repository policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of scheduled writer and ordinary reader was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Snapshot repositories have scoped writers.",
+      "id": "OSIDX.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Repository policy for revision R7 with dated, redacted comparisons of scheduled writer and ordinary reader.",
+      "insufficient_evidence": "Repository policy without a matching scope, date or outcome for scheduled writer and ordinary reader cannot establish a pass.",
+      "false_positive_conditions": "The observed grant permits snapshot listing only. Verify the explanation independently before dismissal.",
+      "review_digest": "071a073a071d1104af2a57cde8a74fa2298d6438b4bd5af7d6b3571a7a93a2c0"
     }
   ],
   "OSIDX.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.04.",
       "legacy_binding": "7f0c294c219d6b34ce8e73bc4259b62b383fd4fe9dfbf404cbae1cff7ffcca8d"
+    },
+    {
+      "objective": "Compare actual index sizes at rollover with approved tolerances.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering the trigger size and first post-rollover writes.",
+      "pass_criteria": "Index rollover follows size limits. Compare actual index sizes at rollover with approved tolerances.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for rollover summaries is missed.",
+      "fail_criteria": "An active shard exceeds its approved rollover tolerance.",
+      "required_evidence": "Rollover history with dated outcomes for the trigger size and first post-rollover writes",
+      "verification": "Compare actual index sizes at rollover with approved tolerances. Confirm revision and scope against this record — Rollover history. Compare expected and actual outcomes for the trigger size and first post-rollover writes.",
+      "remediation": "Restore rollover scheduling and size conditions.",
+      "retest": "Obtain fresh results for the trigger size and first post-rollover writes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for the trigger size and first post-rollover writes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Rollover history or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of the trigger size and first post-rollover writes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Index rollover follows size limits.",
+      "id": "OSIDX.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rollover history for revision R7 with dated, redacted comparisons of the trigger size and first post-rollover writes.",
+      "insufficient_evidence": "Rollover history without a matching scope, date or outcome for the trigger size and first post-rollover writes cannot establish a pass.",
+      "false_positive_conditions": "The recorded number aggregates multiple compliant shards. Verify the explanation independently before dismissal.",
+      "review_digest": "372f55de7e1df0634615683c7a0000dd937353c960ab28faec8264d27ea0966b"
     }
   ],
   "OSIDX.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.05.",
       "legacy_binding": "98aaf1e8f32730fabb5de0b94b1d3917581309245041aca3129eb46999622187"
+    },
+    {
+      "objective": "Confirm each installed plugin supports the deployed cluster version.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering current cluster and planned upgrade pair.",
+      "pass_criteria": "Cluster plugins follow support policy. Confirm each installed plugin supports the deployed cluster version.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for plugin renewal reminders is missed.",
+      "fail_criteria": "A serving node loads an unsupported plugin release.",
+      "required_evidence": "Plugin register with dated outcomes for current cluster and planned upgrade pair",
+      "verification": "Confirm each installed plugin supports the deployed cluster version. Confirm revision and scope against this record — Plugin register. Compare expected and actual outcomes for current cluster and planned upgrade pair.",
+      "remediation": "Upgrade or retire incompatible plugins.",
+      "retest": "Obtain fresh results for current cluster and planned upgrade pair after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current cluster and planned upgrade pair conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Plugin register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current cluster and planned upgrade pair was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cluster plugins follow support policy.",
+      "id": "OSIDX.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Plugin register for revision R7 with dated, redacted comparisons of current cluster and planned upgrade pair.",
+      "insufficient_evidence": "Plugin register without a matching scope, date or outcome for current cluster and planned upgrade pair cannot establish a pass.",
+      "false_positive_conditions": "The vendor maintains a separately supported build. Verify the explanation independently before dismissal.",
+      "review_digest": "1a0f87e72adf8cf9f273d2e42eddd3a2b1c5f5003d83cae8246b20ecad785828"
     }
   ],
   "OSIDX.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.06.",
       "legacy_binding": "bd111bd2c675d14ebad578cf236c48d83b983e9feb75fb8123397db155fce6c5"
+    },
+    {
+      "objective": "Preserve field and reader restrictions before switching index aliases.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering authorized reader and restricted projection after switch.",
+      "pass_criteria": "Reindex tasks preserve field restrictions. Preserve field and reader restrictions before switching index aliases.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for projection documentation is missed.",
+      "fail_criteria": "Reindexing exposes a previously restricted field.",
+      "required_evidence": "Reindex approval with dated outcomes for authorized reader and restricted projection after switch",
+      "verification": "Preserve field and reader restrictions before switching index aliases. Confirm revision and scope against this record — Reindex approval. Compare expected and actual outcomes for authorized reader and restricted projection after switch.",
+      "remediation": "Apply the destination field policy before publication.",
+      "retest": "Obtain fresh results for authorized reader and restricted projection after switch after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized reader and restricted projection after switch conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Reindex approval or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized reader and restricted projection after switch was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Reindex tasks preserve field restrictions.",
+      "id": "OSIDX.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reindex approval for revision R7 with dated, redacted comparisons of authorized reader and restricted projection after switch.",
+      "insufficient_evidence": "Reindex approval without a matching scope, date or outcome for authorized reader and restricted projection after switch cannot establish a pass.",
+      "false_positive_conditions": "The temporary destination is isolated from consumer traffic. Verify the explanation independently before dismissal.",
+      "review_digest": "ef40d5eee5c7a5aaa15846bd3fb97ca41d933e2715470ff623cc255c8ba2a771"
     }
   ],
   "OSIDX.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.07.",
       "legacy_binding": "c47a94f126a0d056bf9011b001de2963a7505afb3cd268fa630f0e9ba01fb8fc"
+    },
+    {
+      "objective": "Protect security events from ordinary index disposal.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering normal data purge and retained security events.",
+      "pass_criteria": "Security events have independent retention. Protect security events from ordinary index disposal.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for archive trend reporting is missed.",
+      "fail_criteria": "A data cleanup job deletes audit events prematurely.",
+      "required_evidence": "Audit archive policy with dated outcomes for normal data purge and retained security events",
+      "verification": "Protect security events from ordinary index disposal. Confirm revision and scope against this record — Audit archive policy. Compare expected and actual outcomes for normal data purge and retained security events.",
+      "remediation": "Move audit retention to an independently managed policy.",
+      "retest": "Obtain fresh results for normal data purge and retained security events after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal data purge and retained security events conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Audit archive policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal data purge and retained security events was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Security events have independent retention.",
+      "id": "OSIDX.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Audit archive policy for revision R7 with dated, redacted comparisons of normal data purge and retained security events.",
+      "insufficient_evidence": "Audit archive policy without a matching scope, date or outcome for normal data purge and retained security events cannot establish a pass.",
+      "false_positive_conditions": "A verified external archive holds the complete audit stream. Verify the explanation independently before dismissal.",
+      "review_digest": "efe8f6504b291602be33116413d1df97098c7743b14459f3e0f20a72a8f436e4"
     }
   ]
 }

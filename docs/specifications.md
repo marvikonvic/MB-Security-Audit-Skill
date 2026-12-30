@@ -19,8 +19,8 @@ The standard view includes the current edition, status, PASS criterion and evide
 | P1 | MAG, MEX, HYVA, MARKET, EC | 49 | 0 |
 | P2 | WP, WPL, WOO, LAR, SYMFONY | 35 | 0 |
 | P3 | LINUX, DOCKER, DB, WEB, BACKUP | 32 | 0 |
-| P4 | Remaining specialized profiles including MFA | 1 | 249 |
-| Total | 61 profiles | 206 | 249 |
+| P4 | Remaining specialized profiles including MFA | 250 | 0 |
+| Total | 61 profiles | 455 | 0 |
 
 MFA.01 retains its individual treatment alongside the P0 policy control AUTH.15. See the [complete ID inventory](../standards/control-cohorts.json). Reviewed means the control text has a specific editorial review. This does not attest to a project's implementation, certify a control or represent owner approval. Provisional entries share guidance and require individual review. Their last_reviewed date is null. Apply the full approved scope even when an entry is provisional.
 
@@ -69,7 +69,7 @@ For example, a plugin may delegate authorization to a shared dispatcher. Verify 
 
 ## Infrastructure review
 
-The 32 P3 controls cover Linux (6), Docker (5), database services (4), web delivery (12) and recovery (5). Select by actual asset and responsibility. The 20 infrastructure composites reuse controls across profiles. Their selection does not imply that every specialized P4 control has been reviewed. The [inventory](../standards/control-cohorts.json) lists all remaining IDs under P4.pending.
+The 32 P3 controls cover Linux (6), Docker (5), database services (4), web delivery (12) and recovery (5). Select by actual asset and responsibility. The 20 infrastructure composites reuse controls across profiles. The [inventory](../standards/control-cohorts.json) tracks each ID once across cohorts.
 
 ~~~sh
 python mb-audit context QUICK --control BACKUP.03 --context detailed
@@ -91,6 +91,29 @@ Compare redacted settings for the same resource and scope. Missing fields on bot
 For recovery, link scheduled job coverage to retained artifact IDs, protection records and an isolated drill. Measure RPO from the last recovered data timestamp to the incident and RTO from the agreed start to accepted service restoration on the same time basis. With targets of 15 and 60 minutes, a 10-minute data gap and 61-minute recovery fail the time objective. A completed backup alone cannot close a failed restore drill. Record a fresh drill receipt for retest.
 
 These are review criteria. The reviewer verifies timestamps, responsibilities and the substance of approved records. The [synthetic tests](../scripts/test_infrastructure_precision.py) exercise decision handling without accessing deployed services.
+
+## Specialized review
+
+P4 contains 250 IDs across 40 profiles. Release 3.1.4 adds 249 individual editions and preserves the existing MFA.01 edition. All five cohorts have zero pending IDs. This describes editorial coverage. Verify implementation and applicability separately for each project.
+
+| Area | Profiles |
+|---|---|
+| Commerce and integrations | ADOBE, ERP, HYVAC, PAY, HOOK, REST, GQL |
+| Identity, data and messaging | MFA, OIDC, AI, EMAIL, RET, SAAS |
+| Delivery and recovery | GHA, GLCI, SUPPLY, DR |
+| Hosting and cloud | CF, EDGE, CPANEL, OVH, S3, K8S |
+| Web delivery and applications | APACHE, HTTPD, NGINX, NGPOL, FPM, LAMINAS, VARNISH, VCL |
+| Storage, queues and search | MARIA, MYSQL, QUEUE, AMQP, REDIS, KV, SEARCH, ELASTIC, OSIDX |
+
+~~~sh
+python mb-audit context QUICK --control S3.06 --context detailed
+python mb-audit context QUICK --control S3.06 --control-version 1.0.0
+python mb-audit plan --reviewer QA --project shop --env staging --revision r10 --scope delivery --profiles GHA SUPPLY --guidance --out ../delivery-r10
+~~~
+
+For S3.06, compare both primary and failover replica locations with the approved region set. A regional alias is only a possible explanation until independently verified. For EMAIL.10, use approved suppression and reimport records without sending mail. For AI.06, match human confirmation to the exact consequential action. An editorial review digest does not grant permission.
+
+Use a fresh plan for changed criteria, including controls inherited from composite profiles. Preserve previous evidence and inspect the affected IDs in the comparison. A change to MFA.02 does not invalidate an unchanged MFA.01 rule. The [synthetic suite](../scripts/test_specialized_precision.py) checks these boundaries offline.
 
 ## Maintaining an edition
 

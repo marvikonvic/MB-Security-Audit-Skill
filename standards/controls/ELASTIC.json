@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.01.",
       "legacy_binding": "6cc9eb347de24cd2efdcbd05d559fb9087c760174c6aa5477b96f418a30e3618"
+    },
+    {
+      "objective": "Assign an accountable owner to each active and rolled stream.",
+      "applicability": "Elasticsearch in the approved scope. Include applicable instances covering existing and rolled streams.",
+      "pass_criteria": "Data streams have a lifecycle owner. Assign an accountable owner to each active and rolled stream.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for rollover owner aliases is missed.",
+      "fail_criteria": "A rollover creates an unowned stream.",
+      "required_evidence": "Stream inventory with dated outcomes for existing and rolled streams",
+      "verification": "Assign an accountable owner to each active and rolled stream. Confirm revision and scope against this record — Stream inventory. Compare expected and actual outcomes for existing and rolled streams.",
+      "remediation": "Bind lifecycle ownership to stream templates.",
+      "retest": "Obtain fresh results for existing and rolled streams after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for existing and rolled streams conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Stream inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of existing and rolled streams was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Data streams have a lifecycle owner.",
+      "id": "ELASTIC.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Stream inventory for revision R7 with dated, redacted comparisons of existing and rolled streams.",
+      "insufficient_evidence": "Stream inventory without a matching scope, date or outcome for existing and rolled streams cannot establish a pass.",
+      "false_positive_conditions": "A service alias resolves to a named custodian. Verify the explanation independently before dismissal.",
+      "review_digest": "2db87dc646dfa06b39e29ed2f2b41f936cebfd00832b66e2e868d20759108d6d"
     }
   ],
   "ELASTIC.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.02.",
       "legacy_binding": "8e578b25ca1aa77e7974a296f95c6e61a7c6992237791057a9115af7f65f8787"
+    },
+    {
+      "objective": "Preserve reader restrictions through tier transitions.",
+      "applicability": "Elasticsearch in the approved scope. Include applicable instances covering the same reader before and after migration.",
+      "pass_criteria": "Cold tier access matches live tier restrictions. Preserve reader restrictions through tier transitions.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cold access summaries is missed.",
+      "fail_criteria": "Archived documents become visible to additional readers.",
+      "required_evidence": "Tier comparison with dated outcomes for the same reader before and after migration",
+      "verification": "Preserve reader restrictions through tier transitions. Confirm revision and scope against this record — Tier comparison. Compare expected and actual outcomes for the same reader before and after migration.",
+      "remediation": "Apply equivalent effective grants on cold storage.",
+      "retest": "Obtain fresh results for the same reader before and after migration after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for the same reader before and after migration conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Tier comparison or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of the same reader before and after migration was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cold tier access matches live tier restrictions.",
+      "id": "ELASTIC.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Tier comparison for revision R7 with dated, redacted comparisons of the same reader before and after migration.",
+      "insufficient_evidence": "Tier comparison without a matching scope, date or outcome for the same reader before and after migration cannot establish a pass.",
+      "false_positive_conditions": "A broader role is limited by document filters. Verify the explanation independently before dismissal.",
+      "review_digest": "405e94a9c0cd33863cd82fdf960e23f7bdeb8f2678f860bee6715a21652e35b5"
     }
   ],
   "ELASTIC.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.03.",
       "legacy_binding": "015824a9da25b825d50c40cd7d884737fcf184f0af2d2882f45c96b30bfd4071"
+    },
+    {
+      "objective": "Verify effective revocation at the approved key deadline.",
+      "applicability": "Elasticsearch in the approved scope. Include applicable instances covering access before and after key expiry.",
+      "pass_criteria": "API key grants expire on schedule. Verify effective revocation at the approved key deadline.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for rotation reminders is missed.",
+      "fail_criteria": "An expired integration grant still authorizes reads.",
+      "required_evidence": "Expiry report with dated outcomes for access before and after key expiry",
+      "verification": "Verify effective revocation at the approved key deadline. Confirm revision and scope against this record — Expiry report. Compare expected and actual outcomes for access before and after key expiry.",
+      "remediation": "Revoke stale keys and enforce expiration.",
+      "retest": "Obtain fresh results for access before and after key expiry after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for access before and after key expiry conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Expiry report or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of access before and after key expiry was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — API key grants expire on schedule.",
+      "id": "ELASTIC.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Expiry report for revision R7 with dated, redacted comparisons of access before and after key expiry.",
+      "insufficient_evidence": "Expiry report without a matching scope, date or outcome for access before and after key expiry cannot establish a pass.",
+      "false_positive_conditions": "The observed request used a separately issued replacement. Verify the explanation independently before dismissal.",
+      "review_digest": "411b4ca8ad41a1d20a4c8e0d6edcde3169ed034d6fc60119428c036bbb5063f3"
     }
   ],
   "ELASTIC.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.04.",
       "legacy_binding": "464751c7e3859e249afb528ed28cd5b3dbaebf6642de073f9cf04268f6648188"
+    },
+    {
+      "objective": "Resolve aliases to remote indices and entitled roles.",
+      "applicability": "Elasticsearch in the approved scope. Include applicable instances covering approved and unrelated remote indices.",
+      "pass_criteria": "Cross cluster aliases have documented readers. Resolve aliases to remote indices and entitled roles.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for alias descriptions is missed.",
+      "fail_criteria": "A local alias exposes an unapproved remote index.",
+      "required_evidence": "Reader matrix with dated outcomes for approved and unrelated remote indices",
+      "verification": "Resolve aliases to remote indices and entitled roles. Confirm revision and scope against this record — Reader matrix. Compare expected and actual outcomes for approved and unrelated remote indices.",
+      "remediation": "Constrain alias targets and reader roles.",
+      "retest": "Obtain fresh results for approved and unrelated remote indices after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved and unrelated remote indices conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Reader matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved and unrelated remote indices was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cross cluster aliases have documented readers.",
+      "id": "ELASTIC.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reader matrix for revision R7 with dated, redacted comparisons of approved and unrelated remote indices.",
+      "insufficient_evidence": "Reader matrix without a matching scope, date or outcome for approved and unrelated remote indices cannot establish a pass.",
+      "false_positive_conditions": "Two aliases identify the same authorized dataset. Verify the explanation independently before dismissal.",
+      "review_digest": "087e2fdc276983ba7cbb362e6cb1e033f17e9639cc21382b0f4327bcb11f0af6"
     }
   ],
   "ELASTIC.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.05.",
       "legacy_binding": "770428d169af133c6d481968cb098c890d0f0eb481f6d9316764363fff077e1a"
+    },
+    {
+      "objective": "Reapply retention dates and deletion records before reopening restored data.",
+      "applicability": "Elasticsearch in the approved scope. Include applicable instances covering a removed record and a retained neighbor.",
+      "pass_criteria": "Restored indices inherit deletion obligations. Reapply retention dates and deletion records before reopening restored data.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for restore checklist layout is missed.",
+      "fail_criteria": "A restore republishes previously deleted records.",
+      "required_evidence": "Restore checklist with dated outcomes for a removed record and a retained neighbor",
+      "verification": "Reapply retention dates and deletion records before reopening restored data. Confirm revision and scope against this record — Restore checklist. Compare expected and actual outcomes for a removed record and a retained neighbor.",
+      "remediation": "Replay deletion records before publication.",
+      "retest": "Obtain fresh results for a removed record and a retained neighbor after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for a removed record and a retained neighbor conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Restore checklist or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a removed record and a retained neighbor was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Restored indices inherit deletion obligations.",
+      "id": "ELASTIC.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Restore checklist for revision R7 with dated, redacted comparisons of a removed record and a retained neighbor.",
+      "insufficient_evidence": "Restore checklist without a matching scope, date or outcome for a removed record and a retained neighbor cannot establish a pass.",
+      "false_positive_conditions": "The restored copy remains in isolated reconciliation. Verify the explanation independently before dismissal.",
+      "review_digest": "0e9c0288af88ead9232e6c46a942b12ae691925ac678bdd74671a28273297a3b"
     }
   ],
   "ELASTIC.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.06.",
       "legacy_binding": "f48340e2e7eb60086aed5ddd468a08a18db6ff71e2e3fd70c75f365f2a00419e"
+    },
+    {
+      "objective": "Validate field removal through each ingest branch.",
+      "applicability": "Elasticsearch in the approved scope. Include applicable instances covering normal and fallback processing.",
+      "pass_criteria": "Ingest processors omit disallowed fields. Validate field removal through each ingest branch.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for pipeline annotations is missed.",
+      "fail_criteria": "A fallback pipeline stores a prohibited field.",
+      "required_evidence": "Pipeline review with dated outcomes for normal and fallback processing",
+      "verification": "Validate field removal through each ingest branch. Confirm revision and scope against this record — Pipeline review. Compare expected and actual outcomes for normal and fallback processing.",
+      "remediation": "Apply field filtering on all ingest paths.",
+      "retest": "Obtain fresh results for normal and fallback processing after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal and fallback processing conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Pipeline review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal and fallback processing was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Ingest processors omit disallowed fields.",
+      "id": "ELASTIC.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Pipeline review for revision R7 with dated, redacted comparisons of normal and fallback processing.",
+      "insufficient_evidence": "Pipeline review without a matching scope, date or outcome for normal and fallback processing cannot establish a pass.",
+      "false_positive_conditions": "The field exists only in the redacted schema definition. Verify the explanation independently before dismissal.",
+      "review_digest": "9fc7d30345bfd4f600456da6216903b8aaa9b44e70f92251bb0ddea53b726192"
     }
   ],
   "ELASTIC.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.07.",
       "legacy_binding": "2603b01578bd5aed3e72ae9cb0893615e5893a8b4df5c0391976abee180adc8e"
+    },
+    {
+      "objective": "Match active holds to affected indices before deletion.",
+      "applicability": "Elasticsearch in the approved scope. Include applicable instances covering active and released holds.",
+      "pass_criteria": "Legal holds suspend scheduled deletion. Match active holds to affected indices before deletion.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for hold status summaries is missed.",
+      "fail_criteria": "Scheduled cleanup deletes material under an active hold.",
+      "required_evidence": "Hold register with dated outcomes for active and released holds",
+      "verification": "Match active holds to affected indices before deletion. Confirm revision and scope against this record — Hold register. Compare expected and actual outcomes for active and released holds.",
+      "remediation": "Exclude held records from cleanup until release.",
+      "retest": "Obtain fresh results for active and released holds after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for active and released holds conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Hold register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of active and released holds was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Legal holds suspend scheduled deletion.",
+      "id": "ELASTIC.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Hold register for revision R7 with dated, redacted comparisons of active and released holds.",
+      "insufficient_evidence": "Hold register without a matching scope, date or outcome for active and released holds cannot establish a pass.",
+      "false_positive_conditions": "The expired index lies outside the hold period. Verify the explanation independently before dismissal.",
+      "review_digest": "401f2e65ae4277843c3f2ea99bc09d1bf48e6c1af5fc01052d915f1c6bd5d4b5"
     }
   ]
 }

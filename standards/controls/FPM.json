@@ -31,6 +31,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.01.",
       "legacy_binding": "a4ea62a25492a4c89bdfad50755e598fde1ef918227b489249c4fd014f6c5681"
+    },
+    {
+      "objective": "Resolve pool identities to distinct application principals.",
+      "applicability": "PHP-FPM in the approved scope. Include applicable instances covering two applications and a replacement worker.",
+      "pass_criteria": "Pool users are unique per application. Resolve pool identities to distinct application principals.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for pool identity labels is missed.",
+      "fail_criteria": "Independent applications share a worker identity.",
+      "required_evidence": "Pool roster with dated outcomes for two applications and a replacement worker",
+      "verification": "Resolve pool identities to distinct application principals. Confirm revision and scope against this record — Pool roster. Compare expected and actual outcomes for two applications and a replacement worker.",
+      "remediation": "Assign separate execution accounts.",
+      "retest": "Obtain fresh results for two applications and a replacement worker after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for two applications and a replacement worker conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Pool roster or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of two applications and a replacement worker was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Pool users are unique per application.",
+      "id": "FPM.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "LINUX.04"
+      ],
+      "evidence_example": "Pool roster for revision R7 with dated, redacted comparisons of two applications and a replacement worker.",
+      "insufficient_evidence": "Pool roster without a matching scope, date or outcome for two applications and a replacement worker cannot establish a pass.",
+      "false_positive_conditions": "Identical local names map to isolated operating systems. Verify the explanation independently before dismissal.",
+      "review_digest": "5f61a815298d48dc001fa9b7e6dfa0aebdf547c63f6e82fd29042b8b9db14eaa"
     }
   ],
   "FPM.02": [
@@ -63,6 +95,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.02.",
       "legacy_binding": "a86930f2c5315aa9f9dad8fa1e04ff14585175b84e652d11674a9855b02adf73"
+    },
+    {
+      "objective": "Limit socket access to the designated web worker group.",
+      "applicability": "PHP-FPM in the approved scope. Include applicable instances covering intended worker and unrelated group.",
+      "pass_criteria": "Socket groups match the intended web worker. Limit socket access to the designated web worker group.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for socket inventory grouping is missed.",
+      "fail_criteria": "An unrelated worker can use a private pool socket.",
+      "required_evidence": "Socket policy with dated outcomes for intended worker and unrelated group",
+      "verification": "Limit socket access to the designated web worker group. Confirm revision and scope against this record — Socket policy. Compare expected and actual outcomes for intended worker and unrelated group.",
+      "remediation": "Restrict effective group membership and socket grants.",
+      "retest": "Obtain fresh results for intended worker and unrelated group after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for intended worker and unrelated group conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Socket policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of intended worker and unrelated group was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Socket groups match the intended web worker.",
+      "id": "FPM.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Socket policy for revision R7 with dated, redacted comparisons of intended worker and unrelated group.",
+      "insufficient_evidence": "Socket policy without a matching scope, date or outcome for intended worker and unrelated group cannot establish a pass.",
+      "false_positive_conditions": "A delegated proxy is the approved socket consumer. Verify the explanation independently before dismissal.",
+      "review_digest": "cf12ca79685c7a621227a2caffba9c17117dbdd3661238cf1b5b47589702b53b"
     }
   ],
   "FPM.03": [
@@ -95,6 +157,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.03.",
       "legacy_binding": "dfe7ea2f9289516b1d3e344bd6cab4a864586934ac91fdbbf2076e6c1e9fc197"
+    },
+    {
+      "objective": "Compare inherited names with the explicit variable register.",
+      "applicability": "PHP-FPM in the approved scope. Include applicable instances covering registered and unlisted variable names.",
+      "pass_criteria": "Environment inheritance uses an allowlist. Compare inherited names with the explicit variable register.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for variable descriptions is missed.",
+      "fail_criteria": "A pool receives an unlisted environment variable.",
+      "required_evidence": "Variable register with dated outcomes for registered and unlisted variable names",
+      "verification": "Compare inherited names with the explicit variable register. Confirm revision and scope against this record — Variable register. Compare expected and actual outcomes for registered and unlisted variable names.",
+      "remediation": "Clear inherited settings and allow only required names.",
+      "retest": "Obtain fresh results for registered and unlisted variable names after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for registered and unlisted variable names conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Variable register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of registered and unlisted variable names was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Environment inheritance uses an allowlist.",
+      "id": "FPM.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variable register for revision R7 with dated, redacted comparisons of registered and unlisted variable names.",
+      "insufficient_evidence": "Variable register without a matching scope, date or outcome for registered and unlisted variable names cannot establish a pass.",
+      "false_positive_conditions": "The listed name is injected only into the build job. Verify the explanation independently before dismissal.",
+      "review_digest": "0e613e9aecf94388853767ddb5c41e275e80ff1a7b5a36a26775095bec3c3a9a"
     }
   ],
   "FPM.04": [
@@ -127,6 +219,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.04.",
       "legacy_binding": "9fb96461e30d1fb86e7c97a281b3a15d21f2d485f4fb1e62056569e2345bceb4"
+    },
+    {
+      "objective": "Budget combined peak worker memory against host capacity.",
+      "applicability": "PHP-FPM in the approved scope. Include applicable instances covering normal occupancy and concurrent pool peaks.",
+      "pass_criteria": "Worker counts respect a memory budget. Budget combined peak worker memory against host capacity.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for memory forecast intervals is missed.",
+      "fail_criteria": "Configured pool ceilings exceed available memory.",
+      "required_evidence": "Capacity plan with dated outcomes for normal occupancy and concurrent pool peaks",
+      "verification": "Budget combined peak worker memory against host capacity. Confirm revision and scope against this record — Capacity plan. Compare expected and actual outcomes for normal occupancy and concurrent pool peaks.",
+      "remediation": "Rebalance pool limits and reserve host headroom.",
+      "retest": "Obtain fresh results for normal occupancy and concurrent pool peaks after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal occupancy and concurrent pool peaks conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Capacity plan or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal occupancy and concurrent pool peaks was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Worker counts respect a memory budget.",
+      "id": "FPM.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity plan for revision R7 with dated, redacted comparisons of normal occupancy and concurrent pool peaks.",
+      "insufficient_evidence": "Capacity plan without a matching scope, date or outcome for normal occupancy and concurrent pool peaks cannot establish a pass.",
+      "false_positive_conditions": "A shared hard limit prevents simultaneous configured maxima. Verify the explanation independently before dismissal.",
+      "review_digest": "e130294a5c35844911a2e9a11010836713980bac8717f63292483b5749e64624"
     }
   ],
   "FPM.05": [
@@ -159,6 +281,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.05.",
       "legacy_binding": "2f6bd790d6f7b94cddfff669681e7bd809ed6d39e5fc79c40090cff82e65c49a"
+    },
+    {
+      "objective": "Confirm trace fields are redacted before retention.",
+      "applicability": "PHP-FPM in the approved scope. Include applicable instances covering ordinary and slow-request trace samples.",
+      "pass_criteria": "Slow traces follow redaction policy. Confirm trace fields are redacted before retention.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for trace sample grouping is missed.",
+      "fail_criteria": "A retained trace contains private request values.",
+      "required_evidence": "Trace review with dated outcomes for ordinary and slow-request trace samples",
+      "verification": "Confirm trace fields are redacted before retention. Confirm revision and scope against this record — Trace review. Compare expected and actual outcomes for ordinary and slow-request trace samples.",
+      "remediation": "Suppress sensitive arguments before trace storage.",
+      "retest": "Obtain fresh results for ordinary and slow-request trace samples after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for ordinary and slow-request trace samples conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Trace review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of ordinary and slow-request trace samples was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Slow traces follow redaction policy.",
+      "id": "FPM.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Trace review for revision R7 with dated, redacted comparisons of ordinary and slow-request trace samples.",
+      "insufficient_evidence": "Trace review without a matching scope, date or outcome for ordinary and slow-request trace samples cannot establish a pass.",
+      "false_positive_conditions": "The visible value is a synthetic correlation identifier. Verify the explanation independently before dismissal.",
+      "review_digest": "745156edff00169ec2b3930bf88850c1feeb937d537400c259462dc8661072c1"
     }
   ],
   "FPM.06": [
@@ -191,6 +343,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.06.",
       "legacy_binding": "6341108124f6f0b2ff0610649b991468ef66503e1257cf4b251dd808340e2a23"
+    },
+    {
+      "objective": "Verify readiness and draining across worker replacement.",
+      "applicability": "PHP-FPM in the approved scope. Include applicable instances covering in-flight work and new requests.",
+      "pass_criteria": "Pool reloads include continuity checks. Verify readiness and draining across worker replacement.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for reload summary timing is missed.",
+      "fail_criteria": "Reload interrupts accepted requests.",
+      "required_evidence": "Reload record with dated outcomes for in-flight work and new requests",
+      "verification": "Verify readiness and draining across worker replacement. Confirm revision and scope against this record — Reload record. Compare expected and actual outcomes for in-flight work and new requests.",
+      "remediation": "Stage worker replacement with drain checks.",
+      "retest": "Obtain fresh results for in-flight work and new requests after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for in-flight work and new requests conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Reload record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of in-flight work and new requests was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Pool reloads include continuity checks.",
+      "id": "FPM.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reload record for revision R7 with dated, redacted comparisons of in-flight work and new requests.",
+      "insufficient_evidence": "Reload record without a matching scope, date or outcome for in-flight work and new requests cannot establish a pass.",
+      "false_positive_conditions": "An independent maintenance window explains the interruption. Verify the explanation independently before dismissal.",
+      "review_digest": "58bd5e7aa0b67d85c33d8cc7e08f135f3dcaf12964203696dfc8bc77a106f878"
     }
   ],
   "FPM.07": [
@@ -223,6 +405,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.07.",
       "legacy_binding": "43e2c7ca4638d994c9f666b2e0ea1b6c0c21b687782f3080655d03563c6c82e5"
+    },
+    {
+      "objective": "Resolve temporary paths and effective pool ownership.",
+      "applicability": "PHP-FPM in the approved scope. Include applicable instances covering concurrent uploads by distinct owners.",
+      "pass_criteria": "Upload directories are pool specific. Resolve temporary paths and effective pool ownership.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for directory labels is missed.",
+      "fail_criteria": "A second pool reads private upload files.",
+      "required_evidence": "Directory ownership map with dated outcomes for concurrent uploads by distinct owners",
+      "verification": "Resolve temporary paths and effective pool ownership. Confirm revision and scope against this record — Directory ownership map. Compare expected and actual outcomes for concurrent uploads by distinct owners.",
+      "remediation": "Isolate temporary directories by worker identity.",
+      "retest": "Obtain fresh results for concurrent uploads by distinct owners after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for concurrent uploads by distinct owners conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Directory ownership map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of concurrent uploads by distinct owners was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Upload directories are pool specific.",
+      "id": "FPM.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Directory ownership map for revision R7 with dated, redacted comparisons of concurrent uploads by distinct owners.",
+      "insufficient_evidence": "Directory ownership map without a matching scope, date or outcome for concurrent uploads by distinct owners cannot establish a pass.",
+      "false_positive_conditions": "The same path is private within each isolated mount. Verify the explanation independently before dismissal.",
+      "review_digest": "497f40f07aaf103dfc55ce05152b4cc85f4a1868e1fb0884eb0b85423c755c2d"
     }
   ]
 }

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.01.",
       "legacy_binding": "295505526a84b6c2df7fd47888f6bc093f4f7577cf32bc6150f7964451e066fc"
+    },
+    {
+      "objective": "Classify every collection including new prefixes and replicas.",
+      "applicability": "Object Storage in the approved scope. Include applicable instances covering primary collection and recently added prefix.",
+      "pass_criteria": "Every object collection has an owner and data classification. Classify every collection including new prefixes and replicas.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for classification tag style is missed.",
+      "fail_criteria": "A replicated collection has no accountable owner.",
+      "required_evidence": "Bucket inventory with dated outcomes for primary collection and recently added prefix",
+      "verification": "Classify every collection including new prefixes and replicas. Confirm revision and scope against this record — Bucket inventory. Compare expected and actual outcomes for primary collection and recently added prefix.",
+      "remediation": "Assign collection ownership and classify replicated data.",
+      "retest": "Obtain fresh results for primary collection and recently added prefix after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary collection and recently added prefix conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Bucket inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary collection and recently added prefix was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Every object collection has an owner and data classification.",
+      "id": "S3.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Bucket inventory for revision R7 with dated, redacted comparisons of primary collection and recently added prefix.",
+      "insufficient_evidence": "Bucket inventory without a matching scope, date or outcome for primary collection and recently added prefix cannot establish a pass.",
+      "false_positive_conditions": "A parent classification explicitly covers the newly created prefix. Verify the explanation independently before dismissal.",
+      "review_digest": "6d9c761ecb40877a4bdb89b34388fdb94c3f1ee6c19207549711e81ec56732c9"
     }
   ],
   "S3.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.02.",
       "legacy_binding": "7ef89ea8f8fb97e5bf7e784215db36ec2e935021028cf59bda54cf3ab4f9bb65"
+    },
+    {
+      "objective": "Compare effective anonymous access with named publication decisions.",
+      "applicability": "Object Storage in the approved scope. Include applicable instances covering published assets and a private adjacent prefix.",
+      "pass_criteria": "Public access is approved only for named collections. Compare effective anonymous access with named publication decisions.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for publication decision layout is missed.",
+      "fail_criteria": "An inherited policy publishes private objects.",
+      "required_evidence": "Visibility decision records with dated outcomes for published assets and a private adjacent prefix",
+      "verification": "Compare effective anonymous access with named publication decisions. Confirm revision and scope against this record — Visibility decision records. Compare expected and actual outcomes for published assets and a private adjacent prefix.",
+      "remediation": "Remove unmatched public grants and scope publication to approved objects.",
+      "retest": "Obtain fresh results for published assets and a private adjacent prefix after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for published assets and a private adjacent prefix conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Visibility decision records or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of published assets and a private adjacent prefix was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Public access is approved only for named collections.",
+      "id": "S3.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Visibility decision records for revision R7 with dated, redacted comparisons of published assets and a private adjacent prefix.",
+      "insufficient_evidence": "Visibility decision records without a matching scope, date or outcome for published assets and a private adjacent prefix cannot establish a pass.",
+      "false_positive_conditions": "The public endpoint serves an approved derived collection. Verify the explanation independently before dismissal.",
+      "review_digest": "884ed9025818d3ddce739a4fc8c8405e9d33398b663c86fc912dc3153d31f7fc"
     }
   ],
   "S3.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.03.",
       "legacy_binding": "7859d914806c9f0803d9468363de03c4bbf4e305f2fd0e598fcc19b801dfdf1a"
+    },
+    {
+      "objective": "Match issued link duration and purpose to the approved recipient use.",
+      "applicability": "Object Storage in the approved scope. Include applicable instances covering an active link and expiry boundary.",
+      "pass_criteria": "Temporary links have defined purposes and lifetimes. Match issued link duration and purpose to the approved recipient use.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for link lifetime charts is missed.",
+      "fail_criteria": "A temporary download remains valid beyond its approved window.",
+      "required_evidence": "Issuance policy without actual URLs with dated outcomes for an active link and expiry boundary",
+      "verification": "Match issued link duration and purpose to the approved recipient use. Confirm revision and scope against this record — Issuance policy without actual URLs. Compare expected and actual outcomes for an active link and expiry boundary.",
+      "remediation": "Limit issuance and withdraw excessive grants.",
+      "retest": "Obtain fresh results for an active link and expiry boundary after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for an active link and expiry boundary conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Issuance policy without actual URLs or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of an active link and expiry boundary was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Temporary links have defined purposes and lifetimes.",
+      "id": "S3.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Issuance policy without actual URLs for revision R7 with dated, redacted comparisons of an active link and expiry boundary.",
+      "insufficient_evidence": "Issuance policy without actual URLs without a matching scope, date or outcome for an active link and expiry boundary cannot establish a pass.",
+      "false_positive_conditions": "A displayed deadline uses another timezone. Verify the explanation independently before dismissal.",
+      "review_digest": "e2637d1e9bde6acf4f521e386063c30d9eda10057e58e82e8ca5d17b6695b59e"
     }
   ],
   "S3.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.04.",
       "legacy_binding": "7d834c5716a999816611a993d6e5a089c7e4ead85ce8db6a85b80398063d807c"
+    },
+    {
+      "objective": "Review each external account and effective resource scope before expiry.",
+      "applicability": "Object Storage in the approved scope. Include applicable instances covering current partner and offboarded account.",
+      "pass_criteria": "Cross-account permissions have review deadlines. Review each external account and effective resource scope before expiry.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for sharing review reminders is missed.",
+      "fail_criteria": "A partner account retains an overdue sharing grant.",
+      "required_evidence": "Storage sharing matrix with dated outcomes for current partner and offboarded account",
+      "verification": "Review each external account and effective resource scope before expiry. Confirm revision and scope against this record — Storage sharing matrix. Compare expected and actual outcomes for current partner and offboarded account.",
+      "remediation": "Revoke obsolete access and renew justified grants with deadlines.",
+      "retest": "Obtain fresh results for current partner and offboarded account after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current partner and offboarded account conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Storage sharing matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current partner and offboarded account was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cross-account permissions have review deadlines.",
+      "id": "S3.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Storage sharing matrix for revision R7 with dated, redacted comparisons of current partner and offboarded account.",
+      "insufficient_evidence": "Storage sharing matrix without a matching scope, date or outcome for current partner and offboarded account cannot establish a pass.",
+      "false_positive_conditions": "The account is part of a separately approved managed service. Verify the explanation independently before dismissal.",
+      "review_digest": "bc222f354a5a6613bd59e7c7d1bb3207b5dde65020bb5fc3925137eb8cea8cc1"
     }
   ],
   "S3.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.05.",
       "legacy_binding": "de51e943531a11c5fdf95b62c7881bc45a99c20f662e16be8689f0cb5dc6c544"
+    },
+    {
+      "objective": "Apply lifecycle actions to noncurrent versions and abandoned transfers.",
+      "applicability": "Object Storage in the approved scope. Include applicable instances covering abandoned transfer and a retained prior object.",
+      "pass_criteria": "Object versions and incomplete transfers have cleanup rules. Apply lifecycle actions to noncurrent versions and abandoned transfers.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cleanup summaries is missed.",
+      "fail_criteria": "Incomplete uploads persist past cleanup deadlines.",
+      "required_evidence": "Lifecycle policy excerpt with dated outcomes for abandoned transfer and a retained prior object",
+      "verification": "Apply lifecycle actions to noncurrent versions and abandoned transfers. Confirm revision and scope against this record — Lifecycle policy excerpt. Compare expected and actual outcomes for abandoned transfer and a retained prior object.",
+      "remediation": "Extend cleanup coverage to multipart remnants and old versions.",
+      "retest": "Obtain fresh results for abandoned transfer and a retained prior object after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for abandoned transfer and a retained prior object conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Lifecycle policy excerpt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of abandoned transfer and a retained prior object was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Object versions and incomplete transfers have cleanup rules.",
+      "id": "S3.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Lifecycle policy excerpt for revision R7 with dated, redacted comparisons of abandoned transfer and a retained prior object.",
+      "insufficient_evidence": "Lifecycle policy excerpt without a matching scope, date or outcome for abandoned transfer and a retained prior object cannot establish a pass.",
+      "false_positive_conditions": "An active transfer has not reached the abandonment threshold. Verify the explanation independently before dismissal.",
+      "review_digest": "d53a39527373396ba43a1db8fa11e9cfe113e50c19a095055a3bf1e5c9dfb7db"
     }
   ],
   "S3.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.06.",
       "legacy_binding": "3e2eb340ed2897a491c8cd586077d10bd344eaecd5350e6485ad302cd238aa59"
+    },
+    {
+      "objective": "Verify actual replica regions and onward copies against location approvals.",
+      "applicability": "Object Storage in the approved scope. Include applicable instances covering primary destination and failover replication.",
+      "pass_criteria": "Replication respects permitted data locations. Verify actual replica regions and onward copies against location approvals.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for replication map ordering is missed.",
+      "fail_criteria": "An automatic replica lands outside the approved region set.",
+      "required_evidence": "Source and destination map with dated outcomes for primary destination and failover replication",
+      "verification": "Verify actual replica regions and onward copies against location approvals. Confirm revision and scope against this record — Source and destination map. Compare expected and actual outcomes for primary destination and failover replication.",
+      "remediation": "Constrain destinations and reconcile existing copies.",
+      "retest": "Obtain fresh results for primary destination and failover replication after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary destination and failover replication conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Source and destination map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary destination and failover replication was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Replication respects permitted data locations.",
+      "id": "S3.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Source and destination map for revision R7 with dated, redacted comparisons of primary destination and failover replication.",
+      "insufficient_evidence": "Source and destination map without a matching scope, date or outcome for primary destination and failover replication cannot establish a pass.",
+      "false_positive_conditions": "A regional alias refers to an already approved location. Verify the explanation independently before dismissal.",
+      "review_digest": "3d9bfce7f3127dc576c0f33bd11eae64ac000e6043cc33d845e4c5de4aeee655"
     }
   ],
   "S3.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.07.",
       "legacy_binding": "647188d505d144fa488c336ed8a172d01fa0480221bc35062d0c2c2d2ce52c47"
+    },
+    {
+      "objective": "Reconcile effective lock release dates with class retention and holds.",
+      "applicability": "Object Storage in the approved scope. Include applicable instances covering an ordinary expiry and an active preservation hold.",
+      "pass_criteria": "Object locks match retention periods. Reconcile effective lock release dates with class retention and holds.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for lock expiry reports is missed.",
+      "fail_criteria": "An object unlocks before its required retention end.",
+      "required_evidence": "Retention decision record with dated outcomes for an ordinary expiry and an active preservation hold",
+      "verification": "Reconcile effective lock release dates with class retention and holds. Confirm revision and scope against this record — Retention decision record. Compare expected and actual outcomes for an ordinary expiry and an active preservation hold.",
+      "remediation": "Correct retention settings for affected versions and future writes.",
+      "retest": "Obtain fresh results for an ordinary expiry and an active preservation hold after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for an ordinary expiry and an active preservation hold conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Retention decision record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of an ordinary expiry and an active preservation hold was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Object locks match retention periods.",
+      "id": "S3.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Retention decision record for revision R7 with dated, redacted comparisons of an ordinary expiry and an active preservation hold.",
+      "insufficient_evidence": "Retention decision record without a matching scope, date or outcome for an ordinary expiry and an active preservation hold cannot establish a pass.",
+      "false_positive_conditions": "An extended lock follows a valid preservation order. Verify the explanation independently before dismissal.",
+      "review_digest": "a01b2d06e2157e9935fff5ce876f89aee11aa26a3c054cdbeeec9ebacd428aed"
     }
   ]
 }

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.01.",
       "legacy_binding": "3983a80e3e56ab397233efc86b50370231692377f2f1ac9c25cb270b2bd34587"
+    },
+    {
+      "objective": "Confirm owner identity before enabling organization administration.",
+      "applicability": "SaaS in the approved scope. Include applicable instances covering pending enrollment and completed verification.",
+      "pass_criteria": "New organizations have verified owners. Confirm owner identity before enabling organization administration.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for activation receipt formatting is missed.",
+      "fail_criteria": "A workspace activates for an unverified owner.",
+      "required_evidence": "Activation record with dated outcomes for pending enrollment and completed verification",
+      "verification": "Confirm owner identity before enabling organization administration. Confirm revision and scope against this record — Activation record. Compare expected and actual outcomes for pending enrollment and completed verification.",
+      "remediation": "Gate activation on recorded owner verification.",
+      "retest": "Obtain fresh results for pending enrollment and completed verification after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for pending enrollment and completed verification conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Activation record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of pending enrollment and completed verification was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — New organizations have verified owners.",
+      "id": "SAAS.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Activation record for revision R7 with dated, redacted comparisons of pending enrollment and completed verification.",
+      "insufficient_evidence": "Activation record without a matching scope, date or outcome for pending enrollment and completed verification cannot establish a pass.",
+      "false_positive_conditions": "A federated enrollment provides independent identity confirmation. Verify the explanation independently before dismissal.",
+      "review_digest": "7b8420cd35bda9171b5e4634483e7dd22226740600b7be76c5d9d05150157cf1"
     }
   ],
   "SAAS.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.02.",
       "legacy_binding": "319b55a821bfa1c948865c4aec24a1bf0045555f944722e6e1ea0421da511a5b"
+    },
+    {
+      "objective": "Check the accepted invitation against the intended recipient, workspace and role.",
+      "applicability": "SaaS in the approved scope. Include applicable instances covering invited workspace and a different signed-in account.",
+      "pass_criteria": "Invitation acceptance binds the approved organization and role. Check the accepted invitation against the intended recipient, workspace and role.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for invitation descriptions is missed.",
+      "fail_criteria": "An invitation grants rights in another organization.",
+      "required_evidence": "Invitation lifecycle confirmation with dated outcomes for invited workspace and a different signed-in account",
+      "verification": "Check the accepted invitation against the intended recipient, workspace and role. Confirm revision and scope against this record — Invitation lifecycle confirmation. Compare expected and actual outcomes for invited workspace and a different signed-in account.",
+      "remediation": "Bind invitation acceptance to the approved membership record.",
+      "retest": "Obtain fresh results for invited workspace and a different signed-in account after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for invited workspace and a different signed-in account conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Invitation lifecycle confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of invited workspace and a different signed-in account was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Invitation acceptance binds the approved organization and role.",
+      "id": "SAAS.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Invitation lifecycle confirmation for revision R7 with dated, redacted comparisons of invited workspace and a different signed-in account.",
+      "insufficient_evidence": "Invitation lifecycle confirmation without a matching scope, date or outcome for invited workspace and a different signed-in account cannot establish a pass.",
+      "false_positive_conditions": "An authorized account alias resolves to the invited principal. Verify the explanation independently before dismissal.",
+      "review_digest": "8ced184a6dfe12809a93f8392f77c61ff1a2a859aeaa9a53a84677c839e0d08e"
     }
   ],
   "SAAS.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.03.",
       "legacy_binding": "58f93c7564d942011c907e25f544bb7cabaef48658569e87c1dd9be054a41cb5"
+    },
+    {
+      "objective": "Ensure the successor accepts before the last administrator leaves.",
+      "applicability": "SaaS in the approved scope. Include applicable instances covering accepted transfer and declined handover.",
+      "pass_criteria": "Ownership transfers maintain administrative continuity. Ensure the successor accepts before the last administrator leaves.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for handover notification layout is missed.",
+      "fail_criteria": "A transfer leaves no active organization administrator.",
+      "required_evidence": "Responsibility transfer record with dated outcomes for accepted transfer and declined handover",
+      "verification": "Ensure the successor accepts before the last administrator leaves. Confirm revision and scope against this record — Responsibility transfer record. Compare expected and actual outcomes for accepted transfer and declined handover.",
+      "remediation": "Require successor acceptance before withdrawing final ownership.",
+      "retest": "Obtain fresh results for accepted transfer and declined handover after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for accepted transfer and declined handover conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Responsibility transfer record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of accepted transfer and declined handover was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Ownership transfers maintain administrative continuity.",
+      "id": "SAAS.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Responsibility transfer record for revision R7 with dated, redacted comparisons of accepted transfer and declined handover.",
+      "insufficient_evidence": "Responsibility transfer record without a matching scope, date or outcome for accepted transfer and declined handover cannot establish a pass.",
+      "false_positive_conditions": "A verified secondary owner maintains continuity. Verify the explanation independently before dismissal.",
+      "review_digest": "e7e48d6c4ec4a2953a765fd9c4043e2c2c0a51ebceee6509dc5851cdcc1767af"
     }
   ],
   "SAAS.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.04.",
       "legacy_binding": "9e748b2cefe6ffb96b4dbba7f97e23dd9c573ab308a4c732b35cfc801356b997"
+    },
+    {
+      "objective": "Expire tenant-specific support sessions with their approved ticket.",
+      "applicability": "SaaS in the approved scope. Include applicable instances covering open support case and expired authorization.",
+      "pass_criteria": "Support access to customer workspaces has a reason and end time. Expire tenant-specific support sessions with their approved ticket.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for support session summaries is missed.",
+      "fail_criteria": "Support access continues after the ticket window.",
+      "required_evidence": "Redacted support ticket with dated outcomes for open support case and expired authorization",
+      "verification": "Expire tenant-specific support sessions with their approved ticket. Confirm revision and scope against this record — Redacted support ticket. Compare expected and actual outcomes for open support case and expired authorization.",
+      "remediation": "Enforce temporary workspace grants with end times.",
+      "retest": "Obtain fresh results for open support case and expired authorization after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for open support case and expired authorization conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted support ticket or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of open support case and expired authorization was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Support access to customer workspaces has a reason and end time.",
+      "id": "SAAS.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted support ticket for revision R7 with dated, redacted comparisons of open support case and expired authorization.",
+      "insufficient_evidence": "Redacted support ticket without a matching scope, date or outcome for open support case and expired authorization cannot establish a pass.",
+      "false_positive_conditions": "A separate incident grants an independently approved interval. Verify the explanation independently before dismissal.",
+      "review_digest": "e21fe4e617e45c0a61227a69832a9942d03f60c83b061bc8f9b7e91c5c599959"
     }
   ],
   "SAAS.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.05.",
       "legacy_binding": "9c799ce23b155a753c1f2834f9d9e1b65d681d218d6c0e491ad338a16f8f1d2f"
+    },
+    {
+      "objective": "Apply entitlement changes to active sessions and background enforcement.",
+      "applicability": "SaaS in the approved scope. Include applicable instances covering upgrade activation and downgrade after grace.",
+      "pass_criteria": "Subscription changes reconcile features and organization limits. Apply entitlement changes to active sessions and background enforcement.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for plan comparison labels is missed.",
+      "fail_criteria": "A downgraded organization retains a restricted feature indefinitely.",
+      "required_evidence": "Plan matrix and change log with dated outcomes for upgrade activation and downgrade after grace",
+      "verification": "Apply entitlement changes to active sessions and background enforcement. Confirm revision and scope against this record — Plan matrix and change log. Compare expected and actual outcomes for upgrade activation and downgrade after grace.",
+      "remediation": "Refresh entitlement state across serving processes.",
+      "retest": "Obtain fresh results for upgrade activation and downgrade after grace after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for upgrade activation and downgrade after grace conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Plan matrix and change log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of upgrade activation and downgrade after grace was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Subscription changes reconcile features and organization limits.",
+      "id": "SAAS.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Plan matrix and change log for revision R7 with dated, redacted comparisons of upgrade activation and downgrade after grace.",
+      "insufficient_evidence": "Plan matrix and change log without a matching scope, date or outcome for upgrade activation and downgrade after grace cannot establish a pass.",
+      "false_positive_conditions": "An approved billing grace window delays removal. Verify the explanation independently before dismissal.",
+      "review_digest": "e3d137faa718c08bad143c5b4f9eac4d1331868f11af51f8b20812831067c2d3"
     }
   ],
   "SAAS.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.06.",
       "legacy_binding": "c3e35ad78aabe8e3350379e70a8794b804354fb6440275b281a7ef3f11f37ba6"
+    },
+    {
+      "objective": "Reconcile restored identities and records to the selected organization.",
+      "applicability": "SaaS in the approved scope. Include applicable instances covering target workspace and unrelated tenant inventory.",
+      "pass_criteria": "Single-organization restores have documented data boundaries. Reconcile restored identities and records to the selected organization.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for drill report timing is missed.",
+      "fail_criteria": "A single-customer recovery restores unrelated tenant records.",
+      "required_evidence": "Isolated restore drill record with dated outcomes for target workspace and unrelated tenant inventory",
+      "verification": "Reconcile restored identities and records to the selected organization. Confirm revision and scope against this record — Isolated restore drill record. Compare expected and actual outcomes for target workspace and unrelated tenant inventory.",
+      "remediation": "Filter restored data and verify ownership before publication.",
+      "retest": "Obtain fresh results for target workspace and unrelated tenant inventory after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for target workspace and unrelated tenant inventory conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Isolated restore drill record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of target workspace and unrelated tenant inventory was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Single-organization restores have documented data boundaries.",
+      "id": "SAAS.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Isolated restore drill record for revision R7 with dated, redacted comparisons of target workspace and unrelated tenant inventory.",
+      "insufficient_evidence": "Isolated restore drill record without a matching scope, date or outcome for target workspace and unrelated tenant inventory cannot establish a pass.",
+      "false_positive_conditions": "Authorized global reference tables appear in both workspaces. Verify the explanation independently before dismissal.",
+      "review_digest": "d6642fb63a31c6aebf636c5114ebbfb721e5fcc21ef3d55e8cc43c82001d9502"
     }
   ],
   "SAAS.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.07.",
       "legacy_binding": "e9d6514d53cf961ef18620eada75abf1880b118490be4c98bfddfbac0f19cec0"
+    },
+    {
+      "objective": "Track closure through final export, access removal and disposal milestones.",
+      "applicability": "SaaS in the approved scope. Include applicable instances covering scheduled export and post-closure access.",
+      "pass_criteria": "Organization closure covers exports, access and removal deadlines. Track closure through final export, access removal and disposal milestones.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for closure reminder frequency is missed.",
+      "fail_criteria": "Closed organization credentials remain active after cutoff.",
+      "required_evidence": "Closure checklist with dated outcomes for scheduled export and post-closure access",
+      "verification": "Track closure through final export, access removal and disposal milestones. Confirm revision and scope against this record — Closure checklist. Compare expected and actual outcomes for scheduled export and post-closure access.",
+      "remediation": "Revoke memberships and reconcile remaining closure steps.",
+      "retest": "Obtain fresh results for scheduled export and post-closure access after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for scheduled export and post-closure access conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Closure checklist or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of scheduled export and post-closure access was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Organization closure covers exports, access and removal deadlines.",
+      "id": "SAAS.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Closure checklist for revision R7 with dated, redacted comparisons of scheduled export and post-closure access.",
+      "insufficient_evidence": "Closure checklist without a matching scope, date or outcome for scheduled export and post-closure access cannot establish a pass.",
+      "false_positive_conditions": "A limited approved export window remains active before disposal. Verify the explanation independently before dismissal.",
+      "review_digest": "bc96c4efd605e3cae85b45f40d2e9c442dd33342418455e9b84e229a006726c4"
     }
   ]
 }

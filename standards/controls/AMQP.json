@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.01.",
       "legacy_binding": "707cef04edfd46a75fea7924a9374fac37601450b786d3c60b14f60988c91474"
+    },
+    {
+      "objective": "Restrict effective grants to the assigned domain.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering own-domain and unrelated queue reads.",
+      "pass_criteria": "Virtual hosts isolate business domains. Restrict effective grants to the assigned domain.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for domain naming is missed.",
+      "fail_criteria": "A billing consumer reads another domain.",
+      "required_evidence": "Vhost register with dated outcomes for own-domain and unrelated queue reads",
+      "verification": "Restrict effective grants to the assigned domain. Confirm revision and scope against this record — Vhost register. Compare expected and actual outcomes for own-domain and unrelated queue reads.",
+      "remediation": "Separate virtual host grants by service identity.",
+      "retest": "Obtain fresh results for own-domain and unrelated queue reads after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for own-domain and unrelated queue reads conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Vhost register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of own-domain and unrelated queue reads was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Virtual hosts isolate business domains.",
+      "id": "AMQP.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Vhost register for revision R7 with dated, redacted comparisons of own-domain and unrelated queue reads.",
+      "insufficient_evidence": "Vhost register without a matching scope, date or outcome for own-domain and unrelated queue reads cannot establish a pass.",
+      "false_positive_conditions": "An authorized bridge spans the two domains. Verify the explanation independently before dismissal.",
+      "review_digest": "d0f01c7b9beefc59c69c5d9f3ea9e2230d5c655ca11ee4dc8eb32af299ee2094"
     }
   ],
   "AMQP.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.02.",
       "legacy_binding": "4863e15f4e876ba6a7cb1e95539b1f98cfeaba9106d33c5e310f5116900c9a6a"
+    },
+    {
+      "objective": "Reconcile active routing keys with approved destination queues.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering matching and nonmatching routing keys.",
+      "pass_criteria": "Exchange bindings match intended recipients. Reconcile active routing keys with approved destination queues.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for topology diagrams is missed.",
+      "fail_criteria": "A binding duplicates orders to an unrelated subscriber.",
+      "required_evidence": "Binding map with dated outcomes for matching and nonmatching routing keys",
+      "verification": "Reconcile active routing keys with approved destination queues. Confirm revision and scope against this record — Binding map. Compare expected and actual outcomes for matching and nonmatching routing keys.",
+      "remediation": "Remove surplus bindings and restore approved routes.",
+      "retest": "Obtain fresh results for matching and nonmatching routing keys after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for matching and nonmatching routing keys conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Binding map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of matching and nonmatching routing keys was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Exchange bindings match intended recipients.",
+      "id": "AMQP.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Binding map for revision R7 with dated, redacted comparisons of matching and nonmatching routing keys.",
+      "insufficient_evidence": "Binding map without a matching scope, date or outcome for matching and nonmatching routing keys cannot establish a pass.",
+      "false_positive_conditions": "A documented audit subscriber receives a separate copy. Verify the explanation independently before dismissal.",
+      "review_digest": "825facd5457a72f83e6723af69c81af0380ef33cbe04c4b3a2b1d98861774541"
     }
   ],
   "AMQP.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.03.",
       "legacy_binding": "763ec99b0392428967610540cbe155b59541400106e74b531035dcc0b7fc693c"
+    },
+    {
+      "objective": "Apply limits to every dead letter destination.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering messages immediately before and after expiry.",
+      "pass_criteria": "Dead letter queues have approved retention. Apply limits to every dead letter destination.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for backlog age summaries is missed.",
+      "fail_criteria": "Rejected messages survive their approved window.",
+      "required_evidence": "Queue policy with dated outcomes for messages immediately before and after expiry",
+      "verification": "Apply limits to every dead letter destination. Confirm revision and scope against this record — Queue policy. Compare expected and actual outcomes for messages immediately before and after expiry.",
+      "remediation": "Set expiry and enforce archival disposal.",
+      "retest": "Obtain fresh results for messages immediately before and after expiry after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for messages immediately before and after expiry conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Queue policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of messages immediately before and after expiry was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Dead letter queues have approved retention.",
+      "id": "AMQP.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Queue policy for revision R7 with dated, redacted comparisons of messages immediately before and after expiry.",
+      "insufficient_evidence": "Queue policy without a matching scope, date or outcome for messages immediately before and after expiry cannot establish a pass.",
+      "false_positive_conditions": "A retained count represents metadata only. Verify the explanation independently before dismissal.",
+      "review_digest": "d5d792acc403f1aef0085a5e4d6ba3cd3afb5d7c0979a8c38be0dcd471f10b49"
     }
   ],
   "AMQP.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.04.",
       "legacy_binding": "9a2bf9a93df8a11e0172e6e89634d2256556ccdcb315e5998b40dabb71decfc1"
+    },
+    {
+      "objective": "Bind consent to the replay batch and destination.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering approved batch and a different destination.",
+      "pass_criteria": "Message replay requires operator approval. Bind consent to the replay batch and destination.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for replay batch annotations is missed.",
+      "fail_criteria": "A retry batch is replayed outside approval.",
+      "required_evidence": "Replay log with dated outcomes for approved batch and a different destination",
+      "verification": "Bind consent to the replay batch and destination. Confirm revision and scope against this record — Replay log. Compare expected and actual outcomes for approved batch and a different destination.",
+      "remediation": "Restrict replay to authorized batch identifiers.",
+      "retest": "Obtain fresh results for approved batch and a different destination after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved batch and a different destination conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Replay log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved batch and a different destination was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Message replay requires operator approval.",
+      "id": "AMQP.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Replay log for revision R7 with dated, redacted comparisons of approved batch and a different destination.",
+      "insufficient_evidence": "Replay log without a matching scope, date or outcome for approved batch and a different destination cannot establish a pass.",
+      "false_positive_conditions": "Automatic delivery retry is distinct from operator replay. Verify the explanation independently before dismissal.",
+      "review_digest": "67222001295f51d46350a628486fb43046e3efa513f0d2ba51599d33412a8a4f"
     }
   ],
   "AMQP.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.05.",
       "legacy_binding": "da2c479ed6f88e0efd4f8491404902f2538a4b4c49be023910767b1856799dfd"
+    },
+    {
+      "objective": "Acknowledge only at the agreed durable processing point.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering successful commit and interrupted processing.",
+      "pass_criteria": "Consumer acknowledgement timing matches the documented persistence point. Acknowledge only at the agreed durable processing point.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for commit latency reporting is missed.",
+      "fail_criteria": "A consumer acknowledges before required persistence.",
+      "required_evidence": "Consumer contract with dated outcomes for successful commit and interrupted processing",
+      "verification": "Acknowledge only at the agreed durable processing point. Confirm revision and scope against this record — Consumer contract. Compare expected and actual outcomes for successful commit and interrupted processing.",
+      "remediation": "Move acknowledgment after durable commit.",
+      "retest": "Obtain fresh results for successful commit and interrupted processing after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for successful commit and interrupted processing conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Consumer contract or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of successful commit and interrupted processing was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Consumer acknowledgement timing matches the documented persistence point.",
+      "id": "AMQP.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Consumer contract for revision R7 with dated, redacted comparisons of successful commit and interrupted processing.",
+      "insufficient_evidence": "Consumer contract without a matching scope, date or outcome for successful commit and interrupted processing cannot establish a pass.",
+      "false_positive_conditions": "A durable inbox satisfies the agreed persistence contract. Verify the explanation independently before dismissal.",
+      "review_digest": "a15db6015e0a804a38caae5c38127a3211d73132a22553836ab1092c86b370cd"
     }
   ],
   "AMQP.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.06.",
       "legacy_binding": "5170a9c8dad725718533c2abffb78cddce4b6006bbd3eab3c06c02fd61fb6603"
+    },
+    {
+      "objective": "Reconcile each remote endpoint with its approved domain.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering active peer and retired endpoint.",
+      "pass_criteria": "Federation links have identified peers. Reconcile each remote endpoint with its approved domain.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for peer aliases is missed.",
+      "fail_criteria": "A federation link targets an unknown peer.",
+      "required_evidence": "Peer roster with dated outcomes for active peer and retired endpoint",
+      "verification": "Reconcile each remote endpoint with its approved domain. Confirm revision and scope against this record — Peer roster. Compare expected and actual outcomes for active peer and retired endpoint.",
+      "remediation": "Disable unmatched links and reconcile peer identities.",
+      "retest": "Obtain fresh results for active peer and retired endpoint after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for active peer and retired endpoint conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Peer roster or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of active peer and retired endpoint was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Federation links have identified peers.",
+      "id": "AMQP.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Peer roster for revision R7 with dated, redacted comparisons of active peer and retired endpoint.",
+      "insufficient_evidence": "Peer roster without a matching scope, date or outcome for active peer and retired endpoint cannot establish a pass.",
+      "false_positive_conditions": "A documented alias resolves to the registered cluster. Verify the explanation independently before dismissal.",
+      "review_digest": "6de4b140ed7e16c36bd5de60cfca4401af30c6cae421895aa07ae2615f6d2f63"
     }
   ],
   "AMQP.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.07.",
       "legacy_binding": "3fdd06d5a8bb0fe3d873e124e2274789eb69a5f3508cc195a57d6ef22902a927"
+    },
+    {
+      "objective": "Associate backlog thresholds with named responders and review receipts.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering a transient spike and sustained growth.",
+      "pass_criteria": "Queue growth triggers capacity review. Associate backlog thresholds with named responders and review receipts.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for capacity forecast frequency is missed.",
+      "fail_criteria": "Sustained growth passes its threshold without review.",
+      "required_evidence": "Alert history with dated outcomes for a transient spike and sustained growth",
+      "verification": "Associate backlog thresholds with named responders and review receipts. Confirm revision and scope against this record — Alert history. Compare expected and actual outcomes for a transient spike and sustained growth.",
+      "remediation": "Restore backlog alerts and capacity escalation.",
+      "retest": "Obtain fresh results for a transient spike and sustained growth after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for a transient spike and sustained growth conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Alert history or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a transient spike and sustained growth was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Queue growth triggers capacity review.",
+      "id": "AMQP.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Alert history for revision R7 with dated, redacted comparisons of a transient spike and sustained growth.",
+      "insufficient_evidence": "Alert history without a matching scope, date or outcome for a transient spike and sustained growth cannot establish a pass.",
+      "false_positive_conditions": "The spike ended before the observation window. Verify the explanation independently before dismissal.",
+      "review_digest": "1b2bbbda8488696998007bed3b1e5f325580152dc8156a192932a7217aa6cd48"
     }
   ]
 }

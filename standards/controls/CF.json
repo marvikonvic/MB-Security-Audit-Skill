@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.01.",
       "legacy_binding": "dfbaa229464a76cecc609c1aa5356829101b0e00e69f4407bc2e2ac039a36e51"
+    },
+    {
+      "objective": "Check zone scope and actions for each administrative principal.",
+      "applicability": "Cloudflare and CDN in the approved scope. Include applicable instances covering assigned zone and unrelated zone.",
+      "pass_criteria": "Domain and token administration follows least privilege. Check zone scope and actions for each administrative principal.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for zone grant summaries is missed.",
+      "fail_criteria": "A single-zone token controls unrelated zones.",
+      "required_evidence": "Zone and token grant matrix with dated outcomes for assigned zone and unrelated zone",
+      "verification": "Check zone scope and actions for each administrative principal. Confirm revision and scope against this record — Zone and token grant matrix. Compare expected and actual outcomes for assigned zone and unrelated zone.",
+      "remediation": "Narrow token resources and remove obsolete roles.",
+      "retest": "Obtain fresh results for assigned zone and unrelated zone after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for assigned zone and unrelated zone conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Zone and token grant matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of assigned zone and unrelated zone was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Domain and token administration follows least privilege.",
+      "id": "CF.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Zone and token grant matrix for revision R7 with dated, redacted comparisons of assigned zone and unrelated zone.",
+      "insufficient_evidence": "Zone and token grant matrix without a matching scope, date or outcome for assigned zone and unrelated zone cannot establish a pass.",
+      "false_positive_conditions": "An account overview lists zones without edit authority. Verify the explanation independently before dismissal.",
+      "review_digest": "6a98d03b960739e0e08d228c5cbb3d4e3aea5ca9db6dbbdfa16719d891e2d57f"
     }
   ],
   "CF.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.02.",
       "legacy_binding": "94da6875a3bacfbadd54fadf44100a11014cd72e5ab9c0e93a106d5d7cc759a6"
+    },
+    {
+      "objective": "Confirm verified encrypted connections on every origin leg.",
+      "applicability": "Cloudflare and CDN in the approved scope. Include applicable instances covering primary and fallback certificate outcomes.",
+      "pass_criteria": "Origin connections verify the origin certificate and encrypt traffic. Confirm verified encrypted connections on every origin leg.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for renewal reminders is missed.",
+      "fail_criteria": "An alternate origin accepts an unverified certificate.",
+      "required_evidence": "Origin authentication and transport settings with dated outcomes for primary and fallback certificate outcomes",
+      "verification": "Confirm verified encrypted connections on every origin leg. Confirm revision and scope against this record — Origin authentication and transport settings. Compare expected and actual outcomes for primary and fallback certificate outcomes.",
+      "remediation": "Require origin identity validation on all routes.",
+      "retest": "Obtain fresh results for primary and fallback certificate outcomes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary and fallback certificate outcomes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Origin authentication and transport settings or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary and fallback certificate outcomes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Origin connections verify the origin certificate and encrypt traffic.",
+      "id": "CF.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Origin authentication and transport settings for revision R7 with dated, redacted comparisons of primary and fallback certificate outcomes.",
+      "insufficient_evidence": "Origin authentication and transport settings without a matching scope, date or outcome for primary and fallback certificate outcomes cannot establish a pass.",
+      "false_positive_conditions": "A private issuer is explicitly trusted by the edge. Verify the explanation independently before dismissal.",
+      "review_digest": "8a835db642c20b5c25656111586b874643327177107162fc0ece0bf6ca331a90"
     }
   ],
   "CF.03": [
@@ -97,6 +157,40 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.03.",
       "legacy_binding": "a2742289e0b1d68730a8d01d5edfe91257b241d05fe476cd8f778560a00f43ad"
+    },
+    {
+      "objective": "Exclude personalized responses from shared reuse.",
+      "applicability": "Cloudflare and CDN in the approved scope. Include applicable instances covering two customers and an anonymous cache hit.",
+      "pass_criteria": "Shared cache rules respect private routes and sessions. Exclude personalized responses from shared reuse.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cache disposition charts is missed.",
+      "fail_criteria": "A second session receives private cached content.",
+      "required_evidence": "Cache bypass rules and session tests with dated outcomes for two customers and an anonymous cache hit",
+      "verification": "Exclude personalized responses from shared reuse. Confirm revision and scope against this record — Cache bypass rules and session tests. Compare expected and actual outcomes for two customers and an anonymous cache hit.",
+      "remediation": "Separate public caching from authenticated responses.",
+      "retest": "Obtain fresh results for two customers and an anonymous cache hit after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for two customers and an anonymous cache hit conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Cache bypass rules and session tests or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of two customers and an anonymous cache hit was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Shared cache rules respect private routes and sessions.",
+      "id": "CF.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.21",
+        "MAG.11",
+        "VCL.03"
+      ],
+      "evidence_example": "Cache bypass rules and session tests for revision R7 with dated, redacted comparisons of two customers and an anonymous cache hit.",
+      "insufficient_evidence": "Cache bypass rules and session tests without a matching scope, date or outcome for two customers and an anonymous cache hit cannot establish a pass.",
+      "false_positive_conditions": "The matching content is a public page fragment. Verify the explanation independently before dismissal.",
+      "review_digest": "25a568cbce0b0b136c0764286ffa227c871f048822716a711a05d47ddd38c0b1"
     }
   ],
   "CF.04": [
@@ -129,6 +223,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.04.",
       "legacy_binding": "456c0bc41830a1256a81bdcd05e67e89c2bf2854535c9980a130fc26540b40b8"
+    },
+    {
+      "objective": "Include actor, time, affected zone and before and after state.",
+      "applicability": "Cloudflare and CDN in the approved scope. Include applicable instances covering manual DNS edit and automated CDN change.",
+      "pass_criteria": "DNS and CDN rule changes leave an audit trail. Include actor, time, affected zone and before and after state.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for change ticket cross-links is missed.",
+      "fail_criteria": "A production DNS change has no attributable event.",
+      "required_evidence": "Dated DNS and CDN change log with dated outcomes for manual DNS edit and automated CDN change",
+      "verification": "Include actor, time, affected zone and before and after state. Confirm revision and scope against this record — Dated DNS and CDN change log. Compare expected and actual outcomes for manual DNS edit and automated CDN change.",
+      "remediation": "Enable zone change recording and reconcile deployment identities.",
+      "retest": "Obtain fresh results for manual DNS edit and automated CDN change after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for manual DNS edit and automated CDN change conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Dated DNS and CDN change log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of manual DNS edit and automated CDN change was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — DNS and CDN rule changes leave an audit trail.",
+      "id": "CF.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated DNS and CDN change log for revision R7 with dated, redacted comparisons of manual DNS edit and automated CDN change.",
+      "insufficient_evidence": "Dated DNS and CDN change log without a matching scope, date or outcome for manual DNS edit and automated CDN change cannot establish a pass.",
+      "false_positive_conditions": "An automation identity links to a named approved change. Verify the explanation independently before dismissal.",
+      "review_digest": "7fde68d975a03c4209385b80f45f9922884ab4e382f38967bf134f7f96af44ef"
     }
   ]
 }

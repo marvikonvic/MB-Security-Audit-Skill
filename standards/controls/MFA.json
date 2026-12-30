@@ -97,6 +97,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.02.",
       "legacy_binding": "b768ae10560941dcc9b1f7cf19185341025a3303dd90c761b7203d90f3ac8f9c"
+    },
+    {
+      "objective": "Match each active relying party to approved sign-in domains.",
+      "applicability": "MFA and Passkeys in the approved scope. Include applicable instances covering approved domain and removed alias.",
+      "pass_criteria": "Passkey relying parties have verified domains. Match each active relying party to approved sign-in domains.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for domain inventory ordering is missed.",
+      "fail_criteria": "A relying party includes a retired domain.",
+      "required_evidence": "Domain register with dated outcomes for approved domain and removed alias",
+      "verification": "Match each active relying party to approved sign-in domains. Confirm revision and scope against this record — Domain register. Compare expected and actual outcomes for approved domain and removed alias.",
+      "remediation": "Restrict registration to verified domain assignments.",
+      "retest": "Obtain fresh results for approved domain and removed alias after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved domain and removed alias conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Domain register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved domain and removed alias was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Passkey relying parties have verified domains.",
+      "id": "MFA.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Domain register for revision R7 with dated, redacted comparisons of approved domain and removed alias.",
+      "insufficient_evidence": "Domain register without a matching scope, date or outcome for approved domain and removed alias cannot establish a pass.",
+      "false_positive_conditions": "Several approved subdomains share a verified parent. Verify the explanation independently before dismissal.",
+      "review_digest": "c8ef0e4d834f288d4b44044e2b9002afdfde9987e219e499c9c213ee30ea72f7"
     }
   ],
   "MFA.03": [
@@ -131,6 +161,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.03.",
       "legacy_binding": "049680f40d75137a9b79f1b27bde976ae0ac102b96391af90fe58489855280d1"
+    },
+    {
+      "objective": "Verify identity before activating a replacement factor.",
+      "applicability": "MFA and Passkeys in the approved scope. Include applicable instances covering verified replacement and incomplete recovery request.",
+      "pass_criteria": "Factor replacement requires identity verification. Verify identity before activating a replacement factor.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for replacement receipt layout is missed.",
+      "fail_criteria": "Support replaces a factor without the required identity check.",
+      "required_evidence": "Replacement record with dated outcomes for verified replacement and incomplete recovery request",
+      "verification": "Verify identity before activating a replacement factor. Confirm revision and scope against this record — Replacement record. Compare expected and actual outcomes for verified replacement and incomplete recovery request.",
+      "remediation": "Require independent recovery verification before enrollment.",
+      "retest": "Obtain fresh results for verified replacement and incomplete recovery request after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for verified replacement and incomplete recovery request conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Replacement record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of verified replacement and incomplete recovery request was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Factor replacement requires identity verification.",
+      "id": "MFA.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.16"
+      ],
+      "evidence_example": "Replacement record for revision R7 with dated, redacted comparisons of verified replacement and incomplete recovery request.",
+      "insufficient_evidence": "Replacement record without a matching scope, date or outcome for verified replacement and incomplete recovery request cannot establish a pass.",
+      "false_positive_conditions": "An upstream recovery service supplies a linked verification receipt. Verify the explanation independently before dismissal.",
+      "review_digest": "b2bed3340381eb6ab020f1a4adefd307adc73aba6f99938abdcb6b4e1dbb4cb4"
     }
   ],
   "MFA.04": [
@@ -163,6 +225,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.04.",
       "legacy_binding": "7946651ef5fda47f93efe84c43c01cd365b519fa8e627fb76199234366d3c15f"
+    },
+    {
+      "objective": "Confirm one recovery code can be retired without retaining its authority.",
+      "applicability": "MFA and Passkeys in the approved scope. Include applicable instances covering revoked code and another active code.",
+      "pass_criteria": "Recovery codes are individually revocable. Confirm one recovery code can be retired without retaining its authority.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for revocation report grouping is missed.",
+      "fail_criteria": "A revoked code remains eligible for recovery.",
+      "required_evidence": "Recovery procedure with dated outcomes for revoked code and another active code",
+      "verification": "Confirm one recovery code can be retired without retaining its authority. Confirm revision and scope against this record — Recovery procedure. Compare expected and actual outcomes for revoked code and another active code.",
+      "remediation": "Enforce individual revocation state across recovery services.",
+      "retest": "Obtain fresh results for revoked code and another active code after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for revoked code and another active code conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Recovery procedure or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of revoked code and another active code was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Recovery codes are individually revocable.",
+      "id": "MFA.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Recovery procedure for revision R7 with dated, redacted comparisons of revoked code and another active code.",
+      "insufficient_evidence": "Recovery procedure without a matching scope, date or outcome for revoked code and another active code cannot establish a pass.",
+      "false_positive_conditions": "A masked code suffix is shared by different records. Verify the explanation independently before dismissal.",
+      "review_digest": "b3d003fd8f7f1737e06e04d5c2a06ebf41dd0730a98f4d612b149b80ba20f294"
     }
   ],
   "MFA.05": [
@@ -195,6 +287,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.05.",
       "legacy_binding": "738ef9f1b479dcd54f345a2a5b99b9d84507c9d8633cc6e4bc5195370d109ffc"
+    },
+    {
+      "objective": "Verify enforcement resumes automatically or through documented closure.",
+      "applicability": "MFA and Passkeys in the approved scope. Include applicable instances covering last exempt interval and first required challenge.",
+      "pass_criteria": "Temporary exemptions have end dates. Verify enforcement resumes automatically or through documented closure.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for expiry reminder timing is missed.",
+      "fail_criteria": "An exemption remains usable beyond its approved end.",
+      "required_evidence": "Exemption list with dated outcomes for last exempt interval and first required challenge",
+      "verification": "Verify enforcement resumes automatically or through documented closure. Confirm revision and scope against this record — Exemption list. Compare expected and actual outcomes for last exempt interval and first required challenge.",
+      "remediation": "Restore enforcement and schedule expiry reconciliation.",
+      "retest": "Obtain fresh results for last exempt interval and first required challenge after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for last exempt interval and first required challenge conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Exemption list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of last exempt interval and first required challenge was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Temporary exemptions have end dates.",
+      "id": "MFA.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exemption list for revision R7 with dated, redacted comparisons of last exempt interval and first required challenge.",
+      "insufficient_evidence": "Exemption list without a matching scope, date or outcome for last exempt interval and first required challenge cannot establish a pass.",
+      "false_positive_conditions": "An independently approved extension covers the observed date. Verify the explanation independently before dismissal.",
+      "review_digest": "dc0b7ec10a5c02ae7025abff125af058972cd19e9d6fdae397c341bd3680960f"
     }
   ],
   "MFA.06": [
@@ -227,6 +349,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.06.",
       "legacy_binding": "11c9edd020baa9b6ef258cd8501c96cf527f7ecc428d13e8347d1520a6490890"
+    },
+    {
+      "objective": "Match each reported loss to retirement of affected credentials.",
+      "applicability": "MFA and Passkeys in the approved scope. Include applicable instances covering lost device and retained registered device.",
+      "pass_criteria": "Lost devices trigger credential retirement. Match each reported loss to retirement of affected credentials.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for device alias formatting is missed.",
+      "fail_criteria": "A lost device retains an active account credential.",
+      "required_evidence": "Loss record with dated outcomes for lost device and retained registered device",
+      "verification": "Match each reported loss to retirement of affected credentials. Confirm revision and scope against this record — Loss record. Compare expected and actual outcomes for lost device and retained registered device.",
+      "remediation": "Retire affected credentials and reconcile remaining devices.",
+      "retest": "Obtain fresh results for lost device and retained registered device after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for lost device and retained registered device conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Loss record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of lost device and retained registered device was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Lost devices trigger credential retirement.",
+      "id": "MFA.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Loss record for revision R7 with dated, redacted comparisons of lost device and retained registered device.",
+      "insufficient_evidence": "Loss record without a matching scope, date or outcome for lost device and retained registered device cannot establish a pass.",
+      "false_positive_conditions": "A replacement device has the same user-facing label. Verify the explanation independently before dismissal.",
+      "review_digest": "7243a0b2fd5c81b0b71c54e75d6e7282a03e1c94f51c876c7e60c1616b87354d"
     }
   ],
   "MFA.07": [
@@ -259,6 +411,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.07.",
       "legacy_binding": "5290115a80fbd92f82a3c9e14dc65a3881af4a6a7a9173a4bdd91798c66ac4d8"
+    },
+    {
+      "objective": "Correlate changes with delivery to the existing trusted contact.",
+      "applicability": "MFA and Passkeys in the approved scope. Include applicable instances covering new enrollment and factor removal.",
+      "pass_criteria": "Enrollment changes notify account owners. Correlate changes with delivery to the existing trusted contact.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for delivery latency summaries is missed.",
+      "fail_criteria": "An added factor generates no owner notification.",
+      "required_evidence": "Notification receipt with dated outcomes for new enrollment and factor removal",
+      "verification": "Correlate changes with delivery to the existing trusted contact. Confirm revision and scope against this record — Notification receipt. Compare expected and actual outcomes for new enrollment and factor removal.",
+      "remediation": "Restore change notifications to a verified owner channel.",
+      "retest": "Obtain fresh results for new enrollment and factor removal after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for new enrollment and factor removal conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Notification receipt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of new enrollment and factor removal was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Enrollment changes notify account owners.",
+      "id": "MFA.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Notification receipt for revision R7 with dated, redacted comparisons of new enrollment and factor removal.",
+      "insufficient_evidence": "Notification receipt without a matching scope, date or outcome for new enrollment and factor removal cannot establish a pass.",
+      "false_positive_conditions": "A batched notice lists both account changes. Verify the explanation independently before dismissal.",
+      "review_digest": "710d44a38f252b5f22e3137f90c57662fe136cd670917344520af76a54857ae4"
     }
   ]
 }

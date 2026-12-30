@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.01.",
       "legacy_binding": "d7d137ed251839b62a8e0d5debff07e2c19bbee769221126ae63235555b08a59"
+    },
+    {
+      "objective": "Partition cache variants by effective tenant and locale.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering two tenants and two languages on one path.",
+      "pass_criteria": "Cache keys account for language and tenant. Partition cache variants by effective tenant and locale.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for variation matrix formatting is missed.",
+      "fail_criteria": "A second storefront receives the first store's localized object.",
+      "required_evidence": "Variation matrix with dated outcomes for two tenants and two languages on one path",
+      "verification": "Partition cache variants by effective tenant and locale. Confirm revision and scope against this record — Variation matrix. Compare expected and actual outcomes for two tenants and two languages on one path.",
+      "remediation": "Include tenant and language in cache variation.",
+      "retest": "Obtain fresh results for two tenants and two languages on one path after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for two tenants and two languages on one path conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Variation matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of two tenants and two languages on one path was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cache keys account for language and tenant.",
+      "id": "VCL.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variation matrix for revision R7 with dated, redacted comparisons of two tenants and two languages on one path.",
+      "insufficient_evidence": "Variation matrix without a matching scope, date or outcome for two tenants and two languages on one path cannot establish a pass.",
+      "false_positive_conditions": "Both variants intentionally reference a shared immutable asset. Verify the explanation independently before dismissal.",
+      "review_digest": "c7880245d087faa72a5066fdb4db21d90977ee9a7a83488eb7d6e2117397a19c"
     }
   ],
   "VCL.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.02.",
       "legacy_binding": "0a75beb2c899a2d4daea581c13adc734272e1e1b912c8435a70e64c19958979e"
+    },
+    {
+      "objective": "Bound stale delivery by the approved content lifetime.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering origin outage before and after final expiry.",
+      "pass_criteria": "Grace windows respect content expiry. Bound stale delivery by the approved content lifetime.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for grace utilization charts is missed.",
+      "fail_criteria": "Expired private material is served during origin failure.",
+      "required_evidence": "Grace policy with dated outcomes for origin outage before and after final expiry",
+      "verification": "Bound stale delivery by the approved content lifetime. Confirm revision and scope against this record — Grace policy. Compare expected and actual outcomes for origin outage before and after final expiry.",
+      "remediation": "Limit grace by content class and absolute expiry.",
+      "retest": "Obtain fresh results for origin outage before and after final expiry after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for origin outage before and after final expiry conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Grace policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of origin outage before and after final expiry was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Grace windows respect content expiry.",
+      "id": "VCL.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Grace policy for revision R7 with dated, redacted comparisons of origin outage before and after final expiry.",
+      "insufficient_evidence": "Grace policy without a matching scope, date or outcome for origin outage before and after final expiry cannot establish a pass.",
+      "false_positive_conditions": "An approved stale window applies to this public resource. Verify the explanation independently before dismissal.",
+      "review_digest": "0cb77abba3b70d98c121bc8fff2ecc7d41caee8fc10e8c184ddc5d708701a83d"
     }
   ],
   "VCL.03": [
@@ -97,6 +157,40 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.03.",
       "legacy_binding": "04e25181d7287a9fccb0014b37f37f1a83e44947a4be1140e911d352153f2678"
+    },
+    {
+      "objective": "Classify cookies before removing them from variation decisions.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering anonymous tracking cookie and authenticated session.",
+      "pass_criteria": "Cookie handling preserves personalization boundaries. Classify cookies before removing them from variation decisions.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cookie register grouping is missed.",
+      "fail_criteria": "A removed session cookie causes cross-user reuse.",
+      "required_evidence": "Cookie classification with dated outcomes for anonymous tracking cookie and authenticated session",
+      "verification": "Classify cookies before removing them from variation decisions. Confirm revision and scope against this record — Cookie classification. Compare expected and actual outcomes for anonymous tracking cookie and authenticated session.",
+      "remediation": "Bypass shared storage for personalized cookie contexts.",
+      "retest": "Obtain fresh results for anonymous tracking cookie and authenticated session after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for anonymous tracking cookie and authenticated session conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Cookie classification or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of anonymous tracking cookie and authenticated session was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cookie handling preserves personalization boundaries.",
+      "id": "VCL.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.21",
+        "MAG.11",
+        "CF.03"
+      ],
+      "evidence_example": "Cookie classification for revision R7 with dated, redacted comparisons of anonymous tracking cookie and authenticated session.",
+      "insufficient_evidence": "Cookie classification without a matching scope, date or outcome for anonymous tracking cookie and authenticated session cannot establish a pass.",
+      "false_positive_conditions": "The discarded cookie affects only anonymous analytics. Verify the explanation independently before dismissal.",
+      "review_digest": "f8d9132664f2121e62ebb4258879f39c4bdbffd08de56141b60ed5c820ed93f1"
     }
   ],
   "VCL.04": [
@@ -129,6 +223,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.04.",
       "legacy_binding": "78b675a5b12e1ffb0f2aae5ac3c7719a87de5086e503c3d6eb7acb4f4dcba395"
+    },
+    {
+      "objective": "Correlate each invalidation with an authorized service identity.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering deployment purge and manual maintenance action.",
+      "pass_criteria": "Purge requests are attributable to a service. Correlate each invalidation with an authorized service identity.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for invalidation receipt labels is missed.",
+      "fail_criteria": "A purge event has no attributable requester.",
+      "required_evidence": "Purge log with dated outcomes for deployment purge and manual maintenance action",
+      "verification": "Correlate each invalidation with an authorized service identity. Confirm revision and scope against this record — Purge log. Compare expected and actual outcomes for deployment purge and manual maintenance action.",
+      "remediation": "Record the calling service and scoped purge reference.",
+      "retest": "Obtain fresh results for deployment purge and manual maintenance action after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for deployment purge and manual maintenance action conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Purge log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of deployment purge and manual maintenance action was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Purge requests are attributable to a service.",
+      "id": "VCL.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Purge log for revision R7 with dated, redacted comparisons of deployment purge and manual maintenance action.",
+      "insufficient_evidence": "Purge log without a matching scope, date or outcome for deployment purge and manual maintenance action cannot establish a pass.",
+      "false_positive_conditions": "A gateway log links the purge to the originating service. Verify the explanation independently before dismissal.",
+      "review_digest": "c68913db95cc65c7694483bce01b754b146c7eae1c5c1469c4ac20c5acc71294"
     }
   ],
   "VCL.05": [
@@ -161,6 +285,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.05.",
       "legacy_binding": "9272a6a5c2657ebd0f65289d5d5c26006bd7f864d592981c8d515b35b2d70955"
+    },
+    {
+      "objective": "Limit warming to approved public response variants.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering public landing page and excluded account route.",
+      "pass_criteria": "Cache warming excludes authenticated content. Limit warming to approved public response variants.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for warm list ordering is missed.",
+      "fail_criteria": "A warming task stores a signed-in account page.",
+      "required_evidence": "Warm list with dated outcomes for public landing page and excluded account route",
+      "verification": "Limit warming to approved public response variants. Confirm revision and scope against this record — Warm list. Compare expected and actual outcomes for public landing page and excluded account route.",
+      "remediation": "Remove authenticated inputs and restrict warm targets.",
+      "retest": "Obtain fresh results for public landing page and excluded account route after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for public landing page and excluded account route conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Warm list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of public landing page and excluded account route was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cache warming excludes authenticated content.",
+      "id": "VCL.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Warm list for revision R7 with dated, redacted comparisons of public landing page and excluded account route.",
+      "insufficient_evidence": "Warm list without a matching scope, date or outcome for public landing page and excluded account route cannot establish a pass.",
+      "false_positive_conditions": "A redirect terminates at a public sign-in page. Verify the explanation independently before dismissal.",
+      "review_digest": "22e5c19a9c7fa6f0afe8ae4d03c516c27a6c30c54e37de061fe764fa9996a262"
     }
   ],
   "VCL.06": [
@@ -193,6 +347,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.06.",
       "legacy_binding": "0a379bd1406c5e7050695ddc4bc661be70f3bce3dc3b4ae3ec636934110b81c2"
+    },
+    {
+      "objective": "Map backend releases to affected objects and confirmed invalidation.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering changed object and unaffected neighboring route.",
+      "pass_criteria": "Backend changes invalidate affected objects. Map backend releases to affected objects and confirmed invalidation.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for backend change annotations is missed.",
+      "fail_criteria": "A changed backend continues serving obsolete cached objects.",
+      "required_evidence": "Change record with dated outcomes for changed object and unaffected neighboring route",
+      "verification": "Map backend releases to affected objects and confirmed invalidation. Confirm revision and scope against this record — Change record. Compare expected and actual outcomes for changed object and unaffected neighboring route.",
+      "remediation": "Invalidate affected variants at backend activation.",
+      "retest": "Obtain fresh results for changed object and unaffected neighboring route after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for changed object and unaffected neighboring route conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Change record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of changed object and unaffected neighboring route was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Backend changes invalidate affected objects.",
+      "id": "VCL.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Change record for revision R7 with dated, redacted comparisons of changed object and unaffected neighboring route.",
+      "insufficient_evidence": "Change record without a matching scope, date or outcome for changed object and unaffected neighboring route cannot establish a pass.",
+      "false_positive_conditions": "A cache namespace change already prevents old object reuse. Verify the explanation independently before dismissal.",
+      "review_digest": "3fed83c5752ac5b48395ac2db7e4141b0a609615983e1c896cecc2ae2e004d8c"
     }
   ],
   "VCL.07": [
@@ -225,6 +409,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.07.",
       "legacy_binding": "60547ea6d9567e55d12be834e6f33be4342448dfef2e0c13790c56b5a792ee52"
+    },
+    {
+      "objective": "Check externally visible cache diagnostics against disclosure policy.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering internal diagnostic view and public cache hit.",
+      "pass_criteria": "Diagnostic headers follow disclosure rules. Check externally visible cache diagnostics against disclosure policy.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for header inventory layout is missed.",
+      "fail_criteria": "A public header exposes a private backend identifier.",
+      "required_evidence": "Header sample with dated outcomes for internal diagnostic view and public cache hit",
+      "verification": "Check externally visible cache diagnostics against disclosure policy. Confirm revision and scope against this record — Header sample. Compare expected and actual outcomes for internal diagnostic view and public cache hit.",
+      "remediation": "Remove internal diagnostics from external response paths.",
+      "retest": "Obtain fresh results for internal diagnostic view and public cache hit after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for internal diagnostic view and public cache hit conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Header sample or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of internal diagnostic view and public cache hit was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Diagnostic headers follow disclosure rules.",
+      "id": "VCL.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Header sample for revision R7 with dated, redacted comparisons of internal diagnostic view and public cache hit.",
+      "insufficient_evidence": "Header sample without a matching scope, date or outcome for internal diagnostic view and public cache hit cannot establish a pass.",
+      "false_positive_conditions": "The visible marker is an approved opaque cache status. Verify the explanation independently before dismissal.",
+      "review_digest": "a0dcbd64a53aaa5e97a061f930be76885eb4ab26c360d76fc35aecb2662f81a4"
     }
   ]
 }

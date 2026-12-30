@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.01.",
       "legacy_binding": "c2fa5989ba09e84800a717a2288a87d014e12c0475207f44063cc7670da5654f"
+    },
+    {
+      "objective": "Assign one effective writer per field and direction.",
+      "applicability": "ERP Integration in the approved scope. Include applicable instances covering authoritative update and competing write.",
+      "pass_criteria": "Each field has an authoritative system. Assign one effective writer per field and direction.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for source matrix grouping is missed.",
+      "fail_criteria": "Two systems overwrite the same price without precedence.",
+      "required_evidence": "Approved source matrix with dated outcomes for authoritative update and competing write",
+      "verification": "Assign one effective writer per field and direction. Confirm revision and scope against this record — Approved source matrix. Compare expected and actual outcomes for authoritative update and competing write.",
+      "remediation": "Set field-level source precedence.",
+      "retest": "Obtain fresh results for authoritative update and competing write after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authoritative update and competing write conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Approved source matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authoritative update and competing write was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Each field has an authoritative system.",
+      "id": "ERP.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved source matrix for revision R7 with dated, redacted comparisons of authoritative update and competing write.",
+      "insufficient_evidence": "Approved source matrix without a matching scope, date or outcome for authoritative update and competing write cannot establish a pass.",
+      "false_positive_conditions": "The second system only mirrors the original value. Verify the explanation independently before dismissal.",
+      "review_digest": "4ca9e4fd52da8e0e0c40e7c910452994f9d5a7a0257760a84b08dbcb9dd17c34"
     }
   ],
   "ERP.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.02.",
       "legacy_binding": "2d9309779c13861f0a1c546f867c2707b6f5ec2b514ff19109883f1fbb2b350a"
+    },
+    {
+      "objective": "Validate unique SKU translation and unit conversion factors.",
+      "applicability": "ERP Integration in the approved scope. Include applicable instances covering single unit and multipack conversions.",
+      "pass_criteria": "Product identifiers and units map unambiguously. Validate unique SKU translation and unit conversion factors.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for unit labels is missed.",
+      "fail_criteria": "Two source products collapse into one target SKU.",
+      "required_evidence": "Versioned SKU and unit map with dated outcomes for single unit and multipack conversions",
+      "verification": "Validate unique SKU translation and unit conversion factors. Confirm revision and scope against this record — Versioned SKU and unit map. Compare expected and actual outcomes for single unit and multipack conversions.",
+      "remediation": "Disambiguate product mappings and units.",
+      "retest": "Obtain fresh results for single unit and multipack conversions after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for single unit and multipack conversions conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Versioned SKU and unit map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of single unit and multipack conversions was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Product identifiers and units map unambiguously.",
+      "id": "ERP.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Versioned SKU and unit map for revision R7 with dated, redacted comparisons of single unit and multipack conversions.",
+      "insufficient_evidence": "Versioned SKU and unit map without a matching scope, date or outcome for single unit and multipack conversions cannot establish a pass.",
+      "false_positive_conditions": "Approved variants intentionally share a parent identifier. Verify the explanation independently before dismissal.",
+      "review_digest": "dae21eedb6a97cc4543c63b201e776cf447bdb8b0c1890bcb5e9d1d3d9cbf90d"
     }
   ],
   "ERP.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.03.",
       "legacy_binding": "781b45aef049dd8b69a1e7f4383e323251f73e957d5025c952830f62f0005ff4"
+    },
+    {
+      "objective": "Reconcile source warehouses with active fulfillment locations.",
+      "applicability": "ERP Integration in the approved scope. Include applicable instances covering active and retired warehouse codes.",
+      "pass_criteria": "Warehouses map to approved locations. Reconcile source warehouses with active fulfillment locations.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for warehouse aliases is missed.",
+      "fail_criteria": "Inventory posts to an unrelated warehouse.",
+      "required_evidence": "ERP and sales location map with dated outcomes for active and retired warehouse codes",
+      "verification": "Reconcile source warehouses with active fulfillment locations. Confirm revision and scope against this record — ERP and sales location map. Compare expected and actual outcomes for active and retired warehouse codes.",
+      "remediation": "Correct location assignments before synchronization.",
+      "retest": "Obtain fresh results for active and retired warehouse codes after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for active and retired warehouse codes conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for ERP and sales location map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of active and retired warehouse codes was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Warehouses map to approved locations.",
+      "id": "ERP.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "ERP and sales location map for revision R7 with dated, redacted comparisons of active and retired warehouse codes.",
+      "insufficient_evidence": "ERP and sales location map without a matching scope, date or outcome for active and retired warehouse codes cannot establish a pass.",
+      "false_positive_conditions": "A virtual fulfillment pool combines approved locations. Verify the explanation independently before dismissal.",
+      "review_digest": "e93492792244f5a3ffd672aac99c712ea34b7c082802eb190dc330887c33050e"
     }
   ],
   "ERP.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.04.",
       "legacy_binding": "85b197bc9e963004dfd6f5e49c646fc99dd93837c9e3b3491be943e3eb1602eb"
+    },
+    {
+      "objective": "Preserve separate zero, absent and inactive states.",
+      "applicability": "ERP Integration in the approved scope. Include applicable instances covering zero stock and omitted quantity on an inactive item.",
+      "pass_criteria": "Zero values, missing values and inactive products have distinct rules. Preserve separate zero, absent and inactive states.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for state example formatting is missed.",
+      "fail_criteria": "An omitted quantity resets stock to zero.",
+      "required_evidence": "Approved state examples with dated outcomes for zero stock and omitted quantity on an inactive item",
+      "verification": "Preserve separate zero, absent and inactive states. Confirm revision and scope against this record — Approved state examples. Compare expected and actual outcomes for zero stock and omitted quantity on an inactive item.",
+      "remediation": "Distinguish absent fields from explicit zero updates.",
+      "retest": "Obtain fresh results for zero stock and omitted quantity on an inactive item after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for zero stock and omitted quantity on an inactive item conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Approved state examples or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of zero stock and omitted quantity on an inactive item was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Zero values, missing values and inactive products have distinct rules.",
+      "id": "ERP.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved state examples for revision R7 with dated, redacted comparisons of zero stock and omitted quantity on an inactive item.",
+      "insufficient_evidence": "Approved state examples without a matching scope, date or outcome for zero stock and omitted quantity on an inactive item cannot establish a pass.",
+      "false_positive_conditions": "The source explicitly defines a full replacement snapshot. Verify the explanation independently before dismissal.",
+      "review_digest": "f40f7af914b2cd1474d1c2843a8460bf97728afbc5faf0050c590615ba194f9d"
     }
   ],
   "ERP.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.05.",
       "legacy_binding": "fc180146fe2d13a2f13fd97947fbbb08bc446e5b8622971e860d51a5c2a20d80"
+    },
+    {
+      "objective": "Apply deterministic ordering and conflict handling.",
+      "applicability": "ERP Integration in the approved scope. Include applicable instances covering late arrival and equal-version conflict.",
+      "pass_criteria": "Late and inconsistent records have defined resolution rules. Apply deterministic ordering and conflict handling.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for conflict report grouping is missed.",
+      "fail_criteria": "A late update replaces a newer confirmed value.",
+      "required_evidence": "Version precedence rules with dated outcomes for late arrival and equal-version conflict",
+      "verification": "Apply deterministic ordering and conflict handling. Confirm revision and scope against this record — Version precedence rules. Compare expected and actual outcomes for late arrival and equal-version conflict.",
+      "remediation": "Enforce source version checks and quarantine conflicts.",
+      "retest": "Obtain fresh results for late arrival and equal-version conflict after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for late arrival and equal-version conflict conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Version precedence rules or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of late arrival and equal-version conflict was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Late and inconsistent records have defined resolution rules.",
+      "id": "ERP.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Version precedence rules for revision R7 with dated, redacted comparisons of late arrival and equal-version conflict.",
+      "insufficient_evidence": "Version precedence rules without a matching scope, date or outcome for late arrival and equal-version conflict cannot establish a pass.",
+      "false_positive_conditions": "A correction carries a newer authoritative sequence. Verify the explanation independently before dismissal.",
+      "review_digest": "b7c90160caaf3121f3db4047d4a0737abf3b3fa89c32fc17863e13af7c85e9b0"
     }
   ],
   "ERP.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.06.",
       "legacy_binding": "6f7aa4f107524170274beb0aa0c6389654e75b15815fe88570381afdcec02f9c"
+    },
+    {
+      "objective": "Resume only after the last committed unit and track rejected rows.",
+      "applicability": "ERP Integration in the approved scope. Include applicable instances covering interrupted batch and resumed rejected item.",
+      "pass_criteria": "Partial imports record the last confirmed unit and rejected rows. Resume only after the last committed unit and track rejected rows.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for checkpoint annotations is missed.",
+      "fail_criteria": "Restart skips an uncommitted batch item.",
+      "required_evidence": "Redacted batch log with dated outcomes for interrupted batch and resumed rejected item",
+      "verification": "Resume only after the last committed unit and track rejected rows. Confirm revision and scope against this record — Redacted batch log. Compare expected and actual outcomes for interrupted batch and resumed rejected item.",
+      "remediation": "Persist commit checkpoints and rejection references.",
+      "retest": "Obtain fresh results for interrupted batch and resumed rejected item after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for interrupted batch and resumed rejected item conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted batch log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of interrupted batch and resumed rejected item was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Partial imports record the last confirmed unit and rejected rows.",
+      "id": "ERP.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted batch log for revision R7 with dated, redacted comparisons of interrupted batch and resumed rejected item.",
+      "insufficient_evidence": "Redacted batch log without a matching scope, date or outcome for interrupted batch and resumed rejected item cannot establish a pass.",
+      "false_positive_conditions": "A retry receipt confirms the same unit once. Verify the explanation independently before dismissal.",
+      "review_digest": "d07bb1eaec0701c8729c3bbcf39ad15eb92a00c76b2eede28fd4a787b0f5ee4c"
     }
   ],
   "ERP.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.07.",
       "legacy_binding": "f6d6edabe836da73fccfa5746321d794d145c5413fd4bc6d51b30e590cab6b02"
+    },
+    {
+      "objective": "Compare transferred totals per source with approved tolerances.",
+      "applicability": "ERP Integration in the approved scope. Include applicable instances covering offsetting variances and rounding tolerance.",
+      "pass_criteria": "Total quantities or values reconcile after transfer. Compare transferred totals per source with approved tolerances.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for variance summary timing is missed.",
+      "fail_criteria": "A warehouse discrepancy disappears in a global total.",
+      "required_evidence": "Variance report by source with dated outcomes for offsetting variances and rounding tolerance",
+      "verification": "Compare transferred totals per source with approved tolerances. Confirm revision and scope against this record — Variance report by source. Compare expected and actual outcomes for offsetting variances and rounding tolerance.",
+      "remediation": "Reconcile per-source differences and correct unmatched entries.",
+      "retest": "Obtain fresh results for offsetting variances and rounding tolerance after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for offsetting variances and rounding tolerance conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Variance report by source or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of offsetting variances and rounding tolerance was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Total quantities or values reconcile after transfer.",
+      "id": "ERP.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variance report by source for revision R7 with dated, redacted comparisons of offsetting variances and rounding tolerance.",
+      "insufficient_evidence": "Variance report by source without a matching scope, date or outcome for offsetting variances and rounding tolerance cannot establish a pass.",
+      "false_positive_conditions": "Approved unit conversion accounts for the variance. Verify the explanation independently before dismissal.",
+      "review_digest": "3b38b9df0102ffae33681940861ad21291f2456c0cc3b53edd9e5b93cbdbb822"
     }
   ]
 }

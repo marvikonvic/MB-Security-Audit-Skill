@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.01.",
       "legacy_binding": "3fa8b47a5afd747558503ce187f19b6d2c511ee147728f8788649cdd3820a55f"
+    },
+    {
+      "objective": "Validate effective key ownership across tenant patterns.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering similar tenant prefixes and shared public keys.",
+      "pass_criteria": "Key patterns are allocated per tenant. Validate effective key ownership across tenant patterns.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for prefix naming is missed.",
+      "fail_criteria": "Overlapping prefixes expose a neighboring tenant.",
+      "required_evidence": "Namespace map with dated outcomes for similar tenant prefixes and shared public keys",
+      "verification": "Validate effective key ownership across tenant patterns. Confirm revision and scope against this record — Namespace map. Compare expected and actual outcomes for similar tenant prefixes and shared public keys.",
+      "remediation": "Separate namespaces and restrict effective key patterns.",
+      "retest": "Obtain fresh results for similar tenant prefixes and shared public keys after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for similar tenant prefixes and shared public keys conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Namespace map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of similar tenant prefixes and shared public keys was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Key patterns are allocated per tenant.",
+      "id": "KV.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Namespace map for revision R7 with dated, redacted comparisons of similar tenant prefixes and shared public keys.",
+      "insufficient_evidence": "Namespace map without a matching scope, date or outcome for similar tenant prefixes and shared public keys cannot establish a pass.",
+      "false_positive_conditions": "Identical prefixes occur in isolated instances. Verify the explanation independently before dismissal.",
+      "review_digest": "497705e2b3bc2e1298df5864fe4001b6ebbf2ab5628e83cf058b629346eab400"
     }
   ],
   "KV.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.02.",
       "legacy_binding": "29a114b197900b4cc84b1c61580f3921baa6626108cd43f60090c6c8ceb9ea9f"
+    },
+    {
+      "objective": "Reconcile effective commands with each workload function.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering ordinary reads and an unapproved management operation.",
+      "pass_criteria": "Command groups follow workload roles. Reconcile effective commands with each workload function.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for command descriptions is missed.",
+      "fail_criteria": "A read-only worker retains management operations.",
+      "required_evidence": "ACL summary with dated outcomes for ordinary reads and an unapproved management operation",
+      "verification": "Reconcile effective commands with each workload function. Confirm revision and scope against this record — ACL summary. Compare expected and actual outcomes for ordinary reads and an unapproved management operation.",
+      "remediation": "Restrict workload command groups.",
+      "retest": "Obtain fresh results for ordinary reads and an unapproved management operation after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for ordinary reads and an unapproved management operation conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for ACL summary or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of ordinary reads and an unapproved management operation was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Command groups follow workload roles.",
+      "id": "KV.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "ACL summary for revision R7 with dated, redacted comparisons of ordinary reads and an unapproved management operation.",
+      "insufficient_evidence": "ACL summary without a matching scope, date or outcome for ordinary reads and an unapproved management operation cannot establish a pass.",
+      "false_positive_conditions": "The listed command group is explicitly denied by a later rule. Verify the explanation independently before dismissal.",
+      "review_digest": "a45205dba82c077b892b7e2ec72c226160d83641410dc5cd3786e51da0e11575"
     }
   ],
   "KV.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.03.",
       "legacy_binding": "979e3c66179c74072bea6b2fb8e8b05eb3428c7c37b46bf674bae752053c8faf"
+    },
+    {
+      "objective": "Keep durable records outside volatile eviction domains.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering cache pressure and durable record retention.",
+      "pass_criteria": "Eviction policy separates durable workloads. Keep durable records outside volatile eviction domains.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for eviction trend reporting is missed.",
+      "fail_criteria": "Memory pressure removes a required durable record.",
+      "required_evidence": "Eviction plan with dated outcomes for cache pressure and durable record retention",
+      "verification": "Keep durable records outside volatile eviction domains. Confirm revision and scope against this record — Eviction plan. Compare expected and actual outcomes for cache pressure and durable record retention.",
+      "remediation": "Separate durable storage from evictable cache space.",
+      "retest": "Obtain fresh results for cache pressure and durable record retention after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for cache pressure and durable record retention conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Eviction plan or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of cache pressure and durable record retention was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Eviction policy separates durable workloads.",
+      "id": "KV.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Eviction plan for revision R7 with dated, redacted comparisons of cache pressure and durable record retention.",
+      "insufficient_evidence": "Eviction plan without a matching scope, date or outcome for cache pressure and durable record retention cannot establish a pass.",
+      "false_positive_conditions": "Evicted entries are rebuildable projections only. Verify the explanation independently before dismissal.",
+      "review_digest": "df2764ead868baf42f55e84708496de793a9e3d4edff306d0c94ffc3ce856049"
     }
   ],
   "KV.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.04.",
       "legacy_binding": "1148762cb7d2fdbd12e355842a91fae7439ae64023324d7d47e6f45075951f63"
+    },
+    {
+      "objective": "Cover snapshots and append logs with assigned access owners.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering current snapshot and rotated append log.",
+      "pass_criteria": "Persistence files have assigned custodians. Cover snapshots and append logs with assigned access owners.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for custodian directory layout is missed.",
+      "fail_criteria": "A persistence copy has no accountable custodian.",
+      "required_evidence": "File policy with dated outcomes for current snapshot and rotated append log",
+      "verification": "Cover snapshots and append logs with assigned access owners. Confirm revision and scope against this record — File policy. Compare expected and actual outcomes for current snapshot and rotated append log.",
+      "remediation": "Assign ownership and restrict file access.",
+      "retest": "Obtain fresh results for current snapshot and rotated append log after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current snapshot and rotated append log conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for File policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current snapshot and rotated append log was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Persistence files have assigned custodians.",
+      "id": "KV.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "File policy for revision R7 with dated, redacted comparisons of current snapshot and rotated append log.",
+      "insufficient_evidence": "File policy without a matching scope, date or outcome for current snapshot and rotated append log cannot establish a pass.",
+      "false_positive_conditions": "A provider contract assigns custody for managed snapshots. Verify the explanation independently before dismissal.",
+      "review_digest": "128f771fcee402df03c7dd133f04e0774be3fa0d45355a9ece4e2d31107c12cc"
     }
   ],
   "KV.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.05.",
       "legacy_binding": "eab173ae581e1ab5f18897bf7118cd0cb4c14fc43421ff1d4542906d6a09aaa7"
+    },
+    {
+      "objective": "Verify effective access after promotion against the prior policy.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering the active primary and promoted replica.",
+      "pass_criteria": "Replica promotions preserve access rules. Verify effective access after promotion against the prior policy.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for promotion checklist ordering is missed.",
+      "fail_criteria": "A promoted node restores an obsolete user grant.",
+      "required_evidence": "Promotion checklist with dated outcomes for the active primary and promoted replica",
+      "verification": "Verify effective access after promotion against the prior policy. Confirm revision and scope against this record — Promotion checklist. Compare expected and actual outcomes for the active primary and promoted replica.",
+      "remediation": "Synchronize role configuration before promotion.",
+      "retest": "Obtain fresh results for the active primary and promoted replica after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for the active primary and promoted replica conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Promotion checklist or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of the active primary and promoted replica was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Replica promotions preserve access rules.",
+      "id": "KV.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Promotion checklist for revision R7 with dated, redacted comparisons of the active primary and promoted replica.",
+      "insufficient_evidence": "Promotion checklist without a matching scope, date or outcome for the active primary and promoted replica cannot establish a pass.",
+      "false_positive_conditions": "A standby-only role expires at promotion. Verify the explanation independently before dismissal.",
+      "review_digest": "d8b7c1849fe76d6c26f25bc61819cbaf5edfaf556d73e6a7c13d61ea1ef23027"
     }
   ],
   "KV.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.06.",
       "legacy_binding": "dbcab08811fe8e684db2cc31cc6b49e1cca8c5f5e5b43ab47f268a05430355c4"
+    },
+    {
+      "objective": "Bind flush approval to the affected namespace and window.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering approved cache segment and adjacent tenant.",
+      "pass_criteria": "Cache flush operations require scoped approval. Bind flush approval to the affected namespace and window.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for flush ticket grouping is missed.",
+      "fail_criteria": "A maintenance action clears unrelated tenant data.",
+      "required_evidence": "Maintenance record with dated outcomes for approved cache segment and adjacent tenant",
+      "verification": "Bind flush approval to the affected namespace and window. Confirm revision and scope against this record — Maintenance record. Compare expected and actual outcomes for approved cache segment and adjacent tenant.",
+      "remediation": "Restrict clearing to the authorized namespace.",
+      "retest": "Obtain fresh results for approved cache segment and adjacent tenant after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved cache segment and adjacent tenant conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Maintenance record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved cache segment and adjacent tenant was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cache flush operations require scoped approval.",
+      "id": "KV.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Maintenance record for revision R7 with dated, redacted comparisons of approved cache segment and adjacent tenant.",
+      "insufficient_evidence": "Maintenance record without a matching scope, date or outcome for approved cache segment and adjacent tenant cannot establish a pass.",
+      "false_positive_conditions": "A shared invalidation affects only approved public entries. Verify the explanation independently before dismissal.",
+      "review_digest": "02c7d20597acb5716cd8495e7893554f4131ba3ddd63ef9e97faebd1165593e5"
     }
   ],
   "KV.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.07.",
       "legacy_binding": "70b5c688fa4e2e23e7b3974df715b8e1ae978de0d83090da5ff84beb25b64770"
+    },
+    {
+      "objective": "Compare peak resident data and overhead with assigned capacity.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering normal traffic and failover peaks.",
+      "pass_criteria": "Resource quotas account for peak occupancy. Compare peak resident data and overhead with assigned capacity.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for peak forecast intervals is missed.",
+      "fail_criteria": "Peak occupancy consumes reserved failover headroom.",
+      "required_evidence": "Capacity summary with dated outcomes for normal traffic and failover peaks",
+      "verification": "Compare peak resident data and overhead with assigned capacity. Confirm revision and scope against this record — Capacity summary. Compare expected and actual outcomes for normal traffic and failover peaks.",
+      "remediation": "Rebalance quotas and reserve replication capacity.",
+      "retest": "Obtain fresh results for normal traffic and failover peaks after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal traffic and failover peaks conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Capacity summary or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal traffic and failover peaks was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Resource quotas account for peak occupancy.",
+      "id": "KV.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity summary for revision R7 with dated, redacted comparisons of normal traffic and failover peaks.",
+      "insufficient_evidence": "Capacity summary without a matching scope, date or outcome for normal traffic and failover peaks cannot establish a pass.",
+      "false_positive_conditions": "Reported memory includes independently budgeted system overhead. Verify the explanation independently before dismissal.",
+      "review_digest": "aec10577bacf6ec1a79950afa7cfd3a577926de0d1f438d91f8cb55541565eb4"
     }
   ]
 }

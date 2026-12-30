@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.3 covers P3. P4 and later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.4 completes P4. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -97,7 +97,7 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 - [x] Version each control independently with `version`, `last_reviewed`, `status` and `review_required`. Distinguish a changed criterion from a project regression. Preserve prior versions and flag affected decisions for reassessment without rewriting history.
 - [x] Start with P0 profiles AUTH, APP, SEC, DEP, PRIV and CI. Count a control as individually specified only after review of its specific criteria, evidence examples, correction and boundary retests. Track the remaining IDs by cohort. Shared template text alone does not qualify.
 
-[Current and historical specifications](docs/specifications.md) cover 455 IDs. The [cohort inventory](standards/control-cohorts.json) now records 206 individually reviewed controls and 249 pending.
+[Current and historical specifications](docs/specifications.md) cover 455 IDs. The [cohort inventory](standards/control-cohorts.json) now records 455 individually reviewed controls and zero pending.
 
 ### v3.1.1 · Magento & eCommerce Control Precision
 
@@ -122,19 +122,30 @@ See the [framework review procedure](docs/specifications.md#framework-review) an
 **Priority: High**
 
 - [x] Complete P3 specifications for LINUX, DOCKER, DB, WEB and BACKUP. Distinguish host, tenant, provider and shared-service responsibilities. Test configuration drift, recovery evidence and service lifecycle boundaries.
-- [ ] Complete P4 for every remaining specialized profile, including the cloud and infrastructure catalog.
 - [x] Reconcile the reviewed ID inventory against all 455 controls. Keep a list of gaps until every control has an independent specification and review.
 
-The [P3 procedure](docs/specifications.md#infrastructure-review) covers 32 controls. The [inventory](standards/control-cohorts.json) lists the remaining 249 IDs under P4.pending. See the [synthetic cases](scripts/test_infrastructure_precision.py).
+The [P3 procedure](docs/specifications.md#infrastructure-review) covers 32 controls. See the [synthetic cases](scripts/test_infrastructure_precision.py).
 
-### v3.1.4 · Compliance Mapping Quality & Traceability
+### v3.1.4 · Specialized Control Precision
+
+- [x] Complete P4 for every remaining specialized profile, including the cloud and infrastructure catalog.
+- [x] Verify all 249 new editions across 40 profiles and retain MFA.01. Reconcile the [inventory](standards/control-cohorts.json) with all 455 IDs.
+- [x] Test archived reads, mixed baselines, profile overlap and retests in the [synthetic suite](scripts/test_specialized_precision.py).
+
+The separate P4 release moves the six subsequent 3.1 milestones forward by one patch number. Their scope and order are unchanged.
+
+<a id="v314--compliance-mapping-quality--traceability"></a>
+
+### v3.1.5 · Compliance Mapping Quality & Traceability
 
 **Priority: High**
 
 - [ ] Reconcile all 36 frameworks, 238 selected references and 546 existing links against versioned control IDs. Record source edition, applicability, rationale, required proof, scope limitations and review date.
 - [ ] Test missing, obsolete, duplicate and contradictory mappings. Show uncovered requirements, retain historical mappings and distinguish a changed standard from a changed project. Never infer compliance or certification from a CI gate.
 
-### v3.1.5 · Advanced Testing & Regression Prevention
+<a id="v315--advanced-testing--regression-prevention"></a>
+
+### v3.1.6 · Advanced Testing & Regression Prevention
 
 **Priority: High**
 
@@ -143,7 +154,9 @@ The [P3 procedure](docs/specifications.md#infrastructure-review) covers 32 contr
 - [ ] Use property-based tests for duplicate and reordered controls, missing evidence, expired approvals and unchanged decisions across languages, report formats and context levels.
 - [ ] Preserve a regression fixture for every confirmed bug. Track false positives, false negatives, incorrect scoring, data loss, CLI/SDK divergence, security regressions and token growth. Require scenario coverage alongside the test-count target.
 
-### v3.1.6 · Verified Cache & Incremental Context
+<a id="v316--verified-cache--incremental-context"></a>
+
+### v3.1.7 · Verified Cache & Incremental Context
 
 **Priority: Medium**
 
@@ -151,7 +164,9 @@ The [P3 procedure](docs/specifications.md#infrastructure-review) covers 32 contr
 - [ ] Invalidate affected entries and dependent results when inputs change. Recheck time-based expiry, revocation and permissions even on a cache hit. Refuse tampered or cross-client entries and fall back to a fresh review when verification fails.
 - [ ] Compare cold and resumed runs for identical decisions, coverage and isolation. Measure tokens saved by reading verified changes and open items only.
 
-### v3.1.7 · Simplified Workflows & User Experience
+<a id="v317--simplified-workflows--user-experience"></a>
+
+### v3.1.8 · Simplified Workflows & User Experience
 
 **Priority: Medium**
 
@@ -160,7 +175,9 @@ The [P3 procedure](docs/specifications.md#infrastructure-review) covers 32 contr
 - [ ] Design `resume --review REVIEW-ID` to verify anchors, scope, changed evidence, expiry and prior decisions before presenting open work and changes. Require a fresh assessment for incompatible scope changes.
 - [ ] Design `explain APP.29` to show status, decisive evidence references, unmet requirements, reason and next action. Test primary storage with missing backup encryption proof.
 
-### v3.1.8 · Report Accuracy & Data Minimization
+<a id="v318--report-accuracy--data-minimization"></a>
+
+### v3.1.9 · Report Accuracy & Data Minimization
 
 **Priority: High**
 
@@ -168,7 +185,9 @@ The [P3 procedure](docs/specifications.md#infrastructure-review) covers 32 contr
 - [ ] Check filenames, errors, logs, metadata, attachments and every output format, including hidden workbook data, document XML, PDF text and embedded dashboard content. Use synthetic canaries to detect cross-client disclosure and accidental secret retention.
 - [ ] Require an additional pre-export check for client packages. Keep complete records private and ensure summaries, translations and redaction preserve decisions, coverage, limitations and traceable references.
 
-### v3.1.9 · Cross-platform Reliability & Performance
+<a id="v319--cross-platform-reliability--performance"></a>
+
+### v3.1.10 · Cross-platform Reliability & Performance
 
 **Priority: Medium**
 

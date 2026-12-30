@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REDIS.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REDIS.01.",
       "legacy_binding": "5160c477af84f68462fb90dbfac988acc73e27d80e1090f942de1699a05069b5"
+    },
+    {
+      "objective": "Reconcile effective application identities with permitted data and commands.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering own application and adjacent namespace.",
+      "pass_criteria": "Service access is restricted per application. Reconcile effective application identities with permitted data and commands.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for instance aliases is missed.",
+      "fail_criteria": "One application reads another application's private state.",
+      "required_evidence": "Client grants and instance map with dated outcomes for own application and adjacent namespace",
+      "verification": "Reconcile effective application identities with permitted data and commands. Confirm revision and scope against this record — Client grants and instance map. Compare expected and actual outcomes for own application and adjacent namespace.",
+      "remediation": "Isolate application identities and data grants.",
+      "retest": "Obtain fresh results for own application and adjacent namespace after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for own application and adjacent namespace conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Client grants and instance map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of own application and adjacent namespace was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Service access is restricted per application.",
+      "id": "REDIS.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REDIS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client grants and instance map for revision R7 with dated, redacted comparisons of own application and adjacent namespace.",
+      "insufficient_evidence": "Client grants and instance map without a matching scope, date or outcome for own application and adjacent namespace cannot establish a pass.",
+      "false_positive_conditions": "The shared keyspace contains only approved public data. Verify the explanation independently before dismissal.",
+      "review_digest": "68f45dd42c1a1877ed57729075330d1640f585b762d16cf7aaa5b53ac7849284"
     }
   ],
   "REDIS.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REDIS.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REDIS.02.",
       "legacy_binding": "e267e4b43b9e895ffbc0ce30cd32039db2dc63dfc73cd7fe43328b64e0dc49d7"
+    },
+    {
+      "objective": "Validate session separation and effective expiry on every instance.",
+      "applicability": "Redis and Valkey in the approved scope. Include applicable instances covering two applications and the session timeout boundary.",
+      "pass_criteria": "Session isolation and lifetime match policy. Validate session separation and effective expiry on every instance.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for session expiry charts is missed.",
+      "fail_criteria": "A session survives the approved lifetime after migration.",
+      "required_evidence": "Session namespace and expiry settings with dated outcomes for two applications and the session timeout boundary",
+      "verification": "Validate session separation and effective expiry on every instance. Confirm revision and scope against this record — Session namespace and expiry settings. Compare expected and actual outcomes for two applications and the session timeout boundary.",
+      "remediation": "Align namespace isolation and expiry settings across instances.",
+      "retest": "Obtain fresh results for two applications and the session timeout boundary after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for two applications and the session timeout boundary conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Session namespace and expiry settings or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of two applications and the session timeout boundary was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Session isolation and lifetime match policy.",
+      "id": "REDIS.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REDIS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Session namespace and expiry settings for revision R7 with dated, redacted comparisons of two applications and the session timeout boundary.",
+      "insufficient_evidence": "Session namespace and expiry settings without a matching scope, date or outcome for two applications and the session timeout boundary cannot establish a pass.",
+      "false_positive_conditions": "A documented renewal restarted the inactivity period. Verify the explanation independently before dismissal.",
+      "review_digest": "7f4755518b2ef96621505ce82184c1f1de491025356cf91537209cf530e30a7d"
     }
   ]
 }

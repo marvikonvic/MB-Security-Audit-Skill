@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.01.",
       "legacy_binding": "075fce16d96b6ac1d9adccc8c771d38ff59b327a670e8caba0402479959e6b09"
+    },
+    {
+      "objective": "Confirm an active alternate can perform the assigned recovery duty.",
+      "applicability": "OVH Infrastructure in the approved scope. Include applicable instances covering primary unavailability and delegate handover.",
+      "pass_criteria": "Provider contacts include a recovery delegate. Confirm an active alternate can perform the assigned recovery duty.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for delegate directory layout is missed.",
+      "fail_criteria": "Only an inactive primary contact can initiate recovery.",
+      "required_evidence": "Contact roster with dated outcomes for primary unavailability and delegate handover",
+      "verification": "Confirm an active alternate can perform the assigned recovery duty. Confirm revision and scope against this record — Contact roster. Compare expected and actual outcomes for primary unavailability and delegate handover.",
+      "remediation": "Register and verify an authorized recovery delegate.",
+      "retest": "Obtain fresh results for primary unavailability and delegate handover after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary unavailability and delegate handover conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Contact roster or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary unavailability and delegate handover was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Provider contacts include a recovery delegate.",
+      "id": "OVH.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Contact roster for revision R7 with dated, redacted comparisons of primary unavailability and delegate handover.",
+      "insufficient_evidence": "Contact roster without a matching scope, date or outcome for primary unavailability and delegate handover cannot establish a pass.",
+      "false_positive_conditions": "A monitored team identity has a named recovery delegate. Verify the explanation independently before dismissal.",
+      "review_digest": "1416eed4f0ea4c340af11b052b2913f9d902199a681a72267b3e42b55b9da7f3"
     }
   ],
   "OVH.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.02.",
       "legacy_binding": "8246e4524f7fe93e16514b47673d64c2bc48c9405803e0f1ee2b1ed8655f1737"
+    },
+    {
+      "objective": "Match rescue sessions to prior authorized decisions.",
+      "applicability": "OVH Infrastructure in the approved scope. Include applicable instances covering approved window and late access request.",
+      "pass_criteria": "Console rescue access has an approver. Match rescue sessions to prior authorized decisions.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for rescue ticket links is missed.",
+      "fail_criteria": "A rescue session starts without an accountable approver.",
+      "required_evidence": "Rescue procedure with dated outcomes for approved window and late access request",
+      "verification": "Match rescue sessions to prior authorized decisions. Confirm revision and scope against this record — Rescue procedure. Compare expected and actual outcomes for approved window and late access request.",
+      "remediation": "Require a separate rescue approval and record closure.",
+      "retest": "Obtain fresh results for approved window and late access request after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved window and late access request conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Rescue procedure or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved window and late access request was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Console rescue access has an approver.",
+      "id": "OVH.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rescue procedure for revision R7 with dated, redacted comparisons of approved window and late access request.",
+      "insufficient_evidence": "Rescue procedure without a matching scope, date or outcome for approved window and late access request cannot establish a pass.",
+      "false_positive_conditions": "A documented emergency procedure records immediate authorized activation. Verify the explanation independently before dismissal.",
+      "review_digest": "06cbb76405ebe64d0293739304b21ffeae9da3b2266e5a4093d03a8f6a7c438f"
     }
   ],
   "OVH.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.03.",
       "legacy_binding": "a59816f60fea72172e89b8e340c036b6f0aa507fcc75723a81088001a8b9f4a4"
+    },
+    {
+      "objective": "Compare snapshot grants separately from server administration.",
+      "applicability": "OVH Infrastructure in the approved scope. Include applicable instances covering server operator and backup custodian.",
+      "pass_criteria": "Snapshot access is separately delegated. Compare snapshot grants separately from server administration.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for snapshot grant summaries is missed.",
+      "fail_criteria": "A routine instance operator has unapproved snapshot rights.",
+      "required_evidence": "Entitlement list with dated outcomes for server operator and backup custodian",
+      "verification": "Compare snapshot grants separately from server administration. Confirm revision and scope against this record — Entitlement list. Compare expected and actual outcomes for server operator and backup custodian.",
+      "remediation": "Separate snapshot permissions from compute operations.",
+      "retest": "Obtain fresh results for server operator and backup custodian after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for server operator and backup custodian conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Entitlement list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of server operator and backup custodian was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Snapshot access is separately delegated.",
+      "id": "OVH.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Entitlement list for revision R7 with dated, redacted comparisons of server operator and backup custodian.",
+      "insufficient_evidence": "Entitlement list without a matching scope, date or outcome for server operator and backup custodian cannot establish a pass.",
+      "false_positive_conditions": "A combined role has explicit independent snapshot approval. Verify the explanation independently before dismissal.",
+      "review_digest": "24614cb6f3e61723efb014fb56cf7e19fae0db168ac4acbbe211863a429ab3f8"
     }
   ],
   "OVH.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.04.",
       "legacy_binding": "e63422d24c35fb24c48398e76ec9a59342044a779fc3884880b94cd41f16a01e"
+    },
+    {
+      "objective": "Link address release and reassignment to an accepted handover.",
+      "applicability": "OVH Infrastructure in the approved scope. Include applicable instances covering released address and replacement service.",
+      "pass_criteria": "Public IP reassignments require handover. Link address release and reassignment to an accepted handover.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for handover annotation style is missed.",
+      "fail_criteria": "An address moves while the prior owner's routes remain active.",
+      "required_evidence": "Allocation history with dated outcomes for released address and replacement service",
+      "verification": "Link address release and reassignment to an accepted handover. Confirm revision and scope against this record — Allocation history. Compare expected and actual outcomes for released address and replacement service.",
+      "remediation": "Reconcile prior bindings before new activation.",
+      "retest": "Obtain fresh results for released address and replacement service after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for released address and replacement service conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Allocation history or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of released address and replacement service was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Public IP reassignments require handover.",
+      "id": "OVH.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Allocation history for revision R7 with dated, redacted comparisons of released address and replacement service.",
+      "insufficient_evidence": "Allocation history without a matching scope, date or outcome for released address and replacement service cannot establish a pass.",
+      "false_positive_conditions": "An approved floating address transfer preserves one service owner. Verify the explanation independently before dismissal.",
+      "review_digest": "1e6339d625bc314502552c56e860a2dec3af792f52e32a7df9c6156cc1e9440b"
     }
   ],
   "OVH.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.05.",
       "legacy_binding": "33cf776df4d3abbf5bffc206ba19e6dc94387a93b46b14af48ab1b10fa4db526"
+    },
+    {
+      "objective": "Confirm provider notices reach an actively monitored duty queue.",
+      "applicability": "OVH Infrastructure in the approved scope. Include applicable instances covering primary notice and holiday coverage.",
+      "pass_criteria": "Provider alerts reach a monitored mailbox. Confirm provider notices reach an actively monitored duty queue.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for mailbox routing diagrams is missed.",
+      "fail_criteria": "Critical notices go only to an unattended account.",
+      "required_evidence": "Alert receipt with dated outcomes for primary notice and holiday coverage",
+      "verification": "Confirm provider notices reach an actively monitored duty queue. Confirm revision and scope against this record — Alert receipt. Compare expected and actual outcomes for primary notice and holiday coverage.",
+      "remediation": "Update contact routing and verify delivery escalation.",
+      "retest": "Obtain fresh results for primary notice and holiday coverage after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary notice and holiday coverage conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Alert receipt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary notice and holiday coverage was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Provider alerts reach a monitored mailbox.",
+      "id": "OVH.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Alert receipt for revision R7 with dated, redacted comparisons of primary notice and holiday coverage.",
+      "insufficient_evidence": "Alert receipt without a matching scope, date or outcome for primary notice and holiday coverage cannot establish a pass.",
+      "false_positive_conditions": "A forwarding alias delivers to an audited operations queue. Verify the explanation independently before dismissal.",
+      "review_digest": "0ae5fc4e2aae7eace204cc8278c3a4fa54a803110a991dbaf99144e62de31a24"
     }
   ],
   "OVH.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.06.",
       "legacy_binding": "b4df2d2b7865696b6279e3fdd33ba80334a9c3d2a778e9f1a592672e2fe9c827"
+    },
+    {
+      "objective": "Assign expiring services to owners with timely escalation.",
+      "applicability": "OVH Infrastructure in the approved scope. Include applicable instances covering automatic renewal and a failed payment notice.",
+      "pass_criteria": "Service renewal risks have a named owner. Assign expiring services to owners with timely escalation.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for renewal reminder timing is missed.",
+      "fail_criteria": "A service approaches renewal without funded ownership.",
+      "required_evidence": "Renewal calendar with dated outcomes for automatic renewal and a failed payment notice",
+      "verification": "Assign expiring services to owners with timely escalation. Confirm revision and scope against this record — Renewal calendar. Compare expected and actual outcomes for automatic renewal and a failed payment notice.",
+      "remediation": "Assign renewal responsibility and schedule escalation.",
+      "retest": "Obtain fresh results for automatic renewal and a failed payment notice after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for automatic renewal and a failed payment notice conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Renewal calendar or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of automatic renewal and a failed payment notice was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Service renewal risks have a named owner.",
+      "id": "OVH.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Renewal calendar for revision R7 with dated, redacted comparisons of automatic renewal and a failed payment notice.",
+      "insufficient_evidence": "Renewal calendar without a matching scope, date or outcome for automatic renewal and a failed payment notice cannot establish a pass.",
+      "false_positive_conditions": "A parent contract explicitly covers the listed service. Verify the explanation independently before dismissal.",
+      "review_digest": "083f260472378a02b94ef2daa6359d0013ca51cae81c6f3a5d8e7fada8b86bff"
     }
   ],
   "OVH.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.07.",
       "legacy_binding": "34d8f63a66aaac9793760b35be3d2d3c46d6828d129b1a2390bcd7f371975a68"
+    },
+    {
+      "objective": "Tie each retired disk identifier to a completed disposal outcome.",
+      "applicability": "OVH Infrastructure in the approved scope. Include applicable instances covering terminated disk and intentionally retained volume.",
+      "pass_criteria": "Terminated server disks have disposal records. Tie each retired disk identifier to a completed disposal outcome.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for disposal report grouping is missed.",
+      "fail_criteria": "A terminated instance leaves an untracked disk.",
+      "required_evidence": "Closure ticket with dated outcomes for terminated disk and intentionally retained volume",
+      "verification": "Tie each retired disk identifier to a completed disposal outcome. Confirm revision and scope against this record — Closure ticket. Compare expected and actual outcomes for terminated disk and intentionally retained volume.",
+      "remediation": "Reconcile detached storage with authorized disposal records.",
+      "retest": "Obtain fresh results for terminated disk and intentionally retained volume after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for terminated disk and intentionally retained volume conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Closure ticket or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of terminated disk and intentionally retained volume was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Terminated server disks have disposal records.",
+      "id": "OVH.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Closure ticket for revision R7 with dated, redacted comparisons of terminated disk and intentionally retained volume.",
+      "insufficient_evidence": "Closure ticket without a matching scope, date or outcome for terminated disk and intentionally retained volume cannot establish a pass.",
+      "false_positive_conditions": "A replacement identifier maps to an approved retained volume. Verify the explanation independently before dismissal.",
+      "review_digest": "0329a4989be5be1930a9bd24452afd7899b6b748283c14501ce589660b5b61ec"
     }
   ]
 }

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.01.",
       "legacy_binding": "30419a6ebd981e3cf325839c0b4e5cdd44773f0d7d13627152406854b1717e2a"
+    },
+    {
+      "objective": "Assign every operational duty and escalation path.",
+      "applicability": "cPanel in the approved scope. Include applicable instances covering provider incident and customer configuration request.",
+      "pass_criteria": "Provider and customer responsibilities are distinct. Assign every operational duty and escalation path.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for escalation directory formatting is missed.",
+      "fail_criteria": "Neither party owns restoration requests.",
+      "required_evidence": "Contract and escalation contact with dated outcomes for provider incident and customer configuration request",
+      "verification": "Assign every operational duty and escalation path. Confirm revision and scope against this record — Contract and escalation contact. Compare expected and actual outcomes for provider incident and customer configuration request.",
+      "remediation": "Assign contractual owners and escalation deadlines.",
+      "retest": "Obtain fresh results for provider incident and customer configuration request after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for provider incident and customer configuration request conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Contract and escalation contact or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of provider incident and customer configuration request was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Provider and customer responsibilities are distinct.",
+      "id": "CPANEL.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Contract and escalation contact for revision R7 with dated, redacted comparisons of provider incident and customer configuration request.",
+      "insufficient_evidence": "Contract and escalation contact without a matching scope, date or outcome for provider incident and customer configuration request cannot establish a pass.",
+      "false_positive_conditions": "A signed service appendix names the missing owner. Verify the explanation independently before dismissal.",
+      "review_digest": "d56c2eff0cd9fbdf4815e3f2a5ca8b8535333cc7883fce96ad3a6d6c46d28eb6"
     }
   ],
   "CPANEL.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.02.",
       "legacy_binding": "a147771648965fef1d3138d0e19162aae85f741abfe4148fe9555e34b5152804"
+    },
+    {
+      "objective": "Resolve aliases to the approved account directory.",
+      "applicability": "cPanel in the approved scope. Include applicable instances covering addon domain and primary domain.",
+      "pass_criteria": "Additional domains have approved document roots. Resolve aliases to the approved account directory.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for domain labels is missed.",
+      "fail_criteria": "An addon domain serves another site's directory.",
+      "required_evidence": "Account domain map with dated outcomes for addon domain and primary domain",
+      "verification": "Resolve aliases to the approved account directory. Confirm revision and scope against this record — Account domain map. Compare expected and actual outcomes for addon domain and primary domain.",
+      "remediation": "Correct account mappings and limit shared roots.",
+      "retest": "Obtain fresh results for addon domain and primary domain after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for addon domain and primary domain conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Account domain map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of addon domain and primary domain was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Additional domains have approved document roots.",
+      "id": "CPANEL.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Account domain map for revision R7 with dated, redacted comparisons of addon domain and primary domain.",
+      "insufficient_evidence": "Account domain map without a matching scope, date or outcome for addon domain and primary domain cannot establish a pass.",
+      "false_positive_conditions": "Both names intentionally share an approved site. Verify the explanation independently before dismissal.",
+      "review_digest": "dd2bb5db51c96e700e32f806327bfad78ffdc3311749a88b0782493fdba4a4fa"
     }
   ],
   "CPANEL.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.03.",
       "legacy_binding": "7c882c4f4d335e2c7dbb3df151f87017a5a593dfb09fe909e862b5ce593ecb70"
+    },
+    {
+      "objective": "Check active delegates against owner and expiry records.",
+      "applicability": "cPanel in the approved scope. Include applicable instances covering current and expired team assignments.",
+      "pass_criteria": "Delegated panel access has an expiry and owner. Check active delegates against owner and expiry records.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for delegation reminders is missed.",
+      "fail_criteria": "A delegate remains active after authorization ends.",
+      "required_evidence": "Redacted team records with dated outcomes for current and expired team assignments",
+      "verification": "Check active delegates against owner and expiry records. Confirm revision and scope against this record — Redacted team records. Compare expected and actual outcomes for current and expired team assignments.",
+      "remediation": "Expire stale delegates and enforce bounded access.",
+      "retest": "Obtain fresh results for current and expired team assignments after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current and expired team assignments conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted team records or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current and expired team assignments was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Delegated panel access has an expiry and owner.",
+      "id": "CPANEL.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted team records for revision R7 with dated, redacted comparisons of current and expired team assignments.",
+      "insufficient_evidence": "Redacted team records without a matching scope, date or outcome for current and expired team assignments cannot establish a pass.",
+      "false_positive_conditions": "A renewed grant supersedes the expired record. Verify the explanation independently before dismissal.",
+      "review_digest": "6d2f4b0933053566a42f50a7d514f3e5465388ee87e75751da69b72e458c9182"
     }
   ],
   "CPANEL.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.04.",
       "legacy_binding": "1d27e32ce3e096503d7b3fc08aa69578a03aa40d2380be3ac4bb1299d2b3ed79"
+    },
+    {
+      "objective": "Compare resolved interpreter and modules for each domain.",
+      "applicability": "cPanel in the approved scope. Include applicable instances covering primary domain and inherited subdomain.",
+      "pass_criteria": "Effective PHP profiles match each application's requirements. Compare resolved interpreter and modules for each domain.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for interpreter version summaries is missed.",
+      "fail_criteria": "A subdomain runs an unsupported inherited PHP version.",
+      "required_evidence": "MultiPHP settings excerpt with dated outcomes for primary domain and inherited subdomain",
+      "verification": "Compare resolved interpreter and modules for each domain. Confirm revision and scope against this record — MultiPHP settings excerpt. Compare expected and actual outcomes for primary domain and inherited subdomain.",
+      "remediation": "Assign the supported interpreter and required modules.",
+      "retest": "Obtain fresh results for primary domain and inherited subdomain after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary domain and inherited subdomain conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for MultiPHP settings excerpt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary domain and inherited subdomain was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Effective PHP profiles match each application's requirements.",
+      "id": "CPANEL.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "MultiPHP settings excerpt for revision R7 with dated, redacted comparisons of primary domain and inherited subdomain.",
+      "insufficient_evidence": "MultiPHP settings excerpt without a matching scope, date or outcome for primary domain and inherited subdomain cannot establish a pass.",
+      "false_positive_conditions": "The CLI version differs from the active web interpreter. Verify the explanation independently before dismissal.",
+      "review_digest": "77f233be15abcb9fe87140650306d33cdd2525f92a61a0bbd13b7740f5f3b36a"
     }
   ],
   "CPANEL.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.05.",
       "legacy_binding": "8f455e6d9fe1016957ba10a715da96ec9d563930ca19693d7e6d51de63f4bbf9"
+    },
+    {
+      "objective": "Resolve scheduled commands to the approved release and interpreter.",
+      "applicability": "cPanel in the approved scope. Include applicable instances covering scheduled execution after rollout and rollback.",
+      "pass_criteria": "Scheduled tasks target the active application version. Resolve scheduled commands to the approved release and interpreter.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for schedule descriptions is missed.",
+      "fail_criteria": "A task runs a retired application tree.",
+      "required_evidence": "Account cron register with dated outcomes for scheduled execution after rollout and rollback",
+      "verification": "Resolve scheduled commands to the approved release and interpreter. Confirm revision and scope against this record — Account cron register. Compare expected and actual outcomes for scheduled execution after rollout and rollback.",
+      "remediation": "Update job targets during release activation.",
+      "retest": "Obtain fresh results for scheduled execution after rollout and rollback after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for scheduled execution after rollout and rollback conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Account cron register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of scheduled execution after rollout and rollback was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Scheduled tasks target the active application version.",
+      "id": "CPANEL.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Account cron register for revision R7 with dated, redacted comparisons of scheduled execution after rollout and rollback.",
+      "insufficient_evidence": "Account cron register without a matching scope, date or outcome for scheduled execution after rollout and rollback cannot establish a pass.",
+      "false_positive_conditions": "A stable path resolves to the current release. Verify the explanation independently before dismissal.",
+      "review_digest": "480458e6e57e7f13d7fe391367e90ba9fabc4772db3256a8912d621b89c1633d"
     }
   ],
   "CPANEL.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.06.",
       "legacy_binding": "33103948909f27d4f2299af6b2dba6d0b170da29c9d71c4dc8f1e753fcdc0c1b"
+    },
+    {
+      "objective": "Resolve chained forwards through their final recipients.",
+      "applicability": "cPanel in the approved scope. Include applicable instances covering direct recipient and chained destination.",
+      "pass_criteria": "Automatic email forwarding uses approved destinations. Resolve chained forwards through their final recipients.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for forwarding diagrams is missed.",
+      "fail_criteria": "An approved alias relays to an unauthorized mailbox.",
+      "required_evidence": "Forwarding rule register with dated outcomes for direct recipient and chained destination",
+      "verification": "Resolve chained forwards through their final recipients. Confirm revision and scope against this record — Forwarding rule register. Compare expected and actual outcomes for direct recipient and chained destination.",
+      "remediation": "Remove unapproved forwarding hops.",
+      "retest": "Obtain fresh results for direct recipient and chained destination after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for direct recipient and chained destination conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Forwarding rule register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of direct recipient and chained destination was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Automatic email forwarding uses approved destinations.",
+      "id": "CPANEL.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Forwarding rule register for revision R7 with dated, redacted comparisons of direct recipient and chained destination.",
+      "insufficient_evidence": "Forwarding rule register without a matching scope, date or outcome for direct recipient and chained destination cannot establish a pass.",
+      "false_positive_conditions": "The external-looking alias terminates inside the approved organization. Verify the explanation independently before dismissal.",
+      "review_digest": "ea671c1c1fe6df649a0006e77fe600ab087b232f663c0b12ff4faa03f47fb589"
     }
   ],
   "CPANEL.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.07.",
       "legacy_binding": "29549b454614f1e8e183d4440a7bba4097532e12878dfa83a56c51c982e870b2"
+    },
+    {
+      "objective": "Monitor both bytes and inode usage with alert ownership.",
+      "applicability": "cPanel in the approved scope. Include applicable instances covering byte threshold and inode threshold.",
+      "pass_criteria": "Space and file quotas have thresholds and owners. Monitor both bytes and inode usage with alert ownership.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for quota trend charts is missed.",
+      "fail_criteria": "Inode exhaustion has no assigned responder.",
+      "required_evidence": "Capacity alert confirmation with dated outcomes for byte threshold and inode threshold",
+      "verification": "Monitor both bytes and inode usage with alert ownership. Confirm revision and scope against this record — Capacity alert confirmation. Compare expected and actual outcomes for byte threshold and inode threshold.",
+      "remediation": "Configure independent capacity warnings and routing.",
+      "retest": "Obtain fresh results for byte threshold and inode threshold after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for byte threshold and inode threshold conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Capacity alert confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of byte threshold and inode threshold was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Space and file quotas have thresholds and owners.",
+      "id": "CPANEL.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity alert confirmation for revision R7 with dated, redacted comparisons of byte threshold and inode threshold.",
+      "insufficient_evidence": "Capacity alert confirmation without a matching scope, date or outcome for byte threshold and inode threshold cannot establish a pass.",
+      "false_positive_conditions": "Provider counters use a documented delayed sampling window. Verify the explanation independently before dismissal.",
+      "review_digest": "1ba43876bda0d2e5a1f6b7b7b6bfdc4cfd13da142cc1cc4d6fa94e557b64378f"
     }
   ]
 }

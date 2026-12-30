@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.01.",
       "legacy_binding": "4ad8a33b3bdf2ce92e6897a170bfe947fc87d851f685e5e618bf210e0ca5c406"
+    },
+    {
+      "objective": "Place each dependency before dependent service acceptance.",
+      "applicability": "Disaster Recovery in the approved scope. Include applicable instances covering dependency delay and dependent service startup.",
+      "pass_criteria": "Service dependencies determine recovery sequence. Place each dependency before dependent service acceptance.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for sequence diagrams is missed.",
+      "fail_criteria": "A service is declared ready before its datastore.",
+      "required_evidence": "Dependency graph with dated outcomes for dependency delay and dependent service startup",
+      "verification": "Place each dependency before dependent service acceptance. Confirm revision and scope against this record — Dependency graph. Compare expected and actual outcomes for dependency delay and dependent service startup.",
+      "remediation": "Reorder recovery steps and add dependency checks.",
+      "retest": "Obtain fresh results for dependency delay and dependent service startup after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for dependency delay and dependent service startup conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Dependency graph or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of dependency delay and dependent service startup was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Service dependencies determine recovery sequence.",
+      "id": "DR.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dependency graph for revision R7 with dated, redacted comparisons of dependency delay and dependent service startup.",
+      "insufficient_evidence": "Dependency graph without a matching scope, date or outcome for dependency delay and dependent service startup cannot establish a pass.",
+      "false_positive_conditions": "A verified alternate datastore meets the prerequisite. Verify the explanation independently before dismissal.",
+      "review_digest": "568e66d71613d8aa3731dffc23a9908842b336b1bc0f17717810c8f9ea0c79ed"
     }
   ],
   "DR.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.02.",
       "legacy_binding": "12aa5220195b335fada27448c6533ce58430f9c6621c153baf58e225db3b9a6d"
+    },
+    {
+      "objective": "Verify current training for primary and alternate responders.",
+      "applicability": "Disaster Recovery in the approved scope. Include applicable instances covering primary absence and alternate handover.",
+      "pass_criteria": "Recovery roles have trained alternates. Verify current training for primary and alternate responders.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for alternate refresher frequency is missed.",
+      "fail_criteria": "A critical role lacks a trained replacement.",
+      "required_evidence": "Exercise roster with dated outcomes for primary absence and alternate handover",
+      "verification": "Verify current training for primary and alternate responders. Confirm revision and scope against this record — Exercise roster. Compare expected and actual outcomes for primary absence and alternate handover.",
+      "remediation": "Assign and exercise an alternate for each duty.",
+      "retest": "Obtain fresh results for primary absence and alternate handover after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary absence and alternate handover conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Exercise roster or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary absence and alternate handover was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Recovery roles have trained alternates.",
+      "id": "DR.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exercise roster for revision R7 with dated, redacted comparisons of primary absence and alternate handover.",
+      "insufficient_evidence": "Exercise roster without a matching scope, date or outcome for primary absence and alternate handover cannot establish a pass.",
+      "false_positive_conditions": "One trained responder holds two explicitly compatible backup roles. Verify the explanation independently before dismissal.",
+      "review_digest": "504f4f9bd39d6af32c482ab5d18807c54750d2ba9c2068a32ce6e3b66bb9f449"
     }
   ],
   "DR.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.03.",
       "legacy_binding": "d0debfc93a565dc31740b42413dff26dd623bfb699aa235604ba3cd93f0c9b4e"
+    },
+    {
+      "objective": "Compare available failover capacity with approved peak demand.",
+      "applicability": "Disaster Recovery in the approved scope. Include applicable instances covering normal load and peak recovery demand.",
+      "pass_criteria": "Alternate capacity meets critical demand. Compare available failover capacity with approved peak demand.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for capacity forecast intervals is missed.",
+      "fail_criteria": "The alternate site cannot sustain critical demand.",
+      "required_evidence": "Capacity assessment with dated outcomes for normal load and peak recovery demand",
+      "verification": "Compare available failover capacity with approved peak demand. Confirm revision and scope against this record — Capacity assessment. Compare expected and actual outcomes for normal load and peak recovery demand.",
+      "remediation": "Reserve capacity for critical recovery workloads.",
+      "retest": "Obtain fresh results for normal load and peak recovery demand after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal load and peak recovery demand conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Capacity assessment or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal load and peak recovery demand was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Alternate capacity meets critical demand.",
+      "id": "DR.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity assessment for revision R7 with dated, redacted comparisons of normal load and peak recovery demand.",
+      "insufficient_evidence": "Capacity assessment without a matching scope, date or outcome for normal load and peak recovery demand cannot establish a pass.",
+      "false_positive_conditions": "Approved load shedding excludes noncritical traffic. Verify the explanation independently before dismissal.",
+      "review_digest": "0432f3f3cb3849692913b5ea201431b9ae5689220093d9e8f26b1de3f1cba256"
     }
   ],
   "DR.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.04.",
       "legacy_binding": "906226be71b950149e48a643ffdd28f80b17c6e4421bae32b85d08ed927747df"
+    },
+    {
+      "objective": "Require signed readiness conditions before returning traffic.",
+      "applicability": "Disaster Recovery in the approved scope. Include applicable instances covering unmet criterion and approved return.",
+      "pass_criteria": "Failback criteria have business approval. Require signed readiness conditions before returning traffic.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for readiness checklist layout is missed.",
+      "fail_criteria": "Traffic returns before business acceptance.",
+      "required_evidence": "Failback record with dated outcomes for unmet criterion and approved return",
+      "verification": "Require signed readiness conditions before returning traffic. Confirm revision and scope against this record — Failback record. Compare expected and actual outcomes for unmet criterion and approved return.",
+      "remediation": "Add an owner checkpoint before failback.",
+      "retest": "Obtain fresh results for unmet criterion and approved return after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for unmet criterion and approved return conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Failback record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of unmet criterion and approved return was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Failback criteria have business approval.",
+      "id": "DR.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Failback record for revision R7 with dated, redacted comparisons of unmet criterion and approved return.",
+      "insufficient_evidence": "Failback record without a matching scope, date or outcome for unmet criterion and approved return cannot establish a pass.",
+      "false_positive_conditions": "The earlier traffic was isolated validation only. Verify the explanation independently before dismissal.",
+      "review_digest": "cb0b5c05a0a3e54723f19414520f929a33e15b515ea10d9644de622e9260df18"
     }
   ],
   "DR.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.05.",
       "legacy_binding": "029f682ddd2708bea7d99f2d20ef2dd4fcc60a3ea32ca815e5642c6aeff4890e"
+    },
+    {
+      "objective": "Track manual entries through final ledger reconciliation.",
+      "applicability": "Disaster Recovery in the approved scope. Include applicable instances covering one manual entry and a repeated submission.",
+      "pass_criteria": "Workarounds preserve transaction reconciliation. Track manual entries through final ledger reconciliation.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for reconciliation summary timing is missed.",
+      "fail_criteria": "A manual transaction is posted twice during recovery.",
+      "required_evidence": "Continuity worksheet with dated outcomes for one manual entry and a repeated submission",
+      "verification": "Track manual entries through final ledger reconciliation. Confirm revision and scope against this record — Continuity worksheet. Compare expected and actual outcomes for one manual entry and a repeated submission.",
+      "remediation": "Assign unique references and reconcile pending work.",
+      "retest": "Obtain fresh results for one manual entry and a repeated submission after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for one manual entry and a repeated submission conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Continuity worksheet or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of one manual entry and a repeated submission was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Workarounds preserve transaction reconciliation.",
+      "id": "DR.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Continuity worksheet for revision R7 with dated, redacted comparisons of one manual entry and a repeated submission.",
+      "insufficient_evidence": "Continuity worksheet without a matching scope, date or outcome for one manual entry and a repeated submission cannot establish a pass.",
+      "false_positive_conditions": "Paired entries are documented balancing transactions. Verify the explanation independently before dismissal.",
+      "review_digest": "440b3ce43da295bf4167e63f09347c98d1b4afb1d8e85251c5b55b9cb5748fb8"
     }
   ],
   "DR.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.06.",
       "legacy_binding": "48b706f7dc9b7e8cd40ed513a4d3fd2c560305854ba7fb7042219bea69feb683"
+    },
+    {
+      "objective": "Match affected partner contacts to confirmed delivery outcomes.",
+      "applicability": "Disaster Recovery in the approved scope. Include applicable instances covering primary delivery and unreachable contact escalation.",
+      "pass_criteria": "Emergency communications reach affected partners. Match affected partner contacts to confirmed delivery outcomes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for contact directory translations is missed.",
+      "fail_criteria": "An affected partner is absent from incident notification.",
+      "required_evidence": "Exercise receipts with dated outcomes for primary delivery and unreachable contact escalation",
+      "verification": "Match affected partner contacts to confirmed delivery outcomes. Confirm revision and scope against this record — Exercise receipts. Compare expected and actual outcomes for primary delivery and unreachable contact escalation.",
+      "remediation": "Refresh partner routing and verify fallback contacts.",
+      "retest": "Obtain fresh results for primary delivery and unreachable contact escalation after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary delivery and unreachable contact escalation conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Exercise receipts or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary delivery and unreachable contact escalation was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Emergency communications reach affected partners.",
+      "id": "DR.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exercise receipts for revision R7 with dated, redacted comparisons of primary delivery and unreachable contact escalation.",
+      "insufficient_evidence": "Exercise receipts without a matching scope, date or outcome for primary delivery and unreachable contact escalation cannot establish a pass.",
+      "false_positive_conditions": "A designated group contact acknowledges for several partners. Verify the explanation independently before dismissal.",
+      "review_digest": "d5846054e28e98c2bc2e08ca83cdd5199ac1fb880568499514329e01a99d6d34"
     }
   ],
   "DR.07": [
@@ -224,6 +404,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.07.",
       "legacy_binding": "2f23a3166d0d080e9b8141dff113b8b4c1b9a1bda41a3fc8386f1e9609bb1c6f"
+    },
+    {
+      "objective": "Verify ownership, due dates and closure proof for each exercise issue.",
+      "applicability": "Disaster Recovery in the approved scope. Include applicable instances covering an on-time fix and an overdue action.",
+      "pass_criteria": "Exercise gaps close against assigned deadlines. Verify ownership, due dates and closure proof for each exercise issue.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for improvement trend labels is missed.",
+      "fail_criteria": "An overdue action is marked complete without retest.",
+      "required_evidence": "Improvement log with dated outcomes for an on-time fix and an overdue action",
+      "verification": "Verify ownership, due dates and closure proof for each exercise issue. Confirm revision and scope against this record — Improvement log. Compare expected and actual outcomes for an on-time fix and an overdue action.",
+      "remediation": "Reopen unverified actions and schedule closure validation.",
+      "retest": "Obtain fresh results for an on-time fix and an overdue action after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for an on-time fix and an overdue action conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Improvement log or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of an on-time fix and an overdue action was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Exercise gaps close against assigned deadlines.",
+      "id": "DR.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "BACKUP.03",
+        "BACKUP.04"
+      ],
+      "evidence_example": "Improvement log for revision R7 with dated, redacted comparisons of an on-time fix and an overdue action.",
+      "insufficient_evidence": "Improvement log without a matching scope, date or outcome for an on-time fix and an overdue action cannot establish a pass.",
+      "false_positive_conditions": "A replacement ticket contains the verified closure evidence. Verify the explanation independently before dismissal.",
+      "review_digest": "37ea7666966abe4a431cef9a57ed6601b3c689117d0171e27e23c57a4085d784"
     }
   ]
 }

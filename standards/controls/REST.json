@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.01.",
       "legacy_binding": "6d27201e2a0f7b5e57b87027c7d739b50acd2eea8825ef63f54fc868906bf900"
+    },
+    {
+      "objective": "Compare published operations and schemas to the deployed release.",
+      "applicability": "REST API in the approved scope. Include applicable instances covering current and deprecated service versions.",
+      "pass_criteria": "Published specifications match approved service versions. Compare published operations and schemas to the deployed release.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for version descriptions is missed.",
+      "fail_criteria": "Published documentation omits an active operation.",
+      "required_evidence": "OpenAPI document version and release with dated outcomes for current and deprecated service versions",
+      "verification": "Compare published operations and schemas to the deployed release. Confirm revision and scope against this record — OpenAPI document version and release. Compare expected and actual outcomes for current and deprecated service versions.",
+      "remediation": "Regenerate and approve the versioned contract.",
+      "retest": "Obtain fresh results for current and deprecated service versions after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current and deprecated service versions conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for OpenAPI document version and release or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current and deprecated service versions was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Published specifications match approved service versions.",
+      "id": "REST.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "OpenAPI document version and release for revision R7 with dated, redacted comparisons of current and deprecated service versions.",
+      "insufficient_evidence": "OpenAPI document version and release without a matching scope, date or outcome for current and deprecated service versions cannot establish a pass.",
+      "false_positive_conditions": "The extra operation belongs to a separately published internal API. Verify the explanation independently before dismissal.",
+      "review_digest": "ce2df5096e8a95ab79c2135d9238cc1d203288367201ebaac1a1d0500efb56f3"
     }
   ],
   "REST.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.02.",
       "legacy_binding": "7a897a781fbd7dec675a774c040888d650633345996c6d783805d3421db59e08"
+    },
+    {
+      "objective": "Classify breaking changes and obtain a migration decision before publication.",
+      "applicability": "REST API in the approved scope. Include applicable instances covering existing clients and new contract consumers.",
+      "pass_criteria": "Public contract changes have compatibility decisions. Classify breaking changes and obtain a migration decision before publication.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for migration example formatting is missed.",
+      "fail_criteria": "A required field is removed without consumer disposition.",
+      "required_evidence": "Version change record with dated outcomes for existing clients and new contract consumers",
+      "verification": "Classify breaking changes and obtain a migration decision before publication. Confirm revision and scope against this record — Version change record. Compare expected and actual outcomes for existing clients and new contract consumers.",
+      "remediation": "Restore compatibility or approve a staged migration.",
+      "retest": "Obtain fresh results for existing clients and new contract consumers after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for existing clients and new contract consumers conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Version change record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of existing clients and new contract consumers was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Public contract changes have compatibility decisions.",
+      "id": "REST.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Version change record for revision R7 with dated, redacted comparisons of existing clients and new contract consumers.",
+      "insufficient_evidence": "Version change record without a matching scope, date or outcome for existing clients and new contract consumers cannot establish a pass.",
+      "false_positive_conditions": "The removed field was explicitly experimental and outside support. Verify the explanation independently before dismissal.",
+      "review_digest": "6160790ee59b342458de5f56207e5c3281474edbdcb799a68940d8165c847586"
     }
   ],
   "REST.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.03.",
       "legacy_binding": "d968d2329b260bc96d5ef79f31d308babda205d97c92ab8448208729833199ae"
+    },
+    {
+      "objective": "Map each method and resource to effective client rights.",
+      "applicability": "REST API in the approved scope. Include applicable instances covering permitted read and restricted write.",
+      "pass_criteria": "Each operation documents required client permissions. Map each method and resource to effective client rights.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for operation scope descriptions is missed.",
+      "fail_criteria": "A write operation accepts a read-only scope.",
+      "required_evidence": "Operation and scope matrix with dated outcomes for permitted read and restricted write",
+      "verification": "Map each method and resource to effective client rights. Confirm revision and scope against this record — Operation and scope matrix. Compare expected and actual outcomes for permitted read and restricted write.",
+      "remediation": "Bind operation checks to the declared resource policy.",
+      "retest": "Obtain fresh results for permitted read and restricted write after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for permitted read and restricted write conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Operation and scope matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of permitted read and restricted write was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Each operation documents required client permissions.",
+      "id": "REST.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Operation and scope matrix for revision R7 with dated, redacted comparisons of permitted read and restricted write.",
+      "insufficient_evidence": "Operation and scope matrix without a matching scope, date or outcome for permitted read and restricted write cannot establish a pass.",
+      "false_positive_conditions": "The listed broad scope is narrowed by a resource permission. Verify the explanation independently before dismissal.",
+      "review_digest": "8eab1e832cd4b549f338bc72f2bb5eb300153a8ceec46f4e4e79105351a1421a"
     }
   ],
   "REST.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.04.",
       "legacy_binding": "c27973edb04a1e6d0568d3c6bd85add035f2b76f6f7ac51f215f621dd2b18523"
+    },
+    {
+      "objective": "Enforce a bounded page size on every list route.",
+      "applicability": "REST API in the approved scope. Include applicable instances covering default request and a page beyond the maximum.",
+      "pass_criteria": "Pagination specifies a maximum response size. Enforce a bounded page size on every list route.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for page size examples is missed.",
+      "fail_criteria": "An oversized page request returns more than the contract maximum.",
+      "required_evidence": "List contract confirmation with dated outcomes for default request and a page beyond the maximum",
+      "verification": "Enforce a bounded page size on every list route. Confirm revision and scope against this record — List contract confirmation. Compare expected and actual outcomes for default request and a page beyond the maximum.",
+      "remediation": "Apply server-side pagination limits.",
+      "retest": "Obtain fresh results for default request and a page beyond the maximum after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for default request and a page beyond the maximum conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for List contract confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of default request and a page beyond the maximum was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Pagination specifies a maximum response size.",
+      "id": "REST.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "List contract confirmation for revision R7 with dated, redacted comparisons of default request and a page beyond the maximum.",
+      "insufficient_evidence": "List contract confirmation without a matching scope, date or outcome for default request and a page beyond the maximum cannot establish a pass.",
+      "false_positive_conditions": "The reported total includes items outside the current page. Verify the explanation independently before dismissal.",
+      "review_digest": "c5cc1171c42f8ddbd83ae7d252dbb5d69051a2fecc9633ce019e431d21bc46ff"
     }
   ],
   "REST.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.05.",
       "legacy_binding": "7f80bbf1683b98eff0baa63ed62d66602fbb16c42743c6a77db2a5edfe7b8c32"
+    },
+    {
+      "objective": "Verify accepted formats and failure bodies against the released contract.",
+      "applicability": "REST API in the approved scope. Include applicable instances covering supported format and unsupported representation.",
+      "pass_criteria": "Supported content types and error responses have approved examples. Verify accepted formats and failure bodies against the released contract.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for error catalog layout is missed.",
+      "fail_criteria": "An unsupported representation receives an undocumented success response.",
+      "required_evidence": "Contract test results with dated outcomes for supported format and unsupported representation",
+      "verification": "Verify accepted formats and failure bodies against the released contract. Confirm revision and scope against this record — Contract test results. Compare expected and actual outcomes for supported format and unsupported representation.",
+      "remediation": "Align content negotiation and error serialization.",
+      "retest": "Obtain fresh results for supported format and unsupported representation after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for supported format and unsupported representation conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Contract test results or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of supported format and unsupported representation was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Supported content types and error responses have approved examples.",
+      "id": "REST.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Contract test results for revision R7 with dated, redacted comparisons of supported format and unsupported representation.",
+      "insufficient_evidence": "Contract test results without a matching scope, date or outcome for supported format and unsupported representation cannot establish a pass.",
+      "false_positive_conditions": "A documented media alias uses the same schema. Verify the explanation independently before dismissal.",
+      "review_digest": "de605f429f0989af6664f5603908efeba590664de7b24e5638a86dda4b32a2e7"
     }
   ],
   "REST.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.06.",
       "legacy_binding": "cffeafc4a9cfcfb94139943292865572cab28b81557645547bbc9d7271d1fcc1"
+    },
+    {
+      "objective": "Apply the approved version rule to overlapping writes.",
+      "applicability": "REST API in the approved scope. Include applicable instances covering simultaneous updates and a retry against the current version.",
+      "pass_criteria": "Concurrent resource updates have a version conflict policy. Apply the approved version rule to overlapping writes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for conflict example ordering is missed.",
+      "fail_criteria": "A stale update silently replaces a newer protected revision.",
+      "required_evidence": "Concurrent write decision with dated outcomes for simultaneous updates and a retry against the current version",
+      "verification": "Apply the approved version rule to overlapping writes. Confirm revision and scope against this record — Concurrent write decision. Compare expected and actual outcomes for simultaneous updates and a retry against the current version.",
+      "remediation": "Require a current resource version or approved conflict resolution.",
+      "retest": "Obtain fresh results for simultaneous updates and a retry against the current version after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for simultaneous updates and a retry against the current version conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Concurrent write decision or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of simultaneous updates and a retry against the current version was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Concurrent resource updates have a version conflict policy.",
+      "id": "REST.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Concurrent write decision for revision R7 with dated, redacted comparisons of simultaneous updates and a retry against the current version.",
+      "insufficient_evidence": "Concurrent write decision without a matching scope, date or outcome for simultaneous updates and a retry against the current version cannot establish a pass.",
+      "false_positive_conditions": "The operation merges independent fields under a documented policy. Verify the explanation independently before dismissal.",
+      "review_digest": "7e7ebad85043c2537eb206c3b45c5be7d1b4c143f17b785158e3aeda8f539649"
     }
   ],
   "REST.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.07.",
       "legacy_binding": "bfb81385853200a3819b8f02c8165bd40a13f5acc2fdc36ef6a6ec3629fd7680"
+    },
+    {
+      "objective": "Reconcile active client identities with notification receipts and cutoff dates.",
+      "applicability": "REST API in the approved scope. Include applicable instances covering last active consumer and retired integration.",
+      "pass_criteria": "Version retirement includes a deadline and records of notified users. Reconcile active client identities with notification receipts and cutoff dates.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for retirement reminder timing is missed.",
+      "fail_criteria": "A supported version retires without notifying remaining clients.",
+      "required_evidence": "Client migration plan with dated outcomes for last active consumer and retired integration",
+      "verification": "Reconcile active client identities with notification receipts and cutoff dates. Confirm revision and scope against this record — Client migration plan. Compare expected and actual outcomes for last active consumer and retired integration.",
+      "remediation": "Update consumer tracking and reschedule withdrawal.",
+      "retest": "Obtain fresh results for last active consumer and retired integration after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for last active consumer and retired integration conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Client migration plan or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of last active consumer and retired integration was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Version retirement includes a deadline and records of notified users.",
+      "id": "REST.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client migration plan for revision R7 with dated, redacted comparisons of last active consumer and retired integration.",
+      "insufficient_evidence": "Client migration plan without a matching scope, date or outcome for last active consumer and retired integration cannot establish a pass.",
+      "false_positive_conditions": "The notice was delivered through an authorized account administrator. Verify the explanation independently before dismissal.",
+      "review_digest": "984669aa49625a03211e1804829100dc203f37d1fe7e6f63783d8a5a6c244605"
     }
   ]
 }

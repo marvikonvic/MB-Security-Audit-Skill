@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.01.",
       "legacy_binding": "a4ede32caa71923ebf587c9625064bd5633001ea9d05ad838cbc996f96daf274"
+    },
+    {
+      "objective": "Match loaded modules to active service requirements.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering active virtual host and retired feature.",
+      "pass_criteria": "Enabled modules have business justification. Match loaded modules to active service requirements.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for module grouping is missed.",
+      "fail_criteria": "An obsolete module remains loaded after retirement.",
+      "required_evidence": "Module inventory with dated outcomes for active virtual host and retired feature",
+      "verification": "Match loaded modules to active service requirements. Confirm revision and scope against this record — Module inventory. Compare expected and actual outcomes for active virtual host and retired feature.",
+      "remediation": "Disable unused modules and verify dependent services.",
+      "retest": "Obtain fresh results for active virtual host and retired feature after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for active virtual host and retired feature conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Module inventory or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of active virtual host and retired feature was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Enabled modules have business justification.",
+      "id": "HTTPD.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Module inventory for revision R7 with dated, redacted comparisons of active virtual host and retired feature.",
+      "insufficient_evidence": "Module inventory without a matching scope, date or outcome for active virtual host and retired feature cannot establish a pass.",
+      "false_positive_conditions": "The module is packaged but absent from the running process. Verify the explanation independently before dismissal.",
+      "review_digest": "1164ac22f3ec08ce5f7e64ca3dce91f2151967375ec5e88a4e14c433fbff208f"
     }
   ],
   "HTTPD.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.02.",
       "legacy_binding": "a1dc2fd989fde2bc4d1a60e0ae9a561ee7c6998a2b1444de8ff1e8d3a6e41be1"
+    },
+    {
+      "objective": "Restrict listing behavior to approved directories.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering approved listing and private child.",
+      "pass_criteria": "Directory indexes require explicit publication. Restrict listing behavior to approved directories.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for directory list ordering is missed.",
+      "fail_criteria": "A private subtree inherits public directory listing.",
+      "required_evidence": "Directory approval with dated outcomes for approved listing and private child",
+      "verification": "Restrict listing behavior to approved directories. Confirm revision and scope against this record — Directory approval. Compare expected and actual outcomes for approved listing and private child.",
+      "remediation": "Disable inherited listing outside published locations.",
+      "retest": "Obtain fresh results for approved listing and private child after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for approved listing and private child conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Directory approval or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of approved listing and private child was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Directory indexes require explicit publication.",
+      "id": "HTTPD.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Directory approval for revision R7 with dated, redacted comparisons of approved listing and private child.",
+      "insufficient_evidence": "Directory approval without a matching scope, date or outcome for approved listing and private child cannot establish a pass.",
+      "false_positive_conditions": "The page is an explicitly published static catalog. Verify the explanation independently before dismissal.",
+      "review_digest": "a6704bc1f3fa0c60a8653bbe8e7291f522a65998a9b0fc067714bb312fd667bb"
     }
   ],
   "HTTPD.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.03.",
       "legacy_binding": "15c540135b3f49f8225486d354db999123f2cba67b5c9604b7f52dea8235aa40"
+    },
+    {
+      "objective": "Resolve handler inheritance by file class and directory.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering application content and uploaded data.",
+      "pass_criteria": "Handler assignments match content types. Resolve handler inheritance by file class and directory.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for handler map annotations is missed.",
+      "fail_criteria": "A data-only directory inherits an executable handler.",
+      "required_evidence": "Handler map with dated outcomes for application content and uploaded data",
+      "verification": "Resolve handler inheritance by file class and directory. Confirm revision and scope against this record — Handler map. Compare expected and actual outcomes for application content and uploaded data.",
+      "remediation": "Restrict handlers to approved application paths.",
+      "retest": "Obtain fresh results for application content and uploaded data after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for application content and uploaded data conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Handler map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of application content and uploaded data was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Handler assignments match content types.",
+      "id": "HTTPD.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Handler map for revision R7 with dated, redacted comparisons of application content and uploaded data.",
+      "insufficient_evidence": "Handler map without a matching scope, date or outcome for application content and uploaded data cannot establish a pass.",
+      "false_positive_conditions": "A filename suffix is served by a static-only mapping. Verify the explanation independently before dismissal.",
+      "review_digest": "c3a21ceb236e1a852838795cef3da3d9a7df97a9b77f1d9f9c0fb999a5df3788"
     }
   ],
   "HTTPD.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.04.",
       "legacy_binding": "0569487c5f122d38dbfa1e6316b56ca1260c046223de3fcb4bf579119f70e483"
+    },
+    {
+      "objective": "Confirm effective access to every status endpoint.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering authorized monitoring and ordinary traffic.",
+      "pass_criteria": "Server status output has restricted readership. Confirm effective access to every status endpoint.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for status reader aliases is missed.",
+      "fail_criteria": "A general visitor receives server status details.",
+      "required_evidence": "Access roster with dated outcomes for authorized monitoring and ordinary traffic",
+      "verification": "Confirm effective access to every status endpoint. Confirm revision and scope against this record — Access roster. Compare expected and actual outcomes for authorized monitoring and ordinary traffic.",
+      "remediation": "Limit status routes to approved monitoring identities.",
+      "retest": "Obtain fresh results for authorized monitoring and ordinary traffic after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized monitoring and ordinary traffic conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Access roster or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized monitoring and ordinary traffic was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Server status output has restricted readership.",
+      "id": "HTTPD.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Access roster for revision R7 with dated, redacted comparisons of authorized monitoring and ordinary traffic.",
+      "insufficient_evidence": "Access roster without a matching scope, date or outcome for authorized monitoring and ordinary traffic cannot establish a pass.",
+      "false_positive_conditions": "A public health response contains no server status fields. Verify the explanation independently before dismissal.",
+      "review_digest": "47292eb2f5277f2b51af0fd698a4474d7151bb131d213226c80287256ce0e44c"
     }
   ],
   "HTTPD.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.05.",
       "legacy_binding": "179f89786f576742d31c00b8765451066c9cbae36a7effb9177666a6b473821f"
+    },
+    {
+      "objective": "Compare combined worker demand with tenant allocations.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering one busy tenant and concurrent peak loads.",
+      "pass_criteria": "Worker ceilings account for tenant load. Compare combined worker demand with tenant allocations.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for worker forecast intervals is missed.",
+      "fail_criteria": "One tenant exhausts reserved shared worker capacity.",
+      "required_evidence": "Capacity worksheet with dated outcomes for one busy tenant and concurrent peak loads",
+      "verification": "Compare combined worker demand with tenant allocations. Confirm revision and scope against this record — Capacity worksheet. Compare expected and actual outcomes for one busy tenant and concurrent peak loads.",
+      "remediation": "Set worker ceilings and reserve shared capacity.",
+      "retest": "Obtain fresh results for one busy tenant and concurrent peak loads after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for one busy tenant and concurrent peak loads conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Capacity worksheet or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of one busy tenant and concurrent peak loads was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Worker ceilings account for tenant load.",
+      "id": "HTTPD.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity worksheet for revision R7 with dated, redacted comparisons of one busy tenant and concurrent peak loads.",
+      "insufficient_evidence": "Capacity worksheet without a matching scope, date or outcome for one busy tenant and concurrent peak loads cannot establish a pass.",
+      "false_positive_conditions": "An upstream concurrency cap bounds total active workers. Verify the explanation independently before dismissal.",
+      "review_digest": "e35906dbe11a52ef62c3b349523c7ea8d30e90346433eb19cd43c4e91ebb5a73"
     }
   ],
   "HTTPD.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.06.",
       "legacy_binding": "470536a7c67b2a5b9c6c2d2b9219a56b7a3dc6a9129ed4258c2939911e9ef952"
+    },
+    {
+      "objective": "Resolve each alias to its reviewed filesystem boundary.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering mapped directory and adjacent private tree.",
+      "pass_criteria": "Alias changes include boundary review. Resolve each alias to its reviewed filesystem boundary.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for alias review frequency is missed.",
+      "fail_criteria": "A changed alias exposes an unapproved subtree.",
+      "required_evidence": "Alias register with dated outcomes for mapped directory and adjacent private tree",
+      "verification": "Resolve each alias to its reviewed filesystem boundary. Confirm revision and scope against this record — Alias register. Compare expected and actual outcomes for mapped directory and adjacent private tree.",
+      "remediation": "Restrict aliases to approved public destinations.",
+      "retest": "Obtain fresh results for mapped directory and adjacent private tree after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for mapped directory and adjacent private tree conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Alias register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of mapped directory and adjacent private tree was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Alias changes include boundary review.",
+      "id": "HTTPD.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Alias register for revision R7 with dated, redacted comparisons of mapped directory and adjacent private tree.",
+      "insufficient_evidence": "Alias register without a matching scope, date or outcome for mapped directory and adjacent private tree cannot establish a pass.",
+      "false_positive_conditions": "A redirected alias never maps to local storage. Verify the explanation independently before dismissal.",
+      "review_digest": "871a5ab775ea9b66f27f1f1ee3ed5bf79ca301726c7c10ee30723a03bb8e9bf3"
     }
   ],
   "HTTPD.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.07.",
       "legacy_binding": "451789b4d1c412b68f8d8a220a9ec9258b1fb611c69a0d91816e6855e99ca1a2"
+    },
+    {
+      "objective": "Check generated errors across all virtual hosts.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering default host and named host failures.",
+      "pass_criteria": "Error pages exclude internal identifiers. Check generated errors across all virtual hosts.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for error page branding is missed.",
+      "fail_criteria": "An error footer reveals an internal node identifier.",
+      "required_evidence": "Error page approval with dated outcomes for default host and named host failures",
+      "verification": "Check generated errors across all virtual hosts. Confirm revision and scope against this record — Error page approval. Compare expected and actual outcomes for default host and named host failures.",
+      "remediation": "Replace default error templates with approved content.",
+      "retest": "Obtain fresh results for default host and named host failures after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for default host and named host failures conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Error page approval or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of default host and named host failures was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Error pages exclude internal identifiers.",
+      "id": "HTTPD.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Error page approval for revision R7 with dated, redacted comparisons of default host and named host failures.",
+      "insufficient_evidence": "Error page approval without a matching scope, date or outcome for default host and named host failures cannot establish a pass.",
+      "false_positive_conditions": "The visible identifier is a public incident reference. Verify the explanation independently before dismissal.",
+      "review_digest": "a3e4b2ef5c7ba3250fb59c09ad9851ad54c63329b37680d4fa313133e4e5d7a0"
     }
   ]
 }

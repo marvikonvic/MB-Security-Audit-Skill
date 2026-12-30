@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VARNISH.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VARNISH.01.",
       "legacy_binding": "ac057a0ddf1e13fd684f5ea7a8d443566960a25eac91240e29a488d5cb4e24ec"
+    },
+    {
+      "objective": "Classify response variants before enabling shared storage.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering anonymous page and authenticated variant.",
+      "pass_criteria": "Shared pages have a defined privacy classification. Classify response variants before enabling shared storage.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for route class labels is missed.",
+      "fail_criteria": "A private response is marked reusable across users.",
+      "required_evidence": "Cacheable route classification with dated outcomes for anonymous page and authenticated variant",
+      "verification": "Classify response variants before enabling shared storage. Confirm revision and scope against this record — Cacheable route classification. Compare expected and actual outcomes for anonymous page and authenticated variant.",
+      "remediation": "Exclude personalized variants from shared caching.",
+      "retest": "Obtain fresh results for anonymous page and authenticated variant after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for anonymous page and authenticated variant conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Cacheable route classification or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of anonymous page and authenticated variant was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Shared pages have a defined privacy classification.",
+      "id": "VARNISH.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VARNISH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Cacheable route classification for revision R7 with dated, redacted comparisons of anonymous page and authenticated variant.",
+      "insufficient_evidence": "Cacheable route classification without a matching scope, date or outcome for anonymous page and authenticated variant cannot establish a pass.",
+      "false_positive_conditions": "The shared shell contains no private fragments. Verify the explanation independently before dismissal.",
+      "review_digest": "793d6111c02bded08074dd6dcad6faeb7fe9b6c0d50a0d0bc6484c4e3c0c2762"
     }
   ],
   "VARNISH.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for VARNISH.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VARNISH.02.",
       "legacy_binding": "f075e13e8b5a2dedd3b8ba905b31552eaf10a050155b6d948faf0e52c7d85d6d"
+    },
+    {
+      "objective": "Separate purge authority from general cache configuration rights.",
+      "applicability": "Varnish in the approved scope. Include applicable instances covering authorized purge and denied configuration change.",
+      "pass_criteria": "Cache invalidation and administration have authorized owners. Separate purge authority from general cache configuration rights.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for purge authority summaries is missed.",
+      "fail_criteria": "A general reader can invalidate unrelated stores.",
+      "required_evidence": "Purge and administration grant list with dated outcomes for authorized purge and denied configuration change",
+      "verification": "Separate purge authority from general cache configuration rights. Confirm revision and scope against this record — Purge and administration grant list. Compare expected and actual outcomes for authorized purge and denied configuration change.",
+      "remediation": "Restrict cache management roles by operation and tenant.",
+      "retest": "Obtain fresh results for authorized purge and denied configuration change after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized purge and denied configuration change conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Purge and administration grant list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized purge and denied configuration change was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Cache invalidation and administration have authorized owners.",
+      "id": "VARNISH.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/VARNISH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Purge and administration grant list for revision R7 with dated, redacted comparisons of authorized purge and denied configuration change.",
+      "insufficient_evidence": "Purge and administration grant list without a matching scope, date or outcome for authorized purge and denied configuration change cannot establish a pass.",
+      "false_positive_conditions": "A delegated deployment service performs the approved invalidation. Verify the explanation independently before dismissal.",
+      "review_digest": "9ae332e97f5677e0a001514bb0784fbb53679a079446d4261c60e9e1a9942114"
     }
   ]
 }

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SEARCH.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SEARCH.01.",
       "legacy_binding": "fc91832453c5e92c2111c710a81de9d6aa41837f286dbbf701ba4711b1a4aeb3"
+    },
+    {
+      "objective": "Verify both service reachability and authenticated reader grants.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering designated reader and unrelated workload.",
+      "pass_criteria": "Network and user access to the service is restricted. Verify both service reachability and authenticated reader grants.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for reader inventory grouping is missed.",
+      "fail_criteria": "An unapproved workload has index read access.",
+      "required_evidence": "Endpoint grants and network rules with dated outcomes for designated reader and unrelated workload",
+      "verification": "Verify both service reachability and authenticated reader grants. Confirm revision and scope against this record — Endpoint grants and network rules. Compare expected and actual outcomes for designated reader and unrelated workload.",
+      "remediation": "Restrict network paths and service role assignments.",
+      "retest": "Obtain fresh results for designated reader and unrelated workload after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for designated reader and unrelated workload conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Endpoint grants and network rules or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of designated reader and unrelated workload was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Network and user access to the service is restricted.",
+      "id": "SEARCH.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SEARCH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Endpoint grants and network rules for revision R7 with dated, redacted comparisons of designated reader and unrelated workload.",
+      "insufficient_evidence": "Endpoint grants and network rules without a matching scope, date or outcome for designated reader and unrelated workload cannot establish a pass.",
+      "false_positive_conditions": "A shared endpoint enforces separate authenticated roles. Verify the explanation independently before dismissal.",
+      "review_digest": "c6f89646ab1080ddd59ae77a8ade8db8aeb1bcf4ebf200c0d8bd2543fe4b2afb"
     }
   ],
   "SEARCH.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SEARCH.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SEARCH.02.",
       "legacy_binding": "7bbb42e7466031c6f2e3132484bdee8a4782769b109a4df57e60823e98e12474"
+    },
+    {
+      "objective": "Check tenant filters and field selection on every indexed view.",
+      "applicability": "OpenSearch in the approved scope. Include applicable instances covering same query under two organization identities.",
+      "pass_criteria": "Indexes respect organizational boundaries and minimize fields. Check tenant filters and field selection on every indexed view.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for field lineage annotations is missed.",
+      "fail_criteria": "A tenant receives an unrelated private field.",
+      "required_evidence": "Index field mapping and tenant grants with dated outcomes for same query under two organization identities",
+      "verification": "Check tenant filters and field selection on every indexed view. Confirm revision and scope against this record — Index field mapping and tenant grants. Compare expected and actual outcomes for same query under two organization identities.",
+      "remediation": "Limit indexed fields and enforce tenant-specific projections.",
+      "retest": "Obtain fresh results for same query under two organization identities after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for same query under two organization identities conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Index field mapping and tenant grants or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of same query under two organization identities was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Indexes respect organizational boundaries and minimize fields.",
+      "id": "SEARCH.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/SEARCH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Index field mapping and tenant grants for revision R7 with dated, redacted comparisons of same query under two organization identities.",
+      "insufficient_evidence": "Index field mapping and tenant grants without a matching scope, date or outcome for same query under two organization identities cannot establish a pass.",
+      "false_positive_conditions": "The matching document belongs to an approved global catalog. Verify the explanation independently before dismissal.",
+      "review_digest": "2a3eda863206c9d9741c5291becf8279629f3fcc300d789e57a215cfed59541c"
     }
   ]
 }

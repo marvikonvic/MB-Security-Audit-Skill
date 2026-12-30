@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGINX.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGINX.01.",
       "legacy_binding": "22e2d7835617e77a85b9a705006de56a4446243920b180f80747c8667d0f4883"
+    },
+    {
+      "objective": "Resolve each host to its assigned root and upstream.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering two tenant names on the same listener.",
+      "pass_criteria": "Virtual hosts isolate applications. Resolve each host to its assigned root and upstream.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for upstream map layout is missed.",
+      "fail_criteria": "One application serves another tenant's content.",
+      "required_evidence": "Host to root and upstream map with dated outcomes for two tenant names on the same listener",
+      "verification": "Resolve each host to its assigned root and upstream. Confirm revision and scope against this record — Host to root and upstream map. Compare expected and actual outcomes for two tenant names on the same listener.",
+      "remediation": "Separate host routing and application upstream assignments.",
+      "retest": "Obtain fresh results for two tenant names on the same listener after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for two tenant names on the same listener conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Host to root and upstream map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of two tenant names on the same listener was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Virtual hosts isolate applications.",
+      "id": "NGINX.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGINX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Host to root and upstream map for revision R7 with dated, redacted comparisons of two tenant names on the same listener.",
+      "insufficient_evidence": "Host to root and upstream map without a matching scope, date or outcome for two tenant names on the same listener cannot establish a pass.",
+      "false_positive_conditions": "Approved aliases intentionally share a storefront. Verify the explanation independently before dismissal.",
+      "review_digest": "979884e875f6491d186628036d706e3eccb9272975658650808ebb5733234c65"
     }
   ],
   "NGINX.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGINX.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGINX.02.",
       "legacy_binding": "ec76056baca928e5c3122a1038b42cafc10dcdcf3d23157923f0d1bdfe2c1f07"
+    },
+    {
+      "objective": "Accept forwarded identity only from approved intermediaries and exclude private paths.",
+      "applicability": "Nginx in the approved scope. Include applicable instances covering trusted proxy traffic and direct private path denial.",
+      "pass_criteria": "Forwarding rules respect trust boundaries and private paths. Accept forwarded identity only from approved intermediaries and exclude private paths.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for proxy policy annotations is missed.",
+      "fail_criteria": "An external request can influence trusted routing metadata.",
+      "required_evidence": "Forwarding rules and private path rejection records with dated outcomes for trusted proxy traffic and direct private path denial",
+      "verification": "Accept forwarded identity only from approved intermediaries and exclude private paths. Confirm revision and scope against this record — Forwarding rules and private path rejection records. Compare expected and actual outcomes for trusted proxy traffic and direct private path denial.",
+      "remediation": "Constrain proxy trust and enforce private path exclusions.",
+      "retest": "Obtain fresh results for trusted proxy traffic and direct private path denial after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for trusted proxy traffic and direct private path denial conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Forwarding rules and private path rejection records or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of trusted proxy traffic and direct private path denial was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Forwarding rules respect trust boundaries and private paths.",
+      "id": "NGINX.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/NGINX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Forwarding rules and private path rejection records for revision R7 with dated, redacted comparisons of trusted proxy traffic and direct private path denial.",
+      "insufficient_evidence": "Forwarding rules and private path rejection records without a matching scope, date or outcome for trusted proxy traffic and direct private path denial cannot establish a pass.",
+      "false_positive_conditions": "The first trusted proxy normalizes incoming metadata. Verify the explanation independently before dismissal.",
+      "review_digest": "54ca155fcbceb0a3a88f1c087d4d37a57bc83638e05067061622511d60de266c"
     }
   ]
 }

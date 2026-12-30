@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.01.",
       "legacy_binding": "fab47c36d2922ce6ec51b07377df159c1b6defcf2ae214bb7de5554d21a5892b"
+    },
+    {
+      "objective": "Verify schema changes against every supported consumer contract.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering current and oldest supported consumers.",
+      "pass_criteria": "Published schemas match consumer versions. Verify schema changes against every supported consumer contract.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for schema release notes is missed.",
+      "fail_criteria": "A required field disappears for a supported client.",
+      "required_evidence": "Schema diff review with dated outcomes for current and oldest supported consumers",
+      "verification": "Verify schema changes against every supported consumer contract. Confirm revision and scope against this record — Schema diff review. Compare expected and actual outcomes for current and oldest supported consumers.",
+      "remediation": "Restore compatibility or migrate affected consumers.",
+      "retest": "Obtain fresh results for current and oldest supported consumers after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for current and oldest supported consumers conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Schema diff review or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of current and oldest supported consumers was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Published schemas match consumer versions.",
+      "id": "GQL.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Schema diff review for revision R7 with dated, redacted comparisons of current and oldest supported consumers.",
+      "insufficient_evidence": "Schema diff review without a matching scope, date or outcome for current and oldest supported consumers cannot establish a pass.",
+      "false_positive_conditions": "The flagged consumer version is formally retired. Verify the explanation independently before dismissal.",
+      "review_digest": "f26770b38ee49dfb9135ed8a13551c03852096f5305a2ffda27ab7a84d6ed1ad"
     }
   ],
   "GQL.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.02.",
       "legacy_binding": "67d09984769926312cd0545f12f657e50ee3ff4d4ab1b6a1c17da8039ec9f6f7"
+    },
+    {
+      "objective": "Match resolved field values to actor and purpose.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering authorized parent and restricted nested field.",
+      "pass_criteria": "Field access follows approved business purposes. Match resolved field values to actor and purpose.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for field purpose descriptions is missed.",
+      "fail_criteria": "A nested field exposes data outside its approved use.",
+      "required_evidence": "Type and field matrix with dated outcomes for authorized parent and restricted nested field",
+      "verification": "Match resolved field values to actor and purpose. Confirm revision and scope against this record — Type and field matrix. Compare expected and actual outcomes for authorized parent and restricted nested field.",
+      "remediation": "Enforce purpose-aware access at field resolution.",
+      "retest": "Obtain fresh results for authorized parent and restricted nested field after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized parent and restricted nested field conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Type and field matrix or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized parent and restricted nested field was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Field access follows approved business purposes.",
+      "id": "GQL.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Type and field matrix for revision R7 with dated, redacted comparisons of authorized parent and restricted nested field.",
+      "insufficient_evidence": "Type and field matrix without a matching scope, date or outcome for authorized parent and restricted nested field cannot establish a pass.",
+      "false_positive_conditions": "The response contains only a redacted projection. Verify the explanation independently before dismissal.",
+      "review_digest": "62fd284b7508e8fe496cca6d0dd32978c4ece6b8ac464663721f9a80b27449e4"
     }
   ],
   "GQL.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.03.",
       "legacy_binding": "c3af429923c182eb00907c9a72a73e2d08f2ae7b6a039200412b3fda52593eaa"
+    },
+    {
+      "objective": "Account for nested work under the approved cost ceiling.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering a request at budget and one above.",
+      "pass_criteria": "Operation complexity has an approved resource budget. Account for nested work under the approved cost ceiling.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cost trend summaries is missed.",
+      "fail_criteria": "An accepted operation exceeds its documented cost budget.",
+      "required_evidence": "Operation cost policy with dated outcomes for a request at budget and one above",
+      "verification": "Account for nested work under the approved cost ceiling. Confirm revision and scope against this record — Operation cost policy. Compare expected and actual outcomes for a request at budget and one above.",
+      "remediation": "Enforce aggregate cost limits before processing.",
+      "retest": "Obtain fresh results for a request at budget and one above after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for a request at budget and one above conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Operation cost policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a request at budget and one above was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Operation complexity has an approved resource budget.",
+      "id": "GQL.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Operation cost policy for revision R7 with dated, redacted comparisons of a request at budget and one above.",
+      "insufficient_evidence": "Operation cost policy without a matching scope, date or outcome for a request at budget and one above cannot establish a pass.",
+      "false_positive_conditions": "A cached resolver has an approved lower measured cost. Verify the explanation independently before dismissal.",
+      "review_digest": "d84eeaa518d0bf2117406a6abd1b3ccb1291f49c9513de34d5cd9cc0098698b0"
     }
   ],
   "GQL.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.04.",
       "legacy_binding": "3e278bd0d0cbd592db7be2d8f867f85bf6a3244ca92f71aef9c6235a8e36aae9"
+    },
+    {
+      "objective": "Enforce pagination limits on each nested connection.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering default limit and oversized nested page.",
+      "pass_criteria": "Result lists have per-connection limits. Enforce pagination limits on each nested connection.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for pagination examples is missed.",
+      "fail_criteria": "A child list exceeds its maximum result count.",
+      "required_evidence": "Schema pagination contract with dated outcomes for default limit and oversized nested page",
+      "verification": "Enforce pagination limits on each nested connection. Confirm revision and scope against this record — Schema pagination contract. Compare expected and actual outcomes for default limit and oversized nested page.",
+      "remediation": "Apply bounded page sizes to every connection.",
+      "retest": "Obtain fresh results for default limit and oversized nested page after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for default limit and oversized nested page conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Schema pagination contract or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of default limit and oversized nested page was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Result lists have per-connection limits.",
+      "id": "GQL.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Schema pagination contract for revision R7 with dated, redacted comparisons of default limit and oversized nested page.",
+      "insufficient_evidence": "Schema pagination contract without a matching scope, date or outcome for default limit and oversized nested page cannot establish a pass.",
+      "false_positive_conditions": "The displayed count describes total matches rather than returned items. Verify the explanation independently before dismissal.",
+      "review_digest": "36ae865a277930108946bae2b36bd6521ff81aa99aaf9648543091cb491c3337"
     }
   ],
   "GQL.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.05.",
       "legacy_binding": "2cec7006ffa287abfeee2d2b0f987d01b5bc1c7bff6492c01a71ffa79a468820"
+    },
+    {
+      "objective": "Scope loader caches to the active principal and tenant.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering two principals requesting the same object reference.",
+      "pass_criteria": "Shared data loader lifetimes match user context. Scope loader caches to the active principal and tenant.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for loader lifetime diagrams is missed.",
+      "fail_criteria": "A subsequent user receives a cached private object.",
+      "required_evidence": "Data loader lifecycle documentation with dated outcomes for two principals requesting the same object reference",
+      "verification": "Scope loader caches to the active principal and tenant. Confirm revision and scope against this record — Data loader lifecycle documentation. Compare expected and actual outcomes for two principals requesting the same object reference.",
+      "remediation": "Partition loader state by request and identity.",
+      "retest": "Obtain fresh results for two principals requesting the same object reference after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for two principals requesting the same object reference conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Data loader lifecycle documentation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of two principals requesting the same object reference was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Shared data loader lifetimes match user context.",
+      "id": "GQL.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Data loader lifecycle documentation for revision R7 with dated, redacted comparisons of two principals requesting the same object reference.",
+      "insufficient_evidence": "Data loader lifecycle documentation without a matching scope, date or outcome for two principals requesting the same object reference cannot establish a pass.",
+      "false_positive_conditions": "The reused entry is explicitly public metadata. Verify the explanation independently before dismissal.",
+      "review_digest": "38ae38a63cba826eca19cb1b497fb461e289bbe554973cfcaa4a2c4e2b705384"
     }
   ],
   "GQL.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.06.",
       "legacy_binding": "00c91a899f6746a9fb8715e44321bb17244c9d2ac3a74f24a0375898bcc65f3f"
+    },
+    {
+      "objective": "Stop protected delivery when subscription authority changes.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering active session and mid-session revocation.",
+      "pass_criteria": "Subscriptions respect permission changes during connections. Stop protected delivery when subscription authority changes.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for subscription closure metrics is missed.",
+      "fail_criteria": "Events continue after permission withdrawal.",
+      "required_evidence": "Subscription termination confirmation with dated outcomes for active session and mid-session revocation",
+      "verification": "Stop protected delivery when subscription authority changes. Confirm revision and scope against this record — Subscription termination confirmation. Compare expected and actual outcomes for active session and mid-session revocation.",
+      "remediation": "Refresh authorization and terminate revoked subscriptions.",
+      "retest": "Obtain fresh results for active session and mid-session revocation after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for active session and mid-session revocation conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Subscription termination confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of active session and mid-session revocation was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Subscriptions respect permission changes during connections.",
+      "id": "GQL.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Subscription termination confirmation for revision R7 with dated, redacted comparisons of active session and mid-session revocation.",
+      "insufficient_evidence": "Subscription termination confirmation without a matching scope, date or outcome for active session and mid-session revocation cannot establish a pass.",
+      "false_positive_conditions": "An event was delivered before the recorded revocation. Verify the explanation independently before dismissal.",
+      "review_digest": "2dafa08441c88298c48a02b5b2e8854ad4f44cb3687830083bdf9e898f4ee227"
     }
   ],
   "GQL.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.07.",
       "legacy_binding": "1056b3a581ad6c70be74c6e399ae16b5e0a7ec1e5e3b9978abe5db29b0e42315"
+    },
+    {
+      "objective": "Verify remaining field users before removal.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering last legacy reader and migrated reader.",
+      "pass_criteria": "Field retirement tracks remaining consumers. Verify remaining field users before removal.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for retirement reminders is missed.",
+      "fail_criteria": "An active client still requests a removed field.",
+      "required_evidence": "Deprecated field register with dated outcomes for last legacy reader and migrated reader",
+      "verification": "Verify remaining field users before removal. Confirm revision and scope against this record — Deprecated field register. Compare expected and actual outcomes for last legacy reader and migrated reader.",
+      "remediation": "Restore the compatibility window and migrate consumers.",
+      "retest": "Obtain fresh results for last legacy reader and migrated reader after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for last legacy reader and migrated reader conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Deprecated field register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of last legacy reader and migrated reader was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Field retirement tracks remaining consumers.",
+      "id": "GQL.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Deprecated field register for revision R7 with dated, redacted comparisons of last legacy reader and migrated reader.",
+      "insufficient_evidence": "Deprecated field register without a matching scope, date or outcome for last legacy reader and migrated reader cannot establish a pass.",
+      "false_positive_conditions": "Only a historical schema snapshot mentions the field. Verify the explanation independently before dismissal.",
+      "review_digest": "14b651d69f25fa9dcc2ddb14ae969346f99c7a5b0d0bdb3bdad025285c87eb28"
     }
   ]
 }

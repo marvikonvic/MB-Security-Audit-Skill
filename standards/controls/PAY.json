@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.01.",
       "legacy_binding": "10de36c8016451745169ffea0f50c5c0382780cda3f552db257b8792bcba05cd"
+    },
+    {
+      "objective": "Resolve active merchant identifiers per channel and contracting entity.",
+      "applicability": "Payment Gateway in the approved scope. Include applicable instances covering primary storefront and alternate legal entity.",
+      "pass_criteria": "Merchant accounts match approved channels and legal entities. Resolve active merchant identifiers per channel and contracting entity.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for merchant display names is missed.",
+      "fail_criteria": "One storefront settles into another entity's account.",
+      "required_evidence": "Store and merchant map with dated outcomes for primary storefront and alternate legal entity",
+      "verification": "Resolve active merchant identifiers per channel and contracting entity. Confirm revision and scope against this record — Store and merchant map. Compare expected and actual outcomes for primary storefront and alternate legal entity.",
+      "remediation": "Align channel routing with the contracted merchant register.",
+      "retest": "Obtain fresh results for primary storefront and alternate legal entity after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for primary storefront and alternate legal entity conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Store and merchant map or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of primary storefront and alternate legal entity was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Merchant accounts match approved channels and legal entities.",
+      "id": "PAY.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Store and merchant map for revision R7 with dated, redacted comparisons of primary storefront and alternate legal entity.",
+      "insufficient_evidence": "Store and merchant map without a matching scope, date or outcome for primary storefront and alternate legal entity cannot establish a pass.",
+      "false_positive_conditions": "An approved consolidated settlement agreement covers both entities. Verify the explanation independently before dismissal.",
+      "review_digest": "0ad0ebf9fac71be644f53271c2bf3fd684178e5c414c4137c515c099f0b91b5f"
     }
   ],
   "PAY.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.02.",
       "legacy_binding": "7a755f39e772fdb9aa840e90960554ba0ac86750d870a816c3a81c85f7037dd4"
+    },
+    {
+      "objective": "Trace each collected field to an approved processing party.",
+      "applicability": "Payment Gateway in the approved scope. Include applicable instances covering standard checkout and failed payment handling.",
+      "pass_criteria": "Payment data collection follows agreed responsibilities. Trace each collected field to an approved processing party.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for data flow diagrams is missed.",
+      "fail_criteria": "The storefront retains a field assigned solely to the processor.",
+      "required_evidence": "Payment data flow diagram with dated outcomes for standard checkout and failed payment handling",
+      "verification": "Trace each collected field to an approved processing party. Confirm revision and scope against this record — Payment data flow diagram. Compare expected and actual outcomes for standard checkout and failed payment handling.",
+      "remediation": "Remove unapproved collection and storage from the merchant flow.",
+      "retest": "Obtain fresh results for standard checkout and failed payment handling after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for standard checkout and failed payment handling conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Payment data flow diagram or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of standard checkout and failed payment handling was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Payment data collection follows agreed responsibilities.",
+      "id": "PAY.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Payment data flow diagram for revision R7 with dated, redacted comparisons of standard checkout and failed payment handling.",
+      "insufficient_evidence": "Payment data flow diagram without a matching scope, date or outcome for standard checkout and failed payment handling cannot establish a pass.",
+      "false_positive_conditions": "The displayed field is hosted entirely by the approved processor. Verify the explanation independently before dismissal.",
+      "review_digest": "c213e6d2b8371df6c9138bb3f81f0ad135e36fae2442ec96fdc725079d54134b"
     }
   ],
   "PAY.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.03.",
       "legacy_binding": "46c63fcef1d6adbab8090346885b29ef69134eef7357a014a0d5079fa2900def"
+    },
+    {
+      "objective": "Confirm expired or replaced instrument references become unusable.",
+      "applicability": "Payment Gateway in the approved scope. Include applicable instances covering expired reference and approved replacement.",
+      "pass_criteria": "Tokenized instruments have replacement and expiry rules. Confirm expired or replaced instrument references become unusable.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for replacement reminders is missed.",
+      "fail_criteria": "A replaced instrument remains selectable beyond retirement.",
+      "required_evidence": "Processor token management confirmation with dated outcomes for expired reference and approved replacement",
+      "verification": "Confirm expired or replaced instrument references become unusable. Confirm revision and scope against this record — Processor token management confirmation. Compare expected and actual outcomes for expired reference and approved replacement.",
+      "remediation": "Reconcile local references with processor lifecycle events.",
+      "retest": "Obtain fresh results for expired reference and approved replacement after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for expired reference and approved replacement conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Processor token management confirmation or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of expired reference and approved replacement was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Tokenized instruments have replacement and expiry rules.",
+      "id": "PAY.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Processor token management confirmation for revision R7 with dated, redacted comparisons of expired reference and approved replacement.",
+      "insufficient_evidence": "Processor token management confirmation without a matching scope, date or outcome for expired reference and approved replacement cannot establish a pass.",
+      "false_positive_conditions": "The processor preserves an authorized account reference across updates. Verify the explanation independently before dismissal.",
+      "review_digest": "24d46de65eb54230e5ea23852e9c9bfb651789eaefa109c659b15989d1b7defe"
     }
   ],
   "PAY.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.04.",
       "legacy_binding": "891a2a134ea45e74117b8bf81162c039de02abdb889ec5abff877336d9c56a93"
+    },
+    {
+      "objective": "Link each capture to its own confirmation and prior authorization.",
+      "applicability": "Payment Gateway in the approved scope. Include applicable instances covering authorized-only state and confirmed capture.",
+      "pass_criteria": "Separate authorization and capture steps have distinct confirmations. Link each capture to its own confirmation and prior authorization.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for event timeline layout is missed.",
+      "fail_criteria": "A hold alone marks funds as captured.",
+      "required_evidence": "Redacted event excerpt with dated outcomes for authorized-only state and confirmed capture",
+      "verification": "Link each capture to its own confirmation and prior authorization. Confirm revision and scope against this record — Redacted event excerpt. Compare expected and actual outcomes for authorized-only state and confirmed capture.",
+      "remediation": "Record authorization and capture as separate provider events.",
+      "retest": "Obtain fresh results for authorized-only state and confirmed capture after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized-only state and confirmed capture conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Redacted event excerpt or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized-only state and confirmed capture was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Separate authorization and capture steps have distinct confirmations.",
+      "id": "PAY.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted event excerpt for revision R7 with dated, redacted comparisons of authorized-only state and confirmed capture.",
+      "insufficient_evidence": "Redacted event excerpt without a matching scope, date or outcome for authorized-only state and confirmed capture cannot establish a pass.",
+      "false_positive_conditions": "An approved immediate sale includes both outcomes in one receipt. Verify the explanation independently before dismissal.",
+      "review_digest": "169dbbc3212e734aac62f63a051d2cb8831db6162a9fc3a6fa966f20ecb609a0"
     }
   ],
   "PAY.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.05.",
       "legacy_binding": "5614604b67367b589b39d2e3e56ee1a1cb0009b3b6eff651447429218955b8d0"
+    },
+    {
+      "objective": "Require renewed authorization after the original hold expires.",
+      "applicability": "Payment Gateway in the approved scope. Include applicable instances covering valid hold and first action after expiry.",
+      "pass_criteria": "Expired authorizations prevent further processing without a new decision. Require renewed authorization after the original hold expires.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for authorization expiry reminders is missed.",
+      "fail_criteria": "An expired hold is used to complete payment.",
+      "required_evidence": "Authorization hold expiry record with dated outcomes for valid hold and first action after expiry",
+      "verification": "Require renewed authorization after the original hold expires. Confirm revision and scope against this record — Authorization hold expiry record. Compare expected and actual outcomes for valid hold and first action after expiry.",
+      "remediation": "Block expired processing until a new decision is recorded.",
+      "retest": "Obtain fresh results for valid hold and first action after expiry after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for valid hold and first action after expiry conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Authorization hold expiry record or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of valid hold and first action after expiry was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Expired authorizations prevent further processing without a new decision.",
+      "id": "PAY.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Authorization hold expiry record for revision R7 with dated, redacted comparisons of valid hold and first action after expiry.",
+      "insufficient_evidence": "Authorization hold expiry record without a matching scope, date or outcome for valid hold and first action after expiry cannot establish a pass.",
+      "false_positive_conditions": "A processor-approved extension moved the hold deadline. Verify the explanation independently before dismissal.",
+      "review_digest": "32805b761e1e46da5cb2a49d84782ef0ac2cf0e3a5dd06b58726894c7f2a33f7"
     }
   ],
   "PAY.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.06.",
       "legacy_binding": "faf0a9af7a88ff3c04733c12ad94a98c48b950c7a037ffd7b7770c817338aa33"
+    },
+    {
+      "objective": "Age every pending item against its reconciliation deadline.",
+      "applicability": "Payment Gateway in the approved scope. Include applicable instances covering late confirmation and timed-out payment.",
+      "pass_criteria": "Pending payments have deadlines and processor reconciliation procedures. Age every pending item against its reconciliation deadline.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for pending item age charts is missed.",
+      "fail_criteria": "A stale pending order remains unresolved past cutoff.",
+      "required_evidence": "Open item register with dated outcomes for late confirmation and timed-out payment",
+      "verification": "Age every pending item against its reconciliation deadline. Confirm revision and scope against this record — Open item register. Compare expected and actual outcomes for late confirmation and timed-out payment.",
+      "remediation": "Schedule processor reconciliation and assign overdue items.",
+      "retest": "Obtain fresh results for late confirmation and timed-out payment after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for late confirmation and timed-out payment conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Open item register or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of late confirmation and timed-out payment was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Pending payments have deadlines and processor reconciliation procedures.",
+      "id": "PAY.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Open item register for revision R7 with dated, redacted comparisons of late confirmation and timed-out payment.",
+      "insufficient_evidence": "Open item register without a matching scope, date or outcome for late confirmation and timed-out payment cannot establish a pass.",
+      "false_positive_conditions": "A documented settlement holiday shifts the due date. Verify the explanation independently before dismissal.",
+      "review_digest": "28f8d03bfd40e70106f4ff001866f5f6c6899c7df92db4f23529c4139a0f5cb0"
     }
   ],
   "PAY.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.07.",
       "legacy_binding": "54ca7efda0aefe9c13cb236ee9056d1ee61daebdd8fee03d2d8749336f9144b6"
+    },
+    {
+      "objective": "Trace settlement components to ledger references including adjustments.",
+      "applicability": "Payment Gateway in the approved scope. Include applicable instances covering normal settlement and partial dispute reversal.",
+      "pass_criteria": "Payouts and disputes link to accounting entries. Trace settlement components to ledger references including adjustments.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for settlement report formatting is missed.",
+      "fail_criteria": "A disputed payout has no balancing entry.",
+      "required_evidence": "Settlement report with dated outcomes for normal settlement and partial dispute reversal",
+      "verification": "Trace settlement components to ledger references including adjustments. Confirm revision and scope against this record — Settlement report. Compare expected and actual outcomes for normal settlement and partial dispute reversal.",
+      "remediation": "Reconcile payout lines and post traceable dispute adjustments.",
+      "retest": "Obtain fresh results for normal settlement and partial dispute reversal after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for normal settlement and partial dispute reversal conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Settlement report or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of normal settlement and partial dispute reversal was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Payouts and disputes link to accounting entries.",
+      "id": "PAY.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Settlement report for revision R7 with dated, redacted comparisons of normal settlement and partial dispute reversal.",
+      "insufficient_evidence": "Settlement report without a matching scope, date or outcome for normal settlement and partial dispute reversal cannot establish a pass.",
+      "false_positive_conditions": "Several transactions share a reconciled aggregate posting. Verify the explanation independently before dismissal.",
+      "review_digest": "9da852965bfe700ef87f21a79af4abe03c354adc5464b0463c88a2594f57c62f"
     }
   ]
 }

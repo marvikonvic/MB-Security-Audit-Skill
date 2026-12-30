@@ -226,9 +226,6 @@
   },
   "P4": {
     "reviewed": [
-      "MFA.01"
-    ],
-    "pending": [
       "ADOBE.01",
       "ADOBE.02",
       "ADOBE.03",
@@ -378,6 +375,7 @@
       "MARIA.05",
       "MARIA.06",
       "MARIA.07",
+      "MFA.01",
       "MFA.02",
       "MFA.03",
       "MFA.04",
@@ -478,6 +476,7 @@
       "VCL.05",
       "VCL.06",
       "VCL.07"
-    ]
+    ],
+    "pending": []
   }
 }

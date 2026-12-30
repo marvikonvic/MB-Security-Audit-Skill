@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for QUEUE.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming QUEUE.01.",
       "legacy_binding": "f1091d5fdcb28c323116249e9a722bddaad20e229c210414a110ca6657bf44cf"
+    },
+    {
+      "objective": "Separate publishing rights from consumption and administration.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering authorized publication and unrelated consumption.",
+      "pass_criteria": "Producers and consumers have justified permissions. Separate publishing rights from consumption and administration.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for grant map layout is missed.",
+      "fail_criteria": "A producer can consume unrelated messages.",
+      "required_evidence": "Producer and consumer grants with dated outcomes for authorized publication and unrelated consumption",
+      "verification": "Separate publishing rights from consumption and administration. Confirm revision and scope against this record — Producer and consumer grants. Compare expected and actual outcomes for authorized publication and unrelated consumption.",
+      "remediation": "Narrow broker grants to intended queue operations.",
+      "retest": "Obtain fresh results for authorized publication and unrelated consumption after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for authorized publication and unrelated consumption conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Producer and consumer grants or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of authorized publication and unrelated consumption was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Producers and consumers have justified permissions.",
+      "id": "QUEUE.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/QUEUE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Producer and consumer grants for revision R7 with dated, redacted comparisons of authorized publication and unrelated consumption.",
+      "insufficient_evidence": "Producer and consumer grants without a matching scope, date or outcome for authorized publication and unrelated consumption cannot establish a pass.",
+      "false_positive_conditions": "An approved request-reply flow includes a dedicated response queue. Verify the explanation independently before dismissal.",
+      "review_digest": "3fdcbb5f6b968db7157dd1cd6252d0f3698a8290fa39cb2c02a02df407f4ab8d"
     }
   ],
   "QUEUE.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for QUEUE.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming QUEUE.02.",
       "legacy_binding": "8e5877abcd9f1e05aff935179ae8f28b3617993769d1c45c64a70e4d3c05e5be"
+    },
+    {
+      "objective": "Track unresolved message age against assigned deadlines.",
+      "applicability": "RabbitMQ in the approved scope. Include applicable instances covering new failure and overdue unresolved message.",
+      "pass_criteria": "Unprocessed messages have a deadline and an owner. Track unresolved message age against assigned deadlines.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for unresolved age summaries is missed.",
+      "fail_criteria": "An expired dead letter has no responsible team.",
+      "required_evidence": "Dead letter ownership and age report with dated outcomes for new failure and overdue unresolved message",
+      "verification": "Track unresolved message age against assigned deadlines. Confirm revision and scope against this record — Dead letter ownership and age report. Compare expected and actual outcomes for new failure and overdue unresolved message.",
+      "remediation": "Assign backlog ownership and route overdue messages.",
+      "retest": "Obtain fresh results for new failure and overdue unresolved message after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for new failure and overdue unresolved message conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Dead letter ownership and age report or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of new failure and overdue unresolved message was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Unprocessed messages have a deadline and an owner.",
+      "id": "QUEUE.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/QUEUE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dead letter ownership and age report for revision R7 with dated, redacted comparisons of new failure and overdue unresolved message.",
+      "insufficient_evidence": "Dead letter ownership and age report without a matching scope, date or outcome for new failure and overdue unresolved message cannot establish a pass.",
+      "false_positive_conditions": "A linked incident records the active escalation owner. Verify the explanation independently before dismissal.",
+      "review_digest": "6065dda694a2b7e21d0e9faae5002e13dc9d0c521da65fa58a61e629c5f90cc4"
     }
   ]
 }

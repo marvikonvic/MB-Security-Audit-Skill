@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for APACHE.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming APACHE.01.",
       "legacy_binding": "49e44728822af6bf0cbc9634fac28cd674c433a1f5545afb2c58c6212f467c59"
+    },
+    {
+      "objective": "Resolve directory inheritance and aliases against the publication inventory.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering public directory and private sibling.",
+      "pass_criteria": "Directory permissions match the documented public scope. Resolve directory inheritance and aliases against the publication inventory.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for publication map refresh frequency is missed.",
+      "fail_criteria": "An inherited grant publishes private files.",
+      "required_evidence": "Directory grants and published path list with dated outcomes for public directory and private sibling",
+      "verification": "Resolve directory inheritance and aliases against the publication inventory. Confirm revision and scope against this record — Directory grants and published path list. Compare expected and actual outcomes for public directory and private sibling.",
+      "remediation": "Limit effective directory grants to published roots.",
+      "retest": "Obtain fresh results for public directory and private sibling after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for public directory and private sibling conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Directory grants and published path list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of public directory and private sibling was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Directory permissions match the documented public scope.",
+      "id": "APACHE.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/APACHE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Directory grants and published path list for revision R7 with dated, redacted comparisons of public directory and private sibling.",
+      "insufficient_evidence": "Directory grants and published path list without a matching scope, date or outcome for public directory and private sibling cannot establish a pass.",
+      "false_positive_conditions": "The broad parent grant is overridden on every private child. Verify the explanation independently before dismissal.",
+      "review_digest": "be94b653b68aa7afa81827283d5abf49d5e225d148179626befa7e4d8021f733"
     }
   ],
   "APACHE.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for APACHE.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming APACHE.02.",
       "legacy_binding": "0a5947c11b3155486e9e7cba9bef3ae974dc85f6632c87effcbdffb22deb1d44"
+    },
+    {
+      "objective": "Resolve permitted override classes per directory.",
+      "applicability": "Apache in the approved scope. Include applicable instances covering permitted directive and excluded class.",
+      "pass_criteria": "Local configuration overrides stay within approved boundaries. Resolve permitted override classes per directory.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for override grouping is missed.",
+      "fail_criteria": "An editable subtree permits unauthorized directive classes.",
+      "required_evidence": "AllowOverride settings and approved directive list with dated outcomes for permitted directive and excluded class",
+      "verification": "Resolve permitted override classes per directory. Confirm revision and scope against this record — AllowOverride settings and approved directive list. Compare expected and actual outcomes for permitted directive and excluded class.",
+      "remediation": "Restrict override classes to the approved set.",
+      "retest": "Obtain fresh results for permitted directive and excluded class after correction. Confirm the earlier failure no longer occurs.",
+      "MANUAL": "Request clarification from the owner when records for permitted directive and excluded class conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for AllowOverride settings and approved directive list or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of permitted directive and excluded class was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Local configuration overrides stay within approved boundaries.",
+      "id": "APACHE.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/APACHE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "AllowOverride settings and approved directive list for revision R7 with dated, redacted comparisons of permitted directive and excluded class.",
+      "insufficient_evidence": "AllowOverride settings and approved directive list without a matching scope, date or outcome for permitted directive and excluded class cannot establish a pass.",
+      "false_positive_conditions": "An ignored local file sits under disabled overrides. Verify the explanation independently before dismissal.",
+      "review_digest": "d2f9b100da882603a3ed91fece4917a6065af64d40bec7a74d1a27871e6054ed"
     }
   ]
 }
