@@ -1,0 +1,226 @@
+{
+  "ADOBE.01": [
+    {
+      "objective": "Verify in Adobe Commerce — Company administrators have approved responsibility for their members",
+      "applicability": "Within Adobe Commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Company administrators have approved responsibility for their members",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Company administrators have approved responsibility for their members",
+      "required_evidence": "Company role matrix",
+      "verification": "Match dated Company role matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile company assignments, limits and approval periods with the signed B2B register. Confirm the correction against Company role matrix",
+      "retest": "Obtain fresh Company role matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ADOBE.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Company role matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.01.",
+      "legacy_binding": "96b371246848d029b4be1e6b7256fb235bf9f718a714639966ccb469f55df43a"
+    }
+  ],
+  "ADOBE.02": [
+    {
+      "objective": "Verify in Adobe Commerce — Shared catalog assignments match the approved company list",
+      "applicability": "Within Adobe Commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Shared catalog assignments match the approved company list",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Shared catalog assignments match the approved company list",
+      "required_evidence": "Redacted assignment records",
+      "verification": "Match dated Redacted assignment records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile company assignments, limits and approval periods with the signed B2B register. Confirm the correction against Redacted assignment records",
+      "retest": "Obtain fresh Redacted assignment records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ADOBE.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted assignment records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.02.",
+      "legacy_binding": "5bdef90a213e5e5a7d1bbca70516c02f03449b2f23871715cb4ec298ac34c462"
+    }
+  ],
+  "ADOBE.03": [
+    {
+      "objective": "Verify in Adobe Commerce — Negotiable quotes have verified deadlines and permissions",
+      "applicability": "Within Adobe Commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Negotiable quotes have verified deadlines and permissions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Negotiable quotes have verified deadlines and permissions",
+      "required_evidence": "Quote approval history",
+      "verification": "Match dated Quote approval history to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile company assignments, limits and approval periods with the signed B2B register. Confirm the correction against Quote approval history",
+      "retest": "Obtain fresh Quote approval history for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ADOBE.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Quote approval history",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.03.",
+      "legacy_binding": "7f6410074e3f92c1d59844cf28f354ebb89bae2abd246145057fd48feb9b678d"
+    }
+  ],
+  "ADOBE.04": [
+    {
+      "objective": "Verify in Adobe Commerce — Purchase approvals reflect company limits",
+      "applicability": "Within Adobe Commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Purchase approvals reflect company limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Purchase approvals reflect company limits",
+      "required_evidence": "Purchase approval matrix",
+      "verification": "Match dated Purchase approval matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile company assignments, limits and approval periods with the signed B2B register. Confirm the correction against Purchase approval matrix",
+      "retest": "Obtain fresh Purchase approval matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ADOBE.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Purchase approval matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.04.",
+      "legacy_binding": "5bcf0cbb778eef018ca9d3eabdc51cb3d97d858269a70e96aa9956a3300ff2c2"
+    }
+  ],
+  "ADOBE.05": [
+    {
+      "objective": "Verify in Adobe Commerce — Company credit limit changes are documented and approved",
+      "applicability": "Within Adobe Commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Company credit limit changes are documented and approved",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Company credit limit changes are documented and approved",
+      "required_evidence": "Limit change ledger",
+      "verification": "Match dated Limit change ledger to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile company assignments, limits and approval periods with the signed B2B register. Confirm the correction against Limit change ledger",
+      "retest": "Obtain fresh Limit change ledger for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ADOBE.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Limit change ledger",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.05.",
+      "legacy_binding": "b2d78ab38d20d1fa8a6b31a14a08ca3df684a9da0f1fdfa608b49f04840c830d"
+    }
+  ],
+  "ADOBE.06": [
+    {
+      "objective": "Verify in Adobe Commerce — Scheduled content changes have owners and active periods",
+      "applicability": "Within Adobe Commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Scheduled content changes have owners and active periods",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Scheduled content changes have owners and active periods",
+      "required_evidence": "Publishing calendar",
+      "verification": "Match dated Publishing calendar to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile company assignments, limits and approval periods with the signed B2B register. Confirm the correction against Publishing calendar",
+      "retest": "Obtain fresh Publishing calendar for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ADOBE.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Publishing calendar",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.06.",
+      "legacy_binding": "71b1a6016ef97f96b6d4965da52fb62daffce65d8e8ba868f7364d9be19e60ed"
+    }
+  ],
+  "ADOBE.07": [
+    {
+      "objective": "Verify in Adobe Commerce — Customer segment rules have documented business purposes",
+      "applicability": "Within Adobe Commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Customer segment rules have documented business purposes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Customer segment rules have documented business purposes",
+      "required_evidence": "Segmentation criteria register",
+      "verification": "Match dated Segmentation criteria register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile company assignments, limits and approval periods with the signed B2B register. Confirm the correction against Segmentation criteria register",
+      "retest": "Obtain fresh Segmentation criteria register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ADOBE.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ADOBE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Segmentation criteria register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ADOBE.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ADOBE.07.",
+      "legacy_binding": "e7c870b5baef9e7cb8e345402c76d0d3db46f3845420a88ef6f8ef45c7401d2c"
+    }
+  ]
+}

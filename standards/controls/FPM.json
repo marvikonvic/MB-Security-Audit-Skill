@@ -1,0 +1,228 @@
+{
+  "FPM.01": [
+    {
+      "objective": "Verify in PHP-FPM — Pool users are unique per application",
+      "applicability": "Within PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Pool users are unique per application",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Pool users are unique per application",
+      "required_evidence": "Pool roster",
+      "verification": "Match dated Pool roster to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected pool directive and document isolation and resource limits. Confirm the correction against Pool roster",
+      "retest": "Obtain fresh Pool roster for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "FPM.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "LINUX.04"
+      ],
+      "evidence_example": "Pool roster",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.01.",
+      "legacy_binding": "a4ea62a25492a4c89bdfad50755e598fde1ef918227b489249c4fd014f6c5681"
+    }
+  ],
+  "FPM.02": [
+    {
+      "objective": "Verify in PHP-FPM — Socket groups match the intended web worker",
+      "applicability": "Within PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Socket groups match the intended web worker",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Socket groups match the intended web worker",
+      "required_evidence": "Socket policy",
+      "verification": "Match dated Socket policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected pool directive and document isolation and resource limits. Confirm the correction against Socket policy",
+      "retest": "Obtain fresh Socket policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "FPM.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Socket policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.02.",
+      "legacy_binding": "a86930f2c5315aa9f9dad8fa1e04ff14585175b84e652d11674a9855b02adf73"
+    }
+  ],
+  "FPM.03": [
+    {
+      "objective": "Verify in PHP-FPM — Environment inheritance uses an allowlist",
+      "applicability": "Within PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Environment inheritance uses an allowlist",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Environment inheritance uses an allowlist",
+      "required_evidence": "Variable register",
+      "verification": "Match dated Variable register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected pool directive and document isolation and resource limits. Confirm the correction against Variable register",
+      "retest": "Obtain fresh Variable register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "FPM.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variable register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.03.",
+      "legacy_binding": "dfe7ea2f9289516b1d3e344bd6cab4a864586934ac91fdbbf2076e6c1e9fc197"
+    }
+  ],
+  "FPM.04": [
+    {
+      "objective": "Verify in PHP-FPM — Worker counts respect a memory budget",
+      "applicability": "Within PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Worker counts respect a memory budget",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Worker counts respect a memory budget",
+      "required_evidence": "Capacity plan",
+      "verification": "Match dated Capacity plan to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected pool directive and document isolation and resource limits. Confirm the correction against Capacity plan",
+      "retest": "Obtain fresh Capacity plan for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "FPM.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity plan",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.04.",
+      "legacy_binding": "9fb96461e30d1fb86e7c97a281b3a15d21f2d485f4fb1e62056569e2345bceb4"
+    }
+  ],
+  "FPM.05": [
+    {
+      "objective": "Verify in PHP-FPM — Slow traces follow redaction policy",
+      "applicability": "Within PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Slow traces follow redaction policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Slow traces follow redaction policy",
+      "required_evidence": "Trace review",
+      "verification": "Match dated Trace review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected pool directive and document isolation and resource limits. Confirm the correction against Trace review",
+      "retest": "Obtain fresh Trace review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "FPM.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Trace review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.05.",
+      "legacy_binding": "2f6bd790d6f7b94cddfff669681e7bd809ed6d39e5fc79c40090cff82e65c49a"
+    }
+  ],
+  "FPM.06": [
+    {
+      "objective": "Verify in PHP-FPM — Pool reloads include continuity checks",
+      "applicability": "Within PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Pool reloads include continuity checks",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Pool reloads include continuity checks",
+      "required_evidence": "Reload record",
+      "verification": "Match dated Reload record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected pool directive and document isolation and resource limits. Confirm the correction against Reload record",
+      "retest": "Obtain fresh Reload record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "FPM.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reload record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.06.",
+      "legacy_binding": "6341108124f6f0b2ff0610649b991468ef66503e1257cf4b251dd808340e2a23"
+    }
+  ],
+  "FPM.07": [
+    {
+      "objective": "Verify in PHP-FPM — Upload directories are pool specific",
+      "applicability": "Within PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Upload directories are pool specific",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Upload directories are pool specific",
+      "required_evidence": "Directory ownership map",
+      "verification": "Match dated Directory ownership map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected pool directive and document isolation and resource limits. Confirm the correction against Directory ownership map",
+      "retest": "Obtain fresh Directory ownership map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "FPM.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/FPM.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Directory ownership map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for FPM.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming FPM.07.",
+      "legacy_binding": "43e2c7ca4638d994c9f666b2e0ea1b6c0c21b687782f3080655d03563c6c82e5"
+    }
+  ]
+}

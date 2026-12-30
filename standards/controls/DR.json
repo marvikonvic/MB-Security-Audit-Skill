@@ -1,0 +1,229 @@
+{
+  "DR.01": [
+    {
+      "objective": "Verify in Disaster Recovery — Service dependencies determine recovery sequence",
+      "applicability": "Within Disaster Recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Service dependencies determine recovery sequence",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Service dependencies determine recovery sequence",
+      "required_evidence": "Dependency graph",
+      "verification": "Match dated Dependency graph to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the recovery runbook and obtain owner sign-off on the next exercise results. Confirm the correction against Dependency graph",
+      "retest": "Obtain fresh Dependency graph for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DR.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dependency graph",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.01.",
+      "legacy_binding": "4ad8a33b3bdf2ce92e6897a170bfe947fc87d851f685e5e618bf210e0ca5c406"
+    }
+  ],
+  "DR.02": [
+    {
+      "objective": "Verify in Disaster Recovery — Recovery roles have trained alternates",
+      "applicability": "Within Disaster Recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Recovery roles have trained alternates",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Recovery roles have trained alternates",
+      "required_evidence": "Exercise roster",
+      "verification": "Match dated Exercise roster to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the recovery runbook and obtain owner sign-off on the next exercise results. Confirm the correction against Exercise roster",
+      "retest": "Obtain fresh Exercise roster for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DR.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exercise roster",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.02.",
+      "legacy_binding": "12aa5220195b335fada27448c6533ce58430f9c6621c153baf58e225db3b9a6d"
+    }
+  ],
+  "DR.03": [
+    {
+      "objective": "Verify in Disaster Recovery — Alternate capacity meets critical demand",
+      "applicability": "Within Disaster Recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Alternate capacity meets critical demand",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Alternate capacity meets critical demand",
+      "required_evidence": "Capacity assessment",
+      "verification": "Match dated Capacity assessment to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the recovery runbook and obtain owner sign-off on the next exercise results. Confirm the correction against Capacity assessment",
+      "retest": "Obtain fresh Capacity assessment for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DR.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity assessment",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.03.",
+      "legacy_binding": "d0debfc93a565dc31740b42413dff26dd623bfb699aa235604ba3cd93f0c9b4e"
+    }
+  ],
+  "DR.04": [
+    {
+      "objective": "Verify in Disaster Recovery — Failback criteria have business approval",
+      "applicability": "Within Disaster Recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Failback criteria have business approval",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Failback criteria have business approval",
+      "required_evidence": "Failback record",
+      "verification": "Match dated Failback record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the recovery runbook and obtain owner sign-off on the next exercise results. Confirm the correction against Failback record",
+      "retest": "Obtain fresh Failback record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DR.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Failback record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.04.",
+      "legacy_binding": "906226be71b950149e48a643ffdd28f80b17c6e4421bae32b85d08ed927747df"
+    }
+  ],
+  "DR.05": [
+    {
+      "objective": "Verify in Disaster Recovery — Workarounds preserve transaction reconciliation",
+      "applicability": "Within Disaster Recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Workarounds preserve transaction reconciliation",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Workarounds preserve transaction reconciliation",
+      "required_evidence": "Continuity worksheet",
+      "verification": "Match dated Continuity worksheet to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the recovery runbook and obtain owner sign-off on the next exercise results. Confirm the correction against Continuity worksheet",
+      "retest": "Obtain fresh Continuity worksheet for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DR.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Continuity worksheet",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.05.",
+      "legacy_binding": "029f682ddd2708bea7d99f2d20ef2dd4fcc60a3ea32ca815e5642c6aeff4890e"
+    }
+  ],
+  "DR.06": [
+    {
+      "objective": "Verify in Disaster Recovery — Emergency communications reach affected partners",
+      "applicability": "Within Disaster Recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Emergency communications reach affected partners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Emergency communications reach affected partners",
+      "required_evidence": "Exercise receipts",
+      "verification": "Match dated Exercise receipts to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the recovery runbook and obtain owner sign-off on the next exercise results. Confirm the correction against Exercise receipts",
+      "retest": "Obtain fresh Exercise receipts for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DR.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exercise receipts",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.06.",
+      "legacy_binding": "48b706f7dc9b7e8cd40ed513a4d3fd2c560305854ba7fb7042219bea69feb683"
+    }
+  ],
+  "DR.07": [
+    {
+      "objective": "Verify in Disaster Recovery — Exercise gaps close against assigned deadlines",
+      "applicability": "Within Disaster Recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Exercise gaps close against assigned deadlines",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Exercise gaps close against assigned deadlines",
+      "required_evidence": "Improvement log",
+      "verification": "Match dated Improvement log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the recovery runbook and obtain owner sign-off on the next exercise results. Confirm the correction against Improvement log",
+      "retest": "Obtain fresh Improvement log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DR.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/DR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "BACKUP.03",
+        "BACKUP.04"
+      ],
+      "evidence_example": "Improvement log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DR.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DR.07.",
+      "legacy_binding": "2f23a3166d0d080e9b8141dff113b8b4c1b9a1bda41a3fc8386f1e9609bb1c6f"
+    }
+  ]
+}

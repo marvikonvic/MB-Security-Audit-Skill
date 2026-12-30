@@ -1,0 +1,229 @@
+{
+  "SUPPLY.01": [
+    {
+      "objective": "Verify in Supply Chain — Each distribution channel has a verified publisher",
+      "applicability": "Within Supply Chain, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Each distribution channel has a verified publisher",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each distribution channel has a verified publisher",
+      "required_evidence": "Approved source register",
+      "verification": "Match dated Approved source register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restore the approved artifact chain and document each handover by digest. Confirm the correction against Approved source register",
+      "retest": "Obtain fresh Approved source register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SUPPLY.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved source register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.01.",
+      "legacy_binding": "66b33d0a2d2ebbe7deb219882e676f07af73203aadcc0c7315f64989ed62503d"
+    }
+  ],
+  "SUPPLY.02": [
+    {
+      "objective": "Verify in Supply Chain — Download rules separate internal and public packages",
+      "applicability": "Within Supply Chain, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Download rules separate internal and public packages",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Download rules separate internal and public packages",
+      "required_evidence": "Approved registry map",
+      "verification": "Match dated Approved registry map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restore the approved artifact chain and document each handover by digest. Confirm the correction against Approved registry map",
+      "retest": "Obtain fresh Approved registry map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SUPPLY.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved registry map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.02.",
+      "legacy_binding": "d618cdcefa67ba05627aa226403e96734dc5e0f47d85b74615b6b87ac375d7bf"
+    }
+  ],
+  "SUPPLY.03": [
+    {
+      "objective": "Verify in Supply Chain — Input artifact integrity is verified before building",
+      "applicability": "Within Supply Chain, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Input artifact integrity is verified before building",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Input artifact integrity is verified before building",
+      "required_evidence": "Digest verification record",
+      "verification": "Match dated Digest verification record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restore the approved artifact chain and document each handover by digest. Confirm the correction against Digest verification record",
+      "retest": "Obtain fresh Digest verification record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SUPPLY.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Digest verification record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.03.",
+      "legacy_binding": "691240530a27201fc0114df84ffd7411d12948106cfe29d985c4a89cc4647ea6"
+    }
+  ],
+  "SUPPLY.04": [
+    {
+      "objective": "Verify in Supply Chain — Builds link revisions, tools and environment origins",
+      "applicability": "Within Supply Chain, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Builds link revisions, tools and environment origins",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Builds link revisions, tools and environment origins",
+      "required_evidence": "Build provenance attestation",
+      "verification": "Match dated Build provenance attestation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restore the approved artifact chain and document each handover by digest. Confirm the correction against Build provenance attestation",
+      "retest": "Obtain fresh Build provenance attestation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SUPPLY.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Build provenance attestation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.04.",
+      "legacy_binding": "b9414995efa8164f1fe57928babf8bc7b544a5883c51aa93329250acef1fd98f"
+    }
+  ],
+  "SUPPLY.05": [
+    {
+      "objective": "Verify in Supply Chain — Published packages link to the correct component inventory",
+      "applicability": "Within Supply Chain, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Published packages link to the correct component inventory",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Published packages link to the correct component inventory",
+      "required_evidence": "SBOM reference and package digest",
+      "verification": "Match dated SBOM reference and package digest to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restore the approved artifact chain and document each handover by digest. Confirm the correction against SBOM reference and package digest",
+      "retest": "Obtain fresh SBOM reference and package digest for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SUPPLY.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "DEP.04",
+        "MARKET.02"
+      ],
+      "evidence_example": "SBOM reference and package digest",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.05.",
+      "legacy_binding": "1060199e0a9453a951545093cdacf72727659f34e8e8ce16cd471fcdfbe7f532"
+    }
+  ],
+  "SUPPLY.06": [
+    {
+      "objective": "Verify in Supply Chain — Promotion across environments preserves artifact identity",
+      "applicability": "Within Supply Chain, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Promotion across environments preserves artifact identity",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Promotion across environments preserves artifact identity",
+      "required_evidence": "Published digest comparison",
+      "verification": "Match dated Published digest comparison to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restore the approved artifact chain and document each handover by digest. Confirm the correction against Published digest comparison",
+      "retest": "Obtain fresh Published digest comparison for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SUPPLY.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Published digest comparison",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.06.",
+      "legacy_binding": "22130f19154115ae595a17e0ceb1ca5d083ccf17634105b68d6138ec78cec170"
+    }
+  ],
+  "SUPPLY.07": [
+    {
+      "objective": "Verify in Supply Chain — Package withdrawal has an owner and list of notified recipients",
+      "applicability": "Within Supply Chain, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Package withdrawal has an owner and list of notified recipients",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Package withdrawal has an owner and list of notified recipients",
+      "required_evidence": "Recall drill record",
+      "verification": "Match dated Recall drill record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restore the approved artifact chain and document each handover by digest. Confirm the correction against Recall drill record",
+      "retest": "Obtain fresh Recall drill record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SUPPLY.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SUPPLY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Recall drill record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SUPPLY.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SUPPLY.07.",
+      "legacy_binding": "0a0d3878695d81891e3a02e8f8bd4f01ff82b6f827579fe4544c4f366468d843"
+    }
+  ]
+}

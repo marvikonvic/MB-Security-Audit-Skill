@@ -1,0 +1,226 @@
+{
+  "LAMINAS.01": [
+    {
+      "objective": "Verify in Laminas — Configuration merge order is reproducible per environment",
+      "applicability": "Within Laminas, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Configuration merge order is reproducible per environment",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Configuration merge order is reproducible per environment",
+      "required_evidence": "Module order manifest",
+      "verification": "Match dated Module order manifest to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Revise the module configuration and document which application components inherit it. Confirm the correction against Module order manifest",
+      "retest": "Obtain fresh Module order manifest for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAMINAS.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Module order manifest",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.01.",
+      "legacy_binding": "5a214c243106dc059022467e91d54ba048e2145c8e41ac55151e0566217e3a13"
+    }
+  ],
+  "LAMINAS.02": [
+    {
+      "objective": "Verify in Laminas — Service aliases resolve to approved implementations",
+      "applicability": "Within Laminas, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Service aliases resolve to approved implementations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Service aliases resolve to approved implementations",
+      "required_evidence": "ServiceManager map excerpt",
+      "verification": "Match dated ServiceManager map excerpt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Revise the module configuration and document which application components inherit it. Confirm the correction against ServiceManager map excerpt",
+      "retest": "Obtain fresh ServiceManager map excerpt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAMINAS.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "ServiceManager map excerpt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.02.",
+      "legacy_binding": "6830e4674ccbba5788ea64d0df4ed0af56f93d142130f0fcc99888f2eccca5c5"
+    }
+  ],
+  "LAMINAS.03": [
+    {
+      "objective": "Verify in Laminas — Middleware or MVC event order follows the approved flow",
+      "applicability": "Within Laminas, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Middleware or MVC event order follows the approved flow",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Middleware or MVC event order follows the approved flow",
+      "required_evidence": "Request lifecycle diagram",
+      "verification": "Match dated Request lifecycle diagram to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Revise the module configuration and document which application components inherit it. Confirm the correction against Request lifecycle diagram",
+      "retest": "Obtain fresh Request lifecycle diagram for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAMINAS.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Request lifecycle diagram",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.03.",
+      "legacy_binding": "46354e3b12df86a9cbd9f11dc15ad5732186dfda71a6c74c81eadd4c67d203a6"
+    }
+  ],
+  "LAMINAS.04": [
+    {
+      "objective": "Verify in Laminas — Routes specify target controllers or handlers",
+      "applicability": "Within Laminas, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Routes specify target controllers or handlers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Routes specify target controllers or handlers",
+      "required_evidence": "Registered route records",
+      "verification": "Match dated Registered route records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Revise the module configuration and document which application components inherit it. Confirm the correction against Registered route records",
+      "retest": "Obtain fresh Registered route records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAMINAS.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Registered route records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.04.",
+      "legacy_binding": "a489f89bf1b1b13ff11f13b83d04caceca66acaf33b24af464aafc3efff6da19"
+    }
+  ],
+  "LAMINAS.05": [
+    {
+      "objective": "Verify in Laminas — InputFilter groups match form purpose",
+      "applicability": "Within Laminas, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "InputFilter groups match form purpose",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — InputFilter groups match form purpose",
+      "required_evidence": "Field and validation group contract",
+      "verification": "Match dated Field and validation group contract to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Revise the module configuration and document which application components inherit it. Confirm the correction against Field and validation group contract",
+      "retest": "Obtain fresh Field and validation group contract for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAMINAS.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Field and validation group contract",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.05.",
+      "legacy_binding": "ecf3e39cbe47b5ee28c3faa5ff3b6029f0a7f6eb3de1563eb6e848858fc1991b"
+    }
+  ],
+  "LAMINAS.06": [
+    {
+      "objective": "Verify in Laminas — Hydrators document writable property mappings",
+      "applicability": "Within Laminas, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Hydrators document writable property mappings",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Hydrators document writable property mappings",
+      "required_evidence": "Object mapping",
+      "verification": "Match dated Object mapping to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Revise the module configuration and document which application components inherit it. Confirm the correction against Object mapping",
+      "retest": "Obtain fresh Object mapping for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAMINAS.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Object mapping",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.06.",
+      "legacy_binding": "3a3efef95bb6278e675ec300de77cc019c643e05d075de2c8e80bc0ace0d9ec4"
+    }
+  ],
+  "LAMINAS.07": [
+    {
+      "objective": "Verify in Laminas — Generated configuration identifies the correct release",
+      "applicability": "Within Laminas, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Generated configuration identifies the correct release",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Generated configuration identifies the correct release",
+      "required_evidence": "Configuration cache refresh record",
+      "verification": "Match dated Configuration cache refresh record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Revise the module configuration and document which application components inherit it. Confirm the correction against Configuration cache refresh record",
+      "retest": "Obtain fresh Configuration cache refresh record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAMINAS.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/LAMINAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Configuration cache refresh record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAMINAS.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAMINAS.07.",
+      "legacy_binding": "6941c7872f4da5b7b7edb9753ca19ff7e3bf7fe7e84ce41df2e294db4b69e36b"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "S3.01": [
+    {
+      "objective": "Verify in Object Storage — Every object collection has an owner and data classification",
+      "applicability": "Within Object Storage, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Every object collection has an owner and data classification",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Every object collection has an owner and data classification",
+      "required_evidence": "Bucket inventory",
+      "verification": "Match dated Bucket inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit bucket policies and object lifecycle settings to the approved collection register. Confirm the correction against Bucket inventory",
+      "retest": "Obtain fresh Bucket inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "S3.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Bucket inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.01.",
+      "legacy_binding": "295505526a84b6c2df7fd47888f6bc093f4f7577cf32bc6150f7964451e066fc"
+    }
+  ],
+  "S3.02": [
+    {
+      "objective": "Verify in Object Storage — Public access is approved only for named collections",
+      "applicability": "Within Object Storage, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Public access is approved only for named collections",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Public access is approved only for named collections",
+      "required_evidence": "Visibility decision records",
+      "verification": "Match dated Visibility decision records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit bucket policies and object lifecycle settings to the approved collection register. Confirm the correction against Visibility decision records",
+      "retest": "Obtain fresh Visibility decision records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "S3.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Visibility decision records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.02.",
+      "legacy_binding": "7ef89ea8f8fb97e5bf7e784215db36ec2e935021028cf59bda54cf3ab4f9bb65"
+    }
+  ],
+  "S3.03": [
+    {
+      "objective": "Verify in Object Storage — Temporary links have defined purposes and lifetimes",
+      "applicability": "Within Object Storage, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Temporary links have defined purposes and lifetimes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Temporary links have defined purposes and lifetimes",
+      "required_evidence": "Issuance policy without actual URLs",
+      "verification": "Match dated Issuance policy without actual URLs to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit bucket policies and object lifecycle settings to the approved collection register. Confirm the correction against Issuance policy without actual URLs",
+      "retest": "Obtain fresh Issuance policy without actual URLs for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "S3.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Issuance policy without actual URLs",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.03.",
+      "legacy_binding": "7859d914806c9f0803d9468363de03c4bbf4e305f2fd0e598fcc19b801dfdf1a"
+    }
+  ],
+  "S3.04": [
+    {
+      "objective": "Verify in Object Storage — Cross-account permissions have review deadlines",
+      "applicability": "Within Object Storage, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cross-account permissions have review deadlines",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cross-account permissions have review deadlines",
+      "required_evidence": "Storage sharing matrix",
+      "verification": "Match dated Storage sharing matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit bucket policies and object lifecycle settings to the approved collection register. Confirm the correction against Storage sharing matrix",
+      "retest": "Obtain fresh Storage sharing matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "S3.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Storage sharing matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.04.",
+      "legacy_binding": "7d834c5716a999816611a993d6e5a089c7e4ead85ce8db6a85b80398063d807c"
+    }
+  ],
+  "S3.05": [
+    {
+      "objective": "Verify in Object Storage — Object versions and incomplete transfers have cleanup rules",
+      "applicability": "Within Object Storage, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Object versions and incomplete transfers have cleanup rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Object versions and incomplete transfers have cleanup rules",
+      "required_evidence": "Lifecycle policy excerpt",
+      "verification": "Match dated Lifecycle policy excerpt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit bucket policies and object lifecycle settings to the approved collection register. Confirm the correction against Lifecycle policy excerpt",
+      "retest": "Obtain fresh Lifecycle policy excerpt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "S3.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Lifecycle policy excerpt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.05.",
+      "legacy_binding": "de51e943531a11c5fdf95b62c7881bc45a99c20f662e16be8689f0cb5dc6c544"
+    }
+  ],
+  "S3.06": [
+    {
+      "objective": "Verify in Object Storage — Replication respects permitted data locations",
+      "applicability": "Within Object Storage, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Replication respects permitted data locations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Replication respects permitted data locations",
+      "required_evidence": "Source and destination map",
+      "verification": "Match dated Source and destination map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit bucket policies and object lifecycle settings to the approved collection register. Confirm the correction against Source and destination map",
+      "retest": "Obtain fresh Source and destination map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "S3.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Source and destination map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.06.",
+      "legacy_binding": "3e2eb340ed2897a491c8cd586077d10bd344eaecd5350e6485ad302cd238aa59"
+    }
+  ],
+  "S3.07": [
+    {
+      "objective": "Verify in Object Storage — Object locks match retention periods",
+      "applicability": "Within Object Storage, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Object locks match retention periods",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Object locks match retention periods",
+      "required_evidence": "Retention decision record",
+      "verification": "Match dated Retention decision record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit bucket policies and object lifecycle settings to the approved collection register. Confirm the correction against Retention decision record",
+      "retest": "Obtain fresh Retention decision record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "S3.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/S3.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Retention decision record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for S3.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming S3.07.",
+      "legacy_binding": "647188d505d144fa488c336ed8a172d01fa0480221bc35062d0c2c2d2ce52c47"
+    }
+  ]
+}

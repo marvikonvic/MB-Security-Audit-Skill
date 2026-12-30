@@ -1,0 +1,231 @@
+{
+  "MYSQL.01": [
+    {
+      "objective": "Verify in MySQL — Server roles are reviewed by schema",
+      "applicability": "Within MySQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Server roles are reviewed by schema",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Server roles are reviewed by schema",
+      "required_evidence": "Role export",
+      "verification": "Match dated Role export to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct effective server grants or storage settings across all affected instances. Confirm the correction against Role export",
+      "retest": "Obtain fresh Role export for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MYSQL.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Role export",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.01.",
+      "legacy_binding": "68e930b88e51a286767f19deef56c74036ada2ac7a1cbf8d777372a0e834cd18"
+    }
+  ],
+  "MYSQL.02": [
+    {
+      "objective": "Verify in MySQL — Transport policy covers replication links",
+      "applicability": "Within MySQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Transport policy covers replication links",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Transport policy covers replication links",
+      "required_evidence": "Channel policy",
+      "verification": "Match dated Channel policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct effective server grants or storage settings across all affected instances. Confirm the correction against Channel policy",
+      "retest": "Obtain fresh Channel policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MYSQL.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "DB.04"
+      ],
+      "evidence_example": "Channel policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.02.",
+      "legacy_binding": "70ec2e4762c721de5b42312c81d4438bedae4adba439529e6eb9998245ea76b2"
+    }
+  ],
+  "MYSQL.03": [
+    {
+      "objective": "Verify in MySQL — Binary logs have an approved lifetime",
+      "applicability": "Within MySQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Binary logs have an approved lifetime",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Binary logs have an approved lifetime",
+      "required_evidence": "Rotation schedule",
+      "verification": "Match dated Rotation schedule to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct effective server grants or storage settings across all affected instances. Confirm the correction against Rotation schedule",
+      "retest": "Obtain fresh Rotation schedule for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MYSQL.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rotation schedule",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.03.",
+      "legacy_binding": "cf22bc7ec50744e14a11bc6669852cf94738043b78b72e4f1008b9724a288335"
+    }
+  ],
+  "MYSQL.04": [
+    {
+      "objective": "Verify in MySQL — Bulk import capability is restricted",
+      "applicability": "Within MySQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Bulk import capability is restricted",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Bulk import capability is restricted",
+      "required_evidence": "Privilege review",
+      "verification": "Match dated Privilege review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct effective server grants or storage settings across all affected instances. Confirm the correction against Privilege review",
+      "retest": "Obtain fresh Privilege review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MYSQL.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Privilege review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.04.",
+      "legacy_binding": "683398fe4c68b89139db3bc4cfbb8ff50241b17c75541569e67e4f536ce16b03"
+    }
+  ],
+  "MYSQL.05": [
+    {
+      "objective": "Verify in MySQL — Definer accounts have active owners",
+      "applicability": "Within MySQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Definer accounts have active owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Definer accounts have active owners",
+      "required_evidence": "Routine inventory",
+      "verification": "Match dated Routine inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct effective server grants or storage settings across all affected instances. Confirm the correction against Routine inventory",
+      "retest": "Obtain fresh Routine inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MYSQL.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Routine inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.05.",
+      "legacy_binding": "ec0cacecdd6c556add40fc12f13d0b1e6b7068c7f21fe11dfe6fabcf9a846da8"
+    }
+  ],
+  "MYSQL.06": [
+    {
+      "objective": "Verify in MySQL — Temporary exports use encrypted volumes restricted to approved export operators",
+      "applicability": "Within MySQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Temporary exports use encrypted volumes restricted to approved export operators",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Temporary exports use encrypted volumes restricted to approved export operators",
+      "required_evidence": "Export log",
+      "verification": "Match dated Export log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct effective server grants or storage settings across all affected instances. Confirm the correction against Export log",
+      "retest": "Obtain fresh Export log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MYSQL.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.29",
+        "BACKUP.02"
+      ],
+      "evidence_example": "Export log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.06.",
+      "legacy_binding": "287390983535bc9518f0955817485d3921ab732c6d4c0970e8bfb07f141bc5c8"
+    }
+  ],
+  "MYSQL.07": [
+    {
+      "objective": "Verify in MySQL — Failover includes grant reconciliation",
+      "applicability": "Within MySQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Failover includes grant reconciliation",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Failover includes grant reconciliation",
+      "required_evidence": "Failover record",
+      "verification": "Match dated Failover record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct effective server grants or storage settings across all affected instances. Confirm the correction against Failover record",
+      "retest": "Obtain fresh Failover record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MYSQL.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MYSQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Failover record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MYSQL.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MYSQL.07.",
+      "legacy_binding": "16c98b9d724844c8355dd20fda152aa092ffe4512e1dcbbd49ad10d4e00c74cc"
+    }
+  ]
+}

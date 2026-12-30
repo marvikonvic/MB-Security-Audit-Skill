@@ -1,0 +1,162 @@
+{
+  "DOCKER.01": [
+    {
+      "objective": "Verify in Docker — Images use approved versions and recorded digests",
+      "applicability": "Within Docker, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Images use approved versions and recorded digests",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Images use approved versions and recorded digests",
+      "required_evidence": "Image digest and approved release list",
+      "verification": "Match dated Image digest and approved release list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reduce runtime grants or correct the image and mount specification. Confirm the correction against Image digest and approved release list",
+      "retest": "Obtain fresh Image digest and approved release list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DOCKER.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Image digest and approved release list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.01.",
+      "legacy_binding": "82465c612b8134bf8f8a0bb4c68f9c6761489cda5f13f6487c74fc98e450187c"
+    }
+  ],
+  "DOCKER.02": [
+    {
+      "objective": "Verify in Docker — Containers run with minimal privileges and justified exceptions",
+      "applicability": "Within Docker, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Containers run with minimal privileges and justified exceptions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Containers run with minimal privileges and justified exceptions",
+      "required_evidence": "Runtime capabilities and signed exceptions",
+      "verification": "Match dated Runtime capabilities and signed exceptions to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reduce runtime grants or correct the image and mount specification. Confirm the correction against Runtime capabilities and signed exceptions",
+      "retest": "Obtain fresh Runtime capabilities and signed exceptions for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DOCKER.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Runtime capabilities and signed exceptions",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.02.",
+      "legacy_binding": "c9928f9cedcaddd8a2b4d5495f3bbf153ca8ee703a46a57d463e4839511b978b"
+    }
+  ],
+  "DOCKER.03": [
+    {
+      "objective": "Verify in Docker — Docker socket access is restricted",
+      "applicability": "Within Docker, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Docker socket access is restricted",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Docker socket access is restricted",
+      "required_evidence": "Socket grants and mount list",
+      "verification": "Match dated Socket grants and mount list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reduce runtime grants or correct the image and mount specification. Confirm the correction against Socket grants and mount list",
+      "retest": "Obtain fresh Socket grants and mount list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DOCKER.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Socket grants and mount list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.03.",
+      "legacy_binding": "d01e7a3e0b2965b2367482fe31107932c40b6b4dc7895880b5c7e750f022dc91"
+    }
+  ],
+  "DOCKER.04": [
+    {
+      "objective": "Verify in Docker — Secrets stay out of images and build layers",
+      "applicability": "Within Docker, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Secrets stay out of images and build layers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Secrets stay out of images and build layers",
+      "required_evidence": "Redacted layer review and build configuration",
+      "verification": "Match dated Redacted layer review and build configuration to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reduce runtime grants or correct the image and mount specification. Confirm the correction against Redacted layer review and build configuration",
+      "retest": "Obtain fresh Redacted layer review and build configuration for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DOCKER.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted layer review and build configuration",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.04.",
+      "legacy_binding": "153d01bf904598963a0194465e77a8c188662eaf24288407f99b3921b88e374a"
+    }
+  ],
+  "DOCKER.05": [
+    {
+      "objective": "Verify in Docker — Networks and volumes are separated by owner",
+      "applicability": "Within Docker, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Networks and volumes are separated by owner",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Networks and volumes are separated by owner",
+      "required_evidence": "Network and volume ownership matrix",
+      "verification": "Match dated Network and volume ownership matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reduce runtime grants or correct the image and mount specification. Confirm the correction against Network and volume ownership matrix",
+      "retest": "Obtain fresh Network and volume ownership matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DOCKER.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Network and volume ownership matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.05.",
+      "legacy_binding": "70268d4c1bb4e71961dd720aaf785af64d07c21e2e7521c026914699e028b6d7"
+    }
+  ]
+}

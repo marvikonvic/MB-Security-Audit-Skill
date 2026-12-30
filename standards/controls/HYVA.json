@@ -1,0 +1,138 @@
+{
+  "HYVA.01": [
+    {
+      "objective": "Verify in Hyvä — Theme and compatibility module versions are documented",
+      "applicability": "Within Hyvä, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Theme and compatibility module versions are documented",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Theme and compatibility module versions are documented",
+      "required_evidence": "Theme and compatibility package inventory",
+      "verification": "Match dated Theme and compatibility package inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the affected compatibility or rendering rule and capture storefront and checkout results separately. Confirm the correction against Theme and compatibility package inventory",
+      "retest": "Obtain fresh Theme and compatibility package inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Theme and compatibility package inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.01.",
+      "legacy_binding": "45d2d08dc574e1fb47752d8217a94c47f5a2a374bc3124426dfd06b4299de7a6"
+    }
+  ],
+  "HYVA.02": [
+    {
+      "objective": "Verify in Hyvä — Private sections refresh when the user changes",
+      "applicability": "Within Hyvä, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Private sections refresh when the user changes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Private sections refresh when the user changes",
+      "required_evidence": "Account switch cache test",
+      "verification": "Match dated Account switch cache test to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the affected compatibility or rendering rule and capture storefront and checkout results separately. Confirm the correction against Account switch cache test",
+      "retest": "Obtain fresh Account switch cache test for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Account switch cache test",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.02.",
+      "legacy_binding": "aef408d5e20a6247cdf21ff3609b2cf20ec057aa64f9a22280572dfa8a4d5c4e"
+    }
+  ],
+  "HYVA.03": [
+    {
+      "objective": "Verify in Hyvä — Alpine components follow context-aware rendering rules",
+      "applicability": "Within Hyvä, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Alpine components follow context-aware rendering rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Alpine components follow context-aware rendering rules",
+      "required_evidence": "Alpine output contexts and escaping review",
+      "verification": "Match dated Alpine output contexts and escaping review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the affected compatibility or rendering rule and capture storefront and checkout results separately. Confirm the correction against Alpine output contexts and escaping review",
+      "retest": "Obtain fresh Alpine output contexts and escaping review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "MEX.02",
+        "WPL.04",
+        "LAR.03"
+      ],
+      "evidence_example": "Alpine output contexts and escaping review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.03.",
+      "legacy_binding": "d69ca447946cbb23e49008de4db69428fe6581ec0518abd30e432af21ecc53a9"
+    }
+  ],
+  "HYVA.04": [
+    {
+      "objective": "Verify in Hyvä — Theme and checkout have separate CSP verification results",
+      "applicability": "Within Hyvä, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Theme and checkout have separate CSP verification results",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Theme and checkout have separate CSP verification results",
+      "required_evidence": "Separate storefront and checkout CSP test results",
+      "verification": "Match dated Separate storefront and checkout CSP test results to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the affected compatibility or rendering rule and capture storefront and checkout results separately. Confirm the correction against Separate storefront and checkout CSP test results",
+      "retest": "Obtain fresh Separate storefront and checkout CSP test results for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "MAG.05",
+        "WEB.04"
+      ],
+      "evidence_example": "Separate storefront and checkout CSP test results",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.04.",
+      "legacy_binding": "511999f259cb7d65d370c114ac4795f824f07daccc693100da4862731a95c92d"
+    }
+  ]
+}

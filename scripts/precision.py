@@ -3,10 +3,9 @@ from collections import Counter
 from datetime import date
 from unicodedata import normalize
 
-from catalog import load_rows
-from control_quality import rubric
+from specifications import criterion, edition, pins
 from evidence_trust import fingerprint, suspicious
-from mb_engine.assessment import ROOT, evaluate as engine_evaluate, index, require, validate
+from mb_engine.assessment import evaluate as engine_evaluate, index, require, validate
 
 CONFIDENCE = {"Confirmed": 100, "High": 85, "Medium": 70, "Low": 40, "Unknown": 0}
 WEIGHTS = {"relevance": 25, "provenance_integrity": 20, "freshness": 20,
@@ -34,21 +33,25 @@ def proof_quality(row, plan, day, trusted):
                    completeness=complete, independent_confirmation=row["review"] == "CONFIRMED")
 
 
-def binding(row, profiles=None):
-    key = row["id"]
-    profile = key.partition(".")[0]
-    if profiles is None:
-        profiles = {}
-    if profile not in profiles:
-        path = next((p for p in (ROOT / "profiles").glob("*.md") if p.stem == profile), None)
-        require(path is not None, "Unknown profile")
-        profiles[profile] = (path.read_text("utf8").splitlines()[0].lstrip("# "), load_rows(path))
-    name, rows = profiles[profile]
-    require(key in rows, "Unknown criterion")
-    criterion, proof = rows[key]
-    rules = rubric(key, name, criterion, proof)
+def binding(row):
+    spec = edition(row["id"])
     return dict(evidence_sha256=fingerprint(row),
-                criterion_sha256=fingerprint([key, criterion, proof, rules]))
+                criterion_sha256=spec.get("legacy_binding") or criterion(spec))
+
+
+def compare_criteria(plan, base):
+    previous = (base or {}).get("criteria", {})
+    if not previous and "criteria" not in plan:
+        return {}, {}
+    current = pins(plan["controls"])
+    if "criteria" in plan:
+        require(current == plan["criteria"], "Control edition changed. Prepare a fresh plan.")
+    changes = {}
+    for key, pin in current.items():
+        prior = previous.get(key)
+        if prior and prior["sha256"] != pin["sha256"]:
+            changes[key] = dict(reason="CRITERION_CHANGED", previous=prior, current=pin)
+    return {**previous, **current}, changes
 
 
 def identity(value):
@@ -107,7 +110,7 @@ def rates(findings, decisions, profile=False):
 
 def inspect_rows(plan, data, trusted):
     day = date.fromisoformat(data["run_date"])
-    scores, hashes, profiles = {}, {}, {}
+    scores, hashes = {}, {}
     for row in data["rows"]:
         key, confidence = row["id"], row.get("confidence")
         if confidence == "Confirmed":
@@ -123,7 +126,7 @@ def inspect_rows(plan, data, trusted):
                         for name in ("relevance", "provenance_integrity", "freshness", "completeness")),
                         "Unconfirmed proof")
         if row["status"] in ("FAIL", "WARN"):
-            hashes[key] = binding(row, profiles)
+            hashes[key] = binding(row)
     return scores, hashes
 
 
@@ -134,6 +137,9 @@ def evaluate(plan, data, base=None, exceptions=None, *, trusted=False, details=N
         data = dict(data, rows=[dict(r, status="MANUAL", verification="UNVERIFIED")
                                 if r["status"] == "PASS" and suspicious(r) else r for r in data["rows"]])
     rows = index(data["rows"])
+    if base is not None:
+        validate("baseline", base)
+    versions, changed = compare_criteria(plan, base)
     scores, hashes = inspect_rows(plan, data, trusted)
     states = {}
     ledger = exceptions
@@ -144,6 +150,8 @@ def evaluate(plan, data, base=None, exceptions=None, *, trusted=False, details=N
             key = item["id"]
             state = exception_state(item, rows.get(key), hashes.get(key), plan["revision"],
                                     date.fromisoformat(data["run_date"]), trusted)
+            if key in changed:
+                state = "CRITERION_CHANGED"
             if item["revision"] == plan["revision"]:
                 require(key not in states or states[key] == "REVISION_CHANGED", "Duplicate decision")
                 states[key] = state
@@ -151,12 +159,24 @@ def evaluate(plan, data, base=None, exceptions=None, *, trusted=False, details=N
                 states.setdefault(key, state)
             if state == "ELIGIBLE":
                 approved.append(item)
-        ledger = dict(exceptions, false_positives=approved)
+        accepted = [x for x in exceptions["accepted"] if x["id"] not in changed]
+        ledger = dict(exceptions, false_positives=approved, accepted=accepted)
     # The pinned engine uses Low for its weakest confidence review boundary.
     compatible = dict(data, rows=[dict(row, confidence="Low") if row.get("confidence") == "Unknown" else row
                                   for row in data["rows"]])
     result, snapshot = engine_evaluate(plan, compatible, base, ledger)
     result["input"] = data
+    if versions:
+        snapshot["criteria"] = versions
+        validate("baseline", snapshot)
+    for key, event in changed.items():
+        event["comparison"] = result["changes"].get(key)
+        if rows[key]["status"] == "FAIL":
+            result["changes"][key] = "CRITERION_CHANGED"
+    if details is not None and versions:
+        details["reassessment"] = changed
+        if base and not base.get("criteria"):
+            details["baseline_unversioned"] = True
     for key, state in states.items():
         if state == "ELIGIBLE":
             states[key] = "CONFIRMED" if result["decisions"].get(key) == "FALSE_POSITIVE" else "REOPENED"

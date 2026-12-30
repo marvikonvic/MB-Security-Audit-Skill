@@ -1,0 +1,66 @@
+{
+  "NGINX.01": [
+    {
+      "objective": "Verify in Nginx — Virtual hosts isolate applications",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Virtual hosts isolate applications",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Virtual hosts isolate applications",
+      "required_evidence": "Host to root and upstream map",
+      "verification": "Match dated Host to root and upstream map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct server and location mappings for the affected virtual host. Confirm the correction against Host to root and upstream map",
+      "retest": "Obtain fresh Host to root and upstream map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGINX.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGINX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Host to root and upstream map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGINX.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGINX.01.",
+      "legacy_binding": "22e2d7835617e77a85b9a705006de56a4446243920b180f80747c8667d0f4883"
+    }
+  ],
+  "NGINX.02": [
+    {
+      "objective": "Verify in Nginx — Forwarding rules respect trust boundaries and private paths",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Forwarding rules respect trust boundaries and private paths",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Forwarding rules respect trust boundaries and private paths",
+      "required_evidence": "Forwarding rules and private path rejection records",
+      "verification": "Match dated Forwarding rules and private path rejection records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct server and location mappings for the affected virtual host. Confirm the correction against Forwarding rules and private path rejection records",
+      "retest": "Obtain fresh Forwarding rules and private path rejection records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGINX.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGINX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Forwarding rules and private path rejection records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGINX.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGINX.02.",
+      "legacy_binding": "ec76056baca928e5c3122a1038b42cafc10dcdcf3d23157923f0d1bdfe2c1f07"
+    }
+  ]
+}

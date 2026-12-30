@@ -1,0 +1,226 @@
+{
+  "WP.01": [
+    {
+      "objective": "Verify in WordPress installation — Core, themes and plugins use supported versions",
+      "applicability": "Within WordPress installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Core, themes and plugins use supported versions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Core, themes and plugins use supported versions",
+      "required_evidence": "Component versions and support dates",
+      "verification": "Match dated Component versions and support dates to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align component versions, roles and file settings with the approved site baseline. Confirm the correction against Component versions and support dates",
+      "retest": "Obtain fresh Component versions and support dates for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WP.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Component versions and support dates",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.01.",
+      "legacy_binding": "3cc61e3989d49de1290b72d03830681d385c0a1c47452247d7a752b2357d8c93"
+    }
+  ],
+  "WP.02": [
+    {
+      "objective": "Verify in WordPress installation — Unused plugins and themes are removed according to policy",
+      "applicability": "Within WordPress installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Unused plugins and themes are removed according to policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Unused plugins and themes are removed according to policy",
+      "required_evidence": "Active component list and removal records",
+      "verification": "Match dated Active component list and removal records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align component versions, roles and file settings with the approved site baseline. Confirm the correction against Active component list and removal records",
+      "retest": "Obtain fresh Active component list and removal records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WP.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Active component list and removal records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.02.",
+      "legacy_binding": "cc4b3cc3b8e2e93374e59b62bdeb5fbd8eab9c91a06a52ad96bb15831e2360ad"
+    }
+  ],
+  "WP.03": [
+    {
+      "objective": "Verify in WordPress installation — Access to wp-config.php and keys is restricted",
+      "applicability": "Within WordPress installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Access to wp-config.php and keys is restricted",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Access to wp-config.php and keys is restricted",
+      "required_evidence": "Configuration file grants",
+      "verification": "Match dated Configuration file grants to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align component versions, roles and file settings with the approved site baseline. Confirm the correction against Configuration file grants",
+      "retest": "Obtain fresh Configuration file grants for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WP.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Configuration file grants",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.03.",
+      "legacy_binding": "418fcd3bef9627a78eed10b31e811956097ed08cd706f82f2a660dc9ae1890f8"
+    }
+  ],
+  "WP.04": [
+    {
+      "objective": "Verify in WordPress installation — Production disables PHP editing through the admin interface",
+      "applicability": "Within WordPress installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Production disables PHP editing through the admin interface",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Production disables PHP editing through the admin interface",
+      "required_evidence": "Production editor settings",
+      "verification": "Match dated Production editor settings to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align component versions, roles and file settings with the approved site baseline. Confirm the correction against Production editor settings",
+      "retest": "Obtain fresh Production editor settings for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WP.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Production editor settings",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.04.",
+      "legacy_binding": "cf47d67ac89dfcee65946c3d0cfdd638e61021e8d502c6a9ad9360e351ffc8b7"
+    }
+  ],
+  "WP.05": [
+    {
+      "objective": "Verify in WordPress installation — Uploads are separate from executable code",
+      "applicability": "Within WordPress installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Uploads are separate from executable code",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Uploads are separate from executable code",
+      "required_evidence": "Upload handler and execution rules",
+      "verification": "Match dated Upload handler and execution rules to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align component versions, roles and file settings with the approved site baseline. Confirm the correction against Upload handler and execution rules",
+      "retest": "Obtain fresh Upload handler and execution rules for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WP.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Upload handler and execution rules",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.05.",
+      "legacy_binding": "4472b4addcc70b420b19054809242a9a931ce114c77ac392e18471ebd48a10b5"
+    }
+  ],
+  "WP.06": [
+    {
+      "objective": "Verify in WordPress installation — Roles follow least privilege",
+      "applicability": "Within WordPress installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Roles follow least privilege",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Roles follow least privilege",
+      "required_evidence": "Role capability matrix",
+      "verification": "Match dated Role capability matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align component versions, roles and file settings with the approved site baseline. Confirm the correction against Role capability matrix",
+      "retest": "Obtain fresh Role capability matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WP.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Role capability matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.06.",
+      "legacy_binding": "dd79880269c45af6e150eeffdb7d1c4a2405cb3f316ddb2df87514632635db30"
+    }
+  ],
+  "WP.07": [
+    {
+      "objective": "Verify in WordPress installation — Debug logs are private and time-limited",
+      "applicability": "Within WordPress installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Debug logs are private and time-limited",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Debug logs are private and time-limited",
+      "required_evidence": "Debug path grants and expiry settings",
+      "verification": "Match dated Debug path grants and expiry settings to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align component versions, roles and file settings with the approved site baseline. Confirm the correction against Debug path grants and expiry settings",
+      "retest": "Obtain fresh Debug path grants and expiry settings for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WP.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Debug path grants and expiry settings",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.07.",
+      "legacy_binding": "3294a8257f197e39f1f0c83c7a4661765b17bc51952e121e7168f112c3b3d4d0"
+    }
+  ]
+}

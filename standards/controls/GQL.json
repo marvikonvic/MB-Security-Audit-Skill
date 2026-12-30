@@ -1,0 +1,226 @@
+{
+  "GQL.01": [
+    {
+      "objective": "Verify in GraphQL — Published schemas match consumer versions",
+      "applicability": "Within GraphQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Published schemas match consumer versions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Published schemas match consumer versions",
+      "required_evidence": "Schema diff review",
+      "verification": "Match dated Schema diff review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow schema exposure or resource limits to the approved consumer contract. Confirm the correction against Schema diff review",
+      "retest": "Obtain fresh Schema diff review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GQL.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Schema diff review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.01.",
+      "legacy_binding": "fab47c36d2922ce6ec51b07377df159c1b6defcf2ae214bb7de5554d21a5892b"
+    }
+  ],
+  "GQL.02": [
+    {
+      "objective": "Verify in GraphQL — Field access follows approved business purposes",
+      "applicability": "Within GraphQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Field access follows approved business purposes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Field access follows approved business purposes",
+      "required_evidence": "Type and field matrix",
+      "verification": "Match dated Type and field matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow schema exposure or resource limits to the approved consumer contract. Confirm the correction against Type and field matrix",
+      "retest": "Obtain fresh Type and field matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GQL.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Type and field matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.02.",
+      "legacy_binding": "67d09984769926312cd0545f12f657e50ee3ff4d4ab1b6a1c17da8039ec9f6f7"
+    }
+  ],
+  "GQL.03": [
+    {
+      "objective": "Verify in GraphQL — Operation complexity has an approved resource budget",
+      "applicability": "Within GraphQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Operation complexity has an approved resource budget",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Operation complexity has an approved resource budget",
+      "required_evidence": "Operation cost policy",
+      "verification": "Match dated Operation cost policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow schema exposure or resource limits to the approved consumer contract. Confirm the correction against Operation cost policy",
+      "retest": "Obtain fresh Operation cost policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GQL.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Operation cost policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.03.",
+      "legacy_binding": "c3af429923c182eb00907c9a72a73e2d08f2ae7b6a039200412b3fda52593eaa"
+    }
+  ],
+  "GQL.04": [
+    {
+      "objective": "Verify in GraphQL — Result lists have per-connection limits",
+      "applicability": "Within GraphQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Result lists have per-connection limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Result lists have per-connection limits",
+      "required_evidence": "Schema pagination contract",
+      "verification": "Match dated Schema pagination contract to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow schema exposure or resource limits to the approved consumer contract. Confirm the correction against Schema pagination contract",
+      "retest": "Obtain fresh Schema pagination contract for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GQL.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Schema pagination contract",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.04.",
+      "legacy_binding": "3e278bd0d0cbd592db7be2d8f867f85bf6a3244ca92f71aef9c6235a8e36aae9"
+    }
+  ],
+  "GQL.05": [
+    {
+      "objective": "Verify in GraphQL — Shared data loader lifetimes match user context",
+      "applicability": "Within GraphQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Shared data loader lifetimes match user context",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Shared data loader lifetimes match user context",
+      "required_evidence": "Data loader lifecycle documentation",
+      "verification": "Match dated Data loader lifecycle documentation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow schema exposure or resource limits to the approved consumer contract. Confirm the correction against Data loader lifecycle documentation",
+      "retest": "Obtain fresh Data loader lifecycle documentation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GQL.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Data loader lifecycle documentation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.05.",
+      "legacy_binding": "2cec7006ffa287abfeee2d2b0f987d01b5bc1c7bff6492c01a71ffa79a468820"
+    }
+  ],
+  "GQL.06": [
+    {
+      "objective": "Verify in GraphQL — Subscriptions respect permission changes during connections",
+      "applicability": "Within GraphQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Subscriptions respect permission changes during connections",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Subscriptions respect permission changes during connections",
+      "required_evidence": "Subscription termination confirmation",
+      "verification": "Match dated Subscription termination confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow schema exposure or resource limits to the approved consumer contract. Confirm the correction against Subscription termination confirmation",
+      "retest": "Obtain fresh Subscription termination confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GQL.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Subscription termination confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.06.",
+      "legacy_binding": "00c91a899f6746a9fb8715e44321bb17244c9d2ac3a74f24a0375898bcc65f3f"
+    }
+  ],
+  "GQL.07": [
+    {
+      "objective": "Verify in GraphQL — Field retirement tracks remaining consumers",
+      "applicability": "Within GraphQL, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Field retirement tracks remaining consumers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Field retirement tracks remaining consumers",
+      "required_evidence": "Deprecated field register",
+      "verification": "Match dated Deprecated field register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow schema exposure or resource limits to the approved consumer contract. Confirm the correction against Deprecated field register",
+      "retest": "Obtain fresh Deprecated field register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GQL.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Deprecated field register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GQL.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GQL.07.",
+      "legacy_binding": "1056b3a581ad6c70be74c6e399ae16b5e0a7ec1e5e3b9978abe5db29b0e42315"
+    }
+  ]
+}

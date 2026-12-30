@@ -1,0 +1,66 @@
+{
+  "VARNISH.01": [
+    {
+      "objective": "Verify in Varnish — Shared pages have a defined privacy classification",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Shared pages have a defined privacy classification",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Shared pages have a defined privacy classification",
+      "required_evidence": "Cacheable route classification",
+      "verification": "Match dated Cacheable route classification to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict cache eligibility or purge permissions to approved routes and operators. Confirm the correction against Cacheable route classification",
+      "retest": "Obtain fresh Cacheable route classification for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VARNISH.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VARNISH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Cacheable route classification",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VARNISH.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VARNISH.01.",
+      "legacy_binding": "ac057a0ddf1e13fd684f5ea7a8d443566960a25eac91240e29a488d5cb4e24ec"
+    }
+  ],
+  "VARNISH.02": [
+    {
+      "objective": "Verify in Varnish — Cache invalidation and administration have authorized owners",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cache invalidation and administration have authorized owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cache invalidation and administration have authorized owners",
+      "required_evidence": "Purge and administration grant list",
+      "verification": "Match dated Purge and administration grant list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict cache eligibility or purge permissions to approved routes and operators. Confirm the correction against Purge and administration grant list",
+      "retest": "Obtain fresh Purge and administration grant list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VARNISH.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VARNISH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Purge and administration grant list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VARNISH.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VARNISH.02.",
+      "legacy_binding": "f075e13e8b5a2dedd3b8ba905b31552eaf10a050155b6d948faf0e52c7d85d6d"
+    }
+  ]
+}

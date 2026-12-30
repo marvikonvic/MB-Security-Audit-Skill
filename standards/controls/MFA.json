@@ -1,0 +1,264 @@
+{
+  "MFA.01": [
+    {
+      "objective": "Verify in MFA and Passkeys — Each active privileged identity is enrolled and enforced MFA rejects single-factor access on every privileged sign-in path",
+      "applicability": "Include active privileged accounts and every sign-in path in scope.",
+      "pass_criteria": "Each active privileged identity is enrolled and enforced MFA rejects single-factor access on every privileged sign-in path",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each active privileged identity is enrolled and enforced MFA rejects single-factor access on every privileged sign-in path",
+      "required_evidence": "Enrollment roster and single-factor denial results by path",
+      "verification": "Join the roster to enrollments and review recorded single-factor denials for every path.",
+      "remediation": "Enroll missing identities and enforce MFA on uncovered routes.",
+      "retest": "Review fresh positive and negative sign-in results for the affected role and alternate path.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.15",
+        "MAG.03"
+      ],
+      "evidence_example": "Enrollment roster and single-factor denial results by path",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.01.",
+      "legacy_binding": "aef676996fe25d2f339086b2629f653f7005ff4cacd606aa0e2e731e25ca673e"
+    },
+    {
+      "objective": "Verify in MFA and Passkeys — Each active privileged identity is enrolled and enforced MFA rejects single-factor access on every privileged sign-in path",
+      "applicability": "Privileged sign-in paths in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Each active privileged identity is enrolled and enforced MFA rejects single-factor access on every privileged sign-in path",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. Enrollment reporting lacks optional role group labels.",
+      "fail_criteria": "An active privileged account lacks enrollment or a single-factor sign-in is allowed.",
+      "required_evidence": "Enrollment roster and single-factor denial results by path",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — an active privileged account lacks enrollment or a single-factor sign-in is allowed.",
+      "remediation": "Enroll every privileged identity and enforce verification on all privileged paths.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare a newly privileged identity and an existing account on primary and fallback sign-in paths.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.15",
+        "MAG.03"
+      ],
+      "evidence_example": "Roster joined to enrollment and single-factor denial records.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Roster joined to enrollment and single-factor denial records.",
+      "false_positive_conditions": "The apparent single step follows an independently verified upstream second factor. Verify scope and timing before dismissal.",
+      "review_digest": "bd6b9d85e53e33cbe60e4b9d71484598d0c2785d307a1b05cd3e92e8b2f8a8de"
+    }
+  ],
+  "MFA.02": [
+    {
+      "objective": "Verify in MFA and Passkeys — Passkey relying parties have verified domains",
+      "applicability": "Within MFA and Passkeys, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Passkey relying parties have verified domains",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Passkey relying parties have verified domains",
+      "required_evidence": "Domain register",
+      "verification": "Match dated Domain register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile enrollment and factor lifecycle settings with the privileged identity register. Confirm the correction against Domain register",
+      "retest": "Obtain fresh Domain register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Domain register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.02.",
+      "legacy_binding": "b768ae10560941dcc9b1f7cf19185341025a3303dd90c761b7203d90f3ac8f9c"
+    }
+  ],
+  "MFA.03": [
+    {
+      "objective": "Verify in MFA and Passkeys — Factor replacement requires identity verification",
+      "applicability": "Within MFA and Passkeys, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Factor replacement requires identity verification",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Factor replacement requires identity verification",
+      "required_evidence": "Replacement record",
+      "verification": "Match dated Replacement record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile enrollment and factor lifecycle settings with the privileged identity register. Confirm the correction against Replacement record",
+      "retest": "Obtain fresh Replacement record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.16"
+      ],
+      "evidence_example": "Replacement record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.03.",
+      "legacy_binding": "049680f40d75137a9b79f1b27bde976ae0ac102b96391af90fe58489855280d1"
+    }
+  ],
+  "MFA.04": [
+    {
+      "objective": "Verify in MFA and Passkeys — Recovery codes are individually revocable",
+      "applicability": "Within MFA and Passkeys, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Recovery codes are individually revocable",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Recovery codes are individually revocable",
+      "required_evidence": "Recovery procedure",
+      "verification": "Match dated Recovery procedure to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile enrollment and factor lifecycle settings with the privileged identity register. Confirm the correction against Recovery procedure",
+      "retest": "Obtain fresh Recovery procedure for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Recovery procedure",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.04.",
+      "legacy_binding": "7946651ef5fda47f93efe84c43c01cd365b519fa8e627fb76199234366d3c15f"
+    }
+  ],
+  "MFA.05": [
+    {
+      "objective": "Verify in MFA and Passkeys — Temporary exemptions have end dates",
+      "applicability": "Within MFA and Passkeys, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Temporary exemptions have end dates",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Temporary exemptions have end dates",
+      "required_evidence": "Exemption list",
+      "verification": "Match dated Exemption list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile enrollment and factor lifecycle settings with the privileged identity register. Confirm the correction against Exemption list",
+      "retest": "Obtain fresh Exemption list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exemption list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.05.",
+      "legacy_binding": "738ef9f1b479dcd54f345a2a5b99b9d84507c9d8633cc6e4bc5195370d109ffc"
+    }
+  ],
+  "MFA.06": [
+    {
+      "objective": "Verify in MFA and Passkeys — Lost devices trigger credential retirement",
+      "applicability": "Within MFA and Passkeys, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Lost devices trigger credential retirement",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Lost devices trigger credential retirement",
+      "required_evidence": "Loss record",
+      "verification": "Match dated Loss record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile enrollment and factor lifecycle settings with the privileged identity register. Confirm the correction against Loss record",
+      "retest": "Obtain fresh Loss record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Loss record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.06.",
+      "legacy_binding": "11c9edd020baa9b6ef258cd8501c96cf527f7ecc428d13e8347d1520a6490890"
+    }
+  ],
+  "MFA.07": [
+    {
+      "objective": "Verify in MFA and Passkeys — Enrollment changes notify account owners",
+      "applicability": "Within MFA and Passkeys, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Enrollment changes notify account owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Enrollment changes notify account owners",
+      "required_evidence": "Notification receipt",
+      "verification": "Match dated Notification receipt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile enrollment and factor lifecycle settings with the privileged identity register. Confirm the correction against Notification receipt",
+      "retest": "Obtain fresh Notification receipt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MFA.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MFA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Notification receipt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MFA.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MFA.07.",
+      "legacy_binding": "5290115a80fbd92f82a3c9e14dc65a3881af4a6a7a9173a4bdd91798c66ac4d8"
+    }
+  ]
+}

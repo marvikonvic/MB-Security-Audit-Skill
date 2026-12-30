@@ -1,0 +1,98 @@
+{
+  "WOO.01": [
+    {
+      "objective": "Verify in WooCommerce — API keys have minimal permissions and review deadlines",
+      "applicability": "Within WooCommerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "API keys have minimal permissions and review deadlines",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — API keys have minimal permissions and review deadlines",
+      "required_evidence": "Key scopes and review dates",
+      "verification": "Match dated Key scopes and review dates to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct extension grants and recipient assignments against the store register. Confirm the correction against Key scopes and review dates",
+      "retest": "Obtain fresh Key scopes and review dates for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WOO.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WOO.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Key scopes and review dates",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WOO.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WOO.01.",
+      "legacy_binding": "300b1ec566f2554894866b4001c168d2ac26bd2e8039dfc2d595e30af567b98a"
+    }
+  ],
+  "WOO.02": [
+    {
+      "objective": "Verify in WooCommerce — Payment plugins have recorded owners and environments",
+      "applicability": "Within WooCommerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Payment plugins have recorded owners and environments",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Payment plugins have recorded owners and environments",
+      "required_evidence": "Payment plugin register",
+      "verification": "Match dated Payment plugin register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct extension grants and recipient assignments against the store register. Confirm the correction against Payment plugin register",
+      "retest": "Obtain fresh Payment plugin register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WOO.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WOO.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Payment plugin register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WOO.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WOO.02.",
+      "legacy_binding": "bc9dd0a9de3010f553bb1381af685eadf98293878a11094999e68ac9f497b0b7"
+    }
+  ],
+  "WOO.03": [
+    {
+      "objective": "Verify in WooCommerce — Private customer and order exports have restricted recipients",
+      "applicability": "Within WooCommerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Private customer and order exports have restricted recipients",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Private customer and order exports have restricted recipients",
+      "required_evidence": "Export grants and recipient records",
+      "verification": "Match dated Export grants and recipient records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct extension grants and recipient assignments against the store register. Confirm the correction against Export grants and recipient records",
+      "retest": "Obtain fresh Export grants and recipient records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WOO.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WOO.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Export grants and recipient records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WOO.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WOO.03.",
+      "legacy_binding": "d5e1036c2e13ff3dc9a889b2c1e6c0aada497522ea033ab6ad610ecd1c53aff2"
+    }
+  ]
+}

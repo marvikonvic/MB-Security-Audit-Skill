@@ -1,0 +1,226 @@
+{
+  "SYMFONY.01": [
+    {
+      "objective": "Verify in Symfony — Application security zones have documented boundaries and order",
+      "applicability": "Within Symfony, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Application security zones have documented boundaries and order",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Application security zones have documented boundaries and order",
+      "required_evidence": "Approved firewall configuration map",
+      "verification": "Match dated Approved firewall configuration map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile effective framework configuration with the approved route and service map. Confirm the correction against Approved firewall configuration map",
+      "retest": "Obtain fresh Approved firewall configuration map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SYMFONY.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved firewall configuration map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.01.",
+      "legacy_binding": "5e72f95e2c34191f9a82e192f3e3198473fc32d079f2a34a6b360772e6f8d00c"
+    }
+  ],
+  "SYMFONY.02": [
+    {
+      "objective": "Verify in Symfony — access_control rules map to route groups",
+      "applicability": "Within Symfony, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "access_control rules map to route groups",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — access_control rules map to route groups",
+      "required_evidence": "Rule and route matrix",
+      "verification": "Match dated Rule and route matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile effective framework configuration with the approved route and service map. Confirm the correction against Rule and route matrix",
+      "retest": "Obtain fresh Rule and route matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SYMFONY.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rule and route matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.02.",
+      "legacy_binding": "10d71434b221d6dca77689751d98b63bfe1f880717faf8de40991fcab9c40380"
+    }
+  ],
+  "SYMFONY.03": [
+    {
+      "objective": "Verify in Symfony — Voter decisions have a documented conflict resolution method",
+      "applicability": "Within Symfony, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Voter decisions have a documented conflict resolution method",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Voter decisions have a documented conflict resolution method",
+      "required_evidence": "Decision policy and test results",
+      "verification": "Match dated Decision policy and test results to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile effective framework configuration with the approved route and service map. Confirm the correction against Decision policy and test results",
+      "retest": "Obtain fresh Decision policy and test results for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SYMFONY.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Decision policy and test results",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.03.",
+      "legacy_binding": "30c9b2beba0c1ae959f6a3ab4e1e3d1e276cb706fe87fdad3f785b9637c01b5a"
+    }
+  ],
+  "SYMFONY.04": [
+    {
+      "objective": "Verify in Symfony — User sources have clear identity boundaries",
+      "applicability": "Within Symfony, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "User sources have clear identity boundaries",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — User sources have clear identity boundaries",
+      "required_evidence": "User provider map",
+      "verification": "Match dated User provider map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile effective framework configuration with the approved route and service map. Confirm the correction against User provider map",
+      "retest": "Obtain fresh User provider map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SYMFONY.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "User provider map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.04.",
+      "legacy_binding": "f2af5d04daf8d4854e02e47a9fcc488135c24bdc9608d1145b8117287c48db67"
+    }
+  ],
+  "SYMFONY.05": [
+    {
+      "objective": "Verify in Symfony — Profiler loading policies vary by environment",
+      "applicability": "Within Symfony, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Profiler loading policies vary by environment",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Profiler loading policies vary by environment",
+      "required_evidence": "Registered bundle excerpt",
+      "verification": "Match dated Registered bundle excerpt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile effective framework configuration with the approved route and service map. Confirm the correction against Registered bundle excerpt",
+      "retest": "Obtain fresh Registered bundle excerpt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SYMFONY.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Registered bundle excerpt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.05.",
+      "legacy_binding": "5d494307d1775c0fe15d2eb5758a9ab078bbdae3625c4912ab6cd06afef7640b"
+    }
+  ],
+  "SYMFONY.06": [
+    {
+      "objective": "Verify in Symfony — Serializer groups match each view contract",
+      "applicability": "Within Symfony, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Serializer groups match each view contract",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Serializer groups match each view contract",
+      "required_evidence": "Approved output field example",
+      "verification": "Match dated Approved output field example to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile effective framework configuration with the approved route and service map. Confirm the correction against Approved output field example",
+      "retest": "Obtain fresh Approved output field example for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SYMFONY.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved output field example",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.06.",
+      "legacy_binding": "ca69e8454d098cb4c8ca0c52053865e6e5f34dde0cd04dad473fcbfb33b7d703"
+    }
+  ],
+  "SYMFONY.07": [
+    {
+      "objective": "Verify in Symfony — Messenger transports have owners for failed messages",
+      "applicability": "Within Symfony, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Messenger transports have owners for failed messages",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Messenger transports have owners for failed messages",
+      "required_evidence": "Transport register and handling procedure",
+      "verification": "Match dated Transport register and handling procedure to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile effective framework configuration with the approved route and service map. Confirm the correction against Transport register and handling procedure",
+      "retest": "Obtain fresh Transport register and handling procedure for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SYMFONY.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Transport register and handling procedure",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.07.",
+      "legacy_binding": "028c95f4eecbd78c5d18864a6d3dd8c31724555a5d13bee465e80483e3140d6e"
+    }
+  ]
+}

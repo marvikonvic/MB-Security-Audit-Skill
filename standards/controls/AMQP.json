@@ -1,0 +1,226 @@
+{
+  "AMQP.01": [
+    {
+      "objective": "Verify in RabbitMQ — Virtual hosts isolate business domains",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Virtual hosts isolate business domains",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Virtual hosts isolate business domains",
+      "required_evidence": "Vhost register",
+      "verification": "Match dated Vhost register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align broker routing, delivery and retention settings with the queue owner's contract. Confirm the correction against Vhost register",
+      "retest": "Obtain fresh Vhost register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AMQP.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Vhost register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.01.",
+      "legacy_binding": "707cef04edfd46a75fea7924a9374fac37601450b786d3c60b14f60988c91474"
+    }
+  ],
+  "AMQP.02": [
+    {
+      "objective": "Verify in RabbitMQ — Exchange bindings match intended recipients",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Exchange bindings match intended recipients",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Exchange bindings match intended recipients",
+      "required_evidence": "Binding map",
+      "verification": "Match dated Binding map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align broker routing, delivery and retention settings with the queue owner's contract. Confirm the correction against Binding map",
+      "retest": "Obtain fresh Binding map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AMQP.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Binding map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.02.",
+      "legacy_binding": "4863e15f4e876ba6a7cb1e95539b1f98cfeaba9106d33c5e310f5116900c9a6a"
+    }
+  ],
+  "AMQP.03": [
+    {
+      "objective": "Verify in RabbitMQ — Dead letter queues have approved retention",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Dead letter queues have approved retention",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Dead letter queues have approved retention",
+      "required_evidence": "Queue policy",
+      "verification": "Match dated Queue policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align broker routing, delivery and retention settings with the queue owner's contract. Confirm the correction against Queue policy",
+      "retest": "Obtain fresh Queue policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AMQP.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Queue policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.03.",
+      "legacy_binding": "763ec99b0392428967610540cbe155b59541400106e74b531035dcc0b7fc693c"
+    }
+  ],
+  "AMQP.04": [
+    {
+      "objective": "Verify in RabbitMQ — Message replay requires operator approval",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Message replay requires operator approval",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Message replay requires operator approval",
+      "required_evidence": "Replay log",
+      "verification": "Match dated Replay log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align broker routing, delivery and retention settings with the queue owner's contract. Confirm the correction against Replay log",
+      "retest": "Obtain fresh Replay log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AMQP.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Replay log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.04.",
+      "legacy_binding": "9a2bf9a93df8a11e0172e6e89634d2256556ccdcb315e5998b40dabb71decfc1"
+    }
+  ],
+  "AMQP.05": [
+    {
+      "objective": "Verify in RabbitMQ — Consumer acknowledgement timing matches the documented persistence point",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Consumer acknowledgement timing matches the documented persistence point",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Consumer acknowledgement timing matches the documented persistence point",
+      "required_evidence": "Consumer contract",
+      "verification": "Match dated Consumer contract to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align broker routing, delivery and retention settings with the queue owner's contract. Confirm the correction against Consumer contract",
+      "retest": "Obtain fresh Consumer contract for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AMQP.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Consumer contract",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.05.",
+      "legacy_binding": "da2c479ed6f88e0efd4f8491404902f2538a4b4c49be023910767b1856799dfd"
+    }
+  ],
+  "AMQP.06": [
+    {
+      "objective": "Verify in RabbitMQ — Federation links have identified peers",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Federation links have identified peers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Federation links have identified peers",
+      "required_evidence": "Peer roster",
+      "verification": "Match dated Peer roster to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align broker routing, delivery and retention settings with the queue owner's contract. Confirm the correction against Peer roster",
+      "retest": "Obtain fresh Peer roster for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AMQP.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Peer roster",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.06.",
+      "legacy_binding": "5170a9c8dad725718533c2abffb78cddce4b6006bbd3eab3c06c02fd61fb6603"
+    }
+  ],
+  "AMQP.07": [
+    {
+      "objective": "Verify in RabbitMQ — Queue growth triggers capacity review",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Queue growth triggers capacity review",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Queue growth triggers capacity review",
+      "required_evidence": "Alert history",
+      "verification": "Match dated Alert history to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align broker routing, delivery and retention settings with the queue owner's contract. Confirm the correction against Alert history",
+      "retest": "Obtain fresh Alert history for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AMQP.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AMQP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Alert history",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AMQP.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AMQP.07.",
+      "legacy_binding": "3fdd06d5a8bb0fe3d873e124e2274789eb69a5f3508cc195a57d6ef22902a927"
+    }
+  ]
+}

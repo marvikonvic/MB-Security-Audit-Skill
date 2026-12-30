@@ -3,7 +3,7 @@ import json
 import re
 from pathlib import Path
 
-from catalog import load_rows
+from specifications import edition
 
 ROOT = Path(__file__).resolve().parents[1]
 LEVELS = ("minimal", "standard", "detailed")
@@ -37,15 +37,16 @@ SPECIAL = {
 }
 
 
-def selected_rows(ids, standards):
-    if ids:
-        rows = {}
-        for path in sorted((ROOT / "profiles").glob("*.md")):
-            if any(key.startswith(path.stem + ".") for key in ids):
-                rows.update(load_rows(path))
-        for key in ids:
-            criterion, proof = rows[key]
-            yield f"{key} | {criterion} | Required evidence or equivalent — {proof}"
+def selected_rows(ids, standards, detailed=False, version=None):
+    if version and len(ids) != 1:
+        raise ValueError("Historical reads require one control")
+    for key in ids:
+        spec = edition(key, version)
+        if detailed or version:
+            yield json.dumps(spec, ensure_ascii=False, indent=2)
+        else:
+            yield (f"{key} v{spec['version']} · {spec['status']} | {spec['pass_criteria']} | "
+                   f"Required evidence or equivalent — {spec['required_evidence']}")
     if standards:
         matrix = json.loads(document("standards/crosswalk.json"))
         for code in standards:
@@ -62,7 +63,7 @@ def selected_rows(ids, standards):
                     yield key + " · no mapping in this edition"
 
 
-def procedure(mode, level="standard", ids=(), standards=(), examples=False):
+def procedure(mode, level="standard", ids=(), standards=(), examples=False, version=None):
     guide, entry = ROUTES[mode]
     if mode == "SELF_TEST":
         return "Run python scripts/self_test.py only. Report the observed result and stop."
@@ -96,7 +97,7 @@ def procedure(mode, level="standard", ids=(), standards=(), examples=False):
                 parts.append(document("references/reporting.md"))
             if guide == "portfolio.md":
                 parts.append(next(s for s in sections if s.startswith("Accessibility and review")))
-    parts.extend(selected_rows(ids, standards))
+    parts.extend(selected_rows(ids, standards, level == "detailed", version))
     if examples:
         parts.append(document("references/context-examples.md"))
     return "\n\n".join(parts)

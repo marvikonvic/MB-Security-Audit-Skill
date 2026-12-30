@@ -1,0 +1,559 @@
+{
+  "MAG.01": [
+    {
+      "objective": "Verify in Magento 2 installation — Production uses production mode or a documented exception",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Production uses production mode or a documented exception",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Production uses production mode or a documented exception",
+      "required_evidence": "Deployment mode and approved exceptions",
+      "verification": "Match dated Deployment mode and approved exceptions to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Deployment mode and approved exceptions",
+      "retest": "Obtain fresh Deployment mode and approved exceptions for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Deployment mode and approved exceptions",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.01.",
+      "legacy_binding": "f575193f27636021a8f422e6cb6526cbe3492e73d5654dabbf24c119e79656a7"
+    }
+  ],
+  "MAG.02": [
+    {
+      "objective": "Verify in Magento 2 installation — The installed release has records of Adobe bulletin implementation",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "The installed release has records of Adobe bulletin implementation",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — The installed release has records of Adobe bulletin implementation",
+      "required_evidence": "Release version and bulletin disposition register",
+      "verification": "Match dated Release version and bulletin disposition register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Release version and bulletin disposition register",
+      "retest": "Obtain fresh Release version and bulletin disposition register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Release version and bulletin disposition register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.02.",
+      "legacy_binding": "2432bf0963ad5a96865987ee26cb2009b2dfd80869f166a04f991aeb25de4f65"
+    }
+  ],
+  "MAG.03": [
+    {
+      "objective": "Verify in Magento 2 installation — Magento Admin login records show a factor challenge for each enabled administrator authentication provider",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Magento Admin login records show a factor challenge for each enabled administrator authentication provider",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Magento Admin login records show a factor challenge for each enabled administrator authentication provider",
+      "required_evidence": "Admin login challenge records by access path",
+      "verification": "Match dated Admin login challenge records by access path to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Admin login challenge records by access path",
+      "retest": "Obtain fresh Admin login challenge records by access path for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.15",
+        "MFA.01"
+      ],
+      "evidence_example": "Admin login challenge records by access path",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.03.",
+      "legacy_binding": "9df4654fb0ec819e70dfd12d3477171ee0778fc2fae177eb14c8addcc4179c3c"
+    }
+  ],
+  "MAG.04": [
+    {
+      "objective": "Verify in Magento 2 installation — Admin path policy is recorded separately from MFA",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Admin path policy is recorded separately from MFA",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Admin path policy is recorded separately from MFA",
+      "required_evidence": "Redacted admin route policy",
+      "verification": "Match dated Redacted admin route policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Redacted admin route policy",
+      "retest": "Obtain fresh Redacted admin route policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted admin route policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.04.",
+      "legacy_binding": "d4d28891f6f43fd8e27bf99f1417fd5979c542f4708e6fcaa40f61fdf55a121c"
+    }
+  ],
+  "MAG.05": [
+    {
+      "objective": "Verify in Magento 2 installation — Checkout enforces CSP with separate report-only records",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Checkout enforces CSP with separate report-only records",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Checkout enforces CSP with separate report-only records",
+      "required_evidence": "Checkout enforcement headers and reporting records",
+      "verification": "Match dated Checkout enforcement headers and reporting records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Checkout enforcement headers and reporting records",
+      "retest": "Obtain fresh Checkout enforcement headers and reporting records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "HYVA.04",
+        "WEB.04"
+      ],
+      "evidence_example": "Checkout enforcement headers and reporting records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.05.",
+      "legacy_binding": "9219055b97c4e1c18509f331ae42ab0146d26b031da8cb0d5ffdd5d5ee08d37f"
+    }
+  ],
+  "MAG.06": [
+    {
+      "objective": "Verify in Magento 2 installation — The web root is pub or equivalent with isolated private directories",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "The web root is pub or equivalent with isolated private directories",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — The web root is pub or equivalent with isolated private directories",
+      "required_evidence": "Document root and private path checks",
+      "verification": "Match dated Document root and private path checks to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Document root and private path checks",
+      "retest": "Obtain fresh Document root and private path checks for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Document root and private path checks",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.06.",
+      "legacy_binding": "1d720468753de8f48b60e29b26cac9110f6bfc8f0bba8253cde2718f0aaf881b"
+    }
+  ],
+  "MAG.07": [
+    {
+      "objective": "Verify in Magento 2 installation — env.php has restricted permissions and a separate lifecycle",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "env.php has restricted permissions and a separate lifecycle",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — env.php has restricted permissions and a separate lifecycle",
+      "required_evidence": "Configuration permissions and deployment policy",
+      "verification": "Match dated Configuration permissions and deployment policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Configuration permissions and deployment policy",
+      "retest": "Obtain fresh Configuration permissions and deployment policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Configuration permissions and deployment policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.07.",
+      "legacy_binding": "8d0f304db640fdb015fb8764aaf9815732704b551aac1f940d04c71b06f64452"
+    }
+  ],
+  "MAG.08": [
+    {
+      "objective": "Verify in Magento 2 installation — auth.json and Composer credentials remain private",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "auth.json and Composer credentials remain private",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — auth.json and Composer credentials remain private",
+      "required_evidence": "Composer credential access list",
+      "verification": "Match dated Composer credential access list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Composer credential access list",
+      "retest": "Obtain fresh Composer credential access list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.08",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Composer credential access list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.08.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.08.",
+      "legacy_binding": "a2f32b4d77566a67fc3ae4dc1a8c4c30fd4008314209e9390e10e39b457a5586"
+    }
+  ],
+  "MAG.09": [
+    {
+      "objective": "Verify in Magento 2 installation — Environments use distinct encryption key identifiers with access limited to their assigned identities",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Environments use distinct encryption key identifiers with access limited to their assigned identities",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Environments use distinct encryption key identifiers with access limited to their assigned identities",
+      "required_evidence": "Key identifiers and environment grants",
+      "verification": "Match dated Key identifiers and environment grants to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Key identifiers and environment grants",
+      "retest": "Obtain fresh Key identifiers and environment grants for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.09",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "SEC.06",
+        "LAR.06"
+      ],
+      "evidence_example": "Key identifiers and environment grants",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.09.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.09.",
+      "legacy_binding": "10c433e7f71e54817284a8385f25442cb5e7da09bc71e0c2a72d6aed1c8b580f"
+    }
+  ],
+  "MAG.10": [
+    {
+      "objective": "Verify in Magento 2 installation — Integrations use minimal ACL permissions",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Integrations use minimal ACL permissions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Integrations use minimal ACL permissions",
+      "required_evidence": "Integration resource grants",
+      "verification": "Match dated Integration resource grants to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Integration resource grants",
+      "retest": "Obtain fresh Integration resource grants for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.10",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Integration resource grants",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.10.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.10.",
+      "legacy_binding": "dc559d0354fc6fdc1e0e1f448071727ac747a6695ade5b76a6bd38ada90d3dfc"
+    }
+  ],
+  "MAG.11": [
+    {
+      "objective": "Verify in Magento 2 installation — FPC and Varnish isolate private data",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "FPC and Varnish isolate private data",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — FPC and Varnish isolate private data",
+      "required_evidence": "Cache isolation test for separate accounts",
+      "verification": "Match dated Cache isolation test for separate accounts to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Cache isolation test for separate accounts",
+      "retest": "Obtain fresh Cache isolation test for separate accounts for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.11",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.21",
+        "CF.03",
+        "VCL.03"
+      ],
+      "evidence_example": "Cache isolation test for separate accounts",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.11.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.11.",
+      "legacy_binding": "264d1ad654e4b13d8e671e97c95bbfe9940f764cdb4e36b997ea5c08d653f9fc"
+    }
+  ],
+  "MAG.12": [
+    {
+      "objective": "Verify in Magento 2 installation — Checkout scripts have an owner, source and purpose",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Checkout scripts have an owner, source and purpose",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Checkout scripts have an owner, source and purpose",
+      "required_evidence": "Checkout script register",
+      "verification": "Match dated Checkout script register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Checkout script register",
+      "retest": "Obtain fresh Checkout script register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.12",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Checkout script register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.12.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.12.",
+      "legacy_binding": "7bd023d3f75a109305795145f64308623d14cddaa12d2f1357a8b9583cd193a0"
+    }
+  ],
+  "MAG.13": [
+    {
+      "objective": "Verify in Magento 2 installation — Third-party modules and versions are inventoried",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Third-party modules and versions are inventoried",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Third-party modules and versions are inventoried",
+      "required_evidence": "Installed extension inventory",
+      "verification": "Match dated Installed extension inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Installed extension inventory",
+      "retest": "Obtain fresh Installed extension inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.13",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Installed extension inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.13.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.13.",
+      "legacy_binding": "c63fe7d819342dc3aeac42d5864885d41e2364c504614687efda4480513e2004"
+    }
+  ],
+  "MAG.14": [
+    {
+      "objective": "Verify in Magento 2 installation — Unused integrations and tokens are revoked",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Unused integrations and tokens are revoked",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Unused integrations and tokens are revoked",
+      "required_evidence": "Revocation records for retired integrations",
+      "verification": "Match dated Revocation records for retired integrations to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Revocation records for retired integrations",
+      "retest": "Obtain fresh Revocation records for retired integrations for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.14",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Revocation records for retired integrations",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.14.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.14.",
+      "legacy_binding": "36f95d3676025d3bca231e446437f2db0bd4455c44174f640ee93ec68d9cca45"
+    }
+  ],
+  "MAG.15": [
+    {
+      "objective": "Verify in Magento 2 installation — Cron jobs and consumers use minimal system permissions",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cron jobs and consumers use minimal system permissions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cron jobs and consumers use minimal system permissions",
+      "required_evidence": "Cron and consumer account grants",
+      "verification": "Match dated Cron and consumer account grants to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Cron and consumer account grants",
+      "retest": "Obtain fresh Cron and consumer account grants for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.15",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Cron and consumer account grants",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.15.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.15.",
+      "legacy_binding": "b8b89d06f711bbd30101eac48fbf9b6553a7c85c654a31e2d9b696cd77749baa"
+    }
+  ],
+  "MAG.16": [
+    {
+      "objective": "Verify in Magento 2 installation — Critical administrative changes leave an audit trail",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Critical administrative changes leave an audit trail",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Critical administrative changes leave an audit trail",
+      "required_evidence": "Dated admin change records",
+      "verification": "Match dated Dated admin change records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Dated admin change records",
+      "retest": "Obtain fresh Dated admin change records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.16",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated admin change records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.16.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.16.",
+      "legacy_binding": "1445bc379797c446527c2c3d634091353b944a7720eb0bcf7a55cc7fc5a14b80"
+    }
+  ],
+  "MAG.17": [
+    {
+      "objective": "Verify in Magento 2 installation — Supporting services follow the supported version matrix",
+      "applicability": "Within Magento 2 installation, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Supporting services follow the supported version matrix",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Supporting services follow the supported version matrix",
+      "required_evidence": "Service versions and release compatibility matrix",
+      "verification": "Match dated Service versions and release compatibility matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align the affected Magento installation setting or component with the approved release baseline. Confirm the correction against Service versions and release compatibility matrix",
+      "retest": "Obtain fresh Service versions and release compatibility matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.17",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Service versions and release compatibility matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.17.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.17.",
+      "legacy_binding": "34c19e6c7ab738b696f5423c01da7c16f0cba6b0cf2dfdf36be8d857f2d43e65"
+    }
+  ]
+}

@@ -8,6 +8,7 @@ from private_io import private_dir, write_new, read_bytes, staging
 from catalog import load_controls
 from evidence_io import decode
 from control_quality import guidance
+from specifications import pins
 from compliance import prepare
 from report import ROOT, validate, unique
 from reliability import VERSION, CATALOG, select_profiles
@@ -103,6 +104,7 @@ def main(argv=None):
     data = dict(meta,run_date=date.today().isoformat(),tools="MB "+VERSION,limits=args.scope,stop="INTERRUPTED",rows=rows)
     if args.mode == "RELEASE_REVIEW":
         data["release"] = release_review.prepare(args.revision, args.language)
+    plan["criteria"] = pins(ids)
     validate("plan",plan)
     validate("input",data)
     guides = guidance(profiles, ids) if args.guidance else None

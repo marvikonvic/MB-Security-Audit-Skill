@@ -1,0 +1,226 @@
+{
+  "EDGE.01": [
+    {
+      "objective": "Verify in Cloudflare — DNSSEC changes include registrar coordination",
+      "applicability": "Within Cloudflare, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "DNSSEC changes include registrar coordination",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — DNSSEC changes include registrar coordination",
+      "required_evidence": "Delegation ticket",
+      "verification": "Match dated Delegation ticket to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict the zone change to authorized scope and record owner and closure dates. Confirm the correction against Delegation ticket",
+      "retest": "Obtain fresh Delegation ticket for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EDGE.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Delegation ticket",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.01.",
+      "legacy_binding": "8600733ec21f531820a55dc1fbc3e8c468ed7038810bb21b933dcfc2b6c1271e"
+    }
+  ],
+  "EDGE.02": [
+    {
+      "objective": "Verify in Cloudflare — WAF exceptions have expiry dates",
+      "applicability": "Within Cloudflare, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "WAF exceptions have expiry dates",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — WAF exceptions have expiry dates",
+      "required_evidence": "Exception register",
+      "verification": "Match dated Exception register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict the zone change to authorized scope and record owner and closure dates. Confirm the correction against Exception register",
+      "retest": "Obtain fresh Exception register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EDGE.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exception register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.02.",
+      "legacy_binding": "f97df9c50fd75954dbd80785f571f58d6f510c6099ccf1cfb6605fefc10426f8"
+    }
+  ],
+  "EDGE.03": [
+    {
+      "objective": "Verify in Cloudflare — Zone transfers have two custodians",
+      "applicability": "Within Cloudflare, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Zone transfers have two custodians",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Zone transfers have two custodians",
+      "required_evidence": "Transfer approval",
+      "verification": "Match dated Transfer approval to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict the zone change to authorized scope and record owner and closure dates. Confirm the correction against Transfer approval",
+      "retest": "Obtain fresh Transfer approval for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EDGE.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Transfer approval",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.03.",
+      "legacy_binding": "370b342a2887acdf76878fbd3eaf535cb46d9e15794dfb38f6bb70ba318be134"
+    }
+  ],
+  "EDGE.04": [
+    {
+      "objective": "Verify in Cloudflare — Origin host overrides match routing policy",
+      "applicability": "Within Cloudflare, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Origin host overrides match routing policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Origin host overrides match routing policy",
+      "required_evidence": "Route map",
+      "verification": "Match dated Route map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict the zone change to authorized scope and record owner and closure dates. Confirm the correction against Route map",
+      "retest": "Obtain fresh Route map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EDGE.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Route map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.04.",
+      "legacy_binding": "c4d0a77a33f5ccf6ba9dd67678bad908bc08999503690b2e5628c1a0ab1ddba4"
+    }
+  ],
+  "EDGE.05": [
+    {
+      "objective": "Verify in Cloudflare — Bot exclusions have documented scope",
+      "applicability": "Within Cloudflare, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Bot exclusions have documented scope",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Bot exclusions have documented scope",
+      "required_evidence": "Exclusion list",
+      "verification": "Match dated Exclusion list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict the zone change to authorized scope and record owner and closure dates. Confirm the correction against Exclusion list",
+      "retest": "Obtain fresh Exclusion list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EDGE.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exclusion list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.05.",
+      "legacy_binding": "d21359e8b89360ffab07985f93baf6a23b825b3cd2b8e10ad33d8b08552c22bd"
+    }
+  ],
+  "EDGE.06": [
+    {
+      "objective": "Verify in Cloudflare — Zone exports omit credential values",
+      "applicability": "Within Cloudflare, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Zone exports omit credential values",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Zone exports omit credential values",
+      "required_evidence": "Export review",
+      "verification": "Match dated Export review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict the zone change to authorized scope and record owner and closure dates. Confirm the correction against Export review",
+      "retest": "Obtain fresh Export review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EDGE.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Export review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.06.",
+      "legacy_binding": "cbec1c73c52f257066e45a38cd8167fabd64d1ba369ef59a6638d65d2fb3c908"
+    }
+  ],
+  "EDGE.07": [
+    {
+      "objective": "Verify in Cloudflare — Emergency bypasses undergo closure review",
+      "applicability": "Within Cloudflare, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Emergency bypasses undergo closure review",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Emergency bypasses undergo closure review",
+      "required_evidence": "Incident timeline",
+      "verification": "Match dated Incident timeline to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict the zone change to authorized scope and record owner and closure dates. Confirm the correction against Incident timeline",
+      "retest": "Obtain fresh Incident timeline for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EDGE.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/EDGE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Incident timeline",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EDGE.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EDGE.07.",
+      "legacy_binding": "c872b96fd71301f5e74527e2d173249c337e6274915899ec860f5a2193c13968"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Individual control specifications
+
+All 455 stable control IDs have structured records. Use a selected row for routine work. Detailed instructions are available without loading unrelated profiles.
+
+~~~sh
+python mb-audit context QUICK --control AUTH.15
+python mb-audit context QUICK --control APP.29 --context detailed
+python mb-audit context QUICK --control CI.07 --control-version 1.0.0
+python mb-audit plan --reviewer QA --project demo --env staging --revision r4 --scope identity --profiles AUTH MFA --guidance --out ../identity-review
+~~~
+
+The standard view includes the current edition, status, PASS criterion and evidence requirement. Detailed and historical reads include applicability, negative and advisory outcomes, insufficient evidence, verification, correction, boundary retest, false-positive conditions, related controls and local references. Read historical editions for comparison only. The worksheet retains the PASS, FAIL and WARN aliases. MANUAL, BLOCKED, SKIPPED and N/A never substitute for verified evidence. A possible false positive still needs independent confirmation.
+
+## Review inventory
+
+| Cohort | Profiles | Reviewed | Pending |
+|---|---|---:|---:|
+| P0 | AUTH, APP, SEC, DEP, PRIV, CI | 89 | 0 |
+| P1 | MAG, MEX, HYVA, MARKET, EC | 0 | 49 |
+| P2 | WP, WPL, WOO, LAR, SYMFONY | 0 | 35 |
+| P3 | LINUX, DOCKER, DB, WEB, BACKUP | 0 | 32 |
+| P4 | Remaining specialized profiles including MFA | 1 | 249 |
+| Total | 61 profiles | 90 | 365 |
+
+MFA.01 retains its individual treatment alongside the P0 policy control AUTH.15. See the [complete ID inventory](../standards/control-cohorts.json). Reviewed means the control text has a specific editorial review. This does not attest to a project's implementation, certify a control or represent owner approval. Provisional entries share guidance and require individual review. Their last_reviewed date is null. Apply the full approved scope even when an entry is provisional.
+
+## Criteria and history
+
+The initial 1.0.0 editions capture the v3.0.9 guidance. The first individual editions in this release use 1.1.0. Each control has its own revision history. Control versions are independent of the package version. New plans record a per-ID version and criterion digest. A mismatched plan requires regeneration in a new folder. Retain the prior plan, report, baseline and independent anchor.
+
+A baseline with a different criterion digest flags the corresponding decision for reassessment. CRITERION_CHANGED replaces a project regression label for that failure. The original comparison is retained in precision.json. The previous history is preserved, exemptions cannot carry over for that ID, and all observed failures still count. A version-only edit with unchanged decision rules does not establish a change to the criterion. A legacy baseline without pins cannot establish which criteria applied. Review historical decisions manually before reuse.
+
+## Maintaining an edition
+
+Append an entry in the corresponding profile under standards/controls. Never edit an earlier edition. Match the PASS criterion and required evidence to the profile table. Preserve related-control links in both directions. Review a concrete failure and advisory boundary, a dated evidence example, a specific correction, the corrected and adjacent case, and a plausible false-positive condition. A template or digest alone cannot establish this review.
+
+Use provisional status, review_required set to true and a null last_reviewed until review is complete. After review, set the date and reviewed status, clear review_required and record the value of specifications.review_digest for that edition. Update the cohort inventory with specifications.inventory and run SELF_TEST. The review digest detects edits to reviewed wording. The criterion digest covers decision rules and excludes editorial metadata and correction wording. Review bindings are independent of human authorization.

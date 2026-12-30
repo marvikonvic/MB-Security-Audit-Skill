@@ -1,0 +1,226 @@
+{
+  "NGPOL.01": [
+    {
+      "objective": "Verify in Nginx — Default listeners reject unknown host names",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Default listeners reject unknown host names",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Default listeners reject unknown host names",
+      "required_evidence": "Listener policy",
+      "verification": "Match dated Listener policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the inherited directive and capture the effective location configuration. Confirm the correction against Listener policy",
+      "retest": "Obtain fresh Listener policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGPOL.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Listener policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.01.",
+      "legacy_binding": "68f187868c8111975be8c3f855489e3f4570016c5b9cebff683ccb0ab740a7f9"
+    }
+  ],
+  "NGPOL.02": [
+    {
+      "objective": "Verify in Nginx — Upstream timeout budgets reflect service limits",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Upstream timeout budgets reflect service limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Upstream timeout budgets reflect service limits",
+      "required_evidence": "Timeout matrix",
+      "verification": "Match dated Timeout matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the inherited directive and capture the effective location configuration. Confirm the correction against Timeout matrix",
+      "retest": "Obtain fresh Timeout matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGPOL.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Timeout matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.02.",
+      "legacy_binding": "ea8cc7b5ded23881d8df5be9cc7f63aae322028aeb453996701b67a1eaecba70"
+    }
+  ],
+  "NGPOL.03": [
+    {
+      "objective": "Verify in Nginx — Upload limits match route requirements",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Upload limits match route requirements",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Upload limits match route requirements",
+      "required_evidence": "Route size table",
+      "verification": "Match dated Route size table to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the inherited directive and capture the effective location configuration. Confirm the correction against Route size table",
+      "retest": "Obtain fresh Route size table for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGPOL.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Route size table",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.03.",
+      "legacy_binding": "cd6536bbde3ace89bb0cd8b4dfe3f4c0e79fdfa2557f3a5b53028309031e6b88"
+    }
+  ],
+  "NGPOL.04": [
+    {
+      "objective": "Verify in Nginx — Temporary request files use restricted storage",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Temporary request files use restricted storage",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Temporary request files use restricted storage",
+      "required_evidence": "Storage policy",
+      "verification": "Match dated Storage policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the inherited directive and capture the effective location configuration. Confirm the correction against Storage policy",
+      "retest": "Obtain fresh Storage policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGPOL.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Storage policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.04.",
+      "legacy_binding": "45ede88e21a52a5ad7daa67acfd68ca0e794535ab812299508fc72fea4a80299"
+    }
+  ],
+  "NGPOL.05": [
+    {
+      "objective": "Verify in Nginx — Reloads retain a tested fallback configuration",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Reloads retain a tested fallback configuration",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Reloads retain a tested fallback configuration",
+      "required_evidence": "Change rehearsal",
+      "verification": "Match dated Change rehearsal to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the inherited directive and capture the effective location configuration. Confirm the correction against Change rehearsal",
+      "retest": "Obtain fresh Change rehearsal for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGPOL.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Change rehearsal",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.05.",
+      "legacy_binding": "ba0f6cc92979177617a525e0417074c6f06aec168c33bc5ea98057b59f0863f9"
+    }
+  ],
+  "NGPOL.06": [
+    {
+      "objective": "Verify in Nginx — Access logs omit sensitive query fields",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Access logs omit sensitive query fields",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Access logs omit sensitive query fields",
+      "required_evidence": "Log sample",
+      "verification": "Match dated Log sample to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the inherited directive and capture the effective location configuration. Confirm the correction against Log sample",
+      "retest": "Obtain fresh Log sample for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGPOL.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Log sample",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.06.",
+      "legacy_binding": "6c2ba83dc9cb1963133845c5cb5a9f6af33a6ec420f5924c1549b406d1a5f45d"
+    }
+  ],
+  "NGPOL.07": [
+    {
+      "objective": "Verify in Nginx — Inherited location policies have review records",
+      "applicability": "Within Nginx, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Inherited location policies have review records",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Inherited location policies have review records",
+      "required_evidence": "Inheritance review",
+      "verification": "Match dated Inheritance review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the inherited directive and capture the effective location configuration. Confirm the correction against Inheritance review",
+      "retest": "Obtain fresh Inheritance review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "NGPOL.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/NGPOL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Inheritance review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for NGPOL.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming NGPOL.07.",
+      "legacy_binding": "c41d006708e5a6cc8407d44b564dbb1e2eaea9877ac24a0f73da1f5f95efdbe7"
+    }
+  ]
+}

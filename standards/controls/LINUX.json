@@ -1,0 +1,196 @@
+{
+  "LINUX.01": [
+    {
+      "objective": "Verify in Linux and PHP-FPM — Systems and services have agreed support and patch deadlines",
+      "applicability": "Within Linux and PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Systems and services have agreed support and patch deadlines",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Systems and services have agreed support and patch deadlines",
+      "required_evidence": "Patch calendar and support matrix",
+      "verification": "Match dated Patch calendar and support matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct service settings or ownership and update the host maintenance record. Confirm the correction against Patch calendar and support matrix",
+      "retest": "Obtain fresh Patch calendar and support matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LINUX.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Patch calendar and support matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.01.",
+      "legacy_binding": "30a59eb5da64d872f61d407dee52c88beed468a9acffad194543777b42e8335a"
+    }
+  ],
+  "LINUX.02": [
+    {
+      "objective": "Verify in Linux and PHP-FPM — Firewall rules match the approved architecture",
+      "applicability": "Within Linux and PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Firewall rules match the approved architecture",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Firewall rules match the approved architecture",
+      "required_evidence": "Firewall export and network diagram",
+      "verification": "Match dated Firewall export and network diagram to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct service settings or ownership and update the host maintenance record. Confirm the correction against Firewall export and network diagram",
+      "retest": "Obtain fresh Firewall export and network diagram for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LINUX.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Firewall export and network diagram",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.02.",
+      "legacy_binding": "a123f3e99f26b82e91612c3920b53910ac08d0ec069374701070ad174773357e"
+    }
+  ],
+  "LINUX.03": [
+    {
+      "objective": "Verify in Linux and PHP-FPM — SSH identities and administrative privileges receive periodic reviews",
+      "applicability": "Within Linux and PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "SSH identities and administrative privileges receive periodic reviews",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — SSH identities and administrative privileges receive periodic reviews",
+      "required_evidence": "Dated SSH and privilege review",
+      "verification": "Match dated Dated SSH and privilege review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct service settings or ownership and update the host maintenance record. Confirm the correction against Dated SSH and privilege review",
+      "retest": "Obtain fresh Dated SSH and privilege review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LINUX.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated SSH and privilege review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.03.",
+      "legacy_binding": "8ac0e79587c32f1cf7a2f50a709364076492ab3dbd02b2bf1eee05e7cc5b938b"
+    }
+  ],
+  "LINUX.04": [
+    {
+      "objective": "Verify in Linux and PHP-FPM — PHP-FPM pools isolate different owners",
+      "applicability": "Within Linux and PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "PHP-FPM pools isolate different owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — PHP-FPM pools isolate different owners",
+      "required_evidence": "Pool user and filesystem ownership map",
+      "verification": "Match dated Pool user and filesystem ownership map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct service settings or ownership and update the host maintenance record. Confirm the correction against Pool user and filesystem ownership map",
+      "retest": "Obtain fresh Pool user and filesystem ownership map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LINUX.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "FPM.01"
+      ],
+      "evidence_example": "Pool user and filesystem ownership map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.04.",
+      "legacy_binding": "874a9dd63c12f659746d5403d54947d7c650e639bfe72c6f1bb9ca1ce417dc20"
+    }
+  ],
+  "LINUX.05": [
+    {
+      "objective": "Verify in Linux and PHP-FPM — Logs have rotation, access restrictions and retention limits",
+      "applicability": "Within Linux and PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Logs have rotation, access restrictions and retention limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Logs have rotation, access restrictions and retention limits",
+      "required_evidence": "Rotation schedule and log ACL",
+      "verification": "Match dated Rotation schedule and log ACL to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct service settings or ownership and update the host maintenance record. Confirm the correction against Rotation schedule and log ACL",
+      "retest": "Obtain fresh Rotation schedule and log ACL for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LINUX.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rotation schedule and log ACL",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.05.",
+      "legacy_binding": "1b6e9a4562d879668721cec6a247418c91ab0da1755012af64956f3aa6228336"
+    }
+  ],
+  "LINUX.06": [
+    {
+      "objective": "Verify in Linux and PHP-FPM — Automatic certificate renewal includes advance expiry alerts at the local threshold",
+      "applicability": "Within Linux and PHP-FPM, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Automatic certificate renewal includes advance expiry alerts at the local threshold",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Automatic certificate renewal includes advance expiry alerts at the local threshold",
+      "required_evidence": "Renewal job and expiry alert receipt",
+      "verification": "Match dated Renewal job and expiry alert receipt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct service settings or ownership and update the host maintenance record. Confirm the correction against Renewal job and expiry alert receipt",
+      "retest": "Obtain fresh Renewal job and expiry alert receipt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LINUX.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Renewal job and expiry alert receipt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.06.",
+      "legacy_binding": "c38802ac1c3492148a6ee08c80a3340361dbf915f956cd81dbf414bd55544c4e"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "GHA.01": [
+    {
+      "objective": "Verify in GitHub Actions — Environment reviewers are independent of contributors",
+      "applicability": "Within GitHub Actions, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Environment reviewers are independent of contributors",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Environment reviewers are independent of contributors",
+      "required_evidence": "Reviewer matrix",
+      "verification": "Match dated Reviewer matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit workflow trust and grants to approved repositories, refs and environments. Confirm the correction against Reviewer matrix",
+      "retest": "Obtain fresh Reviewer matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GHA.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reviewer matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.01.",
+      "legacy_binding": "253527ae86250f83bd90343459af4c8e0b2c898e97a8228652c79095e964e3ee"
+    }
+  ],
+  "GHA.02": [
+    {
+      "objective": "Verify in GitHub Actions — Federated identities constrain repository and ref",
+      "applicability": "Within GitHub Actions, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Federated identities constrain repository and ref",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Federated identities constrain repository and ref",
+      "required_evidence": "Trust summary",
+      "verification": "Match dated Trust summary to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit workflow trust and grants to approved repositories, refs and environments. Confirm the correction against Trust summary",
+      "retest": "Obtain fresh Trust summary for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GHA.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Trust summary",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.02.",
+      "legacy_binding": "bb252875e3967e77bed7738f0989b9c52a49a5880d18f516d13ecf87aad248fe"
+    }
+  ],
+  "GHA.03": [
+    {
+      "objective": "Verify in GitHub Actions — Reusable workflows have approved callers",
+      "applicability": "Within GitHub Actions, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Reusable workflows have approved callers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Reusable workflows have approved callers",
+      "required_evidence": "Caller list",
+      "verification": "Match dated Caller list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit workflow trust and grants to approved repositories, refs and environments. Confirm the correction against Caller list",
+      "retest": "Obtain fresh Caller list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GHA.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Caller list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.03.",
+      "legacy_binding": "4bf68beab2f4ebc247ce0f7f4727e9d99adaf7af466e8e8a272a5135689f4960"
+    }
+  ],
+  "GHA.04": [
+    {
+      "objective": "Verify in GitHub Actions — Cache sharing follows branch trust levels",
+      "applicability": "Within GitHub Actions, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cache sharing follows branch trust levels",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cache sharing follows branch trust levels",
+      "required_evidence": "Cache scope table",
+      "verification": "Match dated Cache scope table to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit workflow trust and grants to approved repositories, refs and environments. Confirm the correction against Cache scope table",
+      "retest": "Obtain fresh Cache scope table for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GHA.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Cache scope table",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.04.",
+      "legacy_binding": "58b5f8cc480df5a35805c5a2ca471b1dc89bb290379326e82a81d98b07b69688"
+    }
+  ],
+  "GHA.05": [
+    {
+      "objective": "Verify in GitHub Actions — Self hosted labels match runner groups",
+      "applicability": "Within GitHub Actions, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Self hosted labels match runner groups",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Self hosted labels match runner groups",
+      "required_evidence": "Runner roster",
+      "verification": "Match dated Runner roster to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit workflow trust and grants to approved repositories, refs and environments. Confirm the correction against Runner roster",
+      "retest": "Obtain fresh Runner roster for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GHA.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Runner roster",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.05.",
+      "legacy_binding": "dc9b31a4fa462c8e48f71cc9413ac9e4410cd227955755f35d79c1f5236bf27b"
+    }
+  ],
+  "GHA.06": [
+    {
+      "objective": "Verify in GitHub Actions — Artifact provenance names the triggering workflow",
+      "applicability": "Within GitHub Actions, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Artifact provenance names the triggering workflow",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Artifact provenance names the triggering workflow",
+      "required_evidence": "Attestation record",
+      "verification": "Match dated Attestation record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit workflow trust and grants to approved repositories, refs and environments. Confirm the correction against Attestation record",
+      "retest": "Obtain fresh Attestation record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GHA.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Attestation record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.06.",
+      "legacy_binding": "30c3552b173c8fcdbfdd28bcb096a042944bf6702ae489569d18c783802fd363"
+    }
+  ],
+  "GHA.07": [
+    {
+      "objective": "Verify in GitHub Actions — Fork executions require documented authorization",
+      "applicability": "Within GitHub Actions, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Fork executions require documented authorization",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Fork executions require documented authorization",
+      "required_evidence": "Run approval",
+      "verification": "Match dated Run approval to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit workflow trust and grants to approved repositories, refs and environments. Confirm the correction against Run approval",
+      "retest": "Obtain fresh Run approval for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GHA.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GHA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Run approval",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GHA.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GHA.07.",
+      "legacy_binding": "46e0737d98dbecb333fdb1163e4eff1fc363ad6d071f2679aa57b5a12b67cfb6"
+    }
+  ]
+}

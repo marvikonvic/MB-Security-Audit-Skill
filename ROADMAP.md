@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.0.9 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.0 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -93,9 +93,11 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 
 **Priority: High**
 
-- [ ] Define a structured, selectively loaded specification for each control. Include `id`, `objective`, `applicability`, `pass_criteria`, `fail_criteria`, `warn_criteria`, `required_evidence`, `insufficient_evidence`, `verification`, `remediation`, `retest`, `false_positive_conditions`, `related_controls` and `references`. State when MANUAL, BLOCKED, SKIPPED and N/A apply.
-- [ ] Version each control independently with `version`, `last_reviewed`, `status` and `review_required`. Distinguish a changed criterion from a project regression. Preserve prior versions and flag affected decisions for reassessment without rewriting history.
-- [ ] Start with P0 profiles AUTH, APP, SEC, DEP, PRIV and CI. Count a control as individually specified only after review of its specific criteria, evidence examples, correction and boundary retests. Track the remaining IDs by cohort. Shared template text alone does not qualify.
+- [x] Define a structured, selectively loaded specification for each control. Include `id`, `objective`, `applicability`, `pass_criteria`, `fail_criteria`, `warn_criteria`, `required_evidence`, `insufficient_evidence`, `verification`, `remediation`, `retest`, `false_positive_conditions`, `related_controls` and `references`. State when MANUAL, BLOCKED, SKIPPED and N/A apply.
+- [x] Version each control independently with `version`, `last_reviewed`, `status` and `review_required`. Distinguish a changed criterion from a project regression. Preserve prior versions and flag affected decisions for reassessment without rewriting history.
+- [x] Start with P0 profiles AUTH, APP, SEC, DEP, PRIV and CI. Count a control as individually specified only after review of its specific criteria, evidence examples, correction and boundary retests. Track the remaining IDs by cohort. Shared template text alone does not qualify.
+
+[Current and historical specifications](docs/specifications.md) cover 455 IDs. The [cohort inventory](standards/control-cohorts.json) records 90 individually reviewed controls and 365 pending.
 
 ### v3.1.1 · Magento & eCommerce Control Precision
 

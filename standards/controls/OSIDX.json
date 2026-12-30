@@ -1,0 +1,226 @@
+{
+  "OSIDX.01": [
+    {
+      "objective": "Verify in OpenSearch — Index templates have ownership records",
+      "applicability": "Within OpenSearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Index templates have ownership records",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Index templates have ownership records",
+      "required_evidence": "Template list",
+      "verification": "Match dated Template list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align cluster assignments and lifecycle settings with the approved index register. Confirm the correction against Template list",
+      "retest": "Obtain fresh Template list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OSIDX.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Template list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.01.",
+      "legacy_binding": "8031e8a6f7f4db3147e08acbc9a5efcf1620b0ee41fcc4d6bb7241d6c6c56af0"
+    }
+  ],
+  "OSIDX.02": [
+    {
+      "objective": "Verify in OpenSearch — Dashboard tenants reflect organization roles",
+      "applicability": "Within OpenSearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Dashboard tenants reflect organization roles",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Dashboard tenants reflect organization roles",
+      "required_evidence": "Tenant matrix",
+      "verification": "Match dated Tenant matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align cluster assignments and lifecycle settings with the approved index register. Confirm the correction against Tenant matrix",
+      "retest": "Obtain fresh Tenant matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OSIDX.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Tenant matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.02.",
+      "legacy_binding": "8c3c54d119a99dbc62a48b7ae39074c3c9fff281b2d77546e212f9df895c2748"
+    }
+  ],
+  "OSIDX.03": [
+    {
+      "objective": "Verify in OpenSearch — Snapshot repositories have scoped writers",
+      "applicability": "Within OpenSearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Snapshot repositories have scoped writers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Snapshot repositories have scoped writers",
+      "required_evidence": "Repository policy",
+      "verification": "Match dated Repository policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align cluster assignments and lifecycle settings with the approved index register. Confirm the correction against Repository policy",
+      "retest": "Obtain fresh Repository policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OSIDX.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Repository policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.03.",
+      "legacy_binding": "f6fbb6a3d99bdc7d4a050f43cddb5d770cf0930ca9e6c7032b7dcafd1b5624fa"
+    }
+  ],
+  "OSIDX.04": [
+    {
+      "objective": "Verify in OpenSearch — Index rollover follows size limits",
+      "applicability": "Within OpenSearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Index rollover follows size limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Index rollover follows size limits",
+      "required_evidence": "Rollover history",
+      "verification": "Match dated Rollover history to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align cluster assignments and lifecycle settings with the approved index register. Confirm the correction against Rollover history",
+      "retest": "Obtain fresh Rollover history for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OSIDX.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rollover history",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.04.",
+      "legacy_binding": "7f0c294c219d6b34ce8e73bc4259b62b383fd4fe9dfbf404cbae1cff7ffcca8d"
+    }
+  ],
+  "OSIDX.05": [
+    {
+      "objective": "Verify in OpenSearch — Cluster plugins follow support policy",
+      "applicability": "Within OpenSearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cluster plugins follow support policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cluster plugins follow support policy",
+      "required_evidence": "Plugin register",
+      "verification": "Match dated Plugin register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align cluster assignments and lifecycle settings with the approved index register. Confirm the correction against Plugin register",
+      "retest": "Obtain fresh Plugin register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OSIDX.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Plugin register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.05.",
+      "legacy_binding": "98aaf1e8f32730fabb5de0b94b1d3917581309245041aca3129eb46999622187"
+    }
+  ],
+  "OSIDX.06": [
+    {
+      "objective": "Verify in OpenSearch — Reindex tasks preserve field restrictions",
+      "applicability": "Within OpenSearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Reindex tasks preserve field restrictions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Reindex tasks preserve field restrictions",
+      "required_evidence": "Reindex approval",
+      "verification": "Match dated Reindex approval to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align cluster assignments and lifecycle settings with the approved index register. Confirm the correction against Reindex approval",
+      "retest": "Obtain fresh Reindex approval for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OSIDX.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reindex approval",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.06.",
+      "legacy_binding": "bd111bd2c675d14ebad578cf236c48d83b983e9feb75fb8123397db155fce6c5"
+    }
+  ],
+  "OSIDX.07": [
+    {
+      "objective": "Verify in OpenSearch — Security events have independent retention",
+      "applicability": "Within OpenSearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Security events have independent retention",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Security events have independent retention",
+      "required_evidence": "Audit archive policy",
+      "verification": "Match dated Audit archive policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align cluster assignments and lifecycle settings with the approved index register. Confirm the correction against Audit archive policy",
+      "retest": "Obtain fresh Audit archive policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OSIDX.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OSIDX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Audit archive policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OSIDX.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OSIDX.07.",
+      "legacy_binding": "c47a94f126a0d056bf9011b001de2963a7505afb3cd268fa630f0e9ba01fb8fc"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# Upgrading to 3.0.9
+# Upgrading to 3.1.0
 
 Review [confidence and exception compatibility](../docs/precision.md). Keep historical snapshots. Reconfirm legacy false positives before applying exemptions.
 
@@ -30,7 +30,7 @@ Earlier plans and baselines remain readable. Generate a new plan for [release re
 
 ## Upgrading to 1.4.0
 
-Keep local reports and the previous installation. Plan, baseline and matrix formats are unchanged from 1.3.0. Existing HTML files remain intact. For the [new dashboard](dashboard.md), generate a report in a separate directory using approved data. Run the 130-test SELF_TEST suite.
+Keep local reports and the previous installation. New plans and baselines include optional [criterion versions](../docs/specifications.md). Retain historical records without rewriting them. Existing HTML files remain intact. For the [new dashboard](dashboard.md), generate a report in a separate directory using approved data. Run SELF_TEST from the installed root.
 
 ## Upgrading to 1.3.0
 

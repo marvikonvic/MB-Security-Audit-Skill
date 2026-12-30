@@ -1,0 +1,171 @@
+{
+  "BACKUP.01": [
+    {
+      "objective": "Verify in Backup and recovery — Automated backups cover the database and each file set in the approved restore inventory",
+      "applicability": "Within Backup and recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Automated backups cover the database and each file set in the approved restore inventory",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Automated backups cover the database and each file set in the approved restore inventory",
+      "required_evidence": "Backup job selection and restore inventory",
+      "verification": "Match dated Backup job selection and restore inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct backup job scope, isolation or alert routing and obtain a new isolated drill record. Confirm the correction against Backup job selection and restore inventory",
+      "retest": "Obtain fresh Backup job selection and restore inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "BACKUP.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Backup job selection and restore inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.01.",
+      "legacy_binding": "5467d2b9babb61f15dd326f31fc48ef33c27d424e7b863a0a331958b6a723e9a"
+    }
+  ],
+  "BACKUP.02": [
+    {
+      "objective": "Verify in Backup and recovery — Backups are encrypted and separate from production",
+      "applicability": "Within Backup and recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Backups are encrypted and separate from production",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Backups are encrypted and separate from production",
+      "required_evidence": "Encryption state and location register",
+      "verification": "Match dated Encryption state and location register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct backup job scope, isolation or alert routing and obtain a new isolated drill record. Confirm the correction against Encryption state and location register",
+      "retest": "Obtain fresh Encryption state and location register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "BACKUP.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.29",
+        "MYSQL.06"
+      ],
+      "evidence_example": "Encryption state and location register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.02.",
+      "legacy_binding": "bb1b7449df79ed2a0435aa3903034e13e56930cf08e150cb26e1e3b10bf82c50"
+    }
+  ],
+  "BACKUP.03": [
+    {
+      "objective": "Verify in Backup and recovery — Records confirm a successful isolated restore drill",
+      "applicability": "Within Backup and recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Records confirm a successful isolated restore drill",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Records confirm a successful isolated restore drill",
+      "required_evidence": "Isolated restore drill report",
+      "verification": "Match dated Isolated restore drill report to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct backup job scope, isolation or alert routing and obtain a new isolated drill record. Confirm the correction against Isolated restore drill report",
+      "retest": "Obtain fresh Isolated restore drill report for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "BACKUP.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "BACKUP.04",
+        "DR.07"
+      ],
+      "evidence_example": "Isolated restore drill report",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.03.",
+      "legacy_binding": "c54f56409c0f72919b8b5c72e5df649ea1988535560c6f93535d83518229637a"
+    }
+  ],
+  "BACKUP.04": [
+    {
+      "objective": "Verify in Backup and recovery — Achieved RPO and RTO meet owner targets",
+      "applicability": "Within Backup and recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Achieved RPO and RTO meet owner targets",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Achieved RPO and RTO meet owner targets",
+      "required_evidence": "Measured downtime and recovery point against targets",
+      "verification": "Match dated Measured downtime and recovery point against targets to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct backup job scope, isolation or alert routing and obtain a new isolated drill record. Confirm the correction against Measured downtime and recovery point against targets",
+      "retest": "Obtain fresh Measured downtime and recovery point against targets for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "BACKUP.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "BACKUP.03",
+        "DR.07"
+      ],
+      "evidence_example": "Measured downtime and recovery point against targets",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.04.",
+      "legacy_binding": "ba1c6423b8bf94187d8f90e5d6439e08cac4d4548941651f4f283ab331db2822"
+    }
+  ],
+  "BACKUP.05": [
+    {
+      "objective": "Verify in Backup and recovery — Backup failures trigger a defined notification",
+      "applicability": "Within Backup and recovery, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Backup failures trigger a defined notification",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Backup failures trigger a defined notification",
+      "required_evidence": "Failure notification receipt",
+      "verification": "Match dated Failure notification receipt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct backup job scope, isolation or alert routing and obtain a new isolated drill record. Confirm the correction against Failure notification receipt",
+      "retest": "Obtain fresh Failure notification receipt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "BACKUP.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Failure notification receipt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.05.",
+      "legacy_binding": "fea58f7df3b9ccace0f49d01c3f5ffc66bb91851950b3ddc526d7b18e3b4027e"
+    }
+  ]
+}

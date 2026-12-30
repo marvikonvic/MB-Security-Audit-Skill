@@ -1,3 +1,9 @@
+# 3.1.0 · Individual Control Specifications
+
+- Add versioned specifications for 455 controls with selective current and historical reads. All 89 P0 controls and MFA.01 have individually reviewed entries. The remaining 365 are provisional.
+- Pin criteria in new plans and baselines. Flag changed rules and affected decisions for reassessment without rewriting historical records.
+- Add 18 regression tests. Read the [review inventory and upgrade notes](docs/specifications.md) before comparing historical baselines.
+
 # 3.0.9 · Assessment Accuracy & Scoring Reliability
 
 - Display weighted points with coverage, confidence, score completeness, missing mandatory evidence and release advice. Keep CI and formal release decisions separate.

@@ -73,7 +73,7 @@ def select(args, read):
         require(len(rows) == 1, "Unknown control")
         detail = read("precision")
         output["precision"] = {name: records[args.id] for name, records in detail.items()
-                               if name != "by_profile" and args.id in records}
+                               if name != "by_profile" and isinstance(records, dict) and args.id in records}
     elif command == "evidence" and args.missing:
         rows = [r for r in rows if r["id"] in summary["missing_evidence"]]
     elif command == "changes":

@@ -1,0 +1,173 @@
+{
+  "WPL.01": [
+    {
+      "objective": "Verify in WordPress plugin — Privileged actions verify capabilities and validate a nonce for cookie-authenticated state changes",
+      "applicability": "Within WordPress plugin, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Privileged actions verify capabilities and validate a nonce for cookie-authenticated state changes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Privileged actions verify capabilities and validate a nonce for cookie-authenticated state changes",
+      "required_evidence": "Capability and nonce validation records",
+      "verification": "Match dated Capability and nonce validation records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected plugin entry point and document the authorization or data handling change. Confirm the correction against Capability and nonce validation records",
+      "retest": "Obtain fresh Capability and nonce validation records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WPL.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.07",
+        "MEX.04"
+      ],
+      "evidence_example": "Capability and nonce validation records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.01.",
+      "legacy_binding": "5524390f37c2f3ad98b2af49e94df4e927132a309769ed2308c50ac697a453ce"
+    }
+  ],
+  "WPL.02": [
+    {
+      "objective": "Verify in WordPress plugin — REST routes have a justified permission_callback",
+      "applicability": "Within WordPress plugin, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "REST routes have a justified permission_callback",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — REST routes have a justified permission_callback",
+      "required_evidence": "Route permission callback inventory",
+      "verification": "Match dated Route permission callback inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected plugin entry point and document the authorization or data handling change. Confirm the correction against Route permission callback inventory",
+      "retest": "Obtain fresh Route permission callback inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WPL.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Route permission callback inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.02.",
+      "legacy_binding": "8d6b7bdd11898552cd84eac126bcb5752dc48c5fe23353995edd8296342a865d"
+    }
+  ],
+  "WPL.03": [
+    {
+      "objective": "Verify in WordPress plugin — Variable SQL parameters use prepared statements",
+      "applicability": "Within WordPress plugin, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Variable SQL parameters use prepared statements",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Variable SQL parameters use prepared statements",
+      "required_evidence": "Query placeholders and binding examples",
+      "verification": "Match dated Query placeholders and binding examples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected plugin entry point and document the authorization or data handling change. Confirm the correction against Query placeholders and binding examples",
+      "retest": "Obtain fresh Query placeholders and binding examples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WPL.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.01",
+        "LAR.04"
+      ],
+      "evidence_example": "Query placeholders and binding examples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.03.",
+      "legacy_binding": "0889740fe030a762105aeeb9223c4594809ddacfa2423983292e0daf4903b783"
+    }
+  ],
+  "WPL.04": [
+    {
+      "objective": "Verify in WordPress plugin — Input is validated and output encoded for its context",
+      "applicability": "Within WordPress plugin, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Input is validated and output encoded for its context",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Input is validated and output encoded for its context",
+      "required_evidence": "Input schema and output context matrix",
+      "verification": "Match dated Input schema and output context matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected plugin entry point and document the authorization or data handling change. Confirm the correction against Input schema and output context matrix",
+      "retest": "Obtain fresh Input schema and output context matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WPL.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "MEX.02",
+        "HYVA.03",
+        "LAR.03"
+      ],
+      "evidence_example": "Input schema and output context matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.04.",
+      "legacy_binding": "8c220a4185a0f5480baf2d3229d0d461fe6e41cbe401b5404e3fc7df786c2894"
+    }
+  ],
+  "WPL.05": [
+    {
+      "objective": "Verify in WordPress plugin — Direct access to internal PHP components is restricted",
+      "applicability": "Within WordPress plugin, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Direct access to internal PHP components is restricted",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Direct access to internal PHP components is restricted",
+      "required_evidence": "Public entry point list and internal file guards",
+      "verification": "Match dated Public entry point list and internal file guards to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the affected plugin entry point and document the authorization or data handling change. Confirm the correction against Public entry point list and internal file guards",
+      "retest": "Obtain fresh Public entry point list and internal file guards for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WPL.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Public entry point list and internal file guards",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.05.",
+      "legacy_binding": "37b112a28139cade7a22458122408f011567ec97da896d489cae2b2d98799136"
+    }
+  ]
+}

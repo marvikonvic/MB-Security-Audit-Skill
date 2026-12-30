@@ -1,0 +1,231 @@
+{
+  "HOOK.01": [
+    {
+      "objective": "Verify in Webhooks — Delivery identity is verified per sender",
+      "applicability": "Within Webhooks, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Delivery identity is verified per sender",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Delivery identity is verified per sender",
+      "required_evidence": "Authenticity policy",
+      "verification": "Match dated Authenticity policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align sender and delivery rules with the event contract and reconcile prior deliveries. Confirm the correction against Authenticity policy",
+      "retest": "Obtain fresh Authenticity policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HOOK.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.23"
+      ],
+      "evidence_example": "Authenticity policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.01.",
+      "legacy_binding": "49a81a5c9b2e950fee0f0b0b5a724a94141fb7027b8fea91701ae7c8b6c79f6b"
+    }
+  ],
+  "HOOK.02": [
+    {
+      "objective": "Verify in Webhooks — Event timestamps have an acceptance window",
+      "applicability": "Within Webhooks, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Event timestamps have an acceptance window",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Event timestamps have an acceptance window",
+      "required_evidence": "Freshness policy",
+      "verification": "Match dated Freshness policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align sender and delivery rules with the event contract and reconcile prior deliveries. Confirm the correction against Freshness policy",
+      "retest": "Obtain fresh Freshness policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HOOK.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Freshness policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.02.",
+      "legacy_binding": "29f00b96d9f3abd7608642cac10f07291f7fd2945989475f958c8cfce01255b0"
+    }
+  ],
+  "HOOK.03": [
+    {
+      "objective": "Verify in Webhooks — Duplicate deliveries preserve business state",
+      "applicability": "Within Webhooks, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Duplicate deliveries preserve business state",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Duplicate deliveries preserve business state",
+      "required_evidence": "Reconciliation record",
+      "verification": "Match dated Reconciliation record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align sender and delivery rules with the event contract and reconcile prior deliveries. Confirm the correction against Reconciliation record",
+      "retest": "Obtain fresh Reconciliation record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HOOK.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.24",
+        "EC.07"
+      ],
+      "evidence_example": "Reconciliation record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.03.",
+      "legacy_binding": "03de0045916f9f8e395bb7f16f0c4e6d3e1f4fb91177d145a4097205a299227f"
+    }
+  ],
+  "HOOK.04": [
+    {
+      "objective": "Verify in Webhooks — Retry limits match recipient capacity",
+      "applicability": "Within Webhooks, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Retry limits match recipient capacity",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Retry limits match recipient capacity",
+      "required_evidence": "Retry schedule",
+      "verification": "Match dated Retry schedule to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align sender and delivery rules with the event contract and reconcile prior deliveries. Confirm the correction against Retry schedule",
+      "retest": "Obtain fresh Retry schedule for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HOOK.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Retry schedule",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.04.",
+      "legacy_binding": "daffa0c7783fe8eca2df5b8b6c5b27478b9c73a6f83edc420d01cacbeb6d6350"
+    }
+  ],
+  "HOOK.05": [
+    {
+      "objective": "Verify in Webhooks — Destination changes require confirmation",
+      "applicability": "Within Webhooks, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Destination changes require confirmation",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Destination changes require confirmation",
+      "required_evidence": "Endpoint approval",
+      "verification": "Match dated Endpoint approval to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align sender and delivery rules with the event contract and reconcile prior deliveries. Confirm the correction against Endpoint approval",
+      "retest": "Obtain fresh Endpoint approval for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HOOK.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Endpoint approval",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.05.",
+      "legacy_binding": "71f428f7b5db72795e9ea08b912eea8fdea5e87f39e7acc5b6a71b75fbf36e81"
+    }
+  ],
+  "HOOK.06": [
+    {
+      "objective": "Verify in Webhooks — Delivery logs omit payload secrets",
+      "applicability": "Within Webhooks, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Delivery logs omit payload secrets",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Delivery logs omit payload secrets",
+      "required_evidence": "Redacted receipt",
+      "verification": "Match dated Redacted receipt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align sender and delivery rules with the event contract and reconcile prior deliveries. Confirm the correction against Redacted receipt",
+      "retest": "Obtain fresh Redacted receipt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HOOK.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted receipt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.06.",
+      "legacy_binding": "00e255720fb6b0f6ba1482ab44a5310be1101876e7d911a66dda9e251a4fc98a"
+    }
+  ],
+  "HOOK.07": [
+    {
+      "objective": "Verify in Webhooks — Failed deliveries enter an assigned work queue",
+      "applicability": "Within Webhooks, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Failed deliveries enter an assigned work queue",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Failed deliveries enter an assigned work queue",
+      "required_evidence": "Queue sample",
+      "verification": "Match dated Queue sample to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align sender and delivery rules with the event contract and reconcile prior deliveries. Confirm the correction against Queue sample",
+      "retest": "Obtain fresh Queue sample for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HOOK.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HOOK.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Queue sample",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HOOK.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HOOK.07.",
+      "legacy_binding": "aeaae5974ffa6a5c87499134fcd85a738642b8bee0befd1b88564c64681a88ec"
+    }
+  ]
+}

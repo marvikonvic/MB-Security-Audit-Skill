@@ -1,0 +1,433 @@
+{
+  "LAR.01": [
+    {
+      "objective": "Verify in Laravel — Models restrict mass assignment fields",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Models restrict mass assignment fields",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Models restrict mass assignment fields",
+      "required_evidence": "Model field allowlist",
+      "verification": "Match dated Model field allowlist to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Model field allowlist",
+      "retest": "Obtain fresh Model field allowlist for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.22"
+      ],
+      "evidence_example": "Model field allowlist",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.01.",
+      "legacy_binding": "85ee96f327451fec6b5eb4e0fa5836fd30bf9232c1abe021466db787256885d8"
+    }
+  ],
+  "LAR.02": [
+    {
+      "objective": "Verify in Laravel — Policies and Form Requests or equivalents cover authorization and validation",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Policies and Form Requests or equivalents cover authorization and validation",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Policies and Form Requests or equivalents cover authorization and validation",
+      "required_evidence": "Route policy and request validation matrix",
+      "verification": "Match dated Route policy and request validation matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Route policy and request validation matrix",
+      "retest": "Obtain fresh Route policy and request validation matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Route policy and request validation matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.02.",
+      "legacy_binding": "29c046e15e7ec195b9c2797795317c00bdf4ca6baa816b572c36a92b163c70e1"
+    }
+  ],
+  "LAR.03": [
+    {
+      "objective": "Verify in Laravel — Raw Blade output is limited to trusted content",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Raw Blade output is limited to trusted content",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Raw Blade output is limited to trusted content",
+      "required_evidence": "Raw output source inventory",
+      "verification": "Match dated Raw output source inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Raw output source inventory",
+      "retest": "Obtain fresh Raw output source inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "MEX.02",
+        "HYVA.03",
+        "WPL.04"
+      ],
+      "evidence_example": "Raw output source inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.03.",
+      "legacy_binding": "57ecf35142dd3b992e88452788f175b181d81ffdd3bc1827f17fbadcd342bcef"
+    }
+  ],
+  "LAR.04": [
+    {
+      "objective": "Verify in Laravel — Raw queries bind variable values through placeholders",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Raw queries bind variable values through placeholders",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Raw queries bind variable values through placeholders",
+      "required_evidence": "Query placeholder and binding samples",
+      "verification": "Match dated Query placeholder and binding samples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Query placeholder and binding samples",
+      "retest": "Obtain fresh Query placeholder and binding samples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.01",
+        "WPL.03"
+      ],
+      "evidence_example": "Query placeholder and binding samples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.04.",
+      "legacy_binding": "b72ae1975225d6704fed083bb9f3bd0d066f3841b8ad3beafef483e2c5959828"
+    }
+  ],
+  "LAR.05": [
+    {
+      "objective": "Verify in Laravel — Effective production configuration disables APP_DEBUG",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Effective production configuration disables APP_DEBUG",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Effective production configuration disables APP_DEBUG",
+      "required_evidence": "Effective production debug flag",
+      "verification": "Match dated Effective production debug flag to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Effective production debug flag",
+      "retest": "Obtain fresh Effective production debug flag for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Effective production debug flag",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.05.",
+      "legacy_binding": "17bded3ebcdadb02d211439a99ac8b563016f97411d55b08adc9c766ed9ab9eb"
+    }
+  ],
+  "LAR.06": [
+    {
+      "objective": "Verify in Laravel — Each environment uses a distinct APP_KEY accessible only to its approved runtime and operators",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Each environment uses a distinct APP_KEY accessible only to its approved runtime and operators",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each environment uses a distinct APP_KEY accessible only to its approved runtime and operators",
+      "required_evidence": "Key identifiers and secret store grants per environment",
+      "verification": "Match dated Key identifiers and secret store grants per environment to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Key identifiers and secret store grants per environment",
+      "retest": "Obtain fresh Key identifiers and secret store grants per environment for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "SEC.06",
+        "MAG.09"
+      ],
+      "evidence_example": "Key identifiers and secret store grants per environment",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.06.",
+      "legacy_binding": "cedf1c7158e3956fe59888c071b91efa9be12848647db1fcf26634a9d2e60b59"
+    }
+  ],
+  "LAR.07": [
+    {
+      "objective": "Verify in Laravel — The web root points to public or equivalent",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "The web root points to public or equivalent",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — The web root points to public or equivalent",
+      "required_evidence": "Document root and private path exclusion tests",
+      "verification": "Match dated Document root and private path exclusion tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Document root and private path exclusion tests",
+      "retest": "Obtain fresh Document root and private path exclusion tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Document root and private path exclusion tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.07.",
+      "legacy_binding": "01084765cc9775feb158f149ff82cab118e2b1dc79d60f0840d3d3118ad629ac"
+    }
+  ],
+  "LAR.08": [
+    {
+      "objective": "Verify in Laravel — Telescope and Horizon enforce access control",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Telescope and Horizon enforce access control",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Telescope and Horizon enforce access control",
+      "required_evidence": "Diagnostics route permission tests",
+      "verification": "Match dated Diagnostics route permission tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Diagnostics route permission tests",
+      "retest": "Obtain fresh Diagnostics route permission tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.08",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Diagnostics route permission tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.08.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.08.",
+      "legacy_binding": "632475d8047c04ec43ea0f1167769d7daf90413afc3321df0c22ca1687881048"
+    }
+  ],
+  "LAR.09": [
+    {
+      "objective": "Verify in Laravel — Sanctum and Passport define permissions and revocation",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Sanctum and Passport define permissions and revocation",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Sanctum and Passport define permissions and revocation",
+      "required_evidence": "Token scope and revocation policy",
+      "verification": "Match dated Token scope and revocation policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Token scope and revocation policy",
+      "retest": "Obtain fresh Token scope and revocation policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.09",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Token scope and revocation policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.09.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.09.",
+      "legacy_binding": "c1fe619f261b3ffaec85074a763c694c3f2d66834a829f157749ddfc38ad6411"
+    }
+  ],
+  "LAR.10": [
+    {
+      "objective": "Verify in Laravel — Private storage enforces access policy",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Private storage enforces access policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Private storage enforces access policy",
+      "required_evidence": "Private disk grants and denial tests",
+      "verification": "Match dated Private disk grants and denial tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Private disk grants and denial tests",
+      "retest": "Obtain fresh Private disk grants and denial tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.10",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Private disk grants and denial tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.10.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.10.",
+      "legacy_binding": "864fc3ef1cd4dfe7acab4fff6333fb490dff4136b58b8def197284ef9e41854a"
+    }
+  ],
+  "LAR.11": [
+    {
+      "objective": "Verify in Laravel — Queue records minimize data",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Queue records minimize data",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Queue records minimize data",
+      "required_evidence": "Job payload field inventory",
+      "verification": "Match dated Job payload field inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Job payload field inventory",
+      "retest": "Obtain fresh Job payload field inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.11",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Job payload field inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.11.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.11.",
+      "legacy_binding": "e7411b19ba3e185bc814e9963899bcb8a74a6083a18f3edf3143e35b9af8059c"
+    }
+  ],
+  "LAR.12": [
+    {
+      "objective": "Verify in Laravel — Production uses approved mail and payment services",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Production uses approved mail and payment services",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Production uses approved mail and payment services",
+      "required_evidence": "Effective provider list and approvals",
+      "verification": "Match dated Effective provider list and approvals to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Effective provider list and approvals",
+      "retest": "Obtain fresh Effective provider list and approvals for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.12",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Effective provider list and approvals",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.12.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.12.",
+      "legacy_binding": "58293b5103f737ad87708c9c5fb44a8ac80ef65dfd241fb67adee7ed381935f3"
+    }
+  ],
+  "LAR.13": [
+    {
+      "objective": "Verify in Laravel — Tenant boundaries extend to background jobs",
+      "applicability": "Within Laravel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Tenant boundaries extend to background jobs",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Tenant boundaries extend to background jobs",
+      "required_evidence": "Job tenant context tests",
+      "verification": "Match dated Job tenant context tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the relevant application policy and verify the effective production configuration record. Confirm the correction against Job tenant context tests",
+      "retest": "Obtain fresh Job tenant context tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "LAR.13",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.19"
+      ],
+      "evidence_example": "Job tenant context tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.13.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.13.",
+      "legacy_binding": "2700fcdc4a82cf31dd3da86e51d0d0b619227111c7224b5be34b339612abe8a1"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "DB.01": [
+    {
+      "objective": "Verify in MySQL and MariaDB — Application accounts have minimal privileges",
+      "applicability": "Within MySQL and MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Application accounts have minimal privileges",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Application accounts have minimal privileges",
+      "required_evidence": "Database grants and workload matrix",
+      "verification": "Match dated Database grants and workload matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow effective database privileges and enforce the approved connection policy. Confirm the correction against Database grants and workload matrix",
+      "retest": "Obtain fresh Database grants and workload matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DB.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Database grants and workload matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.01.",
+      "legacy_binding": "de2cdd68bca25042466fd1f9a2c3928aeab206aea1158e84db47a7fec6b04094"
+    }
+  ],
+  "DB.02": [
+    {
+      "objective": "Verify in MySQL and MariaDB — Administrative migrations are separate from daily operations",
+      "applicability": "Within MySQL and MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Administrative migrations are separate from daily operations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Administrative migrations are separate from daily operations",
+      "required_evidence": "Migration role and runtime grants",
+      "verification": "Match dated Migration role and runtime grants to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow effective database privileges and enforce the approved connection policy. Confirm the correction against Migration role and runtime grants",
+      "retest": "Obtain fresh Migration role and runtime grants for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DB.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Migration role and runtime grants",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.02.",
+      "legacy_binding": "c540c47d0d544999273f3a5e75dabc7d22ff9a03356cf6110af9000cfd590655"
+    }
+  ],
+  "DB.03": [
+    {
+      "objective": "Verify in MySQL and MariaDB — Only approved services can access the database",
+      "applicability": "Within MySQL and MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Only approved services can access the database",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Only approved services can access the database",
+      "required_evidence": "Connection allowlist and service inventory",
+      "verification": "Match dated Connection allowlist and service inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow effective database privileges and enforce the approved connection policy. Confirm the correction against Connection allowlist and service inventory",
+      "retest": "Obtain fresh Connection allowlist and service inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DB.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Connection allowlist and service inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.03.",
+      "legacy_binding": "d850ad871e463a8907f83057dddda498b497070bd3dcb0a46f01d2b43ee4e02a"
+    }
+  ],
+  "DB.04": [
+    {
+      "objective": "Verify in MySQL and MariaDB — Database connections follow data protection policy",
+      "applicability": "Within MySQL and MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Database connections follow data protection policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Database connections follow data protection policy",
+      "required_evidence": "Transport settings and data handling policy",
+      "verification": "Match dated Transport settings and data handling policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Narrow effective database privileges and enforce the approved connection policy. Confirm the correction against Transport settings and data handling policy",
+      "retest": "Obtain fresh Transport settings and data handling policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DB.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "MYSQL.02"
+      ],
+      "evidence_example": "Transport settings and data handling policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.04.",
+      "legacy_binding": "f467cecd417a3c11e49f4e3019f99a63c73efd3873d14332a9d4509f62e7526f"
+    }
+  ]
+}

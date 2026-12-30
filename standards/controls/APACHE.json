@@ -1,0 +1,66 @@
+{
+  "APACHE.01": [
+    {
+      "objective": "Verify in Apache — Directory permissions match the documented public scope",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Directory permissions match the documented public scope",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Directory permissions match the documented public scope",
+      "required_evidence": "Directory grants and published path list",
+      "verification": "Match dated Directory grants and published path list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict effective directory grants and override directives to published scope. Confirm the correction against Directory grants and published path list",
+      "retest": "Obtain fresh Directory grants and published path list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "APACHE.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/APACHE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Directory grants and published path list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for APACHE.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming APACHE.01.",
+      "legacy_binding": "49e44728822af6bf0cbc9634fac28cd674c433a1f5545afb2c58c6212f467c59"
+    }
+  ],
+  "APACHE.02": [
+    {
+      "objective": "Verify in Apache — Local configuration overrides stay within approved boundaries",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Local configuration overrides stay within approved boundaries",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Local configuration overrides stay within approved boundaries",
+      "required_evidence": "AllowOverride settings and approved directive list",
+      "verification": "Match dated AllowOverride settings and approved directive list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Restrict effective directory grants and override directives to published scope. Confirm the correction against AllowOverride settings and approved directive list",
+      "retest": "Obtain fresh AllowOverride settings and approved directive list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "APACHE.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/APACHE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "AllowOverride settings and approved directive list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for APACHE.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming APACHE.02.",
+      "legacy_binding": "0a5947c11b3155486e9e7cba9bef3ae974dc85f6632c87effcbdffb22deb1d44"
+    }
+  ]
+}

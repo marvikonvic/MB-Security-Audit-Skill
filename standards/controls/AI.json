@@ -1,0 +1,226 @@
+{
+  "AI.01": [
+    {
+      "objective": "Verify in AI Application — Data allowed in model inputs is classified by purpose",
+      "applicability": "Within AI Application, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Data allowed in model inputs is classified by purpose",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Data allowed in model inputs is classified by purpose",
+      "required_evidence": "Input class and provider matrix",
+      "verification": "Match dated Input class and provider matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Remove unapproved data or permissions and record the revised model governance decision. Confirm the correction against Input class and provider matrix",
+      "retest": "Obtain fresh Input class and provider matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AI.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Input class and provider matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.01.",
+      "legacy_binding": "dbc6c44e52fe460c983713febb412ce4778d80ee001034521c8df6300e39dd22"
+    }
+  ],
+  "AI.02": [
+    {
+      "objective": "Verify in AI Application — Training data use matches approved terms",
+      "applicability": "Within AI Application, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Training data use matches approved terms",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Training data use matches approved terms",
+      "required_evidence": "Provider settings confirmation",
+      "verification": "Match dated Provider settings confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Remove unapproved data or permissions and record the revised model governance decision. Confirm the correction against Provider settings confirmation",
+      "retest": "Obtain fresh Provider settings confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AI.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Provider settings confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.02.",
+      "legacy_binding": "974622311afe647607c4f0669d59ce91cfa99784980f97b3ce655e706ada3ccb"
+    }
+  ],
+  "AI.03": [
+    {
+      "objective": "Verify in AI Application — Context document access respects the original user's permissions",
+      "applicability": "Within AI Application, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Context document access respects the original user's permissions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Context document access respects the original user's permissions",
+      "required_evidence": "Source permission review",
+      "verification": "Match dated Source permission review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Remove unapproved data or permissions and record the revised model governance decision. Confirm the correction against Source permission review",
+      "retest": "Obtain fresh Source permission review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AI.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Source permission review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.03.",
+      "legacy_binding": "07103b230e1303c0f9f0185dd869d40db31b981ee0826c8196e7337837b2d55d"
+    }
+  ],
+  "AI.04": [
+    {
+      "objective": "Verify in AI Application — Retrieved content remains separate from operating instructions",
+      "applicability": "Within AI Application, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Retrieved content remains separate from operating instructions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Retrieved content remains separate from operating instructions",
+      "required_evidence": "Description of instruction and data boundaries",
+      "verification": "Match dated Description of instruction and data boundaries to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Remove unapproved data or permissions and record the revised model governance decision. Confirm the correction against Description of instruction and data boundaries",
+      "retest": "Obtain fresh Description of instruction and data boundaries for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AI.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Description of instruction and data boundaries",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.04.",
+      "legacy_binding": "907adc280f0b15cdf65043705a841e716d25b9f1edc4e747165a7925f45f32f6"
+    }
+  ],
+  "AI.05": [
+    {
+      "objective": "Verify in AI Application — Permitted tool actions have separately approved scopes",
+      "applicability": "Within AI Application, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Permitted tool actions have separately approved scopes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Permitted tool actions have separately approved scopes",
+      "required_evidence": "Tool and service permission matrix",
+      "verification": "Match dated Tool and service permission matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Remove unapproved data or permissions and record the revised model governance decision. Confirm the correction against Tool and service permission matrix",
+      "retest": "Obtain fresh Tool and service permission matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AI.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Tool and service permission matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.05.",
+      "legacy_binding": "35c6825f253ed7831af58d784c7a8c51e94c14dbfcf31c8743ea5ef826937267"
+    }
+  ],
+  "AI.06": [
+    {
+      "objective": "Verify in AI Application — Consequential decisions require confirmation by a responsible person",
+      "applicability": "Within AI Application, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Consequential decisions require confirmation by a responsible person",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Consequential decisions require confirmation by a responsible person",
+      "required_evidence": "Redacted action approval",
+      "verification": "Match dated Redacted action approval to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Remove unapproved data or permissions and record the revised model governance decision. Confirm the correction against Redacted action approval",
+      "retest": "Obtain fresh Redacted action approval for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AI.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted action approval",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.06.",
+      "legacy_binding": "0c002ffbcd29c46a45a1af378e5a2de01b5f2caf247940555b491adffad66543"
+    }
+  ],
+  "AI.07": [
+    {
+      "objective": "Verify in AI Application — Model or instruction changes include quality assessments and rollback options",
+      "applicability": "Within AI Application, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Model or instruction changes include quality assessments and rollback options",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Model or instruction changes include quality assessments and rollback options",
+      "required_evidence": "Evaluation results by version",
+      "verification": "Match dated Evaluation results by version to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Remove unapproved data or permissions and record the revised model governance decision. Confirm the correction against Evaluation results by version",
+      "retest": "Obtain fresh Evaluation results by version for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "AI.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/AI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Evaluation results by version",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for AI.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming AI.07.",
+      "legacy_binding": "1f8a7c60ffb40f174a71ea2c68f1cc2be089ac42530f266bd3eea88bf8852c3a"
+    }
+  ]
+}

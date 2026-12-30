@@ -1,0 +1,392 @@
+{
+  "WEB.01": [
+    {
+      "objective": "Verify in Web and production — HTTP permanently redirects to HTTPS with 301 or 308 and serves content over HTTPS",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "HTTP permanently redirects to HTTPS with 301 or 308 and serves content over HTTPS",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — HTTP permanently redirects to HTTPS with 301 or 308 and serves content over HTTPS",
+      "required_evidence": "Redirect status and HTTPS response records",
+      "verification": "Match dated Redirect status and HTTPS response records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Redirect status and HTTPS response records",
+      "retest": "Obtain fresh Redirect status and HTTPS response records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redirect status and HTTPS response records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.01.",
+      "legacy_binding": "36979528a10776bcab55ef7070a647d913f72f13bc3887fd014cfeb29251bfe4"
+    }
+  ],
+  "WEB.02": [
+    {
+      "objective": "Verify in Web and production — Certificate chain, domain, renewal and TLS 1.2 or later policy are verified",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Certificate chain, domain, renewal and TLS 1.2 or later policy are verified",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Certificate chain, domain, renewal and TLS 1.2 or later policy are verified",
+      "required_evidence": "Certificate inventory and TLS policy",
+      "verification": "Match dated Certificate inventory and TLS policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Certificate inventory and TLS policy",
+      "retest": "Obtain fresh Certificate inventory and TLS policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Certificate inventory and TLS policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.02.",
+      "legacy_binding": "2cc6f3f2387fde281545cd023d82a3d3fec7fbef8c6d3fdbc7fd514c1ffcc044"
+    }
+  ],
+  "WEB.03": [
+    {
+      "objective": "Verify in Web and production — HSTS duration follows policy with confirmed subdomain readiness",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "HSTS duration follows policy with confirmed subdomain readiness",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — HSTS duration follows policy with confirmed subdomain readiness",
+      "required_evidence": "HSTS header and subdomain inventory",
+      "verification": "Match dated HSTS header and subdomain inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against HSTS header and subdomain inventory",
+      "retest": "Obtain fresh HSTS header and subdomain inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "HSTS header and subdomain inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.03.",
+      "legacy_binding": "272ddbe84bfa9d978e6b0e668c89ce588749154a72109fd8c86231e0e4ace378"
+    }
+  ],
+  "WEB.04": [
+    {
+      "objective": "Verify in Web and production — CSP restricts scripts with documented exceptions and distinct enforcement modes",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "CSP restricts scripts with documented exceptions and distinct enforcement modes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — CSP restricts scripts with documented exceptions and distinct enforcement modes",
+      "required_evidence": "Enforced and reporting script policies",
+      "verification": "Match dated Enforced and reporting script policies to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Enforced and reporting script policies",
+      "retest": "Obtain fresh Enforced and reporting script policies for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "MAG.05",
+        "HYVA.04"
+      ],
+      "evidence_example": "Enforced and reporting script policies",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.04.",
+      "legacy_binding": "f05de08d2fc47aa075a5bd0af361d0f2269bc250e9a82d2e0d6507df007286ca"
+    }
+  ],
+  "WEB.05": [
+    {
+      "objective": "Verify in Web and production — Frame embedding is limited by frame-ancestors or X-Frame-Options",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Frame embedding is limited by frame-ancestors or X-Frame-Options",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Frame embedding is limited by frame-ancestors or X-Frame-Options",
+      "required_evidence": "Embedding directive and header samples",
+      "verification": "Match dated Embedding directive and header samples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Embedding directive and header samples",
+      "retest": "Obtain fresh Embedding directive and header samples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Embedding directive and header samples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.05.",
+      "legacy_binding": "ade8bb0341f3f6897c66a9dbb2690da05bd1af86fb3fa98b8e0de9e200fe3695"
+    }
+  ],
+  "WEB.06": [
+    {
+      "objective": "Verify in Web and production — MIME policy includes nosniff",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "MIME policy includes nosniff",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — MIME policy includes nosniff",
+      "required_evidence": "Content type option header records",
+      "verification": "Match dated Content type option header records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Content type option header records",
+      "retest": "Obtain fresh Content type option header records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Content type option header records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.06.",
+      "legacy_binding": "6fac42aa7245e5cf0c533c6b781d1e61d06973eeec7700367b02b1185ecce46f"
+    }
+  ],
+  "WEB.07": [
+    {
+      "objective": "Verify in Web and production — Referrer policy limits disclosure of private paths",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Referrer policy limits disclosure of private paths",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Referrer policy limits disclosure of private paths",
+      "required_evidence": "Referrer directive and navigation examples",
+      "verification": "Match dated Referrer directive and navigation examples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Referrer directive and navigation examples",
+      "retest": "Obtain fresh Referrer directive and navigation examples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Referrer directive and navigation examples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.07.",
+      "legacy_binding": "78827a8c405917c7b69a61a16be055091301f6e4533447d60ab4f60ef01ead0b"
+    }
+  ],
+  "WEB.08": [
+    {
+      "objective": "Verify in Web and production — Permissions Policy denies browser features outside the approved feature list",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Permissions Policy denies browser features outside the approved feature list",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Permissions Policy denies browser features outside the approved feature list",
+      "required_evidence": "Feature allowlist and business requirements",
+      "verification": "Match dated Feature allowlist and business requirements to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Feature allowlist and business requirements",
+      "retest": "Obtain fresh Feature allowlist and business requirements for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.08",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Feature allowlist and business requirements",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.08.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.08.",
+      "legacy_binding": "b01dcbcc51a481f65baf759a04558f056034228c5f554486a96755a74213de40"
+    }
+  ],
+  "WEB.09": [
+    {
+      "objective": "Verify in Web and production — Response headers and errors omit internal host names and software build versions",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Response headers and errors omit internal host names and software build versions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Response headers and errors omit internal host names and software build versions",
+      "required_evidence": "Response header and error field samples",
+      "verification": "Match dated Response header and error field samples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Response header and error field samples",
+      "retest": "Obtain fresh Response header and error field samples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.09",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Response header and error field samples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.09.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.09.",
+      "legacy_binding": "3dbc64fe749cf86591acff5644c8975018fdee8258b34782b803191e18d01bbd"
+    }
+  ],
+  "WEB.10": [
+    {
+      "objective": "Verify in Web and production — Production disables debugging and verbose messages",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Production disables debugging and verbose messages",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Production disables debugging and verbose messages",
+      "required_evidence": "Deployment debug flags and response samples",
+      "verification": "Match dated Deployment debug flags and response samples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Deployment debug flags and response samples",
+      "retest": "Obtain fresh Deployment debug flags and response samples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.10",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Deployment debug flags and response samples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.10.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.10.",
+      "legacy_binding": "7ebdc2ff9183ae9696211e6954b8df3b1a39844d57098d3f24e07cd65e9d5ffd"
+    }
+  ],
+  "WEB.11": [
+    {
+      "objective": "Verify in Web and production — Production isolates test accounts, demo data, backups, metadata and internal source maps",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Production isolates test accounts, demo data, backups, metadata and internal source maps",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Production isolates test accounts, demo data, backups, metadata and internal source maps",
+      "required_evidence": "Public file inventory and test account status",
+      "verification": "Match dated Public file inventory and test account status to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Public file inventory and test account status",
+      "retest": "Obtain fresh Public file inventory and test account status for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.11",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Public file inventory and test account status",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.11.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.11.",
+      "legacy_binding": "07793d5592598b84e10f315c637026b79779648bd07aa1f15990273d9da89e8d"
+    }
+  ],
+  "WEB.12": [
+    {
+      "objective": "Verify in Web and production — Failed logins and denied privileges trigger redacted logging and alerts",
+      "applicability": "Within Web and production, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Failed logins and denied privileges trigger redacted logging and alerts",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Failed logins and denied privileges trigger redacted logging and alerts",
+      "required_evidence": "Redacted authentication events and alert receipts",
+      "verification": "Match dated Redacted authentication events and alert receipts to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align response policy and deployment settings with the approved public surface. Confirm the correction against Redacted authentication events and alert receipts",
+      "retest": "Obtain fresh Redacted authentication events and alert receipts for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "WEB.12",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.03",
+        "AUTH.10"
+      ],
+      "evidence_example": "Redacted authentication events and alert receipts",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.12.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.12.",
+      "legacy_binding": "cc3982fc51f82fe60db28d9acae9e405140dca615302e4582bec4b452348ebe2"
+    }
+  ]
+}

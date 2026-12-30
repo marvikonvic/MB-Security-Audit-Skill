@@ -1,0 +1,232 @@
+{
+  "RET.01": [
+    {
+      "objective": "Verify in Data Retention — Each record class has an expiry trigger",
+      "applicability": "Within Data Retention, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Each record class has an expiry trigger",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each record class has an expiry trigger",
+      "required_evidence": "Retention schedule",
+      "verification": "Match dated Retention schedule to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct retention triggers and reconcile affected copies and deletion receipts. Confirm the correction against Retention schedule",
+      "retest": "Obtain fresh Retention schedule for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "RET.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "PRIV.02",
+        "RET.04"
+      ],
+      "evidence_example": "Retention schedule",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.01.",
+      "legacy_binding": "327a896442d3e2ba3b39f6053080636be04149ef2c3253c6e58b2cd868e2a8b2"
+    }
+  ],
+  "RET.02": [
+    {
+      "objective": "Verify in Data Retention — Deletion tasks produce reconciliation totals",
+      "applicability": "Within Data Retention, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Deletion tasks produce reconciliation totals",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Deletion tasks produce reconciliation totals",
+      "required_evidence": "Deletion summary",
+      "verification": "Match dated Deletion summary to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct retention triggers and reconcile affected copies and deletion receipts. Confirm the correction against Deletion summary",
+      "retest": "Obtain fresh Deletion summary for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "RET.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Deletion summary",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.02.",
+      "legacy_binding": "677e0c67f042cc83c5a535fc270059494aab0c673220c772fe65e63e6ed2140e"
+    }
+  ],
+  "RET.03": [
+    {
+      "objective": "Verify in Data Retention — Legal hold releases restart expiry processing",
+      "applicability": "Within Data Retention, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Legal hold releases restart expiry processing",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Legal hold releases restart expiry processing",
+      "required_evidence": "Release ticket",
+      "verification": "Match dated Release ticket to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct retention triggers and reconcile affected copies and deletion receipts. Confirm the correction against Release ticket",
+      "retest": "Obtain fresh Release ticket for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "RET.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Release ticket",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.03.",
+      "legacy_binding": "c08ee19f0ca974c81d5bb68da5ecbd744b30d1a017a30e701d146bd36ba4a977"
+    }
+  ],
+  "RET.04": [
+    {
+      "objective": "Verify in Data Retention — Restores reapply prior deletion requests",
+      "applicability": "Within Data Retention, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Restores reapply prior deletion requests",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Restores reapply prior deletion requests",
+      "required_evidence": "Restore ledger",
+      "verification": "Match dated Restore ledger to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct retention triggers and reconcile affected copies and deletion receipts. Confirm the correction against Restore ledger",
+      "retest": "Obtain fresh Restore ledger for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "RET.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "PRIV.02",
+        "RET.01"
+      ],
+      "evidence_example": "Restore ledger",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.04.",
+      "legacy_binding": "bc989f9c6aef4a53f92a40fcc9e81bb4b97a41d59c48924cc826ca75f355488e"
+    }
+  ],
+  "RET.05": [
+    {
+      "objective": "Verify in Data Retention — Processor deletion is confirmed by receipt",
+      "applicability": "Within Data Retention, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Processor deletion is confirmed by receipt",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Processor deletion is confirmed by receipt",
+      "required_evidence": "Processor confirmation",
+      "verification": "Match dated Processor confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct retention triggers and reconcile affected copies and deletion receipts. Confirm the correction against Processor confirmation",
+      "retest": "Obtain fresh Processor confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "RET.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Processor confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.05.",
+      "legacy_binding": "11a9008d17269265fec8666f291ef26e7fbf36f96d355174244d8214679275ff"
+    }
+  ],
+  "RET.06": [
+    {
+      "objective": "Verify in Data Retention — Derived datasets inherit retention deadlines",
+      "applicability": "Within Data Retention, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Derived datasets inherit retention deadlines",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Derived datasets inherit retention deadlines",
+      "required_evidence": "Lineage table",
+      "verification": "Match dated Lineage table to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct retention triggers and reconcile affected copies and deletion receipts. Confirm the correction against Lineage table",
+      "retest": "Obtain fresh Lineage table for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "RET.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Lineage table",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.06.",
+      "legacy_binding": "8ace112a1c98b3405ad68ec100d0d7526531cff1f3ed250b3da5e443381347db"
+    }
+  ],
+  "RET.07": [
+    {
+      "objective": "Verify in Data Retention — Overdue deletions have escalation owners",
+      "applicability": "Within Data Retention, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Overdue deletions have escalation owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Overdue deletions have escalation owners",
+      "required_evidence": "Escalation register",
+      "verification": "Match dated Escalation register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct retention triggers and reconcile affected copies and deletion receipts. Confirm the correction against Escalation register",
+      "retest": "Obtain fresh Escalation register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "RET.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/RET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Escalation register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for RET.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming RET.07.",
+      "legacy_binding": "025573acd5552500da6f332ad0b0de8309d2c7ff9bd70ceb8b283570af102024"
+    }
+  ]
+}

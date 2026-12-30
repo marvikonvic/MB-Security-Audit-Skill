@@ -1,0 +1,66 @@
+{
+  "REDIS.01": [
+    {
+      "objective": "Verify in Redis and Valkey — Service access is restricted per application",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Service access is restricted per application",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Service access is restricted per application",
+      "required_evidence": "Client grants and instance map",
+      "verification": "Match dated Client grants and instance map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Isolate client permissions and align key lifetimes with the session policy. Confirm the correction against Client grants and instance map",
+      "retest": "Obtain fresh Client grants and instance map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REDIS.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REDIS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client grants and instance map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REDIS.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REDIS.01.",
+      "legacy_binding": "5160c477af84f68462fb90dbfac988acc73e27d80e1090f942de1699a05069b5"
+    }
+  ],
+  "REDIS.02": [
+    {
+      "objective": "Verify in Redis and Valkey — Session isolation and lifetime match policy",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Session isolation and lifetime match policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Session isolation and lifetime match policy",
+      "required_evidence": "Session namespace and expiry settings",
+      "verification": "Match dated Session namespace and expiry settings to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Isolate client permissions and align key lifetimes with the session policy. Confirm the correction against Session namespace and expiry settings",
+      "retest": "Obtain fresh Session namespace and expiry settings for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REDIS.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REDIS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Session namespace and expiry settings",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REDIS.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REDIS.02.",
+      "legacy_binding": "e267e4b43b9e895ffbc0ce30cd32039db2dc63dfc73cd7fe43328b64e0dc49d7"
+    }
+  ]
+}

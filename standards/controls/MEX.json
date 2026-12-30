@@ -1,0 +1,298 @@
+{
+  "MEX.01": [
+    {
+      "objective": "Verify in Magento 2 extension — Public webapi.xml operations have a justified purpose",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Public webapi.xml operations have a justified purpose",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Public webapi.xml operations have a justified purpose",
+      "required_evidence": "Public API route register and purpose",
+      "verification": "Match dated Public API route register and purpose to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Public API route register and purpose",
+      "retest": "Obtain fresh Public API route register and purpose for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Public API route register and purpose",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.01.",
+      "legacy_binding": "8b83fe914d175389c82ff5e093efd591f8478bc3d5e80ec35a5c45ad24c62bd5"
+    }
+  ],
+  "MEX.02": [
+    {
+      "objective": "Verify in Magento 2 extension — PHTML uses the contextual Escaper or a documented equivalent",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "PHTML uses the contextual Escaper or a documented equivalent",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — PHTML uses the contextual Escaper or a documented equivalent",
+      "required_evidence": "Escaper use by output context",
+      "verification": "Match dated Escaper use by output context to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Escaper use by output context",
+      "retest": "Obtain fresh Escaper use by output context for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "HYVA.03",
+        "WPL.04",
+        "LAR.03"
+      ],
+      "evidence_example": "Escaper use by output context",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.02.",
+      "legacy_binding": "1b0a269bbcd790339e7cb606ab833b383cb2e36dca40be25702920a286cb5f03"
+    }
+  ],
+  "MEX.03": [
+    {
+      "objective": "Verify in Magento 2 extension — Each admin controller declares an ADMIN_RESOURCE mapped to its ACL and denies roles without that grant",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Each admin controller declares an ADMIN_RESOURCE mapped to its ACL and denies roles without that grant",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each admin controller declares an ADMIN_RESOURCE mapped to its ACL and denies roles without that grant",
+      "required_evidence": "Admin resource declarations and role denial tests",
+      "verification": "Match dated Admin resource declarations and role denial tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Admin resource declarations and role denial tests",
+      "retest": "Obtain fresh Admin resource declarations and role denial tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Admin resource declarations and role denial tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.03.",
+      "legacy_binding": "387d8ad5711d3334ded0459dd6d8322487a11ac20e5bb4191994dccfa447ec42"
+    }
+  ],
+  "MEX.04": [
+    {
+      "objective": "Verify in Magento 2 extension — Changes through user forms use form key protection",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Changes through user forms use form key protection",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Changes through user forms use form key protection",
+      "required_evidence": "Form submission rejection tests",
+      "verification": "Match dated Form submission rejection tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Form submission rejection tests",
+      "retest": "Obtain fresh Form submission rejection tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.07",
+        "WPL.01"
+      ],
+      "evidence_example": "Form submission rejection tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.04.",
+      "legacy_binding": "13d7c2c35d71acbb6fd898d4b2cafe9b7fe7f91f17d68b6383a8697985f3c0ef"
+    }
+  ],
+  "MEX.05": [
+    {
+      "objective": "Verify in Magento 2 extension — REST and GraphQL respect ownership and roles",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "REST and GraphQL respect ownership and roles",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — REST and GraphQL respect ownership and roles",
+      "required_evidence": "Endpoint permission matrix",
+      "verification": "Match dated Endpoint permission matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Endpoint permission matrix",
+      "retest": "Obtain fresh Endpoint permission matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Endpoint permission matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.05.",
+      "legacy_binding": "b659fe9da880dce1bc33bd6f585169f0074f20782e45b96150771e445ec62c10"
+    }
+  ],
+  "MEX.06": [
+    {
+      "objective": "Verify in Magento 2 extension — Private settings use the encrypted configuration backend or a restricted external secret store",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Private settings use the encrypted configuration backend or a restricted external secret store",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Private settings use the encrypted configuration backend or a restricted external secret store",
+      "required_evidence": "Configuration backend and secret access grants",
+      "verification": "Match dated Configuration backend and secret access grants to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Configuration backend and secret access grants",
+      "retest": "Obtain fresh Configuration backend and secret access grants for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Configuration backend and secret access grants",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.06.",
+      "legacy_binding": "9b2f78768ebe7819f7e6adee5820a109c31f72e9157c217208a0f2f652b9b27b"
+    }
+  ],
+  "MEX.07": [
+    {
+      "objective": "Verify in Magento 2 extension — Customer data sections minimize data",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Customer data sections minimize data",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Customer data sections minimize data",
+      "required_evidence": "Customer section field register",
+      "verification": "Match dated Customer section field register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Customer section field register",
+      "retest": "Obtain fresh Customer section field register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Customer section field register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.07.",
+      "legacy_binding": "247f50ef677a38ca4a3dcd34143e9118eb07c8413cf90d5033e1ab9ae4573ad3"
+    }
+  ],
+  "MEX.08": [
+    {
+      "objective": "Verify in Magento 2 extension — Imports and exports have access controls and retention limits",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Imports and exports have access controls and retention limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Imports and exports have access controls and retention limits",
+      "required_evidence": "Transfer permissions and deletion schedule",
+      "verification": "Match dated Transfer permissions and deletion schedule to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against Transfer permissions and deletion schedule",
+      "retest": "Obtain fresh Transfer permissions and deletion schedule for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.08",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Transfer permissions and deletion schedule",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.08.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.08.",
+      "legacy_binding": "dee527c98c13c6c2fe55960cd46b716158fd3a28a71ad457beccfcc45e1eecc0"
+    }
+  ],
+  "MEX.09": [
+    {
+      "objective": "Verify in Magento 2 extension — Release compatibility covers the stated Magento and PHP versions",
+      "applicability": "Within Magento 2 extension, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Release compatibility covers the stated Magento and PHP versions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Release compatibility covers the stated Magento and PHP versions",
+      "required_evidence": "PHP and Magento compatibility results",
+      "verification": "Match dated PHP and Magento compatibility results to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the extension declaration or handler and supply updated compatibility results. Confirm the correction against PHP and Magento compatibility results",
+      "retest": "Obtain fresh PHP and Magento compatibility results for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.09",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "PHP and Magento compatibility results",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.09.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.09.",
+      "legacy_binding": "4caec69ec91facb9784817ecdb63accb62bc903175ffce249fafed4dd455fefc"
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "MARKET.01": [
+    {
+      "objective": "Verify in Magento Marketplace — Publisher identity matches the package and listing",
+      "applicability": "Within Magento Marketplace, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Publisher identity matches the package and listing",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Publisher identity matches the package and listing",
+      "required_evidence": "Approved publisher profile and manifest",
+      "verification": "Match dated Approved publisher profile and manifest to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the submission and link the review decision to the revised package digest. Confirm the correction against Approved publisher profile and manifest",
+      "retest": "Obtain fresh Approved publisher profile and manifest for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved publisher profile and manifest",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.01.",
+      "legacy_binding": "55be62bb1bc06deac4f5b61291ec52fe9ceca8c4411f4c02577a61d58812f14a"
+    }
+  ],
+  "MARKET.02": [
+    {
+      "objective": "Verify in Magento Marketplace — The submitted ZIP matches the approved revision",
+      "applicability": "Within Magento Marketplace, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "The submitted ZIP matches the approved revision",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — The submitted ZIP matches the approved revision",
+      "required_evidence": "Submission record and archive digest",
+      "verification": "Match dated Submission record and archive digest to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the submission and link the review decision to the revised package digest. Confirm the correction against Submission record and archive digest",
+      "retest": "Obtain fresh Submission record and archive digest for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "DEP.04",
+        "SUPPLY.05"
+      ],
+      "evidence_example": "Submission record and archive digest",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.02.",
+      "legacy_binding": "2a100ee6bfbd3ec85632ad6a8749200b1bc88071774a88d94a2b9073dec2b043"
+    }
+  ],
+  "MARKET.03": [
+    {
+      "objective": "Verify in Magento Marketplace — Listing name, release and dependencies match the Composer manifest",
+      "applicability": "Within Magento Marketplace, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Listing name, release and dependencies match the Composer manifest",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Listing name, release and dependencies match the Composer manifest",
+      "required_evidence": "Listing copy and composer.json",
+      "verification": "Match dated Listing copy and composer.json to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the submission and link the review decision to the revised package digest. Confirm the correction against Listing copy and composer.json",
+      "retest": "Obtain fresh Listing copy and composer.json for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Listing copy and composer.json",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.03.",
+      "legacy_binding": "d4f72e12276912fbb571ef116b733858dd65aa4e2aa607c8c223ddc927436c78"
+    }
+  ],
+  "MARKET.04": [
+    {
+      "objective": "Verify in Magento Marketplace — Installation and removal instructions explain data impact",
+      "applicability": "Within Magento Marketplace, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Installation and removal instructions explain data impact",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Installation and removal instructions explain data impact",
+      "required_evidence": "Release guide",
+      "verification": "Match dated Release guide to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the submission and link the review decision to the revised package digest. Confirm the correction against Release guide",
+      "retest": "Obtain fresh Release guide for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Release guide",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.04.",
+      "legacy_binding": "8c5df6f4afcaa005500b2444280f4fc4f9d3fa7fe97a20b2280b068015d23c08"
+    }
+  ],
+  "MARKET.05": [
+    {
+      "objective": "Verify in Magento Marketplace — Users receive details of external services and required accounts",
+      "applicability": "Within Magento Marketplace, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Users receive details of external services and required accounts",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Users receive details of external services and required accounts",
+      "required_evidence": "Integration disclosure",
+      "verification": "Match dated Integration disclosure to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the submission and link the review decision to the revised package digest. Confirm the correction against Integration disclosure",
+      "retest": "Obtain fresh Integration disclosure for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Integration disclosure",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.05.",
+      "legacy_binding": "8009b6204214585a1571c3b6c6e70b5f4b9653f8398b8b5c9ec04f73054fecdb"
+    }
+  ],
+  "MARKET.06": [
+    {
+      "objective": "Verify in Magento Marketplace — Distribution rights cover bundled materials",
+      "applicability": "Within Magento Marketplace, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Distribution rights cover bundled materials",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Distribution rights cover bundled materials",
+      "required_evidence": "Package license register",
+      "verification": "Match dated Package license register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the submission and link the review decision to the revised package digest. Confirm the correction against Package license register",
+      "retest": "Obtain fresh Package license register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Package license register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.06.",
+      "legacy_binding": "695bef84b892fdddd274ce92af8403556eea7fe0e3744312c8cbd84d46b464ca"
+    }
+  ],
+  "MARKET.07": [
+    {
+      "objective": "Verify in Magento Marketplace — Each review comment has a decision for the exact package",
+      "applicability": "Within Magento Marketplace, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Each review comment has a decision for the exact package",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each review comment has a decision for the exact package",
+      "required_evidence": "Review and response records",
+      "verification": "Match dated Review and response records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the submission and link the review decision to the revised package digest. Confirm the correction against Review and response records",
+      "retest": "Obtain fresh Review and response records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Review and response records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.07.",
+      "legacy_binding": "4d030c43eacab9a5f0cccf21ae67da45cb142d7262ccdc48abd4a4dcf77b1876"
+    }
+  ]
+}

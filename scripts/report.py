@@ -107,6 +107,13 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
         full.append(tr("## Evidence precision", "## Preciznost dokaza"))
         full.append(tr("Advisory contributions and decision bindings in precision.json.",
                        "Informativni bodovi i podaci za proveru odluka su u precision.json."))
+        for key, event in precision.get("reassessment", {}).items():
+            note = f"{clean(key)} · CRITERION_CHANGED · {event['previous']['version']} → {event['current']['version']}"
+            full.append(note)
+            changes.append(note)
+        if precision.get("baseline_unversioned"):
+            full.append(tr("Prior criteria unknown. Reconcile legacy decisions manually.",
+                           "Prethodni kriterijumi nisu poznati. Ručno proveri ranije odluke."))
         for key, score in precision["quality"].items():
             points = " + ".join(f"{k} {v}" for k, v in score["contributions"].items())
             full.append(f"- {clean(key)} · {points} = {score['total']}/100")
@@ -147,6 +154,8 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
         save(name,json.dumps(value,ensure_ascii=False,indent=2))
     summary_data = summarize(result, warnings, policy_gate, denied)
     summary_data["score"] = card
+    if precision and precision.get("reassessment"):
+        summary_data["reassessment"] = sorted(precision["reassessment"])
     save("summary.json", json.dumps(summary_data, separators=(",", ":")))
     save("report.html", page)
     return summary_data

@@ -1,0 +1,226 @@
+{
+  "K8S.01": [
+    {
+      "objective": "Verify in Kubernetes — Namespace permissions match tenant assignments",
+      "applicability": "Within Kubernetes, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Namespace permissions match tenant assignments",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Namespace permissions match tenant assignments",
+      "required_evidence": "Role bindings",
+      "verification": "Match dated Role bindings to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align bindings and workload restrictions with the namespace owner register. Confirm the correction against Role bindings",
+      "retest": "Obtain fresh Role bindings for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "K8S.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Role bindings",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.01.",
+      "legacy_binding": "f9fc92efbd3ecd69de7d0f68b66dd306ff9d40703dec6e2a43adf9c399342a1a"
+    }
+  ],
+  "K8S.02": [
+    {
+      "objective": "Verify in Kubernetes — Service accounts have workload owners",
+      "applicability": "Within Kubernetes, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Service accounts have workload owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Service accounts have workload owners",
+      "required_evidence": "Account register",
+      "verification": "Match dated Account register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align bindings and workload restrictions with the namespace owner register. Confirm the correction against Account register",
+      "retest": "Obtain fresh Account register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "K8S.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Account register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.02.",
+      "legacy_binding": "b46e1b8018db33f4030559267a2ccd3183dd3ce6b65fdb2842883a2ebee19a75"
+    }
+  ],
+  "K8S.03": [
+    {
+      "objective": "Verify in Kubernetes — Network policies cover namespace boundaries",
+      "applicability": "Within Kubernetes, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Network policies cover namespace boundaries",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Network policies cover namespace boundaries",
+      "required_evidence": "Policy inventory",
+      "verification": "Match dated Policy inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align bindings and workload restrictions with the namespace owner register. Confirm the correction against Policy inventory",
+      "retest": "Obtain fresh Policy inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "K8S.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Policy inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.03.",
+      "legacy_binding": "83d26273c79e489785d794bc41775598a4112980b68a0a1531431b11d739c44e"
+    }
+  ],
+  "K8S.04": [
+    {
+      "objective": "Verify in Kubernetes — Admission exceptions expire automatically",
+      "applicability": "Within Kubernetes, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Admission exceptions expire automatically",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Admission exceptions expire automatically",
+      "required_evidence": "Exception schedule",
+      "verification": "Match dated Exception schedule to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align bindings and workload restrictions with the namespace owner register. Confirm the correction against Exception schedule",
+      "retest": "Obtain fresh Exception schedule for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "K8S.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exception schedule",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.04.",
+      "legacy_binding": "5da92a4772fd2c6b812b811a4888053e210215130ab02c17e18893fc2645a127"
+    }
+  ],
+  "K8S.05": [
+    {
+      "objective": "Verify in Kubernetes — Resource quotas cover shared namespaces",
+      "applicability": "Within Kubernetes, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Resource quotas cover shared namespaces",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Resource quotas cover shared namespaces",
+      "required_evidence": "Quota export",
+      "verification": "Match dated Quota export to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align bindings and workload restrictions with the namespace owner register. Confirm the correction against Quota export",
+      "retest": "Obtain fresh Quota export for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "K8S.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Quota export",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.05.",
+      "legacy_binding": "50ffd3b14b6b38f4012513d795295e8dbb434caef0c08f142013fef83b6f1656"
+    }
+  ],
+  "K8S.06": [
+    {
+      "objective": "Verify in Kubernetes — Secret volume access follows pod roles",
+      "applicability": "Within Kubernetes, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Secret volume access follows pod roles",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Secret volume access follows pod roles",
+      "required_evidence": "Mount matrix",
+      "verification": "Match dated Mount matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align bindings and workload restrictions with the namespace owner register. Confirm the correction against Mount matrix",
+      "retest": "Obtain fresh Mount matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "K8S.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Mount matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.06.",
+      "legacy_binding": "1c2a1cb6750f75d2cd6ce41d7a89926413b50c0f967acdcc0af68f7b6facf5d9"
+    }
+  ],
+  "K8S.07": [
+    {
+      "objective": "Verify in Kubernetes — Disruption budgets match service objectives",
+      "applicability": "Within Kubernetes, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Disruption budgets match service objectives",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Disruption budgets match service objectives",
+      "required_evidence": "Availability plan",
+      "verification": "Match dated Availability plan to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align bindings and workload restrictions with the namespace owner register. Confirm the correction against Availability plan",
+      "retest": "Obtain fresh Availability plan for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "K8S.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/K8S.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Availability plan",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for K8S.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming K8S.07.",
+      "legacy_binding": "163f56b329bf210027e89b9597c2611ebd129f0cb0020a293fb4dbbe697dc6ca"
+    }
+  ]
+}

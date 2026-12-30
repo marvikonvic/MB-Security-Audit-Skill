@@ -1,0 +1,226 @@
+{
+  "PAY.01": [
+    {
+      "objective": "Verify in Payment Gateway — Merchant accounts match approved channels and legal entities",
+      "applicability": "Within Payment Gateway, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Merchant accounts match approved channels and legal entities",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Merchant accounts match approved channels and legal entities",
+      "required_evidence": "Store and merchant map",
+      "verification": "Match dated Store and merchant map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct processor rules and reconcile affected authorizations and settlements. Confirm the correction against Store and merchant map",
+      "retest": "Obtain fresh Store and merchant map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "PAY.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Store and merchant map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.01.",
+      "legacy_binding": "10de36c8016451745169ffea0f50c5c0382780cda3f552db257b8792bcba05cd"
+    }
+  ],
+  "PAY.02": [
+    {
+      "objective": "Verify in Payment Gateway — Payment data collection follows agreed responsibilities",
+      "applicability": "Within Payment Gateway, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Payment data collection follows agreed responsibilities",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Payment data collection follows agreed responsibilities",
+      "required_evidence": "Payment data flow diagram",
+      "verification": "Match dated Payment data flow diagram to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct processor rules and reconcile affected authorizations and settlements. Confirm the correction against Payment data flow diagram",
+      "retest": "Obtain fresh Payment data flow diagram for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "PAY.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Payment data flow diagram",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.02.",
+      "legacy_binding": "7a755f39e772fdb9aa840e90960554ba0ac86750d870a816c3a81c85f7037dd4"
+    }
+  ],
+  "PAY.03": [
+    {
+      "objective": "Verify in Payment Gateway — Tokenized instruments have replacement and expiry rules",
+      "applicability": "Within Payment Gateway, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Tokenized instruments have replacement and expiry rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Tokenized instruments have replacement and expiry rules",
+      "required_evidence": "Processor token management confirmation",
+      "verification": "Match dated Processor token management confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct processor rules and reconcile affected authorizations and settlements. Confirm the correction against Processor token management confirmation",
+      "retest": "Obtain fresh Processor token management confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "PAY.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Processor token management confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.03.",
+      "legacy_binding": "46c63fcef1d6adbab8090346885b29ef69134eef7357a014a0d5079fa2900def"
+    }
+  ],
+  "PAY.04": [
+    {
+      "objective": "Verify in Payment Gateway — Separate authorization and capture steps have distinct confirmations",
+      "applicability": "Within Payment Gateway, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Separate authorization and capture steps have distinct confirmations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Separate authorization and capture steps have distinct confirmations",
+      "required_evidence": "Redacted event excerpt",
+      "verification": "Match dated Redacted event excerpt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct processor rules and reconcile affected authorizations and settlements. Confirm the correction against Redacted event excerpt",
+      "retest": "Obtain fresh Redacted event excerpt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "PAY.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted event excerpt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.04.",
+      "legacy_binding": "891a2a134ea45e74117b8bf81162c039de02abdb889ec5abff877336d9c56a93"
+    }
+  ],
+  "PAY.05": [
+    {
+      "objective": "Verify in Payment Gateway — Expired authorizations prevent further processing without a new decision",
+      "applicability": "Within Payment Gateway, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Expired authorizations prevent further processing without a new decision",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Expired authorizations prevent further processing without a new decision",
+      "required_evidence": "Authorization hold expiry record",
+      "verification": "Match dated Authorization hold expiry record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct processor rules and reconcile affected authorizations and settlements. Confirm the correction against Authorization hold expiry record",
+      "retest": "Obtain fresh Authorization hold expiry record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "PAY.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Authorization hold expiry record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.05.",
+      "legacy_binding": "5614604b67367b589b39d2e3e56ee1a1cb0009b3b6eff651447429218955b8d0"
+    }
+  ],
+  "PAY.06": [
+    {
+      "objective": "Verify in Payment Gateway — Pending payments have deadlines and processor reconciliation procedures",
+      "applicability": "Within Payment Gateway, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Pending payments have deadlines and processor reconciliation procedures",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Pending payments have deadlines and processor reconciliation procedures",
+      "required_evidence": "Open item register",
+      "verification": "Match dated Open item register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct processor rules and reconcile affected authorizations and settlements. Confirm the correction against Open item register",
+      "retest": "Obtain fresh Open item register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "PAY.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Open item register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.06.",
+      "legacy_binding": "faf0a9af7a88ff3c04733c12ad94a98c48b950c7a037ffd7b7770c817338aa33"
+    }
+  ],
+  "PAY.07": [
+    {
+      "objective": "Verify in Payment Gateway — Payouts and disputes link to accounting entries",
+      "applicability": "Within Payment Gateway, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Payouts and disputes link to accounting entries",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Payouts and disputes link to accounting entries",
+      "required_evidence": "Settlement report",
+      "verification": "Match dated Settlement report to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct processor rules and reconcile affected authorizations and settlements. Confirm the correction against Settlement report",
+      "retest": "Obtain fresh Settlement report for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "PAY.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/PAY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Settlement report",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for PAY.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming PAY.07.",
+      "legacy_binding": "54ca7efda0aefe9c13cb236ee9056d1ee61daebdd8fee03d2d8749336f9144b6"
+    }
+  ]
+}

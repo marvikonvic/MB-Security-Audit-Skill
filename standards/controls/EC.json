@@ -1,0 +1,389 @@
+{
+  "EC.01": [
+    {
+      "objective": "Verify in E-commerce — The server confirms the final order total",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "The server confirms the final order total",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — The server confirms the final order total",
+      "required_evidence": "Order total recalculation tests",
+      "verification": "Match dated Order total recalculation tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Order total recalculation tests",
+      "retest": "Obtain fresh Order total recalculation tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Order total recalculation tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.01.",
+      "legacy_binding": "4ecde4e02bec69a383d798fc57958a2fe52325c9ad25bc6bee3ceec8e2cbe76d"
+    }
+  ],
+  "EC.02": [
+    {
+      "objective": "Verify in E-commerce — Discounts respect stacking rules and usage limits",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Discounts respect stacking rules and usage limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Discounts respect stacking rules and usage limits",
+      "required_evidence": "Combined discount and limit cases",
+      "verification": "Match dated Combined discount and limit cases to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Combined discount and limit cases",
+      "retest": "Obtain fresh Combined discount and limit cases for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Combined discount and limit cases",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.02.",
+      "legacy_binding": "551bc7694b97db19481dfc465bfe404f82b7b22d5d5a253981dd70163a89cbb7"
+    }
+  ],
+  "EC.03": [
+    {
+      "objective": "Verify in E-commerce — Quantities follow business rules",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Quantities follow business rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Quantities follow business rules",
+      "required_evidence": "Minimum and maximum quantity cases",
+      "verification": "Match dated Minimum and maximum quantity cases to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Minimum and maximum quantity cases",
+      "retest": "Obtain fresh Minimum and maximum quantity cases for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Minimum and maximum quantity cases",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.03.",
+      "legacy_binding": "31fdfe91df779864336a033f73bff169fd3760f5dfde2b3d3307a686f8c07abc"
+    }
+  ],
+  "EC.04": [
+    {
+      "objective": "Verify in E-commerce — Stock availability is confirmed at order placement",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Stock availability is confirmed at order placement",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Stock availability is confirmed at order placement",
+      "required_evidence": "Placement reservation results",
+      "verification": "Match dated Placement reservation results to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Placement reservation results",
+      "retest": "Obtain fresh Placement reservation results for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Placement reservation results",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.04.",
+      "legacy_binding": "64363e238c4a36ae1444063efae3c1eed8a77edfbf765996c595417b265a7648"
+    }
+  ],
+  "EC.05": [
+    {
+      "objective": "Verify in E-commerce — An authorized payment service confirms payment status",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "An authorized payment service confirms payment status",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — An authorized payment service confirms payment status",
+      "required_evidence": "Payment confirmation and provider register",
+      "verification": "Match dated Payment confirmation and provider register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Payment confirmation and provider register",
+      "retest": "Obtain fresh Payment confirmation and provider register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Payment confirmation and provider register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.05.",
+      "legacy_binding": "b52cb219f930ed8e24fa8a3adbfa77bcdfe50bec6be6dac8ab5774e02652b3bd"
+    }
+  ],
+  "EC.06": [
+    {
+      "objective": "Verify in E-commerce — Currency, amount and transaction linkage match the order",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Currency, amount and transaction linkage match the order",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Currency, amount and transaction linkage match the order",
+      "required_evidence": "Order to transaction reconciliation",
+      "verification": "Match dated Order to transaction reconciliation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Order to transaction reconciliation",
+      "retest": "Obtain fresh Order to transaction reconciliation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Order to transaction reconciliation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.06.",
+      "legacy_binding": "1d1e521822e2e170628d66614529f9ecfe0f57fe26b3be26ab50e2ea19517d17"
+    }
+  ],
+  "EC.07": [
+    {
+      "objective": "Verify in E-commerce — Repeated confirmations do not duplicate charges or deliveries",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Repeated confirmations do not duplicate charges or deliveries",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Repeated confirmations do not duplicate charges or deliveries",
+      "required_evidence": "Duplicate notification test totals",
+      "verification": "Match dated Duplicate notification test totals to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Duplicate notification test totals",
+      "retest": "Obtain fresh Duplicate notification test totals for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.24",
+        "HOOK.03"
+      ],
+      "evidence_example": "Duplicate notification test totals",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.07.",
+      "legacy_binding": "a125d2d34401a60da30ccd082fd7e54c3321d31519a5cf4198aa3bb64e28e8d8"
+    }
+  ],
+  "EC.08": [
+    {
+      "objective": "Verify in E-commerce — Refunds have authorization and an approval trail",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Refunds have authorization and an approval trail",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Refunds have authorization and an approval trail",
+      "required_evidence": "Refund approval record",
+      "verification": "Match dated Refund approval record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Refund approval record",
+      "retest": "Obtain fresh Refund approval record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.08",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Refund approval record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.08.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.08.",
+      "legacy_binding": "a2ea24d74fc8eb3f61b820b854a2e4615c23a86a6e9d748ede719aeebf29e00f"
+    }
+  ],
+  "EC.09": [
+    {
+      "objective": "Verify in E-commerce — Order documents reach only authorized recipients",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Order documents reach only authorized recipients",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Order documents reach only authorized recipients",
+      "required_evidence": "Recipient entitlement and delivery log",
+      "verification": "Match dated Recipient entitlement and delivery log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Recipient entitlement and delivery log",
+      "retest": "Obtain fresh Recipient entitlement and delivery log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.09",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Recipient entitlement and delivery log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.09.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.09.",
+      "legacy_binding": "a5a0338a52095a501b17a1e55563020ad0921c6612a9d7cd075a44d136ef7d39"
+    }
+  ],
+  "EC.10": [
+    {
+      "objective": "Verify in E-commerce — Concurrent changes preserve inventory and credit balances",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Concurrent changes preserve inventory and credit balances",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Concurrent changes preserve inventory and credit balances",
+      "required_evidence": "Concurrent reservation and credit test totals",
+      "verification": "Match dated Concurrent reservation and credit test totals to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Concurrent reservation and credit test totals",
+      "retest": "Obtain fresh Concurrent reservation and credit test totals for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.10",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Concurrent reservation and credit test totals",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.10.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.10.",
+      "legacy_binding": "e3494515dfd38f52df399b0fb63481eb10a3219cfb4b0a653f2bb9d6a40bc1bb"
+    }
+  ],
+  "EC.11": [
+    {
+      "objective": "Verify in E-commerce — Status transitions follow the permitted business flow",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Status transitions follow the permitted business flow",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Status transitions follow the permitted business flow",
+      "required_evidence": "Transition matrix and rejection samples",
+      "verification": "Match dated Transition matrix and rejection samples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Transition matrix and rejection samples",
+      "retest": "Obtain fresh Transition matrix and rejection samples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.11",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Transition matrix and rejection samples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.11.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.11.",
+      "legacy_binding": "f6b727e568492a850beef92d945f031baf67f32950ca2a187da80e272462d1a7"
+    }
+  ],
+  "EC.12": [
+    {
+      "objective": "Verify in E-commerce — Payment environments use separate credentials",
+      "applicability": "Within E-commerce, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Payment environments use separate credentials",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Payment environments use separate credentials",
+      "required_evidence": "Redacted credential identifiers per environment",
+      "verification": "Match dated Redacted credential identifiers per environment to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the order transition or entitlement rule and reconcile affected transaction records. Confirm the correction against Redacted credential identifiers per environment",
+      "retest": "Obtain fresh Redacted credential identifiers per environment for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.12",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted credential identifiers per environment",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.12.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.12.",
+      "legacy_binding": "2bc550b07c77d196462c5f214297fd4741546dcf6e489726d1a610c0c8574991"
+    }
+  ]
+}

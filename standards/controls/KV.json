@@ -1,0 +1,226 @@
+{
+  "KV.01": [
+    {
+      "objective": "Verify in Redis and Valkey — Key patterns are allocated per tenant",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Key patterns are allocated per tenant",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Key patterns are allocated per tenant",
+      "required_evidence": "Namespace map",
+      "verification": "Match dated Namespace map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct per-tenant data service grants, limits and persistence settings. Confirm the correction against Namespace map",
+      "retest": "Obtain fresh Namespace map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "KV.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Namespace map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.01.",
+      "legacy_binding": "3fa8b47a5afd747558503ce187f19b6d2c511ee147728f8788649cdd3820a55f"
+    }
+  ],
+  "KV.02": [
+    {
+      "objective": "Verify in Redis and Valkey — Command groups follow workload roles",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Command groups follow workload roles",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Command groups follow workload roles",
+      "required_evidence": "ACL summary",
+      "verification": "Match dated ACL summary to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct per-tenant data service grants, limits and persistence settings. Confirm the correction against ACL summary",
+      "retest": "Obtain fresh ACL summary for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "KV.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "ACL summary",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.02.",
+      "legacy_binding": "29a114b197900b4cc84b1c61580f3921baa6626108cd43f60090c6c8ceb9ea9f"
+    }
+  ],
+  "KV.03": [
+    {
+      "objective": "Verify in Redis and Valkey — Eviction policy separates durable workloads",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Eviction policy separates durable workloads",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Eviction policy separates durable workloads",
+      "required_evidence": "Eviction plan",
+      "verification": "Match dated Eviction plan to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct per-tenant data service grants, limits and persistence settings. Confirm the correction against Eviction plan",
+      "retest": "Obtain fresh Eviction plan for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "KV.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Eviction plan",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.03.",
+      "legacy_binding": "979e3c66179c74072bea6b2fb8e8b05eb3428c7c37b46bf674bae752053c8faf"
+    }
+  ],
+  "KV.04": [
+    {
+      "objective": "Verify in Redis and Valkey — Persistence files have assigned custodians",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Persistence files have assigned custodians",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Persistence files have assigned custodians",
+      "required_evidence": "File policy",
+      "verification": "Match dated File policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct per-tenant data service grants, limits and persistence settings. Confirm the correction against File policy",
+      "retest": "Obtain fresh File policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "KV.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "File policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.04.",
+      "legacy_binding": "1148762cb7d2fdbd12e355842a91fae7439ae64023324d7d47e6f45075951f63"
+    }
+  ],
+  "KV.05": [
+    {
+      "objective": "Verify in Redis and Valkey — Replica promotions preserve access rules",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Replica promotions preserve access rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Replica promotions preserve access rules",
+      "required_evidence": "Promotion checklist",
+      "verification": "Match dated Promotion checklist to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct per-tenant data service grants, limits and persistence settings. Confirm the correction against Promotion checklist",
+      "retest": "Obtain fresh Promotion checklist for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "KV.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Promotion checklist",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.05.",
+      "legacy_binding": "eab173ae581e1ab5f18897bf7118cd0cb4c14fc43421ff1d4542906d6a09aaa7"
+    }
+  ],
+  "KV.06": [
+    {
+      "objective": "Verify in Redis and Valkey — Cache flush operations require scoped approval",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cache flush operations require scoped approval",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cache flush operations require scoped approval",
+      "required_evidence": "Maintenance record",
+      "verification": "Match dated Maintenance record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct per-tenant data service grants, limits and persistence settings. Confirm the correction against Maintenance record",
+      "retest": "Obtain fresh Maintenance record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "KV.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Maintenance record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.06.",
+      "legacy_binding": "dbcab08811fe8e684db2cc31cc6b49e1cca8c5f5e5b43ab47f268a05430355c4"
+    }
+  ],
+  "KV.07": [
+    {
+      "objective": "Verify in Redis and Valkey — Resource quotas account for peak occupancy",
+      "applicability": "Within Redis and Valkey, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Resource quotas account for peak occupancy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Resource quotas account for peak occupancy",
+      "required_evidence": "Capacity summary",
+      "verification": "Match dated Capacity summary to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct per-tenant data service grants, limits and persistence settings. Confirm the correction against Capacity summary",
+      "retest": "Obtain fresh Capacity summary for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "KV.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/KV.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity summary",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for KV.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming KV.07.",
+      "legacy_binding": "70b5c688fa4e2e23e7b3974df715b8e1ae978de0d83090da5ff84beb25b64770"
+    }
+  ]
+}

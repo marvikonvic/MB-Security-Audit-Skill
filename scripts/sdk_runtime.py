@@ -82,7 +82,8 @@ def assess(plan, data, *, as_of, preset="default", layers=None, base=None, excep
                            counts=histogram(record["permission"], report))
                  for key, record in selected.items()}
     result = dict(report=report, baseline=baseline, policy=policy, plugins=summaries)
-    if include_precision or details["quality"] or details["false_positives"]:
+    if (include_precision or details["quality"] or details["false_positives"]
+            or details.get("reassessment") or details.get("baseline_unversioned")):
         result["precision"] = details
     warnings = conflicts(plan, data, base, exceptions)
     if warnings:

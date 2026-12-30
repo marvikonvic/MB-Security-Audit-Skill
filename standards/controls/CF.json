@@ -1,0 +1,134 @@
+{
+  "CF.01": [
+    {
+      "objective": "Verify in Cloudflare and CDN — Domain and token administration follows least privilege",
+      "applicability": "Within Cloudflare and CDN, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Domain and token administration follows least privilege",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Domain and token administration follows least privilege",
+      "required_evidence": "Zone and token grant matrix",
+      "verification": "Match dated Zone and token grant matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align effective zone, origin and token settings with the authorized zone record. Confirm the correction against Zone and token grant matrix",
+      "retest": "Obtain fresh Zone and token grant matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CF.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Zone and token grant matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.01.",
+      "legacy_binding": "dfbaa229464a76cecc609c1aa5356829101b0e00e69f4407bc2e2ac039a36e51"
+    }
+  ],
+  "CF.02": [
+    {
+      "objective": "Verify in Cloudflare and CDN — Origin connections verify the origin certificate and encrypt traffic",
+      "applicability": "Within Cloudflare and CDN, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Origin connections verify the origin certificate and encrypt traffic",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Origin connections verify the origin certificate and encrypt traffic",
+      "required_evidence": "Origin authentication and transport settings",
+      "verification": "Match dated Origin authentication and transport settings to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align effective zone, origin and token settings with the authorized zone record. Confirm the correction against Origin authentication and transport settings",
+      "retest": "Obtain fresh Origin authentication and transport settings for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CF.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Origin authentication and transport settings",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.02.",
+      "legacy_binding": "94da6875a3bacfbadd54fadf44100a11014cd72e5ab9c0e93a106d5d7cc759a6"
+    }
+  ],
+  "CF.03": [
+    {
+      "objective": "Verify in Cloudflare and CDN — Shared cache rules respect private routes and sessions",
+      "applicability": "Within Cloudflare and CDN, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Shared cache rules respect private routes and sessions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Shared cache rules respect private routes and sessions",
+      "required_evidence": "Cache bypass rules and session tests",
+      "verification": "Match dated Cache bypass rules and session tests to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align effective zone, origin and token settings with the authorized zone record. Confirm the correction against Cache bypass rules and session tests",
+      "retest": "Obtain fresh Cache bypass rules and session tests for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CF.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.21",
+        "MAG.11",
+        "VCL.03"
+      ],
+      "evidence_example": "Cache bypass rules and session tests",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.03.",
+      "legacy_binding": "a2742289e0b1d68730a8d01d5edfe91257b241d05fe476cd8f778560a00f43ad"
+    }
+  ],
+  "CF.04": [
+    {
+      "objective": "Verify in Cloudflare and CDN — DNS and CDN rule changes leave an audit trail",
+      "applicability": "Within Cloudflare and CDN, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "DNS and CDN rule changes leave an audit trail",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — DNS and CDN rule changes leave an audit trail",
+      "required_evidence": "Dated DNS and CDN change log",
+      "verification": "Match dated Dated DNS and CDN change log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align effective zone, origin and token settings with the authorized zone record. Confirm the correction against Dated DNS and CDN change log",
+      "retest": "Obtain fresh Dated DNS and CDN change log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CF.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CF.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated DNS and CDN change log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CF.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CF.04.",
+      "legacy_binding": "456c0bc41830a1256a81bdcd05e67e89c2bf2854535c9980a130fc26540b40b8"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "HYVAC.01": [
+    {
+      "objective": "Verify in Hyvä Checkout — The active checkout flow is approved for each store view",
+      "applicability": "Within Hyvä Checkout, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "The active checkout flow is approved for each store view",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — The active checkout flow is approved for each store view",
+      "required_evidence": "Store and flow map",
+      "verification": "Match dated Store and flow map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile checkout component behavior with the approved checkout flow. Confirm the correction against Store and flow map",
+      "retest": "Obtain fresh Store and flow map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVAC.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Store and flow map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.01.",
+      "legacy_binding": "1f791aecdbc13b8001c9a39bd3303ce1dbff066c89b7ca7fe3a041930d5a2fa6"
+    }
+  ],
+  "HYVAC.02": [
+    {
+      "objective": "Verify in Hyvä Checkout — Additional components have verified versions and rendering stages",
+      "applicability": "Within Hyvä Checkout, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Additional components have verified versions and rendering stages",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Additional components have verified versions and rendering stages",
+      "required_evidence": "Step and extension inventory",
+      "verification": "Match dated Step and extension inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile checkout component behavior with the approved checkout flow. Confirm the correction against Step and extension inventory",
+      "retest": "Obtain fresh Step and extension inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVAC.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Step and extension inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.02.",
+      "legacy_binding": "e069a816eb8c10df7395e27a9cf46ea3acd492f826aba875005f2e02ea390525"
+    }
+  ],
+  "HYVAC.03": [
+    {
+      "objective": "Verify in Hyvä Checkout — Required fields match across display and final processing",
+      "applicability": "Within Hyvä Checkout, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Required fields match across display and final processing",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Required fields match across display and final processing",
+      "required_evidence": "Guest and customer validation records",
+      "verification": "Match dated Guest and customer validation records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile checkout component behavior with the approved checkout flow. Confirm the correction against Guest and customer validation records",
+      "retest": "Obtain fresh Guest and customer validation records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVAC.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Guest and customer validation records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.03.",
+      "legacy_binding": "d9a8c80f5ee558ac7b5702927da48a4dc260960f525f797ebfc8c3e757fa5b28"
+    }
+  ],
+  "HYVAC.04": [
+    {
+      "objective": "Verify in Hyvä Checkout — Address changes refresh shipping options",
+      "applicability": "Within Hyvä Checkout, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Address changes refresh shipping options",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Address changes refresh shipping options",
+      "required_evidence": "Shipping regression report",
+      "verification": "Match dated Shipping regression report to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile checkout component behavior with the approved checkout flow. Confirm the correction against Shipping regression report",
+      "retest": "Obtain fresh Shipping regression report for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVAC.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Shipping regression report",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.04.",
+      "legacy_binding": "cde457d0136f046071c68b4c4e6ff4fff11251f072d96a47a0568066a2e0deac"
+    }
+  ],
+  "HYVAC.05": [
+    {
+      "objective": "Verify in Hyvä Checkout — Shipping method changes refresh available payment methods",
+      "applicability": "Within Hyvä Checkout, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Shipping method changes refresh available payment methods",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Shipping method changes refresh available payment methods",
+      "required_evidence": "Shipping and payment matrix",
+      "verification": "Match dated Shipping and payment matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile checkout component behavior with the approved checkout flow. Confirm the correction against Shipping and payment matrix",
+      "retest": "Obtain fresh Shipping and payment matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVAC.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Shipping and payment matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.05.",
+      "legacy_binding": "2d5f31be23af40f3d479e9069800ca6ec7455179dad6ce3b2b3d496b3ccfc6a6"
+    }
+  ],
+  "HYVAC.06": [
+    {
+      "objective": "Verify in Hyvä Checkout — Returning from an external step preserves the correct cart association",
+      "applicability": "Within Hyvä Checkout, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Returning from an external step preserves the correct cart association",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Returning from an external step preserves the correct cart association",
+      "required_evidence": "Return flow record",
+      "verification": "Match dated Return flow record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile checkout component behavior with the approved checkout flow. Confirm the correction against Return flow record",
+      "retest": "Obtain fresh Return flow record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVAC.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Return flow record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.06.",
+      "legacy_binding": "b89cc72ad1e568962cc9cf85d2638ed3de7a12612b03e278426a05760a86d581"
+    }
+  ],
+  "HYVAC.07": [
+    {
+      "objective": "Verify in Hyvä Checkout — Final confirmation records the accepted terms version",
+      "applicability": "Within Hyvä Checkout, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Final confirmation records the accepted terms version",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Final confirmation records the accepted terms version",
+      "required_evidence": "Redacted order confirmation",
+      "verification": "Match dated Redacted order confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile checkout component behavior with the approved checkout flow. Confirm the correction against Redacted order confirmation",
+      "retest": "Obtain fresh Redacted order confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVAC.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HYVAC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted order confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVAC.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVAC.07.",
+      "legacy_binding": "39f98587c3b4caa8a4a8752a439910168acf0361d614ef86d760efc5c46fa094"
+    }
+  ]
+}

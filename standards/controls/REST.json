@@ -1,0 +1,226 @@
+{
+  "REST.01": [
+    {
+      "objective": "Verify in REST API — Published specifications match approved service versions",
+      "applicability": "Within REST API, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Published specifications match approved service versions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Published specifications match approved service versions",
+      "required_evidence": "OpenAPI document version and release",
+      "verification": "Match dated OpenAPI document version and release to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile the published API contract with consumer permissions and version support. Confirm the correction against OpenAPI document version and release",
+      "retest": "Obtain fresh OpenAPI document version and release for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REST.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "OpenAPI document version and release",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.01.",
+      "legacy_binding": "6d27201e2a0f7b5e57b87027c7d739b50acd2eea8825ef63f54fc868906bf900"
+    }
+  ],
+  "REST.02": [
+    {
+      "objective": "Verify in REST API — Public contract changes have compatibility decisions",
+      "applicability": "Within REST API, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Public contract changes have compatibility decisions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Public contract changes have compatibility decisions",
+      "required_evidence": "Version change record",
+      "verification": "Match dated Version change record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile the published API contract with consumer permissions and version support. Confirm the correction against Version change record",
+      "retest": "Obtain fresh Version change record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REST.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Version change record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.02.",
+      "legacy_binding": "7a897a781fbd7dec675a774c040888d650633345996c6d783805d3421db59e08"
+    }
+  ],
+  "REST.03": [
+    {
+      "objective": "Verify in REST API — Each operation documents required client permissions",
+      "applicability": "Within REST API, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Each operation documents required client permissions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each operation documents required client permissions",
+      "required_evidence": "Operation and scope matrix",
+      "verification": "Match dated Operation and scope matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile the published API contract with consumer permissions and version support. Confirm the correction against Operation and scope matrix",
+      "retest": "Obtain fresh Operation and scope matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REST.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Operation and scope matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.03.",
+      "legacy_binding": "d968d2329b260bc96d5ef79f31d308babda205d97c92ab8448208729833199ae"
+    }
+  ],
+  "REST.04": [
+    {
+      "objective": "Verify in REST API — Pagination specifies a maximum response size",
+      "applicability": "Within REST API, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Pagination specifies a maximum response size",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Pagination specifies a maximum response size",
+      "required_evidence": "List contract confirmation",
+      "verification": "Match dated List contract confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile the published API contract with consumer permissions and version support. Confirm the correction against List contract confirmation",
+      "retest": "Obtain fresh List contract confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REST.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "List contract confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.04.",
+      "legacy_binding": "c27973edb04a1e6d0568d3c6bd85add035f2b76f6f7ac51f215f621dd2b18523"
+    }
+  ],
+  "REST.05": [
+    {
+      "objective": "Verify in REST API — Supported content types and error responses have approved examples",
+      "applicability": "Within REST API, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Supported content types and error responses have approved examples",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Supported content types and error responses have approved examples",
+      "required_evidence": "Contract test results",
+      "verification": "Match dated Contract test results to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile the published API contract with consumer permissions and version support. Confirm the correction against Contract test results",
+      "retest": "Obtain fresh Contract test results for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REST.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Contract test results",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.05.",
+      "legacy_binding": "7f80bbf1683b98eff0baa63ed62d66602fbb16c42743c6a77db2a5edfe7b8c32"
+    }
+  ],
+  "REST.06": [
+    {
+      "objective": "Verify in REST API — Concurrent resource updates have a version conflict policy",
+      "applicability": "Within REST API, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Concurrent resource updates have a version conflict policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Concurrent resource updates have a version conflict policy",
+      "required_evidence": "Concurrent write decision",
+      "verification": "Match dated Concurrent write decision to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile the published API contract with consumer permissions and version support. Confirm the correction against Concurrent write decision",
+      "retest": "Obtain fresh Concurrent write decision for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REST.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Concurrent write decision",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.06.",
+      "legacy_binding": "cffeafc4a9cfcfb94139943292865572cab28b81557645547bbc9d7271d1fcc1"
+    }
+  ],
+  "REST.07": [
+    {
+      "objective": "Verify in REST API — Version retirement includes a deadline and records of notified users",
+      "applicability": "Within REST API, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Version retirement includes a deadline and records of notified users",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Version retirement includes a deadline and records of notified users",
+      "required_evidence": "Client migration plan",
+      "verification": "Match dated Client migration plan to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile the published API contract with consumer permissions and version support. Confirm the correction against Client migration plan",
+      "retest": "Obtain fresh Client migration plan for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "REST.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/REST.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client migration plan",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for REST.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming REST.07.",
+      "legacy_binding": "bfb81385853200a3819b8f02c8165bd40a13f5acc2fdc36ef6a6ec3629fd7680"
+    }
+  ]
+}

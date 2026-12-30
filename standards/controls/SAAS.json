@@ -1,0 +1,226 @@
+{
+  "SAAS.01": [
+    {
+      "objective": "Verify in SaaS — New organizations have verified owners",
+      "applicability": "Within SaaS, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "New organizations have verified owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — New organizations have verified owners",
+      "required_evidence": "Activation record",
+      "verification": "Match dated Activation record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the tenant lifecycle rule and reconcile membership and retained data. Confirm the correction against Activation record",
+      "retest": "Obtain fresh Activation record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SAAS.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Activation record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.01.",
+      "legacy_binding": "3983a80e3e56ab397233efc86b50370231692377f2f1ac9c25cb270b2bd34587"
+    }
+  ],
+  "SAAS.02": [
+    {
+      "objective": "Verify in SaaS — Invitation acceptance binds the approved organization and role",
+      "applicability": "Within SaaS, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Invitation acceptance binds the approved organization and role",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Invitation acceptance binds the approved organization and role",
+      "required_evidence": "Invitation lifecycle confirmation",
+      "verification": "Match dated Invitation lifecycle confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the tenant lifecycle rule and reconcile membership and retained data. Confirm the correction against Invitation lifecycle confirmation",
+      "retest": "Obtain fresh Invitation lifecycle confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SAAS.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Invitation lifecycle confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.02.",
+      "legacy_binding": "319b55a821bfa1c948865c4aec24a1bf0045555f944722e6e1ea0421da511a5b"
+    }
+  ],
+  "SAAS.03": [
+    {
+      "objective": "Verify in SaaS — Ownership transfers maintain administrative continuity",
+      "applicability": "Within SaaS, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Ownership transfers maintain administrative continuity",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Ownership transfers maintain administrative continuity",
+      "required_evidence": "Responsibility transfer record",
+      "verification": "Match dated Responsibility transfer record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the tenant lifecycle rule and reconcile membership and retained data. Confirm the correction against Responsibility transfer record",
+      "retest": "Obtain fresh Responsibility transfer record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SAAS.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Responsibility transfer record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.03.",
+      "legacy_binding": "58f93c7564d942011c907e25f544bb7cabaef48658569e87c1dd9be054a41cb5"
+    }
+  ],
+  "SAAS.04": [
+    {
+      "objective": "Verify in SaaS — Support access to customer workspaces has a reason and end time",
+      "applicability": "Within SaaS, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Support access to customer workspaces has a reason and end time",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Support access to customer workspaces has a reason and end time",
+      "required_evidence": "Redacted support ticket",
+      "verification": "Match dated Redacted support ticket to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the tenant lifecycle rule and reconcile membership and retained data. Confirm the correction against Redacted support ticket",
+      "retest": "Obtain fresh Redacted support ticket for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SAAS.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted support ticket",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.04.",
+      "legacy_binding": "9e748b2cefe6ffb96b4dbba7f97e23dd9c573ab308a4c732b35cfc801356b997"
+    }
+  ],
+  "SAAS.05": [
+    {
+      "objective": "Verify in SaaS — Subscription changes reconcile features and organization limits",
+      "applicability": "Within SaaS, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Subscription changes reconcile features and organization limits",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Subscription changes reconcile features and organization limits",
+      "required_evidence": "Plan matrix and change log",
+      "verification": "Match dated Plan matrix and change log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the tenant lifecycle rule and reconcile membership and retained data. Confirm the correction against Plan matrix and change log",
+      "retest": "Obtain fresh Plan matrix and change log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SAAS.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Plan matrix and change log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.05.",
+      "legacy_binding": "9c799ce23b155a753c1f2834f9d9e1b65d681d218d6c0e491ad338a16f8f1d2f"
+    }
+  ],
+  "SAAS.06": [
+    {
+      "objective": "Verify in SaaS — Single-organization restores have documented data boundaries",
+      "applicability": "Within SaaS, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Single-organization restores have documented data boundaries",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Single-organization restores have documented data boundaries",
+      "required_evidence": "Isolated restore drill record",
+      "verification": "Match dated Isolated restore drill record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the tenant lifecycle rule and reconcile membership and retained data. Confirm the correction against Isolated restore drill record",
+      "retest": "Obtain fresh Isolated restore drill record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SAAS.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Isolated restore drill record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.06.",
+      "legacy_binding": "c3e35ad78aabe8e3350379e70a8794b804354fb6440275b281a7ef3f11f37ba6"
+    }
+  ],
+  "SAAS.07": [
+    {
+      "objective": "Verify in SaaS — Organization closure covers exports, access and removal deadlines",
+      "applicability": "Within SaaS, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Organization closure covers exports, access and removal deadlines",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Organization closure covers exports, access and removal deadlines",
+      "required_evidence": "Closure checklist",
+      "verification": "Match dated Closure checklist to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct the tenant lifecycle rule and reconcile membership and retained data. Confirm the correction against Closure checklist",
+      "retest": "Obtain fresh Closure checklist for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SAAS.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/SAAS.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Closure checklist",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for SAAS.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SAAS.07.",
+      "legacy_binding": "e9d6514d53cf961ef18620eada75abf1880b118490be4c98bfddfbac0f19cec0"
+    }
+  ]
+}

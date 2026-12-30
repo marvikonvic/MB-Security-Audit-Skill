@@ -1,0 +1,226 @@
+{
+  "ERP.01": [
+    {
+      "objective": "Verify in ERP Integration — Each field has an authoritative system",
+      "applicability": "Within ERP Integration, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Each field has an authoritative system",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Each field has an authoritative system",
+      "required_evidence": "Approved source matrix",
+      "verification": "Match dated Approved source matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct field mappings or retry handling and reconcile source and destination totals. Confirm the correction against Approved source matrix",
+      "retest": "Obtain fresh Approved source matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ERP.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved source matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.01.",
+      "legacy_binding": "c2fa5989ba09e84800a717a2288a87d014e12c0475207f44063cc7670da5654f"
+    }
+  ],
+  "ERP.02": [
+    {
+      "objective": "Verify in ERP Integration — Product identifiers and units map unambiguously",
+      "applicability": "Within ERP Integration, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Product identifiers and units map unambiguously",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Product identifiers and units map unambiguously",
+      "required_evidence": "Versioned SKU and unit map",
+      "verification": "Match dated Versioned SKU and unit map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct field mappings or retry handling and reconcile source and destination totals. Confirm the correction against Versioned SKU and unit map",
+      "retest": "Obtain fresh Versioned SKU and unit map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ERP.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Versioned SKU and unit map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.02.",
+      "legacy_binding": "2d9309779c13861f0a1c546f867c2707b6f5ec2b514ff19109883f1fbb2b350a"
+    }
+  ],
+  "ERP.03": [
+    {
+      "objective": "Verify in ERP Integration — Warehouses map to approved locations",
+      "applicability": "Within ERP Integration, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Warehouses map to approved locations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Warehouses map to approved locations",
+      "required_evidence": "ERP and sales location map",
+      "verification": "Match dated ERP and sales location map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct field mappings or retry handling and reconcile source and destination totals. Confirm the correction against ERP and sales location map",
+      "retest": "Obtain fresh ERP and sales location map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ERP.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "ERP and sales location map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.03.",
+      "legacy_binding": "781b45aef049dd8b69a1e7f4383e323251f73e957d5025c952830f62f0005ff4"
+    }
+  ],
+  "ERP.04": [
+    {
+      "objective": "Verify in ERP Integration — Zero values, missing values and inactive products have distinct rules",
+      "applicability": "Within ERP Integration, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Zero values, missing values and inactive products have distinct rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Zero values, missing values and inactive products have distinct rules",
+      "required_evidence": "Approved state examples",
+      "verification": "Match dated Approved state examples to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct field mappings or retry handling and reconcile source and destination totals. Confirm the correction against Approved state examples",
+      "retest": "Obtain fresh Approved state examples for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ERP.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Approved state examples",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.04.",
+      "legacy_binding": "85b197bc9e963004dfd6f5e49c646fc99dd93837c9e3b3491be943e3eb1602eb"
+    }
+  ],
+  "ERP.05": [
+    {
+      "objective": "Verify in ERP Integration — Late and inconsistent records have defined resolution rules",
+      "applicability": "Within ERP Integration, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Late and inconsistent records have defined resolution rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Late and inconsistent records have defined resolution rules",
+      "required_evidence": "Version precedence rules",
+      "verification": "Match dated Version precedence rules to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct field mappings or retry handling and reconcile source and destination totals. Confirm the correction against Version precedence rules",
+      "retest": "Obtain fresh Version precedence rules for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ERP.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Version precedence rules",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.05.",
+      "legacy_binding": "fc180146fe2d13a2f13fd97947fbbb08bc446e5b8622971e860d51a5c2a20d80"
+    }
+  ],
+  "ERP.06": [
+    {
+      "objective": "Verify in ERP Integration — Partial imports record the last confirmed unit and rejected rows",
+      "applicability": "Within ERP Integration, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Partial imports record the last confirmed unit and rejected rows",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Partial imports record the last confirmed unit and rejected rows",
+      "required_evidence": "Redacted batch log",
+      "verification": "Match dated Redacted batch log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct field mappings or retry handling and reconcile source and destination totals. Confirm the correction against Redacted batch log",
+      "retest": "Obtain fresh Redacted batch log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ERP.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted batch log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.06.",
+      "legacy_binding": "6f7aa4f107524170274beb0aa0c6389654e75b15815fe88570381afdcec02f9c"
+    }
+  ],
+  "ERP.07": [
+    {
+      "objective": "Verify in ERP Integration — Total quantities or values reconcile after transfer",
+      "applicability": "Within ERP Integration, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Total quantities or values reconcile after transfer",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Total quantities or values reconcile after transfer",
+      "required_evidence": "Variance report by source",
+      "verification": "Match dated Variance report by source to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct field mappings or retry handling and reconcile source and destination totals. Confirm the correction against Variance report by source",
+      "retest": "Obtain fresh Variance report by source for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ERP.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ERP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variance report by source",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ERP.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ERP.07.",
+      "legacy_binding": "f6d6edabe836da73fccfa5746321d794d145c5413fd4bc6d51b30e590cab6b02"
+    }
+  ]
+}

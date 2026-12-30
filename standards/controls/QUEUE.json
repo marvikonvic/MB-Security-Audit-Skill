@@ -1,0 +1,66 @@
+{
+  "QUEUE.01": [
+    {
+      "objective": "Verify in RabbitMQ — Producers and consumers have justified permissions",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Producers and consumers have justified permissions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Producers and consumers have justified permissions",
+      "required_evidence": "Producer and consumer grants",
+      "verification": "Match dated Producer and consumer grants to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile broker grants and assign an owner and deadline for pending work. Confirm the correction against Producer and consumer grants",
+      "retest": "Obtain fresh Producer and consumer grants for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "QUEUE.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/QUEUE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Producer and consumer grants",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for QUEUE.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming QUEUE.01.",
+      "legacy_binding": "f1091d5fdcb28c323116249e9a722bddaad20e229c210414a110ca6657bf44cf"
+    }
+  ],
+  "QUEUE.02": [
+    {
+      "objective": "Verify in RabbitMQ — Unprocessed messages have a deadline and an owner",
+      "applicability": "Within RabbitMQ, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Unprocessed messages have a deadline and an owner",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Unprocessed messages have a deadline and an owner",
+      "required_evidence": "Dead letter ownership and age report",
+      "verification": "Match dated Dead letter ownership and age report to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile broker grants and assign an owner and deadline for pending work. Confirm the correction against Dead letter ownership and age report",
+      "retest": "Obtain fresh Dead letter ownership and age report for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "QUEUE.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/QUEUE.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dead letter ownership and age report",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for QUEUE.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming QUEUE.02.",
+      "legacy_binding": "8e5877abcd9f1e05aff935179ae8f28b3617993769d1c45c64a70e4d3c05e5be"
+    }
+  ]
+}

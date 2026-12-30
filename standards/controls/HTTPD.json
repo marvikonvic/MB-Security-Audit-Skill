@@ -1,0 +1,226 @@
+{
+  "HTTPD.01": [
+    {
+      "objective": "Verify in Apache — Enabled modules have business justification",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Enabled modules have business justification",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Enabled modules have business justification",
+      "required_evidence": "Module inventory",
+      "verification": "Match dated Module inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct module, handler or worker settings against the approved host configuration. Confirm the correction against Module inventory",
+      "retest": "Obtain fresh Module inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HTTPD.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Module inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.01.",
+      "legacy_binding": "a4ede32caa71923ebf587c9625064bd5633001ea9d05ad838cbc996f96daf274"
+    }
+  ],
+  "HTTPD.02": [
+    {
+      "objective": "Verify in Apache — Directory indexes require explicit publication",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Directory indexes require explicit publication",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Directory indexes require explicit publication",
+      "required_evidence": "Directory approval",
+      "verification": "Match dated Directory approval to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct module, handler or worker settings against the approved host configuration. Confirm the correction against Directory approval",
+      "retest": "Obtain fresh Directory approval for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HTTPD.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Directory approval",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.02.",
+      "legacy_binding": "a1dc2fd989fde2bc4d1a60e0ae9a561ee7c6998a2b1444de8ff1e8d3a6e41be1"
+    }
+  ],
+  "HTTPD.03": [
+    {
+      "objective": "Verify in Apache — Handler assignments match content types",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Handler assignments match content types",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Handler assignments match content types",
+      "required_evidence": "Handler map",
+      "verification": "Match dated Handler map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct module, handler or worker settings against the approved host configuration. Confirm the correction against Handler map",
+      "retest": "Obtain fresh Handler map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HTTPD.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Handler map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.03.",
+      "legacy_binding": "15c540135b3f49f8225486d354db999123f2cba67b5c9604b7f52dea8235aa40"
+    }
+  ],
+  "HTTPD.04": [
+    {
+      "objective": "Verify in Apache — Server status output has restricted readership",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Server status output has restricted readership",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Server status output has restricted readership",
+      "required_evidence": "Access roster",
+      "verification": "Match dated Access roster to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct module, handler or worker settings against the approved host configuration. Confirm the correction against Access roster",
+      "retest": "Obtain fresh Access roster for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HTTPD.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Access roster",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.04.",
+      "legacy_binding": "0569487c5f122d38dbfa1e6316b56ca1260c046223de3fcb4bf579119f70e483"
+    }
+  ],
+  "HTTPD.05": [
+    {
+      "objective": "Verify in Apache — Worker ceilings account for tenant load",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Worker ceilings account for tenant load",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Worker ceilings account for tenant load",
+      "required_evidence": "Capacity worksheet",
+      "verification": "Match dated Capacity worksheet to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct module, handler or worker settings against the approved host configuration. Confirm the correction against Capacity worksheet",
+      "retest": "Obtain fresh Capacity worksheet for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HTTPD.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity worksheet",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.05.",
+      "legacy_binding": "179f89786f576742d31c00b8765451066c9cbae36a7effb9177666a6b473821f"
+    }
+  ],
+  "HTTPD.06": [
+    {
+      "objective": "Verify in Apache — Alias changes include boundary review",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Alias changes include boundary review",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Alias changes include boundary review",
+      "required_evidence": "Alias register",
+      "verification": "Match dated Alias register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct module, handler or worker settings against the approved host configuration. Confirm the correction against Alias register",
+      "retest": "Obtain fresh Alias register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HTTPD.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Alias register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.06.",
+      "legacy_binding": "470536a7c67b2a5b9c6c2d2b9219a56b7a3dc6a9129ed4258c2939911e9ef952"
+    }
+  ],
+  "HTTPD.07": [
+    {
+      "objective": "Verify in Apache — Error pages exclude internal identifiers",
+      "applicability": "Within Apache, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Error pages exclude internal identifiers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Error pages exclude internal identifiers",
+      "required_evidence": "Error page approval",
+      "verification": "Match dated Error page approval to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct module, handler or worker settings against the approved host configuration. Confirm the correction against Error page approval",
+      "retest": "Obtain fresh Error page approval for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HTTPD.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/HTTPD.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Error page approval",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for HTTPD.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HTTPD.07.",
+      "legacy_binding": "451789b4d1c412b68f8d8a220a9ec9258b1fb611c69a0d91816e6855e99ca1a2"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "OIDC.01": [
+    {
+      "objective": "Verify in OAuth2 and OpenID Connect — Clients register exact callback destinations",
+      "applicability": "Within OAuth2 and OpenID Connect, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Clients register exact callback destinations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Clients register exact callback destinations",
+      "required_evidence": "Client metadata",
+      "verification": "Match dated Client metadata to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the client registration or grant policy and retire obsolete authorizations. Confirm the correction against Client metadata",
+      "retest": "Obtain fresh Client metadata for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OIDC.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client metadata",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.01.",
+      "legacy_binding": "b0ed3e1bc4f4517383a5b224b26f6bf147973bcf2b79f07df51a410852a2ba93"
+    }
+  ],
+  "OIDC.02": [
+    {
+      "objective": "Verify in OAuth2 and OpenID Connect — Issuer relationships have named approvers",
+      "applicability": "Within OAuth2 and OpenID Connect, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Issuer relationships have named approvers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Issuer relationships have named approvers",
+      "required_evidence": "Trust registry",
+      "verification": "Match dated Trust registry to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the client registration or grant policy and retire obsolete authorizations. Confirm the correction against Trust registry",
+      "retest": "Obtain fresh Trust registry for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OIDC.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Trust registry",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.02.",
+      "legacy_binding": "42b0b68adb11302b191c0776bb2523e5301f5b65464be80b3164a0be9abcd9ea"
+    }
+  ],
+  "OIDC.03": [
+    {
+      "objective": "Verify in OAuth2 and OpenID Connect — Audience assignments match consuming services",
+      "applicability": "Within OAuth2 and OpenID Connect, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Audience assignments match consuming services",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Audience assignments match consuming services",
+      "required_evidence": "Audience map",
+      "verification": "Match dated Audience map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the client registration or grant policy and retire obsolete authorizations. Confirm the correction against Audience map",
+      "retest": "Obtain fresh Audience map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OIDC.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Audience map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.03.",
+      "legacy_binding": "61e842e41a00c67b7cb1735e36afe4d9d35ec4bb97c763a64a3971bec4adcd30"
+    }
+  ],
+  "OIDC.04": [
+    {
+      "objective": "Verify in OAuth2 and OpenID Connect — Public clients require proof of authorization request binding",
+      "applicability": "Within OAuth2 and OpenID Connect, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Public clients require proof of authorization request binding",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Public clients require proof of authorization request binding",
+      "required_evidence": "Client policy",
+      "verification": "Match dated Client policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the client registration or grant policy and retire obsolete authorizations. Confirm the correction against Client policy",
+      "retest": "Obtain fresh Client policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OIDC.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Client policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.04.",
+      "legacy_binding": "9aac52a87dfd58ad9a68e55ff90c93675e6a2237e4fbb69c494653262b237aba"
+    }
+  ],
+  "OIDC.05": [
+    {
+      "objective": "Verify in OAuth2 and OpenID Connect — Refresh grants expire after inactivity",
+      "applicability": "Within OAuth2 and OpenID Connect, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Refresh grants expire after inactivity",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Refresh grants expire after inactivity",
+      "required_evidence": "Lifetime policy",
+      "verification": "Match dated Lifetime policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the client registration or grant policy and retire obsolete authorizations. Confirm the correction against Lifetime policy",
+      "retest": "Obtain fresh Lifetime policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OIDC.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Lifetime policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.05.",
+      "legacy_binding": "a28fe2497f066e7cbc714eb52fce0c668dd4fdb4aca7d35d92955a8b7b61f993"
+    }
+  ],
+  "OIDC.06": [
+    {
+      "objective": "Verify in OAuth2 and OpenID Connect — Consent screens match requested scopes",
+      "applicability": "Within OAuth2 and OpenID Connect, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Consent screens match requested scopes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Consent screens match requested scopes",
+      "required_evidence": "Consent review",
+      "verification": "Match dated Consent review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the client registration or grant policy and retire obsolete authorizations. Confirm the correction against Consent review",
+      "retest": "Obtain fresh Consent review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OIDC.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Consent review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.06.",
+      "legacy_binding": "5a5ecb99cb7286c1fe6a732f8db260745dbead73942f96942f7c34a69a2c1902"
+    }
+  ],
+  "OIDC.07": [
+    {
+      "objective": "Verify in OAuth2 and OpenID Connect — Provider retirement includes grant revocation",
+      "applicability": "Within OAuth2 and OpenID Connect, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Provider retirement includes grant revocation",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Provider retirement includes grant revocation",
+      "required_evidence": "Exit record",
+      "verification": "Match dated Exit record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Update the client registration or grant policy and retire obsolete authorizations. Confirm the correction against Exit record",
+      "retest": "Obtain fresh Exit record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OIDC.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OIDC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Exit record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OIDC.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OIDC.07.",
+      "legacy_binding": "0705e8e0758c56b9efc0ca7dfc529409dc9baf8f0f304a8fbde9fd73d072a45b"
+    }
+  ]
+}

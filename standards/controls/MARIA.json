@@ -1,0 +1,226 @@
+{
+  "MARIA.01": [
+    {
+      "objective": "Verify in MariaDB — Administrative authentication plugins have approval",
+      "applicability": "Within MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Administrative authentication plugins have approval",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Administrative authentication plugins have approval",
+      "required_evidence": "Plugin inventory",
+      "verification": "Match dated Plugin inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct database roles or durability settings and reconcile retained records. Confirm the correction against Plugin inventory",
+      "retest": "Obtain fresh Plugin inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARIA.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Plugin inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.01.",
+      "legacy_binding": "c9aaa79d754d8b8f956e8ff6e844b975872af17baed9328ea5b9f11e5bd0561a"
+    }
+  ],
+  "MARIA.02": [
+    {
+      "objective": "Verify in MariaDB — Galera members match approved nodes",
+      "applicability": "Within MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Galera members match approved nodes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Galera members match approved nodes",
+      "required_evidence": "Membership record",
+      "verification": "Match dated Membership record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct database roles or durability settings and reconcile retained records. Confirm the correction against Membership record",
+      "retest": "Obtain fresh Membership record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARIA.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Membership record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.02.",
+      "legacy_binding": "6cc97b61f913be8b97b0b85aba0fb1143561032bd1fac9942006c6fea1c23c0a"
+    }
+  ],
+  "MARIA.03": [
+    {
+      "objective": "Verify in MariaDB — Replication users have distinct identities",
+      "applicability": "Within MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Replication users have distinct identities",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Replication users have distinct identities",
+      "required_evidence": "User register",
+      "verification": "Match dated User register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct database roles or durability settings and reconcile retained records. Confirm the correction against User register",
+      "retest": "Obtain fresh User register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARIA.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "User register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.03.",
+      "legacy_binding": "1aab2dbd9ea4b9731f40424e32dd39fd4027ba6b436f86e4bc8349de1aafd050"
+    }
+  ],
+  "MARIA.04": [
+    {
+      "objective": "Verify in MariaDB — Audit events include privilege changes",
+      "applicability": "Within MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Audit events include privilege changes",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Audit events include privilege changes",
+      "required_evidence": "Audit sample",
+      "verification": "Match dated Audit sample to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct database roles or durability settings and reconcile retained records. Confirm the correction against Audit sample",
+      "retest": "Obtain fresh Audit sample for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARIA.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Audit sample",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.04.",
+      "legacy_binding": "061b94942f7cc3ddaac9d1dc0d5bf15aec38d927baf0b1225c4bd5bcd6895538"
+    }
+  ],
+  "MARIA.05": [
+    {
+      "objective": "Verify in MariaDB — Storage engines meet durability policy",
+      "applicability": "Within MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Storage engines meet durability policy",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Storage engines meet durability policy",
+      "required_evidence": "Engine matrix",
+      "verification": "Match dated Engine matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct database roles or durability settings and reconcile retained records. Confirm the correction against Engine matrix",
+      "retest": "Obtain fresh Engine matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARIA.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Engine matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.05.",
+      "legacy_binding": "45172cdcb834aed49c0827c0ad3217acba888391de0042ea5a32f455b82c6a24"
+    }
+  ],
+  "MARIA.06": [
+    {
+      "objective": "Verify in MariaDB — Schema changes preserve role assignments",
+      "applicability": "Within MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Schema changes preserve role assignments",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Schema changes preserve role assignments",
+      "required_evidence": "Migration review",
+      "verification": "Match dated Migration review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct database roles or durability settings and reconcile retained records. Confirm the correction against Migration review",
+      "retest": "Obtain fresh Migration review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARIA.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Migration review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.06.",
+      "legacy_binding": "eb52fe95c2057276dd452fdc6b4f331a62da4e61bee9ab17dfed9e74247a502a"
+    }
+  ],
+  "MARIA.07": [
+    {
+      "objective": "Verify in MariaDB — Historical table versions respect deletion deadlines",
+      "applicability": "Within MariaDB, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Historical table versions respect deletion deadlines",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Historical table versions respect deletion deadlines",
+      "required_evidence": "History policy",
+      "verification": "Match dated History policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct database roles or durability settings and reconcile retained records. Confirm the correction against History policy",
+      "retest": "Obtain fresh History policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARIA.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/MARIA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "History policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARIA.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARIA.07.",
+      "legacy_binding": "c5306ec3e0ed7d8efeecce0ee3213c1b6f3e3c6aa5a747d14be9f6a69640cc49"
+    }
+  ]
+}

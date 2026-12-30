@@ -1,0 +1,230 @@
+{
+  "VCL.01": [
+    {
+      "objective": "Verify in Varnish — Cache keys account for language and tenant",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cache keys account for language and tenant",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cache keys account for language and tenant",
+      "required_evidence": "Variation matrix",
+      "verification": "Match dated Variation matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct cache variation or invalidation rules and retain separate user and tenant results. Confirm the correction against Variation matrix",
+      "retest": "Obtain fresh Variation matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VCL.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variation matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.01.",
+      "legacy_binding": "d7d137ed251839b62a8e0d5debff07e2c19bbee769221126ae63235555b08a59"
+    }
+  ],
+  "VCL.02": [
+    {
+      "objective": "Verify in Varnish — Grace windows respect content expiry",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Grace windows respect content expiry",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Grace windows respect content expiry",
+      "required_evidence": "Grace policy",
+      "verification": "Match dated Grace policy to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct cache variation or invalidation rules and retain separate user and tenant results. Confirm the correction against Grace policy",
+      "retest": "Obtain fresh Grace policy for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VCL.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Grace policy",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.02.",
+      "legacy_binding": "0a75beb2c899a2d4daea581c13adc734272e1e1b912c8435a70e64c19958979e"
+    }
+  ],
+  "VCL.03": [
+    {
+      "objective": "Verify in Varnish — Cookie handling preserves personalization boundaries",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cookie handling preserves personalization boundaries",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cookie handling preserves personalization boundaries",
+      "required_evidence": "Cookie classification",
+      "verification": "Match dated Cookie classification to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct cache variation or invalidation rules and retain separate user and tenant results. Confirm the correction against Cookie classification",
+      "retest": "Obtain fresh Cookie classification for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VCL.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.21",
+        "MAG.11",
+        "CF.03"
+      ],
+      "evidence_example": "Cookie classification",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.03.",
+      "legacy_binding": "04e25181d7287a9fccb0014b37f37f1a83e44947a4be1140e911d352153f2678"
+    }
+  ],
+  "VCL.04": [
+    {
+      "objective": "Verify in Varnish — Purge requests are attributable to a service",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Purge requests are attributable to a service",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Purge requests are attributable to a service",
+      "required_evidence": "Purge log",
+      "verification": "Match dated Purge log to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct cache variation or invalidation rules and retain separate user and tenant results. Confirm the correction against Purge log",
+      "retest": "Obtain fresh Purge log for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VCL.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Purge log",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.04.",
+      "legacy_binding": "78b675a5b12e1ffb0f2aae5ac3c7719a87de5086e503c3d6eb7acb4f4dcba395"
+    }
+  ],
+  "VCL.05": [
+    {
+      "objective": "Verify in Varnish — Cache warming excludes authenticated content",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cache warming excludes authenticated content",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cache warming excludes authenticated content",
+      "required_evidence": "Warm list",
+      "verification": "Match dated Warm list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct cache variation or invalidation rules and retain separate user and tenant results. Confirm the correction against Warm list",
+      "retest": "Obtain fresh Warm list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VCL.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Warm list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.05.",
+      "legacy_binding": "9272a6a5c2657ebd0f65289d5d5c26006bd7f864d592981c8d515b35b2d70955"
+    }
+  ],
+  "VCL.06": [
+    {
+      "objective": "Verify in Varnish — Backend changes invalidate affected objects",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Backend changes invalidate affected objects",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Backend changes invalidate affected objects",
+      "required_evidence": "Change record",
+      "verification": "Match dated Change record to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct cache variation or invalidation rules and retain separate user and tenant results. Confirm the correction against Change record",
+      "retest": "Obtain fresh Change record for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VCL.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Change record",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.06.",
+      "legacy_binding": "0a379bd1406c5e7050695ddc4bc661be70f3bce3dc3b4ae3ec636934110b81c2"
+    }
+  ],
+  "VCL.07": [
+    {
+      "objective": "Verify in Varnish — Diagnostic headers follow disclosure rules",
+      "applicability": "Within Varnish, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Diagnostic headers follow disclosure rules",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Diagnostic headers follow disclosure rules",
+      "required_evidence": "Header sample",
+      "verification": "Match dated Header sample to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Correct cache variation or invalidation rules and retain separate user and tenant results. Confirm the correction against Header sample",
+      "retest": "Obtain fresh Header sample for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "VCL.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/VCL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Header sample",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for VCL.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming VCL.07.",
+      "legacy_binding": "60547ea6d9567e55d12be834e6f33be4342448dfef2e0c13790c56b5a792ee52"
+    }
+  ]
+}

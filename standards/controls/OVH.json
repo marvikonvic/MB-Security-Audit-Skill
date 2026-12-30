@@ -1,0 +1,226 @@
+{
+  "OVH.01": [
+    {
+      "objective": "Verify in OVH Infrastructure — Provider contacts include a recovery delegate",
+      "applicability": "Within OVH Infrastructure, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Provider contacts include a recovery delegate",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Provider contacts include a recovery delegate",
+      "required_evidence": "Contact roster",
+      "verification": "Match dated Contact roster to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile provider assignments and escalation records with the infrastructure owner. Confirm the correction against Contact roster",
+      "retest": "Obtain fresh Contact roster for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OVH.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Contact roster",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.01.",
+      "legacy_binding": "075fce16d96b6ac1d9adccc8c771d38ff59b327a670e8caba0402479959e6b09"
+    }
+  ],
+  "OVH.02": [
+    {
+      "objective": "Verify in OVH Infrastructure — Console rescue access has an approver",
+      "applicability": "Within OVH Infrastructure, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Console rescue access has an approver",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Console rescue access has an approver",
+      "required_evidence": "Rescue procedure",
+      "verification": "Match dated Rescue procedure to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile provider assignments and escalation records with the infrastructure owner. Confirm the correction against Rescue procedure",
+      "retest": "Obtain fresh Rescue procedure for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OVH.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rescue procedure",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.02.",
+      "legacy_binding": "8246e4524f7fe93e16514b47673d64c2bc48c9405803e0f1ee2b1ed8655f1737"
+    }
+  ],
+  "OVH.03": [
+    {
+      "objective": "Verify in OVH Infrastructure — Snapshot access is separately delegated",
+      "applicability": "Within OVH Infrastructure, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Snapshot access is separately delegated",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Snapshot access is separately delegated",
+      "required_evidence": "Entitlement list",
+      "verification": "Match dated Entitlement list to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile provider assignments and escalation records with the infrastructure owner. Confirm the correction against Entitlement list",
+      "retest": "Obtain fresh Entitlement list for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OVH.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Entitlement list",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.03.",
+      "legacy_binding": "a59816f60fea72172e89b8e340c036b6f0aa507fcc75723a81088001a8b9f4a4"
+    }
+  ],
+  "OVH.04": [
+    {
+      "objective": "Verify in OVH Infrastructure — Public IP reassignments require handover",
+      "applicability": "Within OVH Infrastructure, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Public IP reassignments require handover",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Public IP reassignments require handover",
+      "required_evidence": "Allocation history",
+      "verification": "Match dated Allocation history to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile provider assignments and escalation records with the infrastructure owner. Confirm the correction against Allocation history",
+      "retest": "Obtain fresh Allocation history for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OVH.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Allocation history",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.04.",
+      "legacy_binding": "e63422d24c35fb24c48398e76ec9a59342044a779fc3884880b94cd41f16a01e"
+    }
+  ],
+  "OVH.05": [
+    {
+      "objective": "Verify in OVH Infrastructure — Provider alerts reach a monitored mailbox",
+      "applicability": "Within OVH Infrastructure, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Provider alerts reach a monitored mailbox",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Provider alerts reach a monitored mailbox",
+      "required_evidence": "Alert receipt",
+      "verification": "Match dated Alert receipt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile provider assignments and escalation records with the infrastructure owner. Confirm the correction against Alert receipt",
+      "retest": "Obtain fresh Alert receipt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OVH.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Alert receipt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.05.",
+      "legacy_binding": "33cf776df4d3abbf5bffc206ba19e6dc94387a93b46b14af48ab1b10fa4db526"
+    }
+  ],
+  "OVH.06": [
+    {
+      "objective": "Verify in OVH Infrastructure — Service renewal risks have a named owner",
+      "applicability": "Within OVH Infrastructure, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Service renewal risks have a named owner",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Service renewal risks have a named owner",
+      "required_evidence": "Renewal calendar",
+      "verification": "Match dated Renewal calendar to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile provider assignments and escalation records with the infrastructure owner. Confirm the correction against Renewal calendar",
+      "retest": "Obtain fresh Renewal calendar for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OVH.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Renewal calendar",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.06.",
+      "legacy_binding": "b4df2d2b7865696b6279e3fdd33ba80334a9c3d2a778e9f1a592672e2fe9c827"
+    }
+  ],
+  "OVH.07": [
+    {
+      "objective": "Verify in OVH Infrastructure — Terminated server disks have disposal records",
+      "applicability": "Within OVH Infrastructure, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Terminated server disks have disposal records",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Terminated server disks have disposal records",
+      "required_evidence": "Closure ticket",
+      "verification": "Match dated Closure ticket to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile provider assignments and escalation records with the infrastructure owner. Confirm the correction against Closure ticket",
+      "retest": "Obtain fresh Closure ticket for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "OVH.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/OVH.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Closure ticket",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for OVH.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming OVH.07.",
+      "legacy_binding": "34d8f63a66aaac9793760b35be3d2d3c46d6828d129b1a2390bcd7f371975a68"
+    }
+  ]
+}

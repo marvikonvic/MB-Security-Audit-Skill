@@ -50,6 +50,7 @@ def parser_for(command):
         parser.add_argument("mode", choices=procedures.ROUTES)
         parser.add_argument("--control", action="append", default=[])
         parser.add_argument("--standard", action="append", default=[])
+        parser.add_argument("--control-version")
         parser.add_argument("--examples", action="store_true")
         return parser
     if command in VIEWS:
@@ -185,6 +186,8 @@ def assessment(args, read):
                             warnings=response.get("evidence_conflicts", []),
                             language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)
     save(args.out/"policy.json", decision)
+    if response["precision"].get("reassessment"):
+        print("Criteria changed. Reassess affected decisions in precision.json.", file=sys.stderr)
     distribution(args.out, redact(result), settings, safe_label(args.reviewer))
     if response["plugins"]:
         save(args.out/"plugins.json", response["plugins"])
@@ -248,7 +251,7 @@ def run(argv):
         if isinstance(path, Path):
             checked_path(path)
     if command == "context":
-        print(procedures.procedure(args.mode, args.context, args.control, args.standard, args.examples))
+        print(procedures.procedure(args.mode, args.context, args.control, args.standard, args.examples, args.control_version))
         return 0
     if command in VIEWS:
         verify(args.folder, args.anchor)

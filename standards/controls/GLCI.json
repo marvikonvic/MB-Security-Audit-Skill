@@ -1,0 +1,228 @@
+{
+  "GLCI.01": [
+    {
+      "objective": "Verify in GitLab CI/CD — Protected variables have environment scope",
+      "applicability": "Within GitLab CI/CD, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Protected variables have environment scope",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Protected variables have environment scope",
+      "required_evidence": "Variable metadata",
+      "verification": "Match dated Variable metadata to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit pipeline variables, runners and artifacts to approved environments and projects. Confirm the correction against Variable metadata",
+      "retest": "Obtain fresh Variable metadata for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GLCI.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Variable metadata",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.01.",
+      "legacy_binding": "3d5a54afce75cdfe51fd6df3f2017788882a09923c63e4381fa3ac74c8c594b8"
+    }
+  ],
+  "GLCI.02": [
+    {
+      "objective": "Verify in GitLab CI/CD — Runner tags separate project trust levels",
+      "applicability": "Within GitLab CI/CD, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Runner tags separate project trust levels",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Runner tags separate project trust levels",
+      "required_evidence": "Runner assignment",
+      "verification": "Match dated Runner assignment to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit pipeline variables, runners and artifacts to approved environments and projects. Confirm the correction against Runner assignment",
+      "retest": "Obtain fresh Runner assignment for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GLCI.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Runner assignment",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.02.",
+      "legacy_binding": "93aabc5ddeee89319059143c0806fda56303fbc36a54fe06b8e826a5fd180cca"
+    }
+  ],
+  "GLCI.03": [
+    {
+      "objective": "Verify in GitLab CI/CD — Job token access has an explicit project list",
+      "applicability": "Within GitLab CI/CD, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Job token access has an explicit project list",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Job token access has an explicit project list",
+      "required_evidence": "Project authorization",
+      "verification": "Match dated Project authorization to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit pipeline variables, runners and artifacts to approved environments and projects. Confirm the correction against Project authorization",
+      "retest": "Obtain fresh Project authorization for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GLCI.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Project authorization",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.03.",
+      "legacy_binding": "f7bcb44b61498574d9640735194a91acdf51772ff4c4d077de9c4679e84cea41"
+    }
+  ],
+  "GLCI.04": [
+    {
+      "objective": "Verify in GitLab CI/CD — Remote includes have approved revisions",
+      "applicability": "Within GitLab CI/CD, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Remote includes have approved revisions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Remote includes have approved revisions",
+      "required_evidence": "Include inventory",
+      "verification": "Match dated Include inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit pipeline variables, runners and artifacts to approved environments and projects. Confirm the correction against Include inventory",
+      "retest": "Obtain fresh Include inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GLCI.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "CI.03"
+      ],
+      "evidence_example": "Include inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.04.",
+      "legacy_binding": "61ed59336cbd1e0fe8ed3447af7d931babf15ebbf5d8bfd078fa34134578fe43"
+    }
+  ],
+  "GLCI.05": [
+    {
+      "objective": "Verify in GitLab CI/CD — Deployment freezes cover protected environments",
+      "applicability": "Within GitLab CI/CD, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Deployment freezes cover protected environments",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Deployment freezes cover protected environments",
+      "required_evidence": "Freeze calendar",
+      "verification": "Match dated Freeze calendar to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit pipeline variables, runners and artifacts to approved environments and projects. Confirm the correction against Freeze calendar",
+      "retest": "Obtain fresh Freeze calendar for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GLCI.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Freeze calendar",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.05.",
+      "legacy_binding": "53826c50b8152a6649f5913a464e3c3ccb49b02c3bdb62abbbea8037dc8f0b4d"
+    }
+  ],
+  "GLCI.06": [
+    {
+      "objective": "Verify in GitLab CI/CD — Child pipelines inherit approved permissions",
+      "applicability": "Within GitLab CI/CD, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Child pipelines inherit approved permissions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Child pipelines inherit approved permissions",
+      "required_evidence": "Pipeline review",
+      "verification": "Match dated Pipeline review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit pipeline variables, runners and artifacts to approved environments and projects. Confirm the correction against Pipeline review",
+      "retest": "Obtain fresh Pipeline review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GLCI.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Pipeline review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.06.",
+      "legacy_binding": "bf236a7dbbfac5cefc799800a639f51993ac07f941bc259075030420516cef8d"
+    }
+  ],
+  "GLCI.07": [
+    {
+      "objective": "Verify in GitLab CI/CD — Artifact readers match project membership",
+      "applicability": "Within GitLab CI/CD, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Artifact readers match project membership",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Artifact readers match project membership",
+      "required_evidence": "Access export",
+      "verification": "Match dated Access export to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Limit pipeline variables, runners and artifacts to approved environments and projects. Confirm the correction against Access export",
+      "retest": "Obtain fresh Access export for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "GLCI.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/GLCI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Access export",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for GLCI.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming GLCI.07.",
+      "legacy_binding": "0e421ead2f7fa1430c95bd72c565675f43d8e29e99997d38cf61eea552516ed3"
+    }
+  ]
+}

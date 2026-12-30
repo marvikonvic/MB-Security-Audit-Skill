@@ -1,0 +1,226 @@
+{
+  "ELASTIC.01": [
+    {
+      "objective": "Verify in Elasticsearch — Data streams have a lifecycle owner",
+      "applicability": "Within Elasticsearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Data streams have a lifecycle owner",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Data streams have a lifecycle owner",
+      "required_evidence": "Stream inventory",
+      "verification": "Match dated Stream inventory to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align index lifecycle and access grants with the retention register. Confirm the correction against Stream inventory",
+      "retest": "Obtain fresh Stream inventory for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ELASTIC.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Stream inventory",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.01.",
+      "legacy_binding": "6cc9eb347de24cd2efdcbd05d559fb9087c760174c6aa5477b96f418a30e3618"
+    }
+  ],
+  "ELASTIC.02": [
+    {
+      "objective": "Verify in Elasticsearch — Cold tier access matches live tier restrictions",
+      "applicability": "Within Elasticsearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cold tier access matches live tier restrictions",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cold tier access matches live tier restrictions",
+      "required_evidence": "Tier comparison",
+      "verification": "Match dated Tier comparison to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align index lifecycle and access grants with the retention register. Confirm the correction against Tier comparison",
+      "retest": "Obtain fresh Tier comparison for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ELASTIC.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Tier comparison",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.02.",
+      "legacy_binding": "8e578b25ca1aa77e7974a296f95c6e61a7c6992237791057a9115af7f65f8787"
+    }
+  ],
+  "ELASTIC.03": [
+    {
+      "objective": "Verify in Elasticsearch — API key grants expire on schedule",
+      "applicability": "Within Elasticsearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "API key grants expire on schedule",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — API key grants expire on schedule",
+      "required_evidence": "Expiry report",
+      "verification": "Match dated Expiry report to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align index lifecycle and access grants with the retention register. Confirm the correction against Expiry report",
+      "retest": "Obtain fresh Expiry report for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ELASTIC.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Expiry report",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.03.",
+      "legacy_binding": "015824a9da25b825d50c40cd7d884737fcf184f0af2d2882f45c96b30bfd4071"
+    }
+  ],
+  "ELASTIC.04": [
+    {
+      "objective": "Verify in Elasticsearch — Cross cluster aliases have documented readers",
+      "applicability": "Within Elasticsearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Cross cluster aliases have documented readers",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Cross cluster aliases have documented readers",
+      "required_evidence": "Reader matrix",
+      "verification": "Match dated Reader matrix to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align index lifecycle and access grants with the retention register. Confirm the correction against Reader matrix",
+      "retest": "Obtain fresh Reader matrix for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ELASTIC.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Reader matrix",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.04.",
+      "legacy_binding": "464751c7e3859e249afb528ed28cd5b3dbaebf6642de073f9cf04268f6648188"
+    }
+  ],
+  "ELASTIC.05": [
+    {
+      "objective": "Verify in Elasticsearch — Restored indices inherit deletion obligations",
+      "applicability": "Within Elasticsearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Restored indices inherit deletion obligations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Restored indices inherit deletion obligations",
+      "required_evidence": "Restore checklist",
+      "verification": "Match dated Restore checklist to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align index lifecycle and access grants with the retention register. Confirm the correction against Restore checklist",
+      "retest": "Obtain fresh Restore checklist for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ELASTIC.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Restore checklist",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.05.",
+      "legacy_binding": "770428d169af133c6d481968cb098c890d0f0eb481f6d9316764363fff077e1a"
+    }
+  ],
+  "ELASTIC.06": [
+    {
+      "objective": "Verify in Elasticsearch — Ingest processors omit disallowed fields",
+      "applicability": "Within Elasticsearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Ingest processors omit disallowed fields",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Ingest processors omit disallowed fields",
+      "required_evidence": "Pipeline review",
+      "verification": "Match dated Pipeline review to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align index lifecycle and access grants with the retention register. Confirm the correction against Pipeline review",
+      "retest": "Obtain fresh Pipeline review for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ELASTIC.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Pipeline review",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.06.",
+      "legacy_binding": "f48340e2e7eb60086aed5ddd468a08a18db6ff71e2e3fd70c75f365f2a00419e"
+    }
+  ],
+  "ELASTIC.07": [
+    {
+      "objective": "Verify in Elasticsearch — Legal holds suspend scheduled deletion",
+      "applicability": "Within Elasticsearch, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Legal holds suspend scheduled deletion",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Legal holds suspend scheduled deletion",
+      "required_evidence": "Hold register",
+      "verification": "Match dated Hold register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Align index lifecycle and access grants with the retention register. Confirm the correction against Hold register",
+      "retest": "Obtain fresh Hold register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "ELASTIC.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/ELASTIC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Hold register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for ELASTIC.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming ELASTIC.07.",
+      "legacy_binding": "2603b01578bd5aed3e72ae9cb0893615e5893a8b4df5c0391976abee180adc8e"
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "CPANEL.01": [
+    {
+      "objective": "Verify in cPanel — Provider and customer responsibilities are distinct",
+      "applicability": "Within cPanel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Provider and customer responsibilities are distinct",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Provider and customer responsibilities are distinct",
+      "required_evidence": "Contract and escalation contact",
+      "verification": "Match dated Contract and escalation contact to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile panel assignments and scheduled settings with the hosting agreement. Confirm the correction against Contract and escalation contact",
+      "retest": "Obtain fresh Contract and escalation contact for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CPANEL.01",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Contract and escalation contact",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.01.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.01.",
+      "legacy_binding": "30419a6ebd981e3cf325839c0b4e5cdd44773f0d7d13627152406854b1717e2a"
+    }
+  ],
+  "CPANEL.02": [
+    {
+      "objective": "Verify in cPanel — Additional domains have approved document roots",
+      "applicability": "Within cPanel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Additional domains have approved document roots",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Additional domains have approved document roots",
+      "required_evidence": "Account domain map",
+      "verification": "Match dated Account domain map to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile panel assignments and scheduled settings with the hosting agreement. Confirm the correction against Account domain map",
+      "retest": "Obtain fresh Account domain map for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CPANEL.02",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Account domain map",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.02.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.02.",
+      "legacy_binding": "a147771648965fef1d3138d0e19162aae85f741abfe4148fe9555e34b5152804"
+    }
+  ],
+  "CPANEL.03": [
+    {
+      "objective": "Verify in cPanel — Delegated panel access has an expiry and owner",
+      "applicability": "Within cPanel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Delegated panel access has an expiry and owner",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Delegated panel access has an expiry and owner",
+      "required_evidence": "Redacted team records",
+      "verification": "Match dated Redacted team records to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile panel assignments and scheduled settings with the hosting agreement. Confirm the correction against Redacted team records",
+      "retest": "Obtain fresh Redacted team records for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CPANEL.03",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Redacted team records",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.03.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.03.",
+      "legacy_binding": "7c882c4f4d335e2c7dbb3df151f87017a5a593dfb09fe909e862b5ce593ecb70"
+    }
+  ],
+  "CPANEL.04": [
+    {
+      "objective": "Verify in cPanel — Effective PHP profiles match each application's requirements",
+      "applicability": "Within cPanel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Effective PHP profiles match each application's requirements",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Effective PHP profiles match each application's requirements",
+      "required_evidence": "MultiPHP settings excerpt",
+      "verification": "Match dated MultiPHP settings excerpt to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile panel assignments and scheduled settings with the hosting agreement. Confirm the correction against MultiPHP settings excerpt",
+      "retest": "Obtain fresh MultiPHP settings excerpt for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CPANEL.04",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "MultiPHP settings excerpt",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.04.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.04.",
+      "legacy_binding": "1d27e32ce3e096503d7b3fc08aa69578a03aa40d2380be3ac4bb1299d2b3ed79"
+    }
+  ],
+  "CPANEL.05": [
+    {
+      "objective": "Verify in cPanel — Scheduled tasks target the active application version",
+      "applicability": "Within cPanel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Scheduled tasks target the active application version",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Scheduled tasks target the active application version",
+      "required_evidence": "Account cron register",
+      "verification": "Match dated Account cron register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile panel assignments and scheduled settings with the hosting agreement. Confirm the correction against Account cron register",
+      "retest": "Obtain fresh Account cron register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CPANEL.05",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Account cron register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.05.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.05.",
+      "legacy_binding": "8f455e6d9fe1016957ba10a715da96ec9d563930ca19693d7e6d51de63f4bbf9"
+    }
+  ],
+  "CPANEL.06": [
+    {
+      "objective": "Verify in cPanel — Automatic email forwarding uses approved destinations",
+      "applicability": "Within cPanel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Automatic email forwarding uses approved destinations",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Automatic email forwarding uses approved destinations",
+      "required_evidence": "Forwarding rule register",
+      "verification": "Match dated Forwarding rule register to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile panel assignments and scheduled settings with the hosting agreement. Confirm the correction against Forwarding rule register",
+      "retest": "Obtain fresh Forwarding rule register for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CPANEL.06",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Forwarding rule register",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.06.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.06.",
+      "legacy_binding": "33103948909f27d4f2299af6b2dba6d0b170da29c9d71c4dc8f1e753fcdc0c1b"
+    }
+  ],
+  "CPANEL.07": [
+    {
+      "objective": "Verify in cPanel — Space and file quotas have thresholds and owners",
+      "applicability": "Within cPanel, include every instance of the operation or asset named in the criterion in the approved scope.",
+      "pass_criteria": "Space and file quotas have thresholds and owners",
+      "warn_criteria": "All mandatory conditions hold but a documented advisory target is missed. Cite target and deviation. Medium impact or lower only.",
+      "fail_criteria": "A verified counterexample contradicts this requirement — Space and file quotas have thresholds and owners",
+      "required_evidence": "Capacity alert confirmation",
+      "verification": "Match dated Capacity alert confirmation to the reviewed revision and scope. Compare each instance against every clause and record exceptions.",
+      "remediation": "Reconcile panel assignments and scheduled settings with the hosting agreement. Confirm the correction against Capacity alert confirmation",
+      "retest": "Obtain fresh Capacity alert confirmation for the corrected revision. Recheck the failed instance and a boundary case, recording actual and expected results.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CPANEL.07",
+      "version": "1.0.0",
+      "status": "provisional",
+      "review_required": true,
+      "last_reviewed": null,
+      "cohort": "P4",
+      "references": [
+        "profiles/CPANEL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Capacity alert confirmation",
+      "insufficient_evidence": "A policy statement alone cannot replace dated proof for CPANEL.07.",
+      "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming CPANEL.07.",
+      "legacy_binding": "29549b454614f1e8e183d4440a7bba4097532e12878dfa83a56c51c982e870b2"
+    }
+  ]
+}
