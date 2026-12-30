@@ -5,7 +5,7 @@ import json
 from tempfile import TemporaryDirectory
 import unittest
 
-from catalog import load_controls
+from catalog import load_controls, load_rows
 from reliability import CATALOG, select_profiles
 from report import ROOT, evaluate, read, validate, write_reports
 from resume import resume
@@ -115,9 +115,14 @@ class ProfileTests(unittest.TestCase):
 
     def test_missing_evidence_column(self):
         path = Path(self.tmp.name) / "S3.md"
-        text = (ROOT / "profiles/S3.md").read_text("utf8")
-        path.write_text(text.replace("Bucket inventory", ""), "utf8")
-        with self.assertRaises(ValueError):
+        source = ROOT / "profiles/S3.md"
+        criterion, evidence = load_rows(source)["S3.01"]
+        original = f"| S3.01 | {criterion} | {evidence} |"
+        empty = f"| S3.01 | {criterion} |  |"
+        text = source.read_text("utf8")
+        self.assertIn(original, text)
+        path.write_text(text.replace(original, empty, 1), "utf8")
+        with self.assertRaisesRegex(ValueError, "missing evidence in S3"):
             load_controls(path)
 
     def test_missing_owner(self):

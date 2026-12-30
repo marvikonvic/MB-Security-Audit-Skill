@@ -1029,7 +1029,7 @@
       "sha256": "78e09e49af926856fccb7c1a577dc3823fa696f95f9df10a2522ea28766442b6"
     },
     "scripts/test_profiles.py": {
-      "sha256": "fd33fb096a2e9afbfda647dbbda5b0e0cedcd6b853a648f393634dc16fc5b94f"
+      "sha256": "ffb259d9ec790ecdb888b559b9f75ba3fb56114d8b8fb31109afd2538b1ad3c4"
     },
     "scripts/test_readiness.py": {
       "sha256": "e90eef5251a00713d38de9752f482ea9f032654e5b7878b1cf6c8c43e374c539"
@@ -1291,7 +1291,7 @@
     }
   },
   "format": 2,
-  "runtime_sha256": "de54ea377193a26ee5f7bfc691aa2d6272a363bb618b254474b8405fd41d7432",
+  "runtime_sha256": "6a3c5d97801c6e6162c9800f830c3451b64fd361d2c963de35d43ab516b3ae27",
   "schemas": {
     "schemas/baseline-v1.schema.json": "bbfcfbe3a1f5d47b0befc819982e63574f3bc7efae643f432e94f36d5505f94a",
     "schemas/baseline.schema.json": "e5d37a006a051e43bec8a97c1b82cc0a5abc8a9969aa3fac136b9806082b52b9",
