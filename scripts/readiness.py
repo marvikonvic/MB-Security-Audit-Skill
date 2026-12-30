@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 
+from private_io import write_new
 from skill_inventory import digest, inspect_files
 from engine_bundle import installed_engine
 from reliability import VERSION, CATALOG, SUPPORTED_CATALOGS
@@ -83,6 +84,13 @@ def upgrades(source):
 def run_checks(args, report):
     checks = report["checks"]
     checks["integrity"] = inspect_files(ROOT, args.manifest_sha256)
+    if not checks["integrity"]["ok"]:
+        report["installation"] = "MODIFIED"
+    else:
+        report["installation"] = "DEVELOPMENT" if (ROOT / ".git").exists() else "UNVERIFIED"
+    if args.release_proof or args.key_sha256:
+        from installation import preflight
+        report["installation"] = preflight(ROOT, args.release_proof, args.key_sha256, args.manifest_sha256)
     if args.command == "integrity" or not checks["integrity"]["ok"]:
         return
     if args.command in ("sdk-info", "ci"):
@@ -109,6 +117,8 @@ def main(argv):
     parser.add_argument("--out", type=Path, help="New JSON file, never overwritten")
     parser.add_argument("--json", action="store_true", help="JSON is the default output")
     if argv[0] != "version":
+        parser.add_argument("--release-proof", type=Path)
+        parser.add_argument("--key-sha256")
         parser.add_argument("--manifest-sha256")
     if argv[0] == "upgrade-check":
         parser.add_argument("--source", type=Path)
@@ -128,9 +138,8 @@ def main(argv):
         report.update(ok=False, error=type(exc).__name__)
     if args.out:
         try:
-            with args.out.open("x", encoding="utf8") as stream:
-                json.dump(report, stream, sort_keys=True)
-        except OSError:
+            write_new(args.out, json.dumps(report, sort_keys=True).encode())
+        except (OSError, ValueError):
             report.update(ok=False, error="OutputUnavailable")
     print(json.dumps(report, sort_keys=True))
     return 0 if report["ok"] else 1

@@ -4,8 +4,12 @@ import csv
 from datetime import date, datetime, timezone
 from pathlib import Path
 import sys
+import subprocess
 import yaml
 import readiness
+from installation import preflight, isolate
+from private_io import checked_path, private_dir, staging
+from provenance import classify, bindings
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 from adapters.shared import review
@@ -48,6 +52,12 @@ def parser_for(command):
     if command not in ("self-test", "validate", "verify", "draft", "migrate", "plan"):
         paths("out")
     if command in ASSESS:
+        parser.add_argument("--offline-strict", action="store_true",
+                            help="Require signed proof, verified inputs and kernel isolation on Linux with python -I")
+        parser.add_argument("--release-proof", type=draft_path)
+        parser.add_argument("--key-sha256")
+        parser.add_argument("--provenance", type=draft_path)
+        parser.add_argument("--provenance-sha256")
         paths("plan", "input")
         parser.add_argument("--approval-request", type=draft_path, help="Record a denied local request from a JSON file")
         paths("exceptions", "baseline", *LAYERS, optional=True)
@@ -191,22 +201,71 @@ def run(argv):
     else:
         args = parser.parse_args(argv[1:])
     args.command = command
+    proof, key = getattr(args, "release_proof", None), getattr(args, "key_sha256", None)
+    if getattr(args, "offline_strict", False):
+        isolate()
+        require(proof and key and args.provenance, "Strict mode requires signed proof and input bindings")
+    if command != "self-test":
+        args.installation = preflight(ROOT, proof, key)
+    for path in vars(args).values():
+        if isinstance(path, Path):
+            checked_path(path)
+    if command == "plan":
+        output = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+        output.add_argument("--out", type=Path, required=True)
+        dest, rest = output.parse_known_args(rest)
+        with staging(dest.out) as pending:
+            return execute(args, [*rest, "--out", str(pending)])
+    if getattr(args, "out", None) and command not in ("migrate", "rollback", "verify"):
+        if command == "draft":
+            args.out = draft_path(args.out)
+        with staging(args.out) as pending:
+            args.out = pending
+            return execute(args)
+    return execute(args)
+
+
+def execute(args, rest=None):
+    command = args.command
     started = datetime.now(timezone.utc).isoformat()
     if hasattr(args, "reviewer") and args.reviewer is not None:
         require(args.reviewer.strip() and len(args.reviewer) <= 100, "Invalid reviewer")
     inputs, events, code = {}, [], 0
+    trust, expected = {}, {}
+    if command in ASSESS:
+        require(bool(args.provenance) == bool(args.provenance_sha256), "Incomplete input provenance")
+        if args.provenance:
+            raw = local_file(args.provenance)
+            expected = bindings(raw, args.provenance_sha256, local_file(args.plan), decode)
+            fields = ("plan", "input", "baseline", "exceptions", "approval_request", *LAYERS)
+            require(set(expected) == {field for field in fields if getattr(args, field)},
+                    "Missing or extra bound inputs")
+            inputs["provenance"] = digest(raw)
 
     def read(key, schema=None):
-        raw = local_file(getattr(args, key))
+        path = getattr(args, key)
+        raw = local_file(path)
+        if expected and expected.get(key) != digest(raw):
+            raise ValueError("Input not bound to approved plan")
+        trust[key] = classify(raw, path.name, expected.get(key), policy=schema == "policy")
+        if expected and trust[key] == "QUARANTINED":
+            raise ValueError("Independent input review required")
         inputs[key] = digest(raw)
         if schema == "policy":
             try:
-                return load_policy(raw)
+                value = load_policy(raw)
+                trust[key] = classify(raw, path.name, expected.get(key), policy=True, parsed=value)
+                if expected and trust[key] == "QUARANTINED":
+                    raise ValueError("Review required")
+                return value
             except ValueError:
                 if b"language" in raw and b"sr" in raw:
                     print("For Serbian use sr-Latn in reporting settings. English is en.", file=sys.stderr)
                 raise
         value = decode(raw.decode("utf-8-sig"))
+        trust[key] = classify(raw, path.name, expected.get(key), parsed=value)
+        if expected and trust[key] == "QUARANTINED":
+            raise ValueError("Independent input review required")
         return validate(schema, value) if schema else value
 
     if command == "self-test":
@@ -228,7 +287,7 @@ def run(argv):
         print("VERIFIED", verify(args.folder, args.anchor, args.out))
         return 0
     if command == "init":
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out/"company.json", read_json(ROOT/"policies/presets.json")["default"])
     elif command == "plan":
         args.out = plan.main(rest)
@@ -237,7 +296,10 @@ def run(argv):
         for key in ("plan", "bundle", "previous"):
             if getattr(args, key):
                 read(key)
-        evidence.export(args.bundle, args.plan, args.out, args.previous)
+        registry = evidence.export(args.bundle, args.plan, args.out, args.previous)
+        for row in registry["records"]:
+            trust[row["id"]] = ("QUARANTINED" if row["instruction_flag"] or row["validation"] != "VALID"
+                                else "UNTRUSTED_EVIDENCE")
     elif command == "continuous-review":
         import continuous_review
         return continuous_review.run(args, started)
@@ -256,7 +318,7 @@ def run(argv):
             require(inputs["summary"] == exchange["summary_sha256"], "Unapproved summary bytes")
             result = commerce.marketplace(passport, decode(raw.decode("utf-8-sig")),
                                           read("plan", "plan"), read("input", "input"), exchange["reviews"])
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out / "extension-passport.json", passport)
         if command == "marketplace-review":
             save(args.out / "marketplace-review.json", result)
@@ -268,7 +330,7 @@ def run(argv):
             read("exceptions", "exceptions") if args.exceptions else None)
         register = read("register")
         result = privacy.review(assessment_result, register)
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out / "privacy-review.json", result)
         for name in ("processing", "ropa", "dpia"):
             save(args.out / (name + ".json"), register[name])
@@ -281,7 +343,7 @@ def run(argv):
             read("exceptions", "exceptions") if args.exceptions else None)
         result = business.review(assessment_result, read("business"))
         require(len(encoded(result)) < 4194304, "Business report exceeds 4 MiB")
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out / "business.json", result)
         with (args.out / "BUSINESS-REVIEW.md").open("xb") as stream:
             stream.write(business.summary(result).encode("utf8"))
@@ -292,24 +354,24 @@ def run(argv):
         result = evidence_review.assess(registry, read("review"), importer)
         inputs["import"] = args.anchor
         result["inputs"] = inputs
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out / "evidence-review.json", result)
     elif command in ASSESS:
         events, code = assessment(args, read)
     elif command == "compare":
         changes = compare(read("before", "report"), read("after", "report"))
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out/"changes.json", changes)
     elif command == "shared":
         result = review(read("source"))
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out/"shared.json", redact(result))
     elif command == "record":
         inputs["prior"] = verify(args.folder, args.anchor)
         require(args.subject.strip() and args.reference.strip(), "Missing record details")
         events.append(dict(action=args.action, subject=safe_label(args.subject), reference=safe_label(args.reference)))
         require(not args.out.resolve().is_relative_to(args.folder.resolve()), "Use a separate event directory")
-        args.out.mkdir(parents=True)
+        private_dir(args.out)
         save(args.out/"event.json", events[0])
     elif command in ("portfolio", "export"):
         from portfolio import build, export
@@ -327,16 +389,18 @@ def run(argv):
         export(args.out, model, images)
     elif command == "draft":
         args.source = draft_path(args.source)
-        if not args.preview:
-            args.out = draft_path(args.out)
         report = read("source", "report")
         payload = draft(args.provider, report, args.jira_key)
         if args.preview:
             count = sum(row["status"] in ("FAIL", "WARN") for row in report["input"]["rows"])
             print("Local preview", args.provider, report["gate"], count, "open")
             return 0
-        args.out.mkdir(mode=0o700, parents=True)
+        private_dir(args.out)
         save(args.out/"draft.json", payload)
+    if trust and command == "import":
+        save(args.out / "input-provenance.json", trust)
+    elif trust:
+        events.append(dict(action="input-provenance", installation=args.installation, sources=trust))
     anchor = seal(args.out, args.reviewer, command, inputs, events, started)
     print("TRAIL", anchor)
     return code
@@ -346,7 +410,7 @@ def main():
     try:
         return run(sys.argv[1:])
     except (ValueError, OSError, csv.Error, IndexError, OverflowError, KeyError, AttributeError,
-            TypeError, RecursionError, yaml.YAMLError) as error:
+            TypeError, RecursionError, subprocess.SubprocessError, yaml.YAMLError) as error:
         print("Command rejected. Check scope, input contract and destination.", type(error).__name__, file=sys.stderr)
         return 3
 

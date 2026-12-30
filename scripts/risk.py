@@ -6,6 +6,7 @@ from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 
+from private_io import private_dir, staging, write_new
 from catalog import load_controls
 from control_quality import distinct
 from evidence_io import decode, local_file
@@ -260,9 +261,10 @@ def main():
         require(len(payload) <= 4194304, "Risk report exceeds history import limit")
         decode(payload)
         document = markdown(result)
-        args.out.mkdir(parents=True, exist_ok=False)
-        (args.out / "risk.json").write_text(payload, encoding="utf8")
-        (args.out / (args.mode + ".md")).write_text(document, encoding="utf8")
+        with staging(args.out) as pending:
+            private_dir(pending)
+            write_new(pending / "risk.json", payload.encode())
+            write_new(pending / (args.mode + ".md"), document.encode())
     except (ValueError, OSError, csv.Error, TypeError, KeyError, IndexError, AttributeError, OverflowError, RecursionError):
         parser.error("Review rejected. Check plan, records, history, dates, sources and output path.")
     print(args.mode, result["score"]["status"], "CI", result["gate"], "Release", result["release_decision"])

@@ -1,7 +1,7 @@
 {
   "module": "core",
   "interface": 1,
-  "release": "3.0.5",
+  "release": "3.0.6",
   "entry": "core/policy.py",
   "compatible": [
     "2.0"

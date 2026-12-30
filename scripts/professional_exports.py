@@ -5,8 +5,7 @@ from hashlib import sha256
 from html import escape
 from io import BytesIO
 import json
-from pathlib import Path
-import tempfile
+from private_io import private_dir, staging, write_new
 from xml.etree import ElementTree as ET
 
 from professional_pdf import pdf
@@ -157,7 +156,7 @@ def office(out, model, images, t):
         book.set_properties({"title": t[model["kind"]], "company": b["company"]})
         header = book.add_format({"bg_color": accent, "font_color": "#FFFFFF", "bold": True, "font_name": family})
         sheets = {}
-        with (out/"report.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+        with (out/"report.csv").open("x", encoding="utf-8-sig", newline="") as stream:
             writer = csv.writer(stream)
             for view, title, columns, rows in sections(model, t):
                 if previous is not view:
@@ -210,16 +209,14 @@ def machine(out, model):
     ET.ElementTree(suite).write(out/"junit.xml", encoding="utf-8", xml_declaration=True)
     sarif = dict(version="2.1.0", runs=[dict(tool=dict(driver=dict(name="MB Security Audit")), results=results)])
     for name, value in (("report.json", model), ("results.sarif", sarif)):
-        (out/name).write_text(json.dumps(value, ensure_ascii=False, indent=2), encoding="utf8")
+        write_new(out/name, json.dumps(value, ensure_ascii=False, indent=2).encode())
 
 
 def export(out, model, images):
     t = labels(model["language"])
     require(not out.exists(), "Choose a new directory")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as temp:
-        folder = Path(temp)/"bundle"
-        folder.mkdir()
+    with staging(out) as folder:
+        private_dir(folder)
         machine(folder, model)
         office(folder, model, images, t)
         (folder/"report.html").write_text(html(model, images, t), encoding="utf8")
@@ -232,4 +229,3 @@ def export(out, model, images):
                     number += 1
                     single = dict(model, kind="passport", groups=[dict(views=[dict(view, tables=passport)])])
                     pdf(folder/f"passport-{number:03}.pdf", single, images, t)
-        folder.rename(out)

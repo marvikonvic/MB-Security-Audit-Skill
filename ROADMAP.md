@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status: planned.** The baseline is v3.0.5. All checkboxes in this cycle describe future work. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.0.6 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -49,13 +49,13 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 
 ### v3.0.6 · Internal Security Hardening & Technical Debt
 
-**Priority: Critical**
+**Priority: Critical** · [Implementation and limitations](docs/hardening.md)
 
-- [ ] Triage all 25 reported Skylos findings (5 security, 1 AI defect, 11 quality and 8 dead code). Recheck incomplete dependency and AI defect coverage. Fix confirmed issues, retain required Python re-exports and dashboard JavaScript, and document each justified exception with evidence, owner and review date. Flag new untriaged findings in CI.
-- [ ] Centralize local file reads and writes. Enforce private directory permissions, approved path boundaries, file size and nesting limits. Reject unsafe symbolic links, Windows junctions and overwrites. Test atomic creation, concurrent writers and interrupted exports.
-- [ ] Classify inputs as `TRUSTED_POLICY`, `VERIFIED_EVIDENCE`, `UNTRUSTED_EVIDENCE` or `QUARANTINED` from independent provenance. Never elevate trust from a document's own label. Cover JSON, YAML, Markdown, HTML, XML, SARIF, logs, comments, metadata, paths, third-party results and prior reports.
-- [ ] Add optional `--offline-strict` with verified process isolation, restricted permissions and installation integrity. Refuse strict execution if network isolation cannot be established. Python network hooks alone are insufficient.
-- [ ] Before sensitive operations verify the signed distribution against an independently pinned key, check module inventory, control and policy hashes and dependency versions. Distinguish official, development and locally modified installations. Test altered files and unexpected modules.
+- [x] Triage all 25 reported Skylos findings (5 security, 1 AI defect, 11 quality and 8 dead code). Recheck incomplete dependency and AI defect coverage. Fix confirmed issues, retain required Python re-exports and dashboard JavaScript, and document each justified exception with evidence, owner and review date. Flag new untriaged findings in CI.
+- [x] Centralize local file reads and writes. Enforce private directory permissions, approved path boundaries, file size and nesting limits. Reject unsafe symbolic links, Windows junctions and overwrites. Test atomic creation, concurrent writers and interrupted exports.
+- [x] Classify inputs as `TRUSTED_POLICY`, `VERIFIED_EVIDENCE`, `UNTRUSTED_EVIDENCE` or `QUARANTINED` from independent provenance. Never elevate trust from a document's own label. Cover JSON, YAML, Markdown, HTML, XML, SARIF, logs, comments, metadata, paths, third-party results and prior reports.
+- [x] Add optional `--offline-strict` with verified process isolation, restricted permissions and installation integrity. Refuse strict execution if network isolation cannot be established. Python network hooks alone are insufficient.
+- [x] Before sensitive operations verify the signed distribution against an independently pinned key, check module inventory, control and policy hashes and dependency versions. Distinguish official, development and locally modified installations. Test altered files and unexpected modules.
 
 ### v3.0.7 · Token Optimization & Progressive Disclosure 2.0
 

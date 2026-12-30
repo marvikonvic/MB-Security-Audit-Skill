@@ -1,12 +1,13 @@
 """Bounded reads of approved local files. Report contents have no authority."""
 import json
-from pathlib import Path, PureWindowsPath
+from pathlib import PureWindowsPath
 import re
 import stat
 
 from report import require, unique
 from reliability import redact
 from evidence_trust import suspicious
+from private_io import checked_path, read_bytes
 
 LIMIT = 4 * 1024 * 1024
 EXTERNAL = {"$ref", "$dynamicref", "$include", "externalpropertyfilereferences",
@@ -14,20 +15,13 @@ EXTERNAL = {"$ref", "$dynamicref", "$include", "externalpropertyfilereferences",
 
 
 def local_file(path):
-    raw = str(path)
-    require(not raw.startswith(("//", "\\\\")) and not re.match(r"^\w+://", raw), "Local files only")
-    path = Path(path)
-    require(path.is_file(), "Expected regular file")
-    with path.open("rb") as stream:
-        data = stream.read(LIMIT + 1)
-    require(len(data) <= LIMIT, "File exceeds 4 MiB")
-    return data
+    return read_bytes(path, LIMIT)
 
 
 def artifact(root, name):
     parts = name.split("/")
     require(len(name) <= 200 and not PureWindowsPath(name).drive, "Invalid relative path")
-    path = root.resolve(strict=True)
+    path = checked_path(root)
     for part in parts:
         require(re.fullmatch(r"[A-Za-z0-9_.-]+", part) and part not in (".", "..")
                 and not part.endswith(".") and not re.fullmatch(

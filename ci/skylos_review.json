@@ -1,0 +1,63 @@
+[
+  {
+    "owner": "CI maintainers",
+    "reviewed": "2026-12-29",
+    "review_by": "2027-03-29",
+    "reason": "Matrix values are fixed hosted Ubuntu, Windows and macOS labels. The dispatch boolean selects one of two hosted macOS labels.",
+    "findings": [
+      "SKY-D295 .github/workflows/ci.yml:51 github-actions-self-hosted-runner"
+    ]
+  },
+  {
+    "owner": "Benchmark maintainers",
+    "reviewed": "2026-12-29",
+    "review_by": "2027-03-29",
+    "reason": "Optional tiktoken 0.14.0 runs only in the separate maintainer environment described in docs/context-budget.md.",
+    "findings": [
+      "SKY-D223 ci/context_budget.py:6 tiktoken"
+    ]
+  },
+  {
+    "owner": "Browser test maintainers",
+    "reviewed": "2026-12-29",
+    "review_by": "2027-03-29",
+    "reason": "Ordered interactions on one page share filters and state. Each assertion depends on the preceding action.",
+    "findings": [
+      "SKY-Q402 ci/browser/test.cjs:143 test",
+      "SKY-Q402 ci/browser/test.cjs:144 test",
+      "SKY-Q402 ci/browser/test.cjs:145 test",
+      "SKY-Q402 ci/browser/test.cjs:146 test",
+      "SKY-Q402 ci/browser/test.cjs:30 test",
+      "SKY-Q402 ci/browser/test.cjs:31 test",
+      "SKY-Q402 ci/browser/test.cjs:32 test",
+      "SKY-Q402 ci/browser/test.cjs:35 test",
+      "SKY-Q402 ci/browser/test.cjs:36 test",
+      "SKY-Q402 ci/browser/test.cjs:37 test",
+      "SKY-Q402 ci/browser/test.cjs:38 test"
+    ]
+  },
+  {
+    "owner": "SDK maintainers",
+    "reviewed": "2026-12-29",
+    "review_by": "2027-03-29",
+    "reason": "Preserve legacy imports and public policy re-exports for existing consumers.",
+    "findings": [
+      "unused_imports core/policy.py:3 PolicyLoader",
+      "unused_imports core/policy.py:3 measures",
+      "unused_imports core/policy.py:3 oldest_age",
+      "unused_imports core/policy.py:3 rule_passes",
+      "unused_imports scripts/report.py:15 check_evidence",
+      "unused_imports scripts/report.py:15 migrate",
+      "unused_imports scripts/report.py:15 update_history"
+    ]
+  },
+  {
+    "owner": "Dashboard maintainers",
+    "reviewed": "2026-12-29",
+    "review_by": "2027-03-29",
+    "reason": "scripts/dashboard.py embeds this template in offline HTML. Browser tests verify the embedded script.",
+    "findings": [
+      "SKY-E003 templates/dashboard/app.js:1"
+    ]
+  }
+]

@@ -162,6 +162,7 @@ class BusinessReview(unittest.TestCase):
             target = other / "BUSINESS-REVIEW.md"
 
             def reserve(*_):
+                other.mkdir()
                 with target.open("xb") as stream:
                     stream.write(b"reserved")
 

@@ -1,3 +1,10 @@
+# 3.0.6 · Internal Security Hardening & Technical Debt
+
+- Guard local reads and private exports, reject linked paths and refuse replacement during publication.
+- Add verified input bindings, installation and dependency checks, signed provenance verification and optional strict Linux assessment isolation. See [requirements and limitations](docs/hardening.md).
+- Review existing Skylos findings and check newly listed findings in CI. Preserve existing controls, baseline formats and independent decisions.
+- Add 16 regression tests. Use fresh output paths. Linked paths, changed installations and incompatible dependencies can now stop a run.
+
 # 3.0.5 · Evidence Trust & Human Approval Boundaries
 
 - Add [owner responsibilities and independent receipt checks](docs/evidence-trust.md). Local claims always receive a denial with a redacted request digest. No external authority or transport is installed.

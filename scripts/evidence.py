@@ -8,6 +8,7 @@ import re
 import sys
 from xml.etree.ElementTree import ParseError
 
+from private_io import private_dir, write_new
 from catalog import load_controls
 from dependency_review import ROLES, Reconciliation, pip_requirements, review
 from evidence_formats import XML, observations
@@ -144,9 +145,9 @@ def export(bundle, plan, out, previous=None):
     payload = json.dumps(result, indent=2, ensure_ascii=True)
     require(len(payload) <= 4 * 1024 * 1024, "Split large registry")
     decode(payload)  # Enforce the same depth and item limits for the next --previous read.
-    out.mkdir(parents=True, exist_ok=False)
-    (out / "registry.json").write_text(payload, encoding="utf8", newline="\n")
-    (out / "REVIEW.txt").write_text("\n".join(summary) + "\n", encoding="utf8")
+    private_dir(out)
+    write_new(out / "registry.json", payload.encode())
+    write_new(out / "REVIEW.txt", ("\n".join(summary) + "\n").encode())
     return result
 
 

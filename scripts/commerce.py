@@ -10,6 +10,7 @@ import zlib
 
 from core.records import digest, encoded
 from evidence_io import decode
+from private_io import read_bytes
 from plan import expand_profiles
 from reliability import redact
 from report import ROOT, evaluate, require, validate
@@ -22,8 +23,7 @@ def package_identity(path, passport):
     require(not str(path).startswith(("//", "\\\\")) and not path.is_symlink()
             and path.is_file(), "Use a local regular package")
     limit = 64 * 1024 * 1024
-    with path.open("rb") as stream:
-        raw = stream.read(limit + 1)
+    raw = read_bytes(path, limit)
     require(len(raw) <= limit and digest(raw) == passport["sha256"], "Package mismatch")
     try:
         with ZipFile(BytesIO(raw)) as archive:

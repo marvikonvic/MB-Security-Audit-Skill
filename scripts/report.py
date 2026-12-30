@@ -5,13 +5,19 @@ import json
 from pathlib import Path
 import sys
 
-from mb_engine.assessment import DONE, RANK, ROOT, evaluate, index, read, require, unique, validate
+from mb_engine.assessment import DONE, RANK, ROOT, evaluate, index, require, unique, validate
+from private_io import private_dir, read_bytes, staging, write_new
 import compliance
 import dashboard
 from evidence_trust import conflicts
 from report_languages import labels, language_option, translator
 import release_review
 from reliability import VERSION, CATALOG, check_evidence, group_issues, migrate, redact, update_history
+
+
+def read(name, path):
+    from evidence_io import decode
+    return validate(name, decode(read_bytes(path).decode("utf-8-sig")))
 
 
 def clean(value):
@@ -87,10 +93,10 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
         summary.append(matrix["notice"])
         full.extend(appendix)
     page = dashboard.build(result, snapshot, exceptions, language=dashboard_language, **preferences)
-    out.mkdir(parents=True, exist_ok=False)
+    private_dir(out)
 
     def save(name, value):
-        (out / name).write_text(value + "\n", encoding="utf-8")
+        write_new(out / name, (value + "\n").encode())
 
     if warnings:
         save("evidence-conflicts.json", json.dumps(warnings, indent=2))
@@ -142,9 +148,10 @@ def main():
     exceptions = read("exceptions",args.exceptions) if args.exceptions else None
     result, snapshot = evaluate(plan,data,base,exceptions)
     previous = [read("report", path) for path in args.history]
-    write_reports(args.out, result, snapshot, exceptions or {}, history=previous,
-                  organization=args.organization, logo=args.logo, language=args.language,
-                  dashboard_language=args.dashboard_language, theme=args.theme)
+    with staging(args.out) as pending:
+        write_reports(pending, result, snapshot, exceptions or {}, history=previous,
+                      organization=args.organization, logo=args.logo, language=args.language,
+                      dashboard_language=args.dashboard_language, theme=args.theme)
     if "release_review" in result:
         decision = result["release_review"]["decision"]
         print(result["completion"], result["gate"], decision)

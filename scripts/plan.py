@@ -4,7 +4,9 @@ from report_languages import language_option, translator
 import release_review
 from datetime import date
 import json
+from private_io import private_dir, write_new, read_bytes, staging
 from catalog import load_controls
+from evidence_io import decode
 from control_quality import guidance
 from compliance import prepare
 from report import ROOT, validate, unique
@@ -67,7 +69,7 @@ def main(argv=None):
     tr = translator(args.language)
     profiles = {p.stem:p for p in (ROOT/"profiles").glob("*.md")}
     if args.metadata:
-        metadata = json.loads(args.metadata.read_text("utf-8-sig"),object_pairs_hook=unique)
+        metadata = decode(read_bytes(args.metadata).decode("utf-8-sig"))
         if not isinstance(metadata,dict):
             parser.error("Metadata must be an object")
         args.profiles = select_profiles(metadata, profiles)
@@ -105,18 +107,22 @@ def main(argv=None):
     validate("input",data)
     guides = guidance(profiles, ids) if args.guidance else None
     dest = Path(args.out)
-    dest.mkdir(parents=True,exist_ok=False)
-    for name,obj in (("plan",plan),("input",data),("exceptions",dict(project=args.project,env=args.env,accepted=[],false_positives=[]))):
-        (dest/(name+".json")).write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n","utf-8")
+    documents = {
+        "plan": plan,
+        "input": data,
+        "exceptions": dict(project=args.project, env=args.env, accepted=[], false_positives=[]),
+    }
     if guides:
-        with (dest / "control-guidance.json").open("x", encoding="utf8") as output:
-            json.dump(guides, output, ensure_ascii=False, indent=2)
+        documents["control-guidance"] = guides
     if scopes:
-        with (dest/"commerce-scope.json").open("x", encoding="utf8") as output:
-            json.dump(dict(**meta, profiles=scopes), output, ensure_ascii=False, indent=2)
+        documents["commerce-scope"] = dict(**meta, profiles=scopes)
     if infrastructure:
-        with (dest/"infrastructure-scope.json").open("x", encoding="utf8") as output:
-            json.dump(dict(**meta, profiles=infrastructure), output, ensure_ascii=False, indent=2)
+        documents["infrastructure-scope"] = dict(**meta, profiles=infrastructure)
+    with staging(dest) as folder:
+        private_dir(folder)
+        for name, obj in documents.items():
+            content = json.dumps(obj, ensure_ascii=False, indent=2) + "\n"
+            write_new(folder / (name + ".json"), content.encode())
     print(len(ids), tr("controls", "kontrola"))
     return dest
 

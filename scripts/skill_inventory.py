@@ -2,6 +2,7 @@
 from hashlib import sha256
 import json
 import re
+import stat
 
 from engine_bundle import verified_engine
 
@@ -43,7 +44,7 @@ def safe_path(root, name):
         if part in ("", ".", ".."):
             raise ValueError("Invalid inventory segment")
         path = path / part
-        if path.is_symlink() or (hasattr(path, "is_junction") and path.is_junction()):
+        if path.is_symlink() or (path.exists() and getattr(path.lstat(), "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT):
             raise ValueError("Linked inventory entry")
     if not path.resolve().is_relative_to(root.resolve()):
         raise ValueError("Outside installation")
@@ -57,6 +58,8 @@ def read_entries(root, expected):
         if not path.is_file():
             missing.append(name)
             continue
+        if path.stat().st_size > 16 * 1024 * 1024:
+            raise ValueError("Oversized installation entry")
         files[name] = path.read_bytes()
         if {"sha256": digest(files[name])} != checksum:
             changed.append(name)

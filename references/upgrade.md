@@ -1,4 +1,4 @@
-# Upgrading to 3.0.5
+# Upgrading to 3.0.6
 
 Read the [trust boundaries](../docs/evidence-trust.md). SDK callers must tolerate optional conflict and denial fields. Existing artifacts remain unchanged.
 

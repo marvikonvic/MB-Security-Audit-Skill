@@ -2,8 +2,7 @@
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
-from pathlib import Path
-import tempfile
+from scripts.private_io import private_dir, staging, write_new, read_bytes
 
 from scripts.catalog import load_controls
 from scripts.evidence_io import decode, local_file, safe_label
@@ -20,8 +19,7 @@ def encoded(obj):
 
 
 def save(path, obj):
-    with path.open("xb") as stream:
-        stream.write(encoded(obj)+b"\n")
+    write_new(path, encoded(obj)+b"\n")
 
 
 def read_json(path):
@@ -33,7 +31,7 @@ def inventory(folder):
     for file in sorted(folder.rglob("*")):
         require(not file.is_symlink() and not getattr(file, "is_junction", lambda: False)(), "Linked output")
         if file.is_file() and file != folder/"trail.json":
-            result[file.relative_to(folder).as_posix()] = digest(file.read_bytes())
+            result[file.relative_to(folder).as_posix()] = digest(read_bytes(file, 64 * 1024 * 1024, folder))
     return result
 
 
@@ -93,16 +91,13 @@ def convert(source, destination=None, reviewer=None):
     if destination is None:
         return kind, digest(raw)
     require(not destination.exists(), "Use a new migration folder")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=destination.parent) as tmp:
-        folder = Path(tmp)/"migration"
-        folder.mkdir()
+    with staging(destination) as folder:
+        private_dir(folder)
         backup = folder/"original.json"
         backup.write_bytes(raw)
         require(backup.read_bytes() == raw, "Backup failed")
         save(folder/(kind+".json"), updated)
         anchor = seal(folder, reviewer, "migration", {"source": digest(raw)})
-        folder.rename(destination)
     return kind, anchor
 
 
@@ -112,8 +107,7 @@ def restore(folder, anchor, destination):
     original = local_file(folder/"original.json")
     require(digest(original) == read_json(folder/"trail.json")[0]["event"]["inputs"]["source"],
             "Backup changed")
-    with destination.open("xb") as stream:
-        stream.write(original)
+    write_new(destination, original)
 
 
 def compare(before, after):

@@ -8,15 +8,14 @@ sys.path[:0] = [str(ROOT / "scripts"), str(ROOT)]
 
 
 def main():
-    from skill_inventory import inspect_files
+    from installation import preflight
     limit = 8 * 1024 * 1024
     raw = sys.stdin.buffer.read(limit + 1)
     if len(raw) > limit:
         raise ValueError("Oversized request")
     request = json.loads(raw.decode("utf8"))
     pin = request.pop("pin")
-    if not inspect_files(ROOT, pin)["ok"]:
-        raise ValueError("Invalid installation")
+    preflight(ROOT, pin=pin)
     from sdk_runtime import API, capabilities, assess
     api = request.pop("api")
     action = request.pop("action")

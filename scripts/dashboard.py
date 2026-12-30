@@ -5,6 +5,7 @@ import json
 from datetime import date
 from pathlib import Path
 
+from private_io import read_bytes
 from reliability import VERSION, redact
 
 TEMPLATES = Path(__file__).resolve().parents[1] / "templates" / "dashboard"
@@ -13,10 +14,7 @@ TEMPLATES = Path(__file__).resolve().parents[1] / "templates" / "dashboard"
 def logo_uri(path):
     if not path:
         return ""
-    with Path(path).open("rb") as stream:
-        content = stream.read(512 * 1024 + 1)
-    if len(content) > 512 * 1024:
-        raise ValueError("Logo exceeds 512 KiB")
+    content = read_bytes(path, 512 * 1024)
     if content.startswith(b"\x89PNG\r\n\x1a\n"):
         mime = "image/png"
     elif content.startswith(b"\xff\xd8\xff"):
