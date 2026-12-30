@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from evidence_trust import fingerprint
+from private_io import read_bytes
 
 ROOT = Path(__file__).resolve().parents[1] / "standards" / "controls"
 GROUPS = {
@@ -60,10 +61,10 @@ def validate(row, key):
 def _profile(code):
     if not re.fullmatch("[A-Z][A-Z0-9]*", code):
         raise KeyError("Invalid control profile")
-    path = ROOT / (code + ".json")
-    if not path.is_file():
-        raise KeyError(code)
-    return json.loads(path.read_text("utf8"))
+    for path in ROOT.glob("*.json"):
+        if path.stem == code:
+            return json.loads(read_bytes(path, limit=512 * 1024, root=ROOT))
+    raise KeyError(code)
 
 
 def edition(key, version=None):

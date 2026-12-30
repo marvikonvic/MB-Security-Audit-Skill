@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from catalog import load_rows
 from control_quality import guidance
@@ -78,6 +79,11 @@ class CatalogTests(unittest.TestCase):
 
     def test_unknown_profile(self):
         self.assertRaises(KeyError, specs.edition, "../APP.29")
+        with TemporaryDirectory() as tmp, patch.object(specs, "ROOT", Path(tmp)):
+            (Path(tmp) / "BOUND.json").write_bytes(b" " * (512 * 1024 + 1))
+            with self.assertRaisesRegex(ValueError, "bounded"):
+                specs.edition("BOUND.01")
+            self.assertRaises(KeyError, specs.edition, "ABSENT.01")
 
     def test_detached_selection(self):
         guides = guidance({p.stem: p for p in (ROOT / "profiles").glob("*.md")}, ["DEP.08"])
