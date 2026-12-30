@@ -52,7 +52,7 @@ Override individual controls with areas and supply integer percentage weights wi
 }
 ```
 
-Coverage uses evaluated PASS, WARN and FAIL rows divided by applicable controls. The default minimum_coverage is 90 percent. Mark scores INCOMPLETE below the threshold, without evaluated controls or when execution stopped. Confidence is the mean of finding confidence values mapped to 100 for High, 70 for Medium and 40 for Low. With no findings it is unavailable. These are local reporting conventions. They have no certification meaning.
+Coverage uses evaluated PASS, WARN and FAIL rows divided by applicable controls. The default minimum_coverage is 90 percent. Mark scores INCOMPLETE below the threshold, without evaluated controls or when execution stopped. Confidence is the mean of finding confidence values mapped to 100 for Confirmed, 85 for High, 70 for Medium, 40 for Low and 0 for Unknown. With no findings it is unavailable. These are local reporting conventions. They have no certification meaning.
 
 The synthetic register has one PASS worth 100, one High FAIL worth 25 and one MANUAL row. The result is 62.5 at 66.67% coverage, INCOMPLETE with CI BLOCK. The example represents fictional data, including the CVE identifier.
 

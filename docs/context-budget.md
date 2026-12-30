@@ -33,27 +33,27 @@ Run python ci/context_budget.py in a separate maintainer environment with tiktok
 
 Cold counts SKILL.md and the actual standard procedure output with LF endings. SELF_TEST reads only the entry. Repeat assumes an unchanged procedure already in context. FULL covers common instructions. Count optional control rows, mappings, examples, evidence, other tool output and responses separately. These numbers measure instruction text and do not predict total session cost.
 
-Compared with v3.0.5, entry instructions fell from 986 to 609 tokens (38.2%). QUICK fell from 5,226 to 1,692 (67.6%), COMPLIANCE from 7,398 to 2,119 (71.4%), RELEASE_REVIEW from 4,996 to 1,944 (61.1%) and CLIENT_REPORT from 3,017 to 1,401 (53.6%). Combined instructions fell from 20,637 to 7,156 (65.3%). The remaining route limits round measured costs upward with room for maintenance.
+Compared with v3.0.5, entry instructions fell from 986 to 609 tokens (38.2%). QUICK fell from 5,226 to 1,701 (67.5%), COMPLIANCE from 7,398 to 2,128 (71.2%), RELEASE_REVIEW from 4,996 to 1,953 (60.9%) and CLIENT_REPORT from 3,017 to 1,401 (53.6%). Combined instructions fell from 20,637 to 7,183 (65.2%). The remaining route limits round measured costs upward with room for maintenance.
 
 | Mode | Cold | Repeat | Limit |
 |---|---:|---:|---:|
 | SELF_TEST | 609 | 609 | 700 |
-| QUICK | 1692 | 609 | 2500 |
-| FULL | 1692 | 609 | 3500 |
-| COMPLIANCE | 2119 | 609 | 3500 |
-| RELEASE_REVIEW | 1944 | 609 | 2500 |
+| QUICK | 1701 | 609 | 2500 |
+| FULL | 1701 | 609 | 3500 |
+| COMPLIANCE | 2128 | 609 | 3500 |
+| RELEASE_REVIEW | 1953 | 609 | 2500 |
 | CLIENT_REPORT | 1401 | 609 | 1800 |
 | EVIDENCE_IMPORT | 1774 | 609 | 2000 |
-| RISK_ASSESSMENT | 2349 | 609 | 3500 |
+| RISK_ASSESSMENT | 2369 | 609 | 3500 |
 | GUIDANCE | 1012 | 609 | 1150 |
 | THREAT_MODEL | 1151 | 609 | 1300 |
-| REPORT_ONLY | 1693 | 609 | 1900 |
+| REPORT_ONLY | 1702 | 609 | 1900 |
 | DEPENDENCY_REVIEW | 1646 | 609 | 1850 |
-| REMEDIATION_REVIEW | 2124 | 609 | 2400 |
-| SLA_REVIEW | 2211 | 609 | 2500 |
+| REMEDIATION_REVIEW | 2133 | 609 | 2400 |
+| SLA_REVIEW | 2220 | 609 | 2500 |
 | PORTFOLIO_REVIEW | 1408 | 609 | 1600 |
 | EXECUTIVE_REPORT | 1401 | 609 | 1600 |
-| DIFF | 1695 | 609 | 1900 |
-| PR_REVIEW | 1700 | 609 | 1900 |
-| INCREMENTAL | 1703 | 609 | 1900 |
-| RETEST | 1699 | 609 | 1900 |
+| DIFF | 1704 | 609 | 1900 |
+| PR_REVIEW | 1709 | 609 | 1900 |
+| INCREMENTAL | 1712 | 609 | 1900 |
+| RETEST | 1708 | 609 | 1900 |

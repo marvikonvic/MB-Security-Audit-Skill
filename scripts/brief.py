@@ -28,7 +28,7 @@ def summarize(result, warnings, policy=None, denied=False):
                 severity={level: sum(row["severity"] == level for row in issues) for level in RANK},
                 missing_evidence=missing, priority_ids=list(priorities)[:3], blockers=blockers,
                 stop=result["input"]["stop"], conflicts=len(warnings or []), approval_denied=denied,
-                uncertain=[row["id"] for row in issues if row["confidence"] == "Low"],
+                uncertain=[row["id"] for row in issues if row["confidence"] in ("Low", "Unknown")],
                 report="final.json")
 
 
@@ -47,7 +47,7 @@ def present(summary, level):
 def project(row, result, detailed):
     key = row["id"]
     item = {field: row[field] for field in ("id", "status", "severity", "confidence") if field in row}
-    if detailed or row.get("confidence") == "Low" or row["status"] not in DONE:
+    if detailed or row.get("confidence") in ("Low", "Unknown") or row["status"] not in DONE:
         item.update(change=result["changes"].get(key), decision=result["decisions"].get(key),
                     required=key in result["plan"]["required"], reference="final.json#/input/rows")
     return item
@@ -66,6 +66,9 @@ def select(args, read):
     elif command == "control":
         rows = [r for r in rows if r["id"] == args.id]
         require(len(rows) == 1, "Unknown control")
+        detail = read("precision")
+        output["precision"] = {name: records[args.id] for name, records in detail.items()
+                               if name != "by_profile" and args.id in records}
     elif command == "evidence" and args.missing:
         rows = [r for r in rows if r["id"] in summary["missing_evidence"]]
     elif command == "changes":

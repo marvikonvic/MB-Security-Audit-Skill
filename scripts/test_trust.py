@@ -176,10 +176,13 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual("DENIED", result["approval"]["status"])
         self.assertEqual(result["approval"], load(out / "approval-denied.json"))
         self.assertEqual(result["evidence_conflicts"], load(out / "evidence-conflicts.json"))
-        self.assertEqual(before["policy"], result["policy"])
+        self.assertEqual("MANUAL", result["report"]["input"]["rows"][0]["status"])
+        self.assertLess(result["report"]["coverage"]["evaluated"], before["report"]["coverage"]["evaluated"])
+        self.assertEqual("BLOCK", result["policy"]["policy_gate"])
         self.assertEqual(result["policy"], load(out / "policy.json"))
         for key in ("gate", "completion", "coverage", "plan", "decisions"):
-            self.assertEqual(before["report"][key], result["report"][key])
+            if key != "coverage":
+                self.assertEqual(before["report"][key], result["report"][key])
             self.assertEqual(result["report"][key], load(out / "final.json")[key])
         self.assertIn("approval-denied", str(load(out / "trail.json")))
         self.assertIn("Human review required", (out / "FINAL-REPORT.md").read_text("utf8"))

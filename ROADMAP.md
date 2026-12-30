@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.0.7 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.0.8 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -73,9 +73,11 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 
 **Priority: High**
 
-- [ ] Standardize confidence independently of severity. Define Confirmed for directly verified proof, High for corroborating records, Medium for partial evidence, Low for weak indications and Unknown for insufficient information. Publish a compatible mapping for legacy values and test historical reads.
-- [ ] Track owner-confirmed false positives by control, evidence digest, rationale, reviewer and expiry. Invalidate decisions on material evidence changes, reopen on criterion changes and report rates by control and profile. Never suppress a finding solely from a previous match.
-- [ ] Evaluate proposed evidence weights of 25% relevance, 20% provenance and integrity, 20% freshness, 20% completeness and 15% independent confirmation. Show each contribution. Missing mandatory proof, a wrong revision or untrusted origin must still prevent PASS regardless of the score.
+- [x] Standardize confidence independently of severity. Define Confirmed for directly verified proof, High for corroborating records, Medium for partial evidence, Low for weak indications and Unknown for insufficient information. Publish a compatible mapping for legacy values and test historical reads.
+- [x] Track owner-confirmed false positives by control, evidence digest, rationale, reviewer and expiry. Invalidate decisions on material evidence changes, reopen on criterion changes and report rates by control and profile. Never suppress a finding solely from a previous match.
+- [x] Evaluate proposed evidence weights of 25% relevance, 20% provenance and integrity, 20% freshness, 20% completeness and 15% independent confirmation. Show each contribution. Missing mandatory proof, a wrong revision or untrusted origin must still prevent PASS regardless of the score.
+
+[Review rules and migration notes](docs/precision.md) cover the five confidence levels, independent bindings and advisory contributions.
 
 ### v3.0.9 · Assessment Accuracy & Scoring Reliability
 

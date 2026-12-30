@@ -4,6 +4,6 @@ title: "MB Security Audit Skill"
 type: software
 authors:
   - name: "MB Security Audit Skill contributors"
-version: "3.0.7"
+version: "3.0.8"
 license: MIT
 repository-code: "https://github.com/marvikonvic/MB-Security-Audit-Skill"

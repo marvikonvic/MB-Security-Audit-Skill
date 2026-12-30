@@ -12,6 +12,7 @@ import procedures
 from installation import preflight, isolate
 from private_io import checked_path, private_dir, staging
 from provenance import classify, bindings
+from evidence_trust import fingerprint
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 from adapters.shared import review
@@ -166,7 +167,10 @@ def assessment(args, read):
     as_of = date.today().isoformat() if args.as_of is None else args.as_of
     request = read("approval_request") if args.approval_request else None
     require(not args.approval_request or isinstance(request, dict), "Expected a request object")
+    # read() verified every bound input byte against the independent provenance pin.
+    pin = fingerprint([scope, data, base, exceptions]) if args.provenance else None
     response, rules = sdk_assess(scope, data, base=base, exceptions=exceptions, preset=args.preset,
+                                 review_pin=pin, include_precision=True,
                                  layers=layers, as_of=as_of, plugins=args.plugin, approval_request=request)
     result, snapshot, decision = response["report"], response["baseline"], response["policy"]
     settings = rules["values"].copy()
@@ -175,7 +179,8 @@ def assessment(args, read):
     language = settings["language"]
     dashboard_language = args.dashboard_language or settings.get("dashboard_language", "en")
     summary = write_reports(args.out, result, snapshot, exceptions or {},
-                            policy_gate=decision["policy_gate"], denied="approval" in response,
+                            precision=response["precision"], policy_gate=decision["policy_gate"],
+                            denied="approval" in response,
                             warnings=response.get("evidence_conflicts", []),
                             language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)
     save(args.out/"policy.json", decision)
@@ -252,6 +257,8 @@ def run(argv):
 
         def read_view(key):
             name = key + ".json"
+            if name == "precision.json" and name not in files:
+                return {}
             raw = artifact(args.folder, name)
             require(digest(raw) == files[name], "Changed report")
             return decode(raw)

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from mb_engine.assessment import DONE, RANK, ROOT, evaluate, index, require, unique, validate
+from mb_engine.assessment import DONE, RANK, ROOT, index, require, unique, validate
 from private_io import private_dir, read_bytes, staging, write_new
 import compliance
 import dashboard
@@ -14,6 +14,7 @@ from evidence_trust import conflicts
 from report_languages import labels, language_option, translator
 import release_review
 from reliability import VERSION, CATALOG, check_evidence, group_issues, migrate, redact, update_history
+from precision import evaluate
 
 
 def read(name, path):
@@ -25,7 +26,7 @@ def clean(value):
     return escape(" ".join(str(value).split()), quote=False).replace("|", "&#124;").replace("[", "&#91;")
 
 
-def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, policy_gate=None, denied=False, **preferences):
+def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, policy_gate=None, denied=False, precision=None, **preferences):
     tr = translator(language)
     if warnings is None:
         warnings = conflicts(result["plan"], result["input"], exceptions=exceptions)
@@ -99,6 +100,20 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
     def save(name, value):
         write_new(out / name, (value + "\n").encode())
 
+    if precision is not None:
+        save("precision.json", json.dumps(precision, indent=2))
+        full.append(tr("## Evidence precision", "## Preciznost dokaza"))
+        full.append(tr("Advisory contributions and decision bindings in precision.json.",
+                       "Informativni bodovi i podaci za proveru odluka su u precision.json."))
+        for key, score in precision["quality"].items():
+            points = " + ".join(f"{k} {v}" for k, v in score["contributions"].items())
+            full.append(f"- {clean(key)} · {points} = {score['total']}/100")
+        for key, state in precision["false_positives"].items():
+            full.append(f"- {clean(key)} · {state}")
+        for group in ("by_control", "by_profile"):
+            for key, counts in precision[group].items():
+                if counts["confirmed"] or precision["false_positives"]:
+                    full.append(f"- {group} · {clean(key)} · {counts['confirmed']}/{counts['findings']} ({counts['percent']}%)")
     if warnings:
         save("evidence-conflicts.json", json.dumps(warnings, indent=2))
         notice = tr("Human review required. See evidence-conflicts.json.",
@@ -150,10 +165,11 @@ def main():
     data = read("input",args.input)
     base = read("baseline",args.baseline) if args.baseline else None
     exceptions = read("exceptions",args.exceptions) if args.exceptions else None
-    result, snapshot = evaluate(plan,data,base,exceptions)
+    precision = {}
+    result, snapshot = evaluate(plan, data, base, exceptions, details=precision)
     previous = [read("report", path) for path in args.history]
     with staging(args.out) as pending:
-        write_reports(pending, result, snapshot, exceptions or {}, history=previous,
+        write_reports(pending, result, snapshot, exceptions or {}, history=previous, precision=precision,
                       organization=args.organization, logo=args.logo, language=args.language,
                       dashboard_language=args.dashboard_language, theme=args.theme)
     if "release_review" in result:

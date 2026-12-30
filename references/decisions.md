@@ -20,10 +20,10 @@ Coverage is (PASS + FAIL + WARN) / (planned − N/A). Show undefined coverage fo
 
 Critical means confirmed systemic impact on a key service or confidential data. High means a serious violation of an important business condition. Medium indicates limited impact, Low a minor operational gap and Informational a recommendation. Consider affected scope, actual environment and compensating controls. A category or CVE alone cannot determine severity.
 
-High confidence requires direct evidence for the version. Medium indicates a partially confirmed interpretation and Low an assumption. Mark conditional conclusions MANUAL with CONDITIONAL and the exact fact the owner must confirm. Record independent reviews separately with reviewer and rationale. Keep disagreements MANUAL. Document rejected claims and reasons without erasing history. Independent reading does not count as testing.
+Confidence is independent of severity. Confirmed requires direct verification, High corroboration, Medium partial proof, Low weak indications, Unknown insufficient information. Mark conditions MANUAL with CONDITIONAL and the missing fact. Record independent reviewers and rationale. Keep disagreements MANUAL. Preserve rejected claims and reasons. Reading alone cannot verify tests.
 
 ## Continuity
 
 Identify records by project, environment and stable component and control IDs. Separate independent deviations at planning time. Reconcile the baseline manually after rule wording or ownership changes. Keep private snapshots per release and compare only compatible approved snapshots. Missing records cannot prove a fix. FIXED requires PASS and a new retest reference. REGRESSION follows a verified fix. WORSENED indicates increased severity. Carry open items forward even outside the new scope.
 
-Keep ACCEPTED and FALSE_POSITIVE approvals separate. Record owner, rationale, compensation, ticket, approval date, expiry and exact version. Renew only by owner decision. Reassess new, worsened and recurring issues. Decisions preserve original records.
+Keep ACCEPTED and FALSE_POSITIVE approvals separate. Record owner, rationale, compensation, ticket, approval date, expiry and exact version. Require [bound owner decisions](../docs/precision.md) for false positives. Reopen on evidence or criterion changes. Preserve history and reassess new, worsened or recurring issues.

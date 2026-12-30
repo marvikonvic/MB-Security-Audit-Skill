@@ -58,7 +58,9 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(manifest["engine"], engine_bundle.installed_engine())
 
     def test_legacy_imports(self):
-        self.assertIs(report.evaluate, assessment.evaluate)
+        import precision
+        self.assertIs(report.evaluate, precision.evaluate)
+        self.assertIs(precision.engine_evaluate, assessment.evaluate)
         self.assertIs(report.validate, assessment.validate)
         self.assertEqual(report.ROOT, readiness.ROOT)
 

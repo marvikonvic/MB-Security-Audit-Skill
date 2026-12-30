@@ -38,6 +38,7 @@ class EvidenceReview(unittest.TestCase):
         result = self.result()
         self.assertEqual(["PENDING", "APPROVED"], [r["state"] for r in result["records"]])
         self.assertEqual(6, self.approved_item()["score"])
+        self.assertEqual(100, self.approved_item()["quality"]["total"])
         for text in ("Release-team", "QA2", "sample-cyclonedx", "cyclonedx.json", "DEMO-1"):
             self.assertNotIn(text, json.dumps(result))
 

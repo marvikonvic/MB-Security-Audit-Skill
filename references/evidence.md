@@ -101,3 +101,5 @@ Start with [the example](../assets/evidence/review.json) and [input contract](..
 - Each version becomes due for DISPOSITION_REVIEW on expiry plus retention_days. A hold by record ID covers every version. Keep holds in the next policy until explicitly lifted. Review omitted IDs against earlier archives separately. No files are deleted or moved.
 
 Store the sealed review folder with its policy and separately retained import under appropriate access controls. The report uses digests for context, owner and decision aliases, and excludes raw observations, paths and references. Digests can still be linked to known values. The trail includes the operator alias. Verification detects changed, missing and extra files. Repeating the review with the same inputs produces the same report bytes while trail timestamps vary.
+
+See [evidence precision](../docs/precision.md) for confidence, score contributions and independent review bindings.

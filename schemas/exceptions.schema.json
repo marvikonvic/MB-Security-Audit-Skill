@@ -132,6 +132,24 @@
             "type": "string",
             "pattern": "\\S",
             "maxLength": 1600
+          },
+          "evidence_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 64
+          },
+          "criterion_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "maxLength": 64
+          },
+          "reviewer": {
+            "type": "string",
+            "pattern": "\\S",
+            "maxLength": 1600
+          },
+          "owner_confirmed": {
+            "type": "boolean"
           }
         }
       }

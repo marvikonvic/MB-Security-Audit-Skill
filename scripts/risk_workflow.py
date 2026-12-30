@@ -2,6 +2,8 @@
 from datetime import datetime, timedelta, timezone
 
 from report import require
+from precision import binding, invalidation, invalid_proof
+from evidence_trust import suspicious
 
 SLA = {"Critical": 24, "High": 168, "Medium": 720, "Low": 2160, "Informational": None}
 EXCEPTIONS = {"RISK_ACCEPTED", "FALSE_POSITIVE"}
@@ -101,6 +103,13 @@ def replay(item, row, revision, now, policy):
         trail.append(dict(action="REOPENED", at=iso(expiry if expired else now), actor="policy",
                           reason="Exception expired" if expired else "Revision changed"))
         state = "REOPENED"
+    if state == "FALSE_POSITIVE":
+        reason = invalidation(approval, binding(row), approval["risk_owner"])
+        if invalid_proof(row, revision, now.date()) or suspicious(row):
+            reason = "INVALID_PROOF"
+        if reason:
+            trail.append(dict(action="REOPENED", at=iso(now), actor="policy", reason=reason))
+            state = "REOPENED"
     if state in {"VERIFIED", "CLOSED"}:
         require(row["status"] == "PASS" and row.get("retest_evidence") == verified["retest"]
                 and verified["revision"] == revision, "Current PASS and matching retest required")

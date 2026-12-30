@@ -9,6 +9,7 @@ from pathlib import Path
 from private_io import private_dir, staging, write_new
 from catalog import load_controls
 from control_quality import distinct
+from precision import CONFIDENCE
 from evidence_io import decode, local_file
 from reliability import VERSION, redact
 from report import ROOT, DONE, RANK, clean, evaluate, index, require, validate
@@ -29,7 +30,7 @@ PROFILES = {
     "recovery": {"BACKUP", "DR"},
     "documentation": {"MARKET"},
 }
-CONFIDENCE = {"High": 100, "Medium": 70, "Low": 40}
+
 PENALTY = dict(zip(RANK, (100, 75, 50, 25, 10), strict=True))
 
 

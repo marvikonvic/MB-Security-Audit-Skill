@@ -8,6 +8,7 @@ from core.records import digest, encoded, read_json, verify
 from evidence import fingerprint, history
 from evidence_io import decode, local_file, safe_label
 from report import require, validate
+from precision import quality
 
 
 def load_import(folder, anchor):
@@ -126,10 +127,15 @@ def assess(registry, policy, importer):
             state = "APPROVED" if decision == "APPROVE" else "PENDING"
         versions = [retention(entry, today, policy["retention_days"], key in policy["holds"])
                     for entry in row["history"]]
+        weighted = quality(relevance=factors["scoped"], freshness=not expired,
+                           provenance_integrity=factors["provenance"] and factors["instruction_free"]
+                           and row["validation"] == "VALID" and decision not in ("REJECT", "REVOKE"),
+                           completeness=factors["observed"] and factors["reconciled"],
+                           independent_confirmation=decision == "APPROVE")
         results.append(dict(id=key, source=row["source"], owner_id=fingerprint(identity(row["owner"])),
                             snapshot=versions[-1]["snapshot"], versions=versions, decisions=log,
                             state=state, freshness=freshness, days_remaining=remaining, factors=factors,
-                            score=sum(factors.values()), issues=sorted(issues[key]),
+                            score=sum(factors.values()), quality=weighted, issues=sorted(issues[key]),
                             dependency_statuses=sorted(statuses[key])))
     return dict(contract=1, advisory=True, as_of=policy["as_of"], warn_days=policy["warn_days"],
                 retention_days=policy["retention_days"], context_id=fingerprint(registry["context"]),

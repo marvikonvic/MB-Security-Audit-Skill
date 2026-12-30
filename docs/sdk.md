@@ -1,6 +1,6 @@
 # Skill SDK v1 and reviewed plugins
 
-The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.0.7 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
+The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.0.8 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
 
 ## Install and verify
 
@@ -70,3 +70,5 @@ Each registry addition needs review of scope, version, minimum permissions and a
 ## Evidence and authority
 
 The optional evidence_conflicts list identifies flagged sources and row digests. Passing an approval_request JSON object to assess adds a separate approval refusal. Never interpret an assessment, a claimed owner or an exception as permission to act. SDK output applies the same known credential masks as CLI exports. Inspect sensitive content manually before retention. See [decision boundaries](evidence-trust.md).
+
+See [evidence precision](../docs/precision.md) for confidence, score contributions and independent review bindings.

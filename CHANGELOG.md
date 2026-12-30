@@ -1,3 +1,10 @@
+# 3.0.8 · Evidence Precision & False Positive Management
+
+- Separate five confidence levels from severity. Keep historical labels and treat Unknown conservatively.
+- Report weighted contributions on sealed imports and structured evidence. Mandatory checks remain independent of the total.
+- Bind false positives to the current evidence, control criterion, revision and independent owner review. Reopen changed or expired decisions and report rates per control and profile.
+- Add 29 regression tests. Read [compatibility and review instructions](docs/precision.md) before reusing an exceptions ledger.
+
 # 3.0.7 · Token Optimization & Progressive Disclosure 2.0
 
 - Select mode instructions, profile criteria and standard mappings locally. Load examples on demand.

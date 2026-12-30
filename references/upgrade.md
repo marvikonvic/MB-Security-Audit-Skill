@@ -1,4 +1,6 @@
-# Upgrading to 3.0.7
+# Upgrading to 3.0.8
+
+Review [confidence and exception compatibility](../docs/precision.md). Keep historical snapshots. Reconfirm legacy false positives before applying exemptions.
 
 Read the [trust boundaries](../docs/evidence-trust.md). SDK callers must tolerate optional conflict and denial fields. Existing artifacts remain unchanged.
 

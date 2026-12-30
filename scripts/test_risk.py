@@ -234,9 +234,16 @@ class RiskTests(unittest.TestCase):
         self.assertEqual(state["history"][1]["action"], "REOPENED")
 
     def test_false_positive(self):
-        state = self.workflow(self.approve(kind="FALSE_POSITIVE"))
+        from precision import binding
+        event = dict(self.approve(kind="FALSE_POSITIVE"), owner_confirmed=True, reviewer="QA", **binding(self.row))
+        state = self.workflow(event)
         self.assertEqual(state["sla"], "EXEMPT")
         self.assertEqual(state["state"], "FALSE_POSITIVE")
+
+    def test_unbound_false_positive_reopens(self):
+        result = self.workflow(self.approve(kind="FALSE_POSITIVE"))
+        self.assertEqual(result["state"], "REOPENED")
+        self.assertNotEqual(result["sla"], "EXEMPT")
 
     def test_incomplete_approval(self):
         event = self.approve()

@@ -1,7 +1,7 @@
 {
   "module": "templates",
   "interface": 1,
-  "release": "3.0.7",
+  "release": "3.0.8",
   "entry": "templates/dashboard/index.html",
   "compatible": [
     "1.x",

@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from engine_bundle import installed_engine
-from evidence_trust import conflicts, refusal
+from evidence_trust import conflicts, refusal, fingerprint, suspicious
 from reliability import VERSION, SUPPORTED_CATALOGS
 
 API = 1
@@ -62,7 +62,8 @@ def histogram(permission, report):
     return dict(sorted(Counter(values).items()))
 
 
-def assess(plan, data, *, as_of, preset="default", layers=None, base=None, exceptions=None, plugins=(), approval_request=None):
+def assess(plan, data, *, as_of, preset="default", layers=None, base=None, exceptions=None, plugins=(), approval_request=None,
+           review_pin=None, include_precision=False):
     installed_engine()
     selected = select(plugins)
     from core.policy import decide, effective
@@ -71,12 +72,18 @@ def assess(plan, data, *, as_of, preset="default", layers=None, base=None, excep
     if today.isoformat() != as_of or (layers is not None and not isinstance(layers, dict)):
         raise ValueError("Invalid context")
     rules = effective(plan, preset, layers or {})
-    report, baseline = evaluate(*deepcopy((plan, data, base, exceptions)))
+    context = [plan, data, base, exceptions]
+    if review_pin is not None and (fingerprint(context) != review_pin or suspicious(context)):
+        raise ValueError("Invalid independent review binding")
+    details = {}
+    report, baseline = evaluate(*deepcopy(context), trusted=review_pin is not None, details=details)
     policy = decide(report, rules, today)
     summaries = {key: dict(version=record["version"], permission=record["permission"],
                            counts=histogram(record["permission"], report))
                  for key, record in selected.items()}
     result = dict(report=report, baseline=baseline, policy=policy, plugins=summaries)
+    if include_precision or details["quality"] or details["false_positives"]:
+        result["precision"] = details
     warnings = conflicts(plan, data, base, exceptions)
     if warnings:
         result["evidence_conflicts"] = warnings
