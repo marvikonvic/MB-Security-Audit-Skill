@@ -36,7 +36,7 @@
       "sha256": "32540598863e1e3603ec1633e615c81bbfb12b588e6da772e2b48e901a602a0b"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "f144c60fbe900d7c581cf9ecfbdac3bcee1cb06029b5e7e511bfd01dda0f65c3"
+      "sha256": "1d8c8148e57f801e0e85de0f46c14b70de0d4e274d4bd99ccf7fde85f174f54a"
     },
     ".gitignore": {
       "sha256": "73f2467614b816d2e8bd98beba5769237e9dbcfe85015d62e394ee420c805743"
@@ -309,7 +309,7 @@
       "sha256": "a1ac11faa4054ee78de9387256927e9926ecaecb1e0fe5a6b4051b07761a17b4"
     },
     "ci/skylos_review.json": {
-      "sha256": "4b5ed1addf72320436763fa3419ab42267e412c92b079bcf7c8385b7dcbe8902"
+      "sha256": "ee4a277fc7f97a1ff238bfa61d1386b325c72cded66a70c9292fc72327f9bf7d"
     },
     "ci/smoke_package.py": {
       "sha256": "50774adb7c7b66f57257be5d2446ec6004dfcfebcbbd846378735d242027fda0"

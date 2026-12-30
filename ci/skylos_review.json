@@ -46,9 +46,9 @@
       "unused_imports core/policy.py:3 measures",
       "unused_imports core/policy.py:3 oldest_age",
       "unused_imports core/policy.py:3 rule_passes",
-      "unused_imports scripts/report.py:15 check_evidence",
-      "unused_imports scripts/report.py:15 migrate",
-      "unused_imports scripts/report.py:15 update_history"
+      "unused_imports scripts/report.py:16 check_evidence",
+      "unused_imports scripts/report.py:16 migrate",
+      "unused_imports scripts/report.py:16 update_history"
     ]
   },
   {

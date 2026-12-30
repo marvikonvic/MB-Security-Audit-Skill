@@ -185,6 +185,7 @@ jobs:
           python3 -I ci/skylos_gate.py "$RUNNER_TEMP/skylos.json"
 
   context:
+    needs: self-test
     name: Context budgets, safety and decision parity
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -195,10 +196,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.13"
-      - name: Compare decisions before measuring all routes
+      - name: Measure all routes after safety and parity tests pass
         run: |
-          python -m pip install --require-hashes --only-binary=:all: -r requirements.txt
-          python -B -m unittest discover -s scripts -p 'test_context.py'
-          python -B -m unittest discover -s scripts -p 'test_trust.py'
           python -m pip install --require-hashes --only-binary=:all: -r ci/context-requirements.txt
           python -B ci/context_budget.py
