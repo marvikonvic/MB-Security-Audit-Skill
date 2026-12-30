@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.01.",
       "legacy_binding": "55be62bb1bc06deac4f5b61291ec52fe9ceca8c4411f4c02577a61d58812f14a"
+    },
+    {
+      "objective": "Extension review of submitted publisher identities. Package vendor and listing publisher resolve to the approved publisher or documented delegate.",
+      "applicability": "Extension responsibility for submitted publisher identities. Check each applicable store and integration separately.",
+      "pass_criteria": "Package vendor and listing publisher resolve to the approved publisher or documented delegate",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for publisher logo metadata is missed.",
+      "fail_criteria": "An unrelated publisher claims the submitted namespace.",
+      "required_evidence": "Publisher approval and vendor mapping for the submitted package",
+      "verification": "Compare publisher approval and vendor mapping for the submitted package for the reviewed build and scope. Record expected and observed outcomes for the corrected publisher and alternate brand mapping.",
+      "remediation": "Correct the submission identity or document approved delegation.",
+      "retest": "Obtain fresh results for the corrected publisher and alternate brand mapping after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing publisher approval and vendor mapping for the submitted package for the affected scope.",
+      "insufficient_evidence": "A generic statement about submitted publisher identities without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A registered trading name maps to the same publisher. Confirm independently before dismissal.",
+      "review_digest": "538599a50c543055ee78df6e09d51051fc034f3b626920a9de5a6a8bb9a9ee90"
     }
   ],
   "MARKET.02": [
@@ -64,6 +94,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.02.",
       "legacy_binding": "2a100ee6bfbd3ec85632ad6a8749200b1bc88071774a88d94a2b9073dec2b043"
+    },
+    {
+      "objective": "Extension review of submission artifacts. The submitted ZIP digest equals the approved build digest tied to the exact revision.",
+      "applicability": "Extension responsibility for submission artifacts. Check each applicable store and integration separately.",
+      "pass_criteria": "The submitted ZIP digest equals the approved build digest tied to the exact revision",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for archive display names is missed.",
+      "fail_criteria": "The submitted ZIP differs from the approved artifact.",
+      "required_evidence": "Approval record and submission receipt with independently compared ZIP digests",
+      "verification": "Compare approval record and submission receipt with independently compared ZIP digests for the reviewed build and scope. Record expected and observed outcomes for the resubmission and a superseded archive.",
+      "remediation": "Submit the approved build unchanged and retain its receipt.",
+      "retest": "Obtain fresh results for the resubmission and a superseded archive after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "DEP.04",
+        "SUPPLY.05"
+      ],
+      "evidence_example": "Dated extension record for build R7 showing approval record and submission receipt with independently compared ZIP digests for the affected scope.",
+      "insufficient_evidence": "A generic statement about submission artifacts without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The mismatch compares a source archive with the distribution ZIP. Confirm independently before dismissal.",
+      "review_digest": "e9019ef7301a2761804e879a795b316409ede68001ea49884e13936bc15f80c4"
     }
   ],
   "MARKET.03": [
@@ -96,6 +159,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.03.",
       "legacy_binding": "d4f72e12276912fbb571ef116b733858dd65aa4e2aa607c8c223ddc927436c78"
+    },
+    {
+      "objective": "Extension review of listing release metadata. Listing package name, version and required dependency constraints agree with the submitted Composer manifest.",
+      "applicability": "Extension responsibility for listing release metadata. Check each applicable store and integration separately.",
+      "pass_criteria": "Listing package name, version and required dependency constraints agree with the submitted Composer manifest",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for dependency ordering is missed.",
+      "fail_criteria": "The listing claims a PHP version excluded by the manifest.",
+      "required_evidence": "Dated listing snapshot matched to submitted manifest constraints",
+      "verification": "Compare dated listing snapshot matched to submitted manifest constraints for the reviewed build and scope. Record expected and observed outcomes for the published minimum and excluded adjacent version.",
+      "remediation": "Correct the listing or rebuild and review the manifest.",
+      "retest": "Obtain fresh results for the published minimum and excluded adjacent version after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing dated listing snapshot matched to submitted manifest constraints for the affected scope.",
+      "insufficient_evidence": "A generic statement about listing release metadata without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Equivalent constraint syntax describes the same supported range. Confirm independently before dismissal.",
+      "review_digest": "fb19e2e90d6917afbeae695870648db9dac3e94de1cf264010ba207122daa87a"
     }
   ],
   "MARKET.04": [
@@ -128,6 +221,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.04.",
       "legacy_binding": "8c5df6f4afcaa005500b2444280f4fc4f9d3fa7fe97a20b2280b068015d23c08"
+    },
+    {
+      "objective": "Extension review of installation and removal documentation. Instructions explain prerequisites, installation, removal and which data is retained or lost at each step.",
+      "applicability": "Extension responsibility for installation and removal documentation. Check each applicable store and integration separately.",
+      "pass_criteria": "Instructions explain prerequisites, installation, removal and which data is retained or lost at each step",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for guide navigation is missed.",
+      "fail_criteria": "Removal deletes records the guide promises to retain.",
+      "required_evidence": "Versioned guide compared with synthetic installation and removal results",
+      "verification": "Compare versioned guide compared with synthetic installation and removal results for the reviewed build and scope. Record expected and observed outcomes for a clean installation and removal with existing synthetic data.",
+      "remediation": "Document actual removal effects and recovery prerequisites.",
+      "retest": "Obtain fresh results for a clean installation and removal with existing synthetic data after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing versioned guide compared with synthetic installation and removal results for the affected scope.",
+      "insufficient_evidence": "A generic statement about installation and removal documentation without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The deletion applies only to an explicit optional purge. Confirm independently before dismissal.",
+      "review_digest": "34408fe857c251691b14385a52e2b19b1168eca91e431101f7181c4431a33cd2"
     }
   ],
   "MARKET.05": [
@@ -160,6 +283,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.05.",
       "legacy_binding": "8009b6204214585a1571c3b6c6e70b5f4b9653f8398b8b5c9ec04f73054fecdb"
+    },
+    {
+      "objective": "Extension review of third-party service disclosures. Each external service is disclosed with purpose, account requirements and conditions for activation.",
+      "applicability": "Extension responsibility for third-party service disclosures. Check each applicable store and integration separately.",
+      "pass_criteria": "Each external service is disclosed with purpose, account requirements and conditions for activation",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for provider support links is missed.",
+      "fail_criteria": "A required provider account is absent from the listing.",
+      "required_evidence": "Service inventory and listing disclosures for mandatory and optional connections",
+      "verification": "Compare service inventory and listing disclosures for mandatory and optional connections for the reviewed build and scope. Record expected and observed outcomes for default operation and an optional service enabled.",
+      "remediation": "Disclose the dependency and account setup before activation.",
+      "retest": "Obtain fresh results for default operation and an optional service enabled after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing service inventory and listing disclosures for mandatory and optional connections for the affected scope.",
+      "insufficient_evidence": "A generic statement about third-party service disclosures without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The endpoint is a local simulation excluded from distribution. Confirm independently before dismissal.",
+      "review_digest": "fec10f5b98f56207ab26fc932c26434c643b9949b5311562bfd351c580794ca2"
     }
   ],
   "MARKET.06": [
@@ -192,6 +345,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.06.",
       "legacy_binding": "695bef84b892fdddd274ce92af8403556eea7fe0e3744312c8cbd84d46b464ca"
+    },
+    {
+      "objective": "Extension review of redistributed assets and dependencies. Every redistributed item has documented distribution permission and fulfills required notice conditions.",
+      "applicability": "Extension responsibility for redistributed assets and dependencies. Check each applicable store and integration separately.",
+      "pass_criteria": "Every redistributed item has documented distribution permission and fulfills required notice conditions",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for license index ordering is missed.",
+      "fail_criteria": "A bundled library lacks its required notice.",
+      "required_evidence": "Archive inventory mapped to license records and included notices",
+      "verification": "Compare archive inventory mapped to license records and included notices for the reviewed build and scope. Record expected and observed outcomes for the rebuilt bundle and nested assets.",
+      "remediation": "Include the required notice or remove the unlicensed item.",
+      "retest": "Obtain fresh results for the rebuilt bundle and nested assets after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing archive inventory mapped to license records and included notices for the affected scope.",
+      "insufficient_evidence": "A generic statement about redistributed assets and dependencies without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The flagged library is build-only and absent from the package. Confirm independently before dismissal.",
+      "review_digest": "75b9b20939bd194ed549e1e714547b6735749fa364a64c8dd5147ad9c67a12c8"
     }
   ],
   "MARKET.07": [
@@ -224,6 +407,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MARKET.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MARKET.07.",
       "legacy_binding": "4d030c43eacab9a5f0cccf21ae67da45cb142d7262ccdc48abd4a4dcf77b1876"
+    },
+    {
+      "objective": "Extension review of Marketplace review correspondence. Every comment has a recorded decision tied to the exact submission digest and any required follow-up.",
+      "applicability": "Extension responsibility for Marketplace review correspondence. Check each applicable store and integration separately.",
+      "pass_criteria": "Every comment has a recorded decision tied to the exact submission digest and any required follow-up",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for comment labels is missed.",
+      "fail_criteria": "A closed decision references only an obsolete submission.",
+      "required_evidence": "Comment identifiers joined to decisions and submission receipts",
+      "verification": "Compare comment identifiers joined to decisions and submission receipts for the reviewed build and scope. Record expected and observed outcomes for a carried comment and a new submission-specific comment.",
+      "remediation": "Reconcile decisions against the new digest and reopen unresolved items.",
+      "retest": "Obtain fresh results for a carried comment and a new submission-specific comment after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MARKET.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MARKET.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing comment identifiers joined to decisions and submission receipts for the affected scope.",
+      "insufficient_evidence": "A generic statement about Marketplace review correspondence without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A duplicate comment links to the same resolved issue and digest. Confirm independently before dismissal.",
+      "review_digest": "8b8cc5e8478e9b9462d329e67284b2e11dc6478386964a928b327ffac3ae496f"
     }
   ]
 }

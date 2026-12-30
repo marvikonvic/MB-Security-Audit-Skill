@@ -1,3 +1,9 @@
+# 3.1.1 · Magento & eCommerce Control Precision
+
+- Publish edition 1.1.0 for 17 MAG, 9 MEX, 4 HYVA, 7 MARKET and 12 EC controls. Preserve all prior editions and IDs.
+- Separate operator, extension and provider evidence. Replay all 15 commerce profiles with synthetic data, including store and integration boundaries, exclusions, shared evidence and composite scoring.
+- Regenerate affected plans and reassess changed criteria. See the [commerce procedure](docs/specifications.md#commerce-review).
+
 # 3.1.0 · Individual Control Specifications
 
 - Add versioned specifications for 455 controls with selective current and historical reads. All 89 P0 controls and MFA.01 have individually reviewed entries. The remaining 365 are provisional.

@@ -6,7 +6,7 @@ Use the profile table as the decision source. Each row states an objective as a 
 python mb-audit plan --reviewer QA --project demo --env staging --revision r4 --scope identity --profiles AUTH MFA --guidance --out ../identity-review
 ```
 
-Read only the relevant IDs in control-guidance.json. The optional English worksheet combines the exact criterion, evidence, profile remediation and common decision rules. It adds no controls to the plan. See [individual specifications](specifications.md) for all 455 versioned controls, including 90 reviewed entries and 365 provisional entries. Confirm the approved scope with its owner. Never execute a target to collect missing proof.
+Read only the relevant IDs in control-guidance.json. The optional English worksheet combines the exact criterion, evidence, profile remediation and common decision rules. It adds no controls to the plan. See [individual specifications](specifications.md) for all 455 versioned controls, including 139 reviewed entries and 316 provisional entries. Confirm the approved scope with its owner. Never execute a target to collect missing proof.
 
 ## Decide each row
 

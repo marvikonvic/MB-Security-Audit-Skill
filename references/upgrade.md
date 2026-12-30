@@ -1,4 +1,6 @@
-# Upgrading to 3.1.0
+# Upgrading to 3.1.1
+
+All MAG, MEX, HYVA, MARKET and EC controls have new criteria. Preserve existing results and regenerate affected plans in new folders. Recheck any exemptions against the new edition and [separate commerce scopes](../docs/specifications.md#commerce-review).
 
 Review [confidence and exception compatibility](../docs/precision.md). Keep historical snapshots. Reconfirm legacy false positives before applying exemptions.
 

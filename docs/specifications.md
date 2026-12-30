@@ -16,19 +16,34 @@ The standard view includes the current edition, status, PASS criterion and evide
 | Cohort | Profiles | Reviewed | Pending |
 |---|---|---:|---:|
 | P0 | AUTH, APP, SEC, DEP, PRIV, CI | 89 | 0 |
-| P1 | MAG, MEX, HYVA, MARKET, EC | 0 | 49 |
+| P1 | MAG, MEX, HYVA, MARKET, EC | 49 | 0 |
 | P2 | WP, WPL, WOO, LAR, SYMFONY | 0 | 35 |
 | P3 | LINUX, DOCKER, DB, WEB, BACKUP | 0 | 32 |
 | P4 | Remaining specialized profiles including MFA | 1 | 249 |
-| Total | 61 profiles | 90 | 365 |
+| Total | 61 profiles | 139 | 316 |
 
 MFA.01 retains its individual treatment alongside the P0 policy control AUTH.15. See the [complete ID inventory](../standards/control-cohorts.json). Reviewed means the control text has a specific editorial review. This does not attest to a project's implementation, certify a control or represent owner approval. Provisional entries share guidance and require individual review. Their last_reviewed date is null. Apply the full approved scope even when an entry is provisional.
 
 ## Criteria and history
 
-The initial 1.0.0 editions capture the v3.0.9 guidance. The first individual editions in this release use 1.1.0. Each control has its own revision history. Control versions are independent of the package version. New plans record a per-ID version and criterion digest. A mismatched plan requires regeneration in a new folder. Retain the prior plan, report, baseline and independent anchor.
+The initial 1.0.0 editions capture the v3.0.9 guidance. The first individual editions use 1.1.0. Each control has its own revision history. Control versions are independent of the package version. New plans record a per-ID version and criterion digest. A mismatched plan requires regeneration in a new folder. Retain the prior plan, report, baseline and independent anchor.
 
 A baseline with a different criterion digest flags the corresponding decision for reassessment. CRITERION_CHANGED replaces a project regression label for that failure. The original comparison is retained in precision.json. The previous history is preserved, exemptions cannot carry over for that ID, and all observed failures still count. A version-only edit with unchanged decision rules does not establish a change to the criterion. A legacy baseline without pins cannot establish which criteria applied. Review historical decisions manually before reuse.
+
+## Commerce review
+
+The P1 cohort covers Magento installation (17), extension behavior (9), Hyvä (4), Marketplace submission (7) and commerce operations (12). These 49 controls are distinct from the 15 composite scopes. M2-ALL selects 177 distinct obligations across profiles. Include the five base profiles explicitly for complete P1 coverage.
+
+~~~sh
+python mb-audit context QUICK --control EC.05 --context detailed
+python mb-audit plan --reviewer QA --project store-a-gateway-1 --env staging --revision r7 --scope checkout --profiles M2-CHECKOUT M2-PAYMENTS --guidance --out ../store-a-gateway-1
+~~~
+
+Use a distinct project identifier and output directory for each independently assessed store and integration pair. Scope text alone cannot isolate inputs. Check the inventory for missing pairs before aggregating. A provider statement covers only that service and merchant. The operator supplies effective store settings and dated transaction records. The extension maintainer supplies implementation and release-specific test results. EC.05 requires both authoritative provider confirmation and the corresponding local decision. EC.06 reconciles the operator ledger. EC.07 checks that repeated events do not duplicate effects.
+
+Compare each selected obligation with the approved inventory. Document N/A only for verified absence. Missing provider records require MANUAL or BLOCKED. Shared headers can support MAG.05 and HYVA.04, but each needs its own decision. A repeated ID contributes once across composite profiles. Distinct IDs remain separate even when the same artifact supports both. Keep secrets, personal data and payment details out of fixtures.
+
+Use synthetic replays only. These tests verify the review workflow and do not establish behavior of an installed store or payment service.
 
 ## Maintaining an edition
 

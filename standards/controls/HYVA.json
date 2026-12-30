@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.01.",
       "legacy_binding": "45d2d08dc574e1fb47752d8217a94c47f5a2a374bc3124426dfd06b4299de7a6"
+    },
+    {
+      "objective": "Extension review of active theme stacks per store view. Each active theme, parent and compatibility module is recorded with its deployed version and store assignment.",
+      "applicability": "Extension responsibility for active theme stacks per store view. Check each applicable store and integration separately.",
+      "pass_criteria": "Each active theme, parent and compatibility module is recorded with its deployed version and store assignment",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for theme preview links is missed.",
+      "fail_criteria": "The live child theme requires an unrecorded compatibility module.",
+      "required_evidence": "Resolved theme inheritance and package versions by store view",
+      "verification": "Compare resolved theme inheritance and package versions by store view for the reviewed build and scope. Record expected and observed outcomes for a child theme and a store using its parent.",
+      "remediation": "Reconcile the inherited theme stack and deployed compatibility versions.",
+      "retest": "Obtain fresh results for a child theme and a store using its parent after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing resolved theme inheritance and package versions by store view for the affected scope.",
+      "insufficient_evidence": "A generic statement about active theme stacks per store view without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The package is installed but inactive for the reviewed view. Confirm independently before dismissal.",
+      "review_digest": "863a2a1c7c947ffce88975f331a0dbe11a7adfb9108006f4159fec0ca6a4c491"
     }
   ],
   "HYVA.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.02.",
       "legacy_binding": "aef408d5e20a6247cdf21ff3609b2cf20ec057aa64f9a22280572dfa8a4d5c4e"
+    },
+    {
+      "objective": "Extension review of private sections across identity changes. After logout or account switch all displayed private sections reflect only the active identity.",
+      "applicability": "Extension responsibility for private sections across identity changes. Check each applicable store and integration separately.",
+      "pass_criteria": "After logout or account switch all displayed private sections reflect only the active identity",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for section timing charts is missed.",
+      "fail_criteria": "A previous customer's private section remains visible after switching.",
+      "required_evidence": "Paired section refresh traces and redacted rendered states by identity",
+      "verification": "Compare paired section refresh traces and redacted rendered states by identity for the reviewed build and scope. Record expected and observed outcomes for logout to guest and a subsequent different login.",
+      "remediation": "Invalidate prior private state and refresh sections on identity changes.",
+      "retest": "Obtain fresh results for logout to guest and a subsequent different login after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing paired section refresh traces and redacted rendered states by identity for the affected scope.",
+      "insufficient_evidence": "A generic statement about private sections across identity changes without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Only the shared public navigation remains unchanged. Confirm independently before dismissal.",
+      "review_digest": "ea1bff98daec106397f3ae92fb995baab7b8bb786a804d46ed379775adaa5876"
     }
   ],
   "HYVA.03": [
@@ -98,6 +158,41 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.03.",
       "legacy_binding": "d69ca447946cbb23e49008de4db69428fe6581ec0518abd30e432af21ecc53a9"
+    },
+    {
+      "objective": "Extension review of Alpine component rendering. Each dynamic Alpine binding renders data in its intended context with context-specific text or attribute encoding or reviewed HTML sanitization.",
+      "applicability": "Extension responsibility for Alpine component rendering. Check each applicable store and integration separately.",
+      "pass_criteria": "Each dynamic Alpine binding renders data in its intended context with context-specific text or attribute encoding or reviewed HTML sanitization",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for component display names is missed.",
+      "fail_criteria": "Unreviewed customer markup reaches an HTML binding.",
+      "required_evidence": "Binding inventory with source classification and rendered examples",
+      "verification": "Compare binding inventory with source classification and rendered examples for the reviewed build and scope. Record expected and observed outcomes for plain text and allowed formatted content.",
+      "remediation": "Use text rendering for plain values and approved sanitization for allowed markup.",
+      "retest": "Obtain fresh results for plain text and allowed formatted content after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "MEX.02",
+        "WPL.04",
+        "LAR.03"
+      ],
+      "evidence_example": "Dated extension record for build R7 showing binding inventory with source classification and rendered examples for the affected scope.",
+      "insufficient_evidence": "A generic statement about Alpine component rendering without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The binding receives a reviewed static template only. Confirm independently before dismissal.",
+      "review_digest": "8acf1bf791a0af8a305538916d6c89cc1767c8b0bd38884eb06adc6079e4afa1"
     }
   ],
   "HYVA.04": [
@@ -133,6 +228,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for HYVA.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming HYVA.04.",
       "legacy_binding": "511999f259cb7d65d370c114ac4795f824f07daccc693100da4862731a95c92d"
+    },
+    {
+      "objective": "Extension review of theme and checkout variants. Each deployed theme and checkout pairing has separate successful CSP results under its intended policy.",
+      "applicability": "Extension responsibility for theme and checkout variants. Check each applicable store and integration separately.",
+      "pass_criteria": "Each deployed theme and checkout pairing has separate successful CSP results under its intended policy",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for policy report grouping is missed.",
+      "fail_criteria": "A checkout component violates the required policy while storefront passes.",
+      "required_evidence": "Storefront and checkout policy dispositions linked to component execution",
+      "verification": "Compare storefront and checkout policy dispositions linked to component execution for the reviewed build and scope. Record expected and observed outcomes for the affected checkout and a storefront interaction.",
+      "remediation": "Adapt the affected component to the approved checkout policy.",
+      "retest": "Obtain fresh results for the affected checkout and a storefront interaction after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "HYVA.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/HYVA.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "MAG.05",
+        "WEB.04"
+      ],
+      "evidence_example": "Dated extension record for build R7 showing storefront and checkout policy dispositions linked to component execution for the affected scope.",
+      "insufficient_evidence": "A generic statement about theme and checkout variants without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The event comes from a disabled theme variant. Confirm independently before dismissal.",
+      "review_digest": "6ac7586d13752184ec5366349482b0f39640925fc6dfafadfb73253ab647df6b"
     }
   ]
 }

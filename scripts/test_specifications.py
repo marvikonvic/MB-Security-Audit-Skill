@@ -19,8 +19,8 @@ class CatalogTests(unittest.TestCase):
     def test_cohorts(self):
         groups = specs.inventory()
         self.assertEqual(groups, json.loads((ROOT / "standards/control-cohorts.json").read_bytes()))
-        self.assertEqual([len(g["reviewed"]) for g in groups.values()], [89, 0, 0, 0, 1])
-        self.assertEqual([len(g["pending"]) for g in groups.values()], [0, 49, 35, 32, 249])
+        self.assertEqual([len(g["reviewed"]) for g in groups.values()], [89, 49, 0, 0, 1])
+        self.assertEqual([len(g["pending"]) for g in groups.values()], [0, 0, 35, 32, 249])
         self.assertEqual(groups["P4"]["reviewed"], ["MFA.01"])
 
     def test_profile_parity(self):
@@ -41,7 +41,7 @@ class CatalogTests(unittest.TestCase):
         for field in ("fail_criteria", "warn_criteria", "evidence_example", "false_positive_conditions",
                       "verification", "remediation", "retest", "applicability"):
             values = [specs.edition(key)[field] for group in groups.values() for key in group["reviewed"]]
-            self.assertEqual(len(set(values)), 90, field)
+            self.assertEqual(len(set(values)), 139, field)
 
     def test_all_editions(self):
         for path in specs.ROOT.glob("*.json"):

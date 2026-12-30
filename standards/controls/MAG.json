@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.01.",
       "legacy_binding": "f575193f27636021a8f422e6cb6526cbe3492e73d5654dabbf24c119e79656a7"
+    },
+    {
+      "objective": "Operator review of each production node. Every node runs production mode or has an approved, unexpired node-specific exception.",
+      "applicability": "Operator responsibility for each production node. Check each applicable store and integration separately.",
+      "pass_criteria": "Every node runs production mode or has an approved, unexpired node-specific exception",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for pool labels is missed.",
+      "fail_criteria": "Developer mode persists past the exception deadline.",
+      "required_evidence": "Node mode snapshot with exception scope and expiry",
+      "verification": "Compare node mode snapshot with exception scope and expiry for the reviewed build and scope. Record expected and observed outcomes for the corrected node and a replacement after rollout.",
+      "remediation": "Restore the approved mode in deployment configuration.",
+      "retest": "Obtain fresh results for the corrected node and a replacement after rollout after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing node mode snapshot with exception scope and expiry for the affected scope.",
+      "insufficient_evidence": "A generic statement about each production node without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The nonproduction record belongs to a staging pool. Confirm independently before dismissal.",
+      "review_digest": "d17085760b7d12aafb9c9ded12a2b8874ebc6a8a8311b43d31b80759de36d03e"
     }
   ],
   "MAG.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.02.",
       "legacy_binding": "2432bf0963ad5a96865987ee26cb2009b2dfd80869f166a04f991aeb25de4f65"
+    },
+    {
+      "objective": "Operator review of installed release and patches. Every applicable bulletin has a deployed fix or a recorded outstanding decision under the approved patch policy and within deadline.",
+      "applicability": "Operator responsibility for installed release and patches. Check each applicable store and integration separately.",
+      "pass_criteria": "Every applicable bulletin has a deployed fix or a recorded outstanding decision under the approved patch policy and within deadline",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for bulletin links is missed.",
+      "fail_criteria": "A required fix is overdue on a serving build.",
+      "required_evidence": "Build identifiers joined to bulletin decisions and patch dates",
+      "verification": "Compare build identifiers joined to bulletin decisions and patch dates for the reviewed build and scope. Record expected and observed outcomes for the patched build and any retained serving replica.",
+      "remediation": "Deploy the approved patched build across the fleet.",
+      "retest": "Obtain fresh results for the patched build and any retained serving replica after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing build identifiers joined to bulletin decisions and patch dates for the affected scope.",
+      "insufficient_evidence": "A generic statement about installed release and patches without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A backported fix has a separate verified patch identifier. Confirm independently before dismissal.",
+      "review_digest": "2c3673e6e6a11e2fba326f6b9de4fd9f6dd40a54cc92b9b84a98d42943873d6d"
     }
   ],
   "MAG.03": [
@@ -96,6 +156,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.03.",
       "legacy_binding": "9df4654fb0ec819e70dfd12d3477171ee0778fc2fae177eb14c8addcc4179c3c"
+    },
+    {
+      "objective": "Operator review of each enabled Admin login provider. Each enabled Admin login path records a successful factor challenge before access, including delegated sign-in.",
+      "applicability": "Operator responsibility for each enabled Admin login provider. Check each applicable store and integration separately.",
+      "pass_criteria": "Each enabled Admin login path records a successful factor challenge before access, including delegated sign-in",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for provider aliases is missed.",
+      "fail_criteria": "An Admin session starts without required second-factor verification.",
+      "required_evidence": "Provider and path login decisions linked to factor events",
+      "verification": "Compare provider and path login decisions linked to factor events for the reviewed build and scope. Record expected and observed outcomes for direct login and delegated provider login.",
+      "remediation": "Require factor verification before session issuance on the affected path.",
+      "retest": "Obtain fresh results for direct login and delegated provider login after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.15",
+        "MFA.01"
+      ],
+      "evidence_example": "Dated operator record for build R7 showing provider and path login decisions linked to factor events for the affected scope.",
+      "insufficient_evidence": "A generic statement about each enabled Admin login provider without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Upstream verification is linked to the same session. Confirm independently before dismissal.",
+      "review_digest": "06edd396a666f2edd05d0537d638ba58a98e90682e9b22e657bc926f1543295f"
     }
   ],
   "MAG.04": [
@@ -128,6 +221,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.04.",
       "legacy_binding": "d4d28891f6f43fd8e27bf99f1417fd5979c542f4708e6fcaa40f61fdf55a121c"
+    },
+    {
+      "objective": "Operator review of each exposed Admin entry. Every Admin entry matches its approved route policy with a separate MFA decision.",
+      "applicability": "Operator responsibility for each exposed Admin entry. Check each applicable store and integration separately.",
+      "pass_criteria": "Every Admin entry matches its approved route policy with a separate MFA decision",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for route owner display names is missed.",
+      "fail_criteria": "An active entry falls outside the approved route set.",
+      "required_evidence": "Redacted effective entry mappings and dated policy approvals",
+      "verification": "Compare redacted effective entry mappings and dated policy approvals for the reviewed build and scope. Record expected and observed outcomes for the corrected mapping and an alternate host.",
+      "remediation": "Align routing with the approved entry inventory and review MFA separately.",
+      "retest": "Obtain fresh results for the corrected mapping and an alternate host after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing redacted effective entry mappings and dated policy approvals for the affected scope.",
+      "insufficient_evidence": "A generic statement about each exposed Admin entry without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A proxy maps both names to the same approved entry. Confirm independently before dismissal.",
+      "review_digest": "9d5fd008ce8e959cfbe3023e8f748d3f9542647314ec30bf03482b4e66bc2a9c"
     }
   ],
   "MAG.05": [
@@ -163,6 +286,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.05.",
       "legacy_binding": "9219055b97c4e1c18509f331ae42ab0146d26b031da8cb0d5ffdd5d5ee08d37f"
+    },
+    {
+      "objective": "Operator review of each checkout response type. Every checkout route enforces the approved CSP and identifies report-only policies separately.",
+      "applicability": "Operator responsibility for each checkout response type. Check each applicable store and integration separately.",
+      "pass_criteria": "Every checkout route enforces the approved CSP and identifies report-only policies separately",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for report dashboard labels is missed.",
+      "fail_criteria": "A payment step only reports violations.",
+      "required_evidence": "Response policy samples by checkout step and enforcement disposition",
+      "verification": "Compare response policy samples by checkout step and enforcement disposition for the reviewed build and scope. Record expected and observed outcomes for the payment step and its redirected return.",
+      "remediation": "Deploy the approved enforcing policy on that response path.",
+      "retest": "Obtain fresh results for the payment step and its redirected return after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "HYVA.04",
+        "WEB.04"
+      ],
+      "evidence_example": "Dated operator record for build R7 showing response policy samples by checkout step and enforcement disposition for the affected scope.",
+      "insufficient_evidence": "A generic statement about each checkout response type without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A report-only header accompanies an independently verified enforcing header. Confirm independently before dismissal.",
+      "review_digest": "1daa13864f3b91b853f22062e1677d0c0674cebbbef9341d76d0e5419325a279"
     }
   ],
   "MAG.06": [
@@ -195,6 +351,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.06.",
       "legacy_binding": "1d720468753de8f48b60e29b26cac9110f6bfc8f0bba8253cde2718f0aaf881b"
+    },
+    {
+      "objective": "Operator review of public origins and aliases. Each public document root is pub or an equivalent boundary excluding private directories.",
+      "applicability": "Operator responsibility for public origins and aliases. Check each applicable store and integration separately.",
+      "pass_criteria": "Each public document root is pub or an equivalent boundary excluding private directories",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for origin diagrams is missed.",
+      "fail_criteria": "A public alias exposes a private directory.",
+      "required_evidence": "Effective root mappings and approved private-path denial results",
+      "verification": "Compare effective root mappings and approved private-path denial results for the reviewed build and scope. Record expected and observed outcomes for the affected origin and a secondary alias.",
+      "remediation": "Restrict the alias to published assets and isolate private files.",
+      "retest": "Obtain fresh results for the affected origin and a secondary alias after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing effective root mappings and approved private-path denial results for the affected scope.",
+      "insufficient_evidence": "A generic statement about public origins and aliases without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The wider build root is outside every serving mapping. Confirm independently before dismissal.",
+      "review_digest": "5b601ee47c4978fd9cdbd3330d922d6a60bd7dccc372f67a56bf75441d19f82c"
     }
   ],
   "MAG.07": [
@@ -227,6 +413,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.07.",
       "legacy_binding": "8d0f304db640fdb015fb8764aaf9815732704b551aac1f940d04c71b06f64452"
+    },
+    {
+      "objective": "Operator review of each deployed env.php. Only assigned identities can read or change env.php and its lifecycle is separate from published builds.",
+      "applicability": "Operator responsibility for each deployed env.php. Check each applicable store and integration separately.",
+      "pass_criteria": "Only assigned identities can read or change env.php and its lifecycle is separate from published builds",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for rotation ticket labels is missed.",
+      "fail_criteria": "A general build reader inherits access to live configuration.",
+      "required_evidence": "Effective file grants joined to deployment and rotation records",
+      "verification": "Compare effective file grants joined to deployment and rotation records for the reviewed build and scope. Record expected and observed outcomes for runtime reads and an unrelated build identity.",
+      "remediation": "Isolate runtime configuration and narrow inherited grants.",
+      "retest": "Obtain fresh results for runtime reads and an unrelated build identity after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing effective file grants joined to deployment and rotation records for the affected scope.",
+      "insufficient_evidence": "A generic statement about each deployed env.php without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The tracked file is an empty provisioning template. Confirm independently before dismissal.",
+      "review_digest": "c895b920e1d9bd5980f3bf3fa483679a0bb263c7d282def22f66d3c960613e20"
     }
   ],
   "MAG.08": [
@@ -259,6 +475,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.08.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.08.",
       "legacy_binding": "a2f32b4d77566a67fc3ae4dc1a8c4c30fd4008314209e9390e10e39b457a5586"
+    },
+    {
+      "objective": "Operator review of Composer credential locations. Only assigned build identities can access credentials and no distributable artifact contains them.",
+      "applicability": "Operator responsibility for Composer credential locations. Check each applicable store and integration separately.",
+      "pass_criteria": "Only assigned build identities can access credentials and no distributable artifact contains them",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for build job aliases is missed.",
+      "fail_criteria": "An exported build includes live auth.json credentials.",
+      "required_evidence": "Redacted credential grants and sanitized artifact inventory",
+      "verification": "Compare redacted credential grants and sanitized artifact inventory for the reviewed build and scope. Record expected and observed outcomes for a clean build and the retained artifact set.",
+      "remediation": "Remove credentials from artifacts, revoke affected grants and rotate exposed values.",
+      "retest": "Obtain fresh results for a clean build and the retained artifact set after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.08",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing redacted credential grants and sanitized artifact inventory for the affected scope.",
+      "insufficient_evidence": "A generic statement about Composer credential locations without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The sample auth file contains placeholders only. Confirm independently before dismissal.",
+      "review_digest": "a41099329f160acb725992f1a8aea3e4e951c7f7009efe0c13495742e17d893c"
     }
   ],
   "MAG.09": [
@@ -294,6 +540,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.09.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.09.",
       "legacy_binding": "10c433e7f71e54817284a8385f25442cb5e7da09bc71e0c2a72d6aed1c8b580f"
+    },
+    {
+      "objective": "Operator review of environment key assignments. Each environment uses distinct encryption key material accessible only to its designated identities.",
+      "applicability": "Operator responsibility for environment key assignments. Check each applicable store and integration separately.",
+      "pass_criteria": "Each environment uses distinct encryption key material accessible only to its designated identities",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for key display descriptions is missed.",
+      "fail_criteria": "Staging can use the production encryption key.",
+      "required_evidence": "Opaque key identifiers and underlying key grants by environment",
+      "verification": "Compare opaque key identifiers and underlying key grants by environment for the reviewed build and scope. Record expected and observed outcomes for production access and a staging denial record.",
+      "remediation": "Separate key assignments and migrate with the approved rotation procedure.",
+      "retest": "Obtain fresh results for production access and a staging denial record after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.09",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "SEC.06",
+        "LAR.06"
+      ],
+      "evidence_example": "Dated operator record for build R7 showing opaque key identifiers and underlying key grants by environment for the affected scope.",
+      "insufficient_evidence": "A generic statement about environment key assignments without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Identical display labels resolve to independent keys. Confirm independently before dismissal.",
+      "review_digest": "0db9495695a8fa3aef83e0b6951a2c9abccb6943f0e4fdc79144990851922985"
     }
   ],
   "MAG.10": [
@@ -326,6 +605,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.10.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.10.",
       "legacy_binding": "dc559d0354fc6fdc1e0e1f448071727ac747a6695ade5b76a6bd38ada90d3dfc"
+    },
+    {
+      "objective": "Operator review of each enabled integration. Every granted resource is justified by a documented integration operation within its approved scope.",
+      "applicability": "Operator responsibility for each enabled integration. Check each applicable store and integration separately.",
+      "pass_criteria": "Every granted resource is justified by a documented integration operation within its approved scope",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for resource descriptions is missed.",
+      "fail_criteria": "A catalog integration can issue refunds without approval.",
+      "required_evidence": "Effective resource grants mapped to approved integration actions",
+      "verification": "Compare effective resource grants mapped to approved integration actions for the reviewed build and scope. Record expected and observed outcomes for a required operation and an unrelated denied operation.",
+      "remediation": "Reduce the integration role to approved resources.",
+      "retest": "Obtain fresh results for a required operation and an unrelated denied operation after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.10",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing effective resource grants mapped to approved integration actions for the affected scope.",
+      "insufficient_evidence": "A generic statement about each enabled integration without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A broad parent label expands only to approved effective grants. Confirm independently before dismissal.",
+      "review_digest": "b2632be03af58db5676058efa992df4ebbf3313c17119e15096abeff1a1db9ea"
     }
   ],
   "MAG.11": [
@@ -362,6 +671,40 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.11.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.11.",
       "legacy_binding": "264d1ad654e4b13d8e671e97c95bbfe9940f764cdb4e36b997ea5c08d653f9fc"
+    },
+    {
+      "objective": "Operator review of each cached account surface. Shared cache responses exclude account-specific content and private fragments resolve only for the current account.",
+      "applicability": "Operator responsibility for each cached account surface. Check each applicable store and integration separately.",
+      "pass_criteria": "Shared cache responses exclude account-specific content and private fragments resolve only for the current account",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for cache node labels is missed.",
+      "fail_criteria": "A cache hit shows another customer's private fragment.",
+      "required_evidence": "Redacted paired account and guest cache observations with cache status",
+      "verification": "Compare redacted paired account and guest cache observations with cache status for the reviewed build and scope. Record expected and observed outcomes for two distinct accounts and a signed-out cache hit.",
+      "remediation": "Exclude private content from shared cache and invalidate affected entries.",
+      "retest": "Obtain fresh results for two distinct accounts and a signed-out cache hit after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.11",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.21",
+        "CF.03",
+        "VCL.03"
+      ],
+      "evidence_example": "Dated operator record for build R7 showing redacted paired account and guest cache observations with cache status for the affected scope.",
+      "insufficient_evidence": "A generic statement about each cached account surface without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The identical fragment is public product data. Confirm independently before dismissal.",
+      "review_digest": "de3886ca130ab4e8c5bd2ec17027a1d940fa4f172426b44334a87d70c97df91e"
     }
   ],
   "MAG.12": [
@@ -394,6 +737,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.12.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.12.",
       "legacy_binding": "7bd023d3f75a109305795145f64308623d14cddaa12d2f1357a8b9583cd193a0"
+    },
+    {
+      "objective": "Operator review of checkout script inventory per store. Every loaded checkout script has an approved source, accountable owner and documented purpose.",
+      "applicability": "Operator responsibility for checkout script inventory per store. Check each applicable store and integration separately.",
+      "pass_criteria": "Every loaded checkout script has an approved source, accountable owner and documented purpose",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for owner team aliases is missed.",
+      "fail_criteria": "A tag manager injects an unregistered checkout script.",
+      "required_evidence": "Observed script origins matched to owner and purpose records",
+      "verification": "Compare observed script origins matched to owner and purpose records for the reviewed build and scope. Record expected and observed outcomes for initial render and a conditional payment step.",
+      "remediation": "Remove the unapproved script and reconcile the tag inventory.",
+      "retest": "Obtain fresh results for initial render and a conditional payment step after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.12",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing observed script origins matched to owner and purpose records for the affected scope.",
+      "insufficient_evidence": "A generic statement about checkout script inventory per store without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The alternate origin is an approved mirror of the registered script. Confirm independently before dismissal.",
+      "review_digest": "3dec7c4af3e0bee0af7b193c6034e9c3e1809afd81ffb269f7435d751d953cb0"
     }
   ],
   "MAG.13": [
@@ -426,6 +799,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.13.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.13.",
       "legacy_binding": "c63fe7d819342dc3aeac42d5864885d41e2364c504614687efda4480513e2004"
+    },
+    {
+      "objective": "Operator review of deployed third-party modules. Each installed third-party module maps to an inventory entry with its exact deployed version or immutable revision.",
+      "applicability": "Operator responsibility for deployed third-party modules. Check each applicable store and integration separately.",
+      "pass_criteria": "Each installed third-party module maps to an inventory entry with its exact deployed version or immutable revision",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for vendor homepage links is missed.",
+      "fail_criteria": "A local vendor module is missing from the inventory.",
+      "required_evidence": "Deployed package and local module list reconciled to inventory",
+      "verification": "Compare deployed package and local module list reconciled to inventory for the reviewed build and scope. Record expected and observed outcomes for a packaged module and a locally deployed module.",
+      "remediation": "Record the actual module revision and reconcile deployment manifests.",
+      "retest": "Obtain fresh results for a packaged module and a locally deployed module after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.13",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing deployed package and local module list reconciled to inventory for the affected scope.",
+      "insufficient_evidence": "A generic statement about deployed third-party modules without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Two module names belong to one fully enumerated package. Confirm independently before dismissal.",
+      "review_digest": "9feee5efb2ee50cf98a0585bb147f65d78fbed9a122c1f2317f28c1943f3da35"
     }
   ],
   "MAG.14": [
@@ -458,6 +861,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.14.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.14.",
       "legacy_binding": "36f95d3676025d3bca231e446437f2db0bd4455c44174f640ee93ec68d9cca45"
+    },
+    {
+      "objective": "Operator review of retired integrations and their tokens. Every retired integration is disabled and all associated tokens have confirmed revocation by the policy deadline.",
+      "applicability": "Operator responsibility for retired integrations and their tokens. Check each applicable store and integration separately.",
+      "pass_criteria": "Every retired integration is disabled and all associated tokens have confirmed revocation by the policy deadline",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for retirement ticket categories is missed.",
+      "fail_criteria": "A retired identity retains an active token after the deadline.",
+      "required_evidence": "Retirement dates, token aliases and revocation outcomes",
+      "verification": "Compare retirement dates, token aliases and revocation outcomes for the reviewed build and scope. Record expected and observed outcomes for the retired identity and its last rotated token.",
+      "remediation": "Disable the retired identity and revoke every linked token.",
+      "retest": "Obtain fresh results for the retired identity and its last rotated token after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.14",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing retirement dates, token aliases and revocation outcomes for the affected scope.",
+      "insufficient_evidence": "A generic statement about retired integrations and their tokens without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The active alias belongs to a distinct replacement integration. Confirm independently before dismissal.",
+      "review_digest": "53d55ea3862921af38535e94c65ba0cbf91d46fd54c98c7bdf6e5c237df70ead"
     }
   ],
   "MAG.15": [
@@ -490,6 +923,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.15.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.15.",
       "legacy_binding": "b8b89d06f711bbd30101eac48fbf9b6553a7c85c654a31e2d9b696cd77749baa"
+    },
+    {
+      "objective": "Operator review of scheduled jobs and consumers. Effective job identities have only the file, queue and system privileges needed for assigned tasks.",
+      "applicability": "Operator responsibility for scheduled jobs and consumers. Check each applicable store and integration separately.",
+      "pass_criteria": "Effective job identities have only the file, queue and system privileges needed for assigned tasks",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for queue descriptions is missed.",
+      "fail_criteria": "A consumer inherits unrelated deployment write privileges.",
+      "required_evidence": "Job definitions and effective grants by execution identity",
+      "verification": "Compare job definitions and effective grants by execution identity for the reviewed build and scope. Record expected and observed outcomes for normal job execution and an out-of-scope grant denial.",
+      "remediation": "Assign a restricted service identity and remove unrelated grants.",
+      "retest": "Obtain fresh results for normal job execution and an out-of-scope grant denial after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.15",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing job definitions and effective grants by execution identity for the affected scope.",
+      "insufficient_evidence": "A generic statement about scheduled jobs and consumers without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The privileged supervisor drops privileges before executing the worker. Confirm independently before dismissal.",
+      "review_digest": "523f8c0b84fe132b32ae451728d63ee814f0026a207868db06ff748711602687"
     }
   ],
   "MAG.16": [
@@ -522,6 +985,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.16.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.16.",
       "legacy_binding": "1445bc379797c446527c2c3d634091353b944a7720eb0bcf7a55cc7fc5a14b80"
+    },
+    {
+      "objective": "Operator review of critical Admin changes. Each sampled critical change records actor, time, affected scope, action and outcome in the approved audit trail.",
+      "applicability": "Operator responsibility for critical Admin changes. Check each applicable store and integration separately.",
+      "pass_criteria": "Each sampled critical change records actor, time, affected scope, action and outcome in the approved audit trail",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for event category labels is missed.",
+      "fail_criteria": "A confirmed privilege change has no event in a complete audit window.",
+      "required_evidence": "Change tickets joined to redacted event records by action and scope",
+      "verification": "Compare change tickets joined to redacted event records by action and scope for the reviewed build and scope. Record expected and observed outcomes for a role change and a store-scoped configuration edit.",
+      "remediation": "Enable event capture for that action and preserve attribution.",
+      "retest": "Obtain fresh results for a role change and a store-scoped configuration edit after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.16",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing change tickets joined to redacted event records by action and scope for the affected scope.",
+      "insufficient_evidence": "A generic statement about critical Admin changes without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The matching event uses UTC instead of the ticket timezone. Confirm independently before dismissal.",
+      "review_digest": "bb78dda06c9546cd22039e23d4bc1f130f9fdb7ea4730c2a469aa5223ec6e2ee"
     }
   ],
   "MAG.17": [
@@ -554,6 +1047,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MAG.17.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MAG.17.",
       "legacy_binding": "34c19e6c7ab738b696f5423c01da7c16f0cba6b0cf2dfdf36be8d857f2d43e65"
+    },
+    {
+      "objective": "Operator review of deployed supporting services. Each active service version falls within the approved compatibility matrix for the exact installed release.",
+      "applicability": "Operator responsibility for deployed supporting services. Check each applicable store and integration separately.",
+      "pass_criteria": "Each active service version falls within the approved compatibility matrix for the exact installed release",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for service display names is missed.",
+      "fail_criteria": "A serving search node runs an excluded version.",
+      "required_evidence": "Runtime service versions joined to the release-specific matrix",
+      "verification": "Compare runtime service versions joined to the release-specific matrix for the reviewed build and scope. Record expected and observed outcomes for the upgraded node and a failover node.",
+      "remediation": "Align the affected service with a supported release combination.",
+      "retest": "Obtain fresh results for the upgraded node and a failover node after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MAG.17",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MAG.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing runtime service versions joined to the release-specific matrix for the affected scope.",
+      "insufficient_evidence": "A generic statement about deployed supporting services without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The obsolete version belongs to a retired image. Confirm independently before dismissal.",
+      "review_digest": "62a99705ad888221d91bea930c57bde9b9336110b32e648cb3c21ac71c2b90fd"
     }
   ]
 }

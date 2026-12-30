@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.01.",
       "legacy_binding": "4ecde4e02bec69a383d798fc57958a2fe52325c9ad25bc6bee3ceec8e2cbe76d"
+    },
+    {
+      "objective": "Extension review of each order placement channel. Server-side recalculation of items, discounts, tax and shipping matches the persisted total before acceptance.",
+      "applicability": "Extension responsibility for each order placement channel. Check each applicable store and integration separately.",
+      "pass_criteria": "Server-side recalculation of items, discounts, tax and shipping matches the persisted total before acceptance",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for subtotal labels is missed.",
+      "fail_criteria": "The persisted total follows an outdated client quote.",
+      "required_evidence": "Dated quote breakdown and server-calculated order ledger",
+      "verification": "Compare dated quote breakdown and server-calculated order ledger for the reviewed build and scope. Record expected and observed outcomes for an unchanged quote and a shipping change before placement.",
+      "remediation": "Recalculate the total from authoritative inputs before accepting the order.",
+      "retest": "Obtain fresh results for an unchanged quote and a shipping change before placement after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing dated quote breakdown and server-calculated order ledger for the affected scope.",
+      "insufficient_evidence": "A generic statement about each order placement channel without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The displayed subtotal excludes a separately reconciled tax line. Confirm independently before dismissal.",
+      "review_digest": "e1142d7cda4f8ef7b8c2b03b36f14a8ea9b4843dbe8ba0a47663f09451c63496"
     }
   ],
   "EC.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.02.",
       "legacy_binding": "551bc7694b97db19481dfc465bfe404f82b7b22d5d5a253981dd70163a89cbb7"
+    },
+    {
+      "objective": "Extension review of promotions per store and customer group. Applied promotions obey permitted combinations, eligibility and usage caps at placement.",
+      "applicability": "Extension responsibility for promotions per store and customer group. Check each applicable store and integration separately.",
+      "pass_criteria": "Applied promotions obey permitted combinations, eligibility and usage caps at placement",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for promotion campaign names is missed.",
+      "fail_criteria": "An exhausted coupon reduces another order.",
+      "required_evidence": "Promotion rules joined to combined discount and redemption counts",
+      "verification": "Compare promotion rules joined to combined discount and redemption counts for the reviewed build and scope. Record expected and observed outcomes for the final available use and a subsequent combined promotion.",
+      "remediation": "Enforce eligibility, stacking and remaining uses at redemption.",
+      "retest": "Obtain fresh results for the final available use and a subsequent combined promotion after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing promotion rules joined to combined discount and redemption counts for the affected scope.",
+      "insufficient_evidence": "A generic statement about promotions per store and customer group without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Independent promotions explicitly permit stacking. Confirm independently before dismissal.",
+      "review_digest": "6db2c2579cb6b5526b50ef5147697ef518e0b2c0a32a01347c4f7c6f0f9f3e8b"
     }
   ],
   "EC.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.03.",
       "legacy_binding": "31fdfe91df779864336a033f73bff169fd3760f5dfde2b3d3307a686f8c07abc"
+    },
+    {
+      "objective": "Extension review of product quantity validation. Accepted quantities meet configured minimum, maximum and increment rules for the product and group.",
+      "applicability": "Extension responsibility for product quantity validation. Check each applicable store and integration separately.",
+      "pass_criteria": "Accepted quantities meet configured minimum, maximum and increment rules for the product and group",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for unit labels is missed.",
+      "fail_criteria": "A fractional quantity bypasses a whole-unit rule.",
+      "required_evidence": "Effective quantity rules and accepted or rejected order lines",
+      "verification": "Compare effective quantity rules and accepted or rejected order lines for the reviewed build and scope. Record expected and observed outcomes for both limits and an off-increment value.",
+      "remediation": "Apply the effective unit and quantity constraints before placement.",
+      "retest": "Obtain fresh results for both limits and an off-increment value after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing effective quantity rules and accepted or rejected order lines for the affected scope.",
+      "insufficient_evidence": "A generic statement about product quantity validation without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A different unit of measure permits fractional sales. Confirm independently before dismissal.",
+      "review_digest": "03ca26dcdaa8b0f9c6e985eaf41207e728ed80f79c0025a55afbabe529dab734"
     }
   ],
   "EC.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.04.",
       "legacy_binding": "64363e238c4a36ae1444063efae3c1eed8a77edfbf765996c595417b265a7648"
+    },
+    {
+      "objective": "Extension review of stock-managed items at placement. Placement confirms salable quantity and records a reservation or authorized backorder under the effective stock policy.",
+      "applicability": "Extension responsibility for stock-managed items at placement. Check each applicable store and integration separately.",
+      "pass_criteria": "Placement confirms salable quantity and records a reservation or authorized backorder under the effective stock policy",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for warehouse aliases is missed.",
+      "fail_criteria": "An order exceeds available stock with backorders disabled.",
+      "required_evidence": "Stock policy and reservation ledger linked to order lines",
+      "verification": "Compare stock policy and reservation ledger linked to order lines for the reviewed build and scope. Record expected and observed outcomes for the last available unit and a subsequent unavailable unit.",
+      "remediation": "Validate salable stock and commit reservations at placement.",
+      "retest": "Obtain fresh results for the last available unit and a subsequent unavailable unit after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing stock policy and reservation ledger linked to order lines for the affected scope.",
+      "insufficient_evidence": "A generic statement about stock-managed items at placement without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The stock source explicitly permits backorders. Confirm independently before dismissal.",
+      "review_digest": "7b42489279cda0956ae4e32f89307b37290f0e1df03d1286f392836e33f6d4e4"
     }
   ],
   "EC.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.05.",
       "legacy_binding": "b52cb219f930ed8e24fa8a3adbfa77bcdfe50bec6be6dac8ab5774e02652b3bd"
+    },
+    {
+      "objective": "Provider review of payment status confirmations. The store accepts a paid state only on an authoritative confirmation from the assigned provider for that merchant and order.",
+      "applicability": "Provider responsibility for payment status confirmations. Check each applicable store and integration separately.",
+      "pass_criteria": "The store accepts a paid state only on an authoritative confirmation from the assigned provider for that merchant and order",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for provider event labels is missed.",
+      "fail_criteria": "A browser return alone changes an order to paid.",
+      "required_evidence": "Provider confirmation linked to merchant, order and local status history",
+      "verification": "Compare provider confirmation linked to merchant, order and local status history for the reviewed build and scope. Record expected and observed outcomes for a pending return and a confirmed payment.",
+      "remediation": "Require verified provider confirmation before committing paid status.",
+      "retest": "Obtain fresh results for a pending return and a confirmed payment after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated provider record for build R7 showing provider confirmation linked to merchant, order and local status history for the affected scope.",
+      "insufficient_evidence": "A generic statement about payment status confirmations without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "An authenticated provider reconciliation already confirmed payment. Confirm independently before dismissal.",
+      "review_digest": "e8eb2df7b8de9e7e750049ff42032215c2f0a9bb39d2811d67d1e34875da7ba9"
     }
   ],
   "EC.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.06.",
       "legacy_binding": "1d1e521822e2e170628d66614529f9ecfe0f57fe26b3be26ab50e2ea19517d17"
+    },
+    {
+      "objective": "Operator review of order and settlement reconciliation. Merchant, transaction identifier, currency and amount reconcile to the order including authorized split captures.",
+      "applicability": "Operator responsibility for order and settlement reconciliation. Check each applicable store and integration separately.",
+      "pass_criteria": "Merchant, transaction identifier, currency and amount reconcile to the order including authorized split captures",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for settlement batch descriptions is missed.",
+      "fail_criteria": "A capture is credited to an unrelated order.",
+      "required_evidence": "Order ledger matched to provider amounts in the same currency and units",
+      "verification": "Compare order ledger matched to provider amounts in the same currency and units for the reviewed build and scope. Record expected and observed outcomes for a full capture and the final partial capture.",
+      "remediation": "Reconcile transaction bindings and hold mismatched settlements for review.",
+      "retest": "Obtain fresh results for a full capture and the final partial capture after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing order ledger matched to provider amounts in the same currency and units for the affected scope.",
+      "insufficient_evidence": "A generic statement about order and settlement reconciliation without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The provider reports minor units that convert exactly. Confirm independently before dismissal.",
+      "review_digest": "ceaa8f47286b6cff4f434a8a48e4c14d61e7ce268a6aca024773d4f88408f859"
     }
   ],
   "EC.07": [
@@ -224,6 +404,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.07.",
       "legacy_binding": "a125d2d34401a60da30ccd082fd7e54c3321d31519a5cf4198aa3bb64e28e8d8"
+    },
+    {
+      "objective": "Extension review of repeated provider notifications. Replaying the same payment confirmation leaves one intended charge and one authorized fulfillment effect.",
+      "applicability": "Extension responsibility for repeated provider notifications. Check each applicable store and integration separately.",
+      "pass_criteria": "Replaying the same payment confirmation leaves one intended charge and one authorized fulfillment effect",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for retry chart labels is missed.",
+      "fail_criteria": "A duplicate callback creates a second shipment.",
+      "required_evidence": "Event identifiers joined to charge and fulfillment counts before and after replay",
+      "verification": "Compare event identifiers joined to charge and fulfillment counts before and after replay for the reviewed build and scope. Record expected and observed outcomes for an immediate duplicate and a delayed retry.",
+      "remediation": "Deduplicate the business operation durably before applying side effects.",
+      "retest": "Obtain fresh results for an immediate duplicate and a delayed retry after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.24",
+        "HOOK.03"
+      ],
+      "evidence_example": "Dated extension record for build R7 showing event identifiers joined to charge and fulfillment counts before and after replay for the affected scope.",
+      "insufficient_evidence": "A generic statement about repeated provider notifications without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Two legitimate split shipments have separate fulfillment authorizations. Confirm independently before dismissal.",
+      "review_digest": "7f9707e4f3fc4077790b1cb590b4feca7e2a8fa72e722ef57d1f2b817ad0e312"
     }
   ],
   "EC.08": [
@@ -256,6 +469,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.08.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.08.",
       "legacy_binding": "a2ea24d74fc8eb3f61b820b854a2e4615c23a86a6e9d748ede719aeebf29e00f"
+    },
+    {
+      "objective": "Operator review of refund decisions. Every refund has an authorized actor, required approval and amount linked to the original payment before execution.",
+      "applicability": "Operator responsibility for refund decisions. Check each applicable store and integration separately.",
+      "pass_criteria": "Every refund has an authorized actor, required approval and amount linked to the original payment before execution",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for refund reason labels is missed.",
+      "fail_criteria": "An above-limit refund executes without required approval.",
+      "required_evidence": "Refund trail with role, approval time and original payment reference",
+      "verification": "Compare refund trail with role, approval time and original payment reference for the reviewed build and scope. Record expected and observed outcomes for a refund at the approval limit and one above it.",
+      "remediation": "Enforce refund authority and approval limits before submission.",
+      "retest": "Obtain fresh results for a refund at the approval limit and one above it after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.08",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing refund trail with role, approval time and original payment reference for the affected scope.",
+      "insufficient_evidence": "A generic statement about refund decisions without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A provider reversal is independently classified outside merchant refunds. Confirm independently before dismissal.",
+      "review_digest": "91688be54dbe48c0db9a250355514296b91a66cd8684c98675ac6c1bca5b1a4c"
     }
   ],
   "EC.09": [
@@ -288,6 +531,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.09.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.09.",
       "legacy_binding": "a5a0338a52095a501b17a1e55563020ad0921c6612a9d7cd075a44d136ef7d39"
+    },
+    {
+      "objective": "Operator review of order document delivery. Each document is delivered only to recipients entitled for that order and store at dispatch.",
+      "applicability": "Operator responsibility for order document delivery. Check each applicable store and integration separately.",
+      "pass_criteria": "Each document is delivered only to recipients entitled for that order and store at dispatch",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for document template labels is missed.",
+      "fail_criteria": "An invoice reaches a recipient from a different store without entitlement.",
+      "required_evidence": "Redacted delivery outcomes joined to order-specific recipient grants",
+      "verification": "Compare redacted delivery outcomes joined to order-specific recipient grants for the reviewed build and scope. Record expected and observed outcomes for an authorized recipient and a revoked delegate.",
+      "remediation": "Resolve recipients against order entitlements at dispatch.",
+      "retest": "Obtain fresh results for an authorized recipient and a revoked delegate after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.09",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing redacted delivery outcomes joined to order-specific recipient grants for the affected scope.",
+      "insufficient_evidence": "A generic statement about order document delivery without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "An approved billing delegate is entitled for the specific order. Confirm independently before dismissal.",
+      "review_digest": "a3ec48f8626416069e45974ce4948a74f899f55c98f091fdb2c7873576f321f7"
     }
   ],
   "EC.10": [
@@ -320,6 +593,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.10.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.10.",
       "legacy_binding": "e3494515dfd38f52df399b0fb63481eb10a3219cfb4b0a653f2bb9d6a40bc1bb"
+    },
+    {
+      "objective": "Extension review of concurrent stock and credit updates. Concurrent orders preserve the stock and credit ledger invariants without duplicate debits or unauthorized overdrafts.",
+      "applicability": "Extension responsibility for concurrent stock and credit updates. Check each applicable store and integration separately.",
+      "pass_criteria": "Concurrent orders preserve the stock and credit ledger invariants without duplicate debits or unauthorized overdrafts",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for timeline annotations is missed.",
+      "fail_criteria": "Two orders spend the same remaining credit.",
+      "required_evidence": "Overlapping transaction timeline with opening and closing balances",
+      "verification": "Compare overlapping transaction timeline with opening and closing balances for the reviewed build and scope. Record expected and observed outcomes for competing final-unit orders and a rolled-back credit debit.",
+      "remediation": "Serialize conflicting updates and reconcile reservations on rollback.",
+      "retest": "Obtain fresh results for competing final-unit orders and a rolled-back credit debit after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.10",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing overlapping transaction timeline with opening and closing balances for the affected scope.",
+      "insufficient_evidence": "A generic statement about concurrent stock and credit updates without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The apparent imbalance clears when matched pending reservations are included. Confirm independently before dismissal.",
+      "review_digest": "6df676cae5119c998403b7507a26f58a1453d5d56b5c436c3bdb1df82811a750"
     }
   ],
   "EC.11": [
@@ -352,6 +655,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.11.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.11.",
       "legacy_binding": "f6b727e568492a850beef92d945f031baf67f32950ca2a187da80e272462d1a7"
+    },
+    {
+      "objective": "Extension review of order lifecycle transitions. Each committed transition has an allowed predecessor, authorized actor and required business preconditions.",
+      "applicability": "Extension responsibility for order lifecycle transitions. Check each applicable store and integration separately.",
+      "pass_criteria": "Each committed transition has an allowed predecessor, authorized actor and required business preconditions",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for status translations is missed.",
+      "fail_criteria": "An order ships from a prohibited unpaid state.",
+      "required_evidence": "State matrix joined to successful and rejected transition events",
+      "verification": "Compare state matrix joined to successful and rejected transition events for the reviewed build and scope. Record expected and observed outcomes for an allowed transition and an out-of-order event.",
+      "remediation": "Enforce predecessor and authorization checks before committing transitions.",
+      "retest": "Obtain fresh results for an allowed transition and an out-of-order event after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.11",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing state matrix joined to successful and rejected transition events for the affected scope.",
+      "insufficient_evidence": "A generic statement about order lifecycle transitions without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A custom status label maps to an approved underlying state. Confirm independently before dismissal.",
+      "review_digest": "0f9185af87a9d1377ff4aa65683d810f16c64114db7dcf04f492fa324bb1bdac"
     }
   ],
   "EC.12": [
@@ -384,6 +717,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for EC.12.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming EC.12.",
       "legacy_binding": "2bc550b07c77d196462c5f214297fd4741546dcf6e489726d1a610c0c8574991"
+    },
+    {
+      "objective": "Operator review of payment account credentials. Test and live environments use distinct credentials restricted to their assigned provider environment.",
+      "applicability": "Operator responsibility for payment account credentials. Check each applicable store and integration separately.",
+      "pass_criteria": "Test and live environments use distinct credentials restricted to their assigned provider environment",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for merchant nicknames is missed.",
+      "fail_criteria": "A test workload can use live payment credentials.",
+      "required_evidence": "Redacted key aliases and effective merchant environment grants",
+      "verification": "Compare redacted key aliases and effective merchant environment grants for the reviewed build and scope. Record expected and observed outcomes for an authorized sandbox operation and denied live access from test.",
+      "remediation": "Separate environment grants and rotate shared credentials.",
+      "retest": "Obtain fresh results for an authorized sandbox operation and denied live access from test after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "EC.12",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/EC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated operator record for build R7 showing redacted key aliases and effective merchant environment grants for the affected scope.",
+      "insufficient_evidence": "A generic statement about payment account credentials without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Matching aliases refer to separate provider key identifiers. Confirm independently before dismissal.",
+      "review_digest": "5468de520f333d5bd8f4d7196ec3055c6edfe77c42030598f6c3546b28e7ea0c"
     }
   ]
 }

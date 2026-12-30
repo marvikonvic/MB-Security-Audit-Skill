@@ -94,8 +94,7 @@
     "pending": []
   },
   "P1": {
-    "reviewed": [],
-    "pending": [
+    "reviewed": [
       "EC.01",
       "EC.02",
       "EC.03",
@@ -145,7 +144,8 @@
       "MEX.07",
       "MEX.08",
       "MEX.09"
-    ]
+    ],
+    "pending": []
   },
   "P2": {
     "reviewed": [],

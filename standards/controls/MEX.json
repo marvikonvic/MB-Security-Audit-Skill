@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.01.",
       "legacy_binding": "8b83fe914d175389c82ff5e093efd591f8478bc3d5e80ec35a5c45ad24c62bd5"
+    },
+    {
+      "objective": "Extension review of anonymous webapi.xml operations. Every anonymous operation has an approved public purpose matching the effective method, route and returned data.",
+      "applicability": "Extension responsibility for anonymous webapi.xml operations. Check each applicable store and integration separately.",
+      "pass_criteria": "Every anonymous operation has an approved public purpose matching the effective method, route and returned data",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for route group labels is missed.",
+      "fail_criteria": "An anonymous operation returns fields outside its public purpose.",
+      "required_evidence": "Effective anonymous route inventory with purpose and response field review",
+      "verification": "Compare effective anonymous route inventory with purpose and response field review for the reviewed build and scope. Record expected and observed outcomes for the public response and a restricted sibling operation.",
+      "remediation": "Restrict the operation to approved fields or require the mapped ACL grant.",
+      "retest": "Obtain fresh results for the public response and a restricted sibling operation after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing effective anonymous route inventory with purpose and response field review for the affected scope.",
+      "insufficient_evidence": "A generic statement about anonymous webapi.xml operations without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A merged route override requires authentication. Confirm independently before dismissal.",
+      "review_digest": "248fb290f8f7b8b329daaf518c401f1c3c69106a579e611688ce784788801ab3"
     }
   ],
   "MEX.02": [
@@ -66,6 +96,41 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.02.",
       "legacy_binding": "1b0a269bbcd790339e7cb606ab833b383cb2e36dca40be25702920a286cb5f03"
+    },
+    {
+      "objective": "Extension review of dynamic PHTML output. Each dynamic value uses escaping matched to its final text, attribute, URL or script context or a reviewed equivalent.",
+      "applicability": "Extension responsibility for dynamic PHTML output. Check each applicable store and integration separately.",
+      "pass_criteria": "Each dynamic value uses escaping matched to its final text, attribute, URL or script context or a reviewed equivalent",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for template annotations is missed.",
+      "fail_criteria": "A dynamic attribute uses only text-context encoding.",
+      "required_evidence": "Template output map and synthetic rendering samples by context",
+      "verification": "Compare template output map and synthetic rendering samples by context for the reviewed build and scope. Record expected and observed outcomes for attribute and text rendering of the same synthetic value.",
+      "remediation": "Apply the contextual Escaper at the final output boundary.",
+      "retest": "Obtain fresh results for attribute and text rendering of the same synthetic value after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "HYVA.03",
+        "WPL.04",
+        "LAR.03"
+      ],
+      "evidence_example": "Dated extension record for build R7 showing template output map and synthetic rendering samples by context for the affected scope.",
+      "insufficient_evidence": "A generic statement about dynamic PHTML output without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "A reviewed renderer already encodes that exact context. Confirm independently before dismissal.",
+      "review_digest": "41bc9714956af8ee23cd273c2d558c83146fd2c41846d074df9a3c803a5cb4ff"
     }
   ],
   "MEX.03": [
@@ -98,6 +163,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.03.",
       "legacy_binding": "387d8ad5711d3334ded0459dd6d8322487a11ac20e5bb4191994dccfa447ec42"
+    },
+    {
+      "objective": "Extension review of Admin controller actions. Every Admin controller declares or inherits the correct ADMIN_RESOURCE and denies roles without the mapped ACL grant.",
+      "applicability": "Extension responsibility for Admin controller actions. Check each applicable store and integration separately.",
+      "pass_criteria": "Every Admin controller declares or inherits the correct ADMIN_RESOURCE and denies roles without the mapped ACL grant",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for ACL label translations is missed.",
+      "fail_criteria": "A role lacking the mapped grant can execute an Admin action.",
+      "required_evidence": "Resolved resource declarations and paired role decisions per action",
+      "verification": "Compare resolved resource declarations and paired role decisions per action for the reviewed build and scope. Record expected and observed outcomes for a granted role and a role missing that resource.",
+      "remediation": "Map the controller to its specific ACL resource and enforce it before processing.",
+      "retest": "Obtain fresh results for a granted role and a role missing that resource after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing resolved resource declarations and paired role decisions per action for the affected scope.",
+      "insufficient_evidence": "A generic statement about Admin controller actions without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "An inherited constant resolves to the correct protected resource. Confirm independently before dismissal.",
+      "review_digest": "d3467a9bea1782bf74227d5b32e5a24ad9946ceb27e1f27dd334010a5fd95984"
     }
   ],
   "MEX.04": [
@@ -133,6 +228,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.04.",
       "legacy_binding": "13d7c2c35d71acbb6fd898d4b2cafe9b7fe7f91f17d68b6383a8697985f3c0ef"
+    },
+    {
+      "objective": "Extension review of state-changing browser forms. Every state-changing user form validates a session-bound form key before mutation and rejects missing or invalid keys.",
+      "applicability": "Extension responsibility for state-changing browser forms. Check each applicable store and integration separately.",
+      "pass_criteria": "Every state-changing user form validates a session-bound form key before mutation and rejects missing or invalid keys",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for form titles is missed.",
+      "fail_criteria": "A rejected key still allows persistence.",
+      "required_evidence": "Accepted and rejected form results with before and after state",
+      "verification": "Compare accepted and rejected form results with before and after state for the reviewed build and scope. Record expected and observed outcomes for a current key and missing or expired keys.",
+      "remediation": "Enforce form key validation before invoking the write service.",
+      "retest": "Obtain fresh results for a current key and missing or expired keys after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.07",
+        "WPL.01"
+      ],
+      "evidence_example": "Dated extension record for build R7 showing accepted and rejected form results with before and after state for the affected scope.",
+      "insufficient_evidence": "A generic statement about state-changing browser forms without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "Framework validation runs before the controller. Confirm independently before dismissal.",
+      "review_digest": "02eff5dbdb9bd366a010ace5ac8bc282c4a0dd50b77714c5c40ddaa6f33f4f0d"
     }
   ],
   "MEX.05": [
@@ -165,6 +293,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.05.",
       "legacy_binding": "b659fe9da880dce1bc33bd6f585169f0074f20782e45b96150771e445ec62c10"
+    },
+    {
+      "objective": "Extension review of REST operations and GraphQL resolvers. Every operation enforces both role permission and object ownership or explicit delegation across stores.",
+      "applicability": "Extension responsibility for REST operations and GraphQL resolvers. Check each applicable store and integration separately.",
+      "pass_criteria": "Every operation enforces both role permission and object ownership or explicit delegation across stores",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for resolver descriptions is missed.",
+      "fail_criteria": "A resolver grants access to another customer's order without delegation.",
+      "required_evidence": "Operation and actor matrix with same-owner and cross-owner decisions",
+      "verification": "Compare operation and actor matrix with same-owner and cross-owner decisions for the reviewed build and scope. Record expected and observed outcomes for authorized and unrelated actors on each exposed API.",
+      "remediation": "Enforce ownership and role checks at the shared service boundary.",
+      "retest": "Obtain fresh results for authorized and unrelated actors on each exposed API after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing operation and actor matrix with same-owner and cross-owner decisions for the affected scope.",
+      "insufficient_evidence": "A generic statement about REST operations and GraphQL resolvers without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "An approved delegated role covers this specific object. Confirm independently before dismissal.",
+      "review_digest": "12464be43775740205a0afa96cccdfa74d8ae98096847944df8c0d77391f0c26"
     }
   ],
   "MEX.06": [
@@ -197,6 +355,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.06.",
       "legacy_binding": "9b2f78768ebe7819f7e6adee5820a109c31f72e9157c217208a0f2f652b9b27b"
+    },
+    {
+      "objective": "Extension review of private configuration values. Every private setting uses the encrypted backend or a restricted secret store and reads are limited to assigned consumers.",
+      "applicability": "Extension responsibility for private configuration values. Check each applicable store and integration separately.",
+      "pass_criteria": "Every private setting uses the encrypted backend or a restricted secret store and reads are limited to assigned consumers",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for configuration help text is missed.",
+      "fail_criteria": "A private value persists in a plain configuration field.",
+      "required_evidence": "Field backend mappings and redacted effective secret grants",
+      "verification": "Compare field backend mappings and redacted effective secret grants for the reviewed build and scope. Record expected and observed outcomes for a default setting and a store override.",
+      "remediation": "Migrate to the protected backend and rotate previously exposed values.",
+      "retest": "Obtain fresh results for a default setting and a store override after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing field backend mappings and redacted effective secret grants for the affected scope.",
+      "insufficient_evidence": "A generic statement about private configuration values without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The stored string is an opaque reference to a restricted secret. Confirm independently before dismissal.",
+      "review_digest": "a51a39e09da822e42cc0173dacf137646b06ab7b6164846b2ea4236b3143f1ce"
     }
   ],
   "MEX.07": [
@@ -229,6 +417,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.07.",
       "legacy_binding": "247f50ef677a38ca4a3dcd34143e9118eb07c8413cf90d5033e1ab9ae4573ad3"
+    },
+    {
+      "objective": "Extension review of customer section payloads. Each returned field serves a documented storefront function for the current user and excludes unrelated personal data.",
+      "applicability": "Extension responsibility for customer section payloads. Check each applicable store and integration separately.",
+      "pass_criteria": "Each returned field serves a documented storefront function for the current user and excludes unrelated personal data",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for field descriptions is missed.",
+      "fail_criteria": "A section exposes an unused customer identifier.",
+      "required_evidence": "Redacted section field lists mapped to consuming components",
+      "verification": "Compare redacted section field lists mapped to consuming components for the reviewed build and scope. Record expected and observed outcomes for a signed-in payload and guest refresh.",
+      "remediation": "Remove unnecessary fields from the section provider.",
+      "retest": "Obtain fresh results for a signed-in payload and guest refresh after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing redacted section field lists mapped to consuming components for the affected scope.",
+      "insufficient_evidence": "A generic statement about customer section payloads without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The field is a public product identifier. Confirm independently before dismissal.",
+      "review_digest": "bc60ef9d97a45a69347459876532c0f19964cb846ed9ce9cf1478cf290d47f8b"
     }
   ],
   "MEX.08": [
@@ -261,6 +479,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.08.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.08.",
       "legacy_binding": "dee527c98c13c6c2fe55960cd46b716158fd3a28a71ad457beccfcc45e1eecc0"
+    },
+    {
+      "objective": "Extension review of import and export workflows. Each transfer requires an authorized role and temporary files expire within the approved retention period.",
+      "applicability": "Extension responsibility for import and export workflows. Check each applicable store and integration separately.",
+      "pass_criteria": "Each transfer requires an authorized role and temporary files expire within the approved retention period",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for file category labels is missed.",
+      "fail_criteria": "A completed export remains available beyond its retention limit.",
+      "required_evidence": "Transfer role decisions and timestamped cleanup records",
+      "verification": "Compare transfer role decisions and timestamped cleanup records for the reviewed build and scope. Record expected and observed outcomes for an unauthorized role and files on both sides of expiry.",
+      "remediation": "Restrict transfer access and schedule deletion of expired files.",
+      "retest": "Obtain fresh results for an unauthorized role and files on both sides of expiry after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.08",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing transfer role decisions and timestamped cleanup records for the affected scope.",
+      "insufficient_evidence": "A generic statement about import and export workflows without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The retained record is a metadata-only audit event. Confirm independently before dismissal.",
+      "review_digest": "a31e3d1a020e4c96893fa6889ef8eaa8326414b4bca9c76dca729ce1dde940d2"
     }
   ],
   "MEX.09": [
@@ -293,6 +541,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for MEX.09.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming MEX.09.",
       "legacy_binding": "4caec69ec91facb9784817ecdb63accb62bc903175ffce249fafed4dd455fefc"
+    },
+    {
+      "objective": "Extension review of advertised runtime combinations. Every claimed Magento and PHP combination has matching successful installation and functional results for this release.",
+      "applicability": "Extension responsibility for advertised runtime combinations. Check each applicable store and integration separately.",
+      "pass_criteria": "Every claimed Magento and PHP combination has matching successful installation and functional results for this release",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for runtime matrix sorting is missed.",
+      "fail_criteria": "A claimed runtime combination has a failed installation result.",
+      "required_evidence": "Declared support grid matched to build and runtime test results",
+      "verification": "Compare declared support grid matched to build and runtime test results for the reviewed build and scope. Record expected and observed outcomes for the failed pair and the nearest supported version boundary.",
+      "remediation": "Correct the incompatibility or narrow the published support grid.",
+      "retest": "Obtain fresh results for the failed pair and the nearest supported version boundary after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "MEX.09",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P1",
+      "references": [
+        "profiles/MEX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated extension record for build R7 showing declared support grid matched to build and runtime test results for the affected scope.",
+      "insufficient_evidence": "A generic statement about advertised runtime combinations without matching scope, date, revision and observed outcome is insufficient.",
+      "false_positive_conditions": "The failure log belongs to an earlier package digest. Confirm independently before dismissal.",
+      "review_digest": "7e6b232e1a5ac4ecb4259a2ef51c8cfed9692c0df931085169dd3f0d56e6a7ea"
     }
   ]
 }
