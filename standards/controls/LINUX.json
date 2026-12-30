@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.01.",
       "legacy_binding": "30a59eb5da64d872f61d407dee52c88beed468a9acffad194543777b42e8335a"
+    },
+    {
+      "objective": "Host review of operating systems and running services. Each deployed build has current support evidence and an owner with an agreed patch deadline for each applicable update.",
+      "applicability": "Host evidence for operating systems and running services. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each deployed build has current support evidence and an owner with an agreed patch deadline for each applicable update",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for maintenance calendar grouping is missed.",
+      "fail_criteria": "A serving release is past support without a current extension or a mandatory patch deadline was missed.",
+      "required_evidence": "Runtime versions joined to support end dates, source refresh dates and patch due dates",
+      "verification": "Compare runtime versions joined to support end dates, source refresh dates and patch due dates for the reviewed environment, asset and period. Record expected and observed outcomes for the corrected fleet and a replica at the support cutoff. Match the host record to the tenant workloads actually served.",
+      "remediation": "Move to a supported build and assign outstanding updates to dated maintenance windows.",
+      "retest": "Obtain fresh results for the corrected fleet and a replica at the support cutoff after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of operating systems and running services. Record the inventory reference and reason.",
+      "id": "LINUX.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated host record for asset A7 showing runtime versions joined to support end dates, source refresh dates and patch due dates for the affected scope.",
+      "insufficient_evidence": "A generic statement about operating systems and running services without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A distribution maintains the exact build under a documented extended support agreement. Confirm independently before dismissal.",
+      "review_digest": "ad921cadf827e1d9603fd770a130cefa84495c5f33f24b82f8befb77c2409489"
     }
   ],
   "LINUX.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.02.",
       "legacy_binding": "a123f3e99f26b82e91612c3920b53910ac08d0ec069374701070ad174773357e"
+    },
+    {
+      "objective": "Host review of effective firewall rules across network zones. Each effective inbound and outbound path matches the approved source, destination, protocol and service boundary, including inherited rules.",
+      "applicability": "Host evidence for effective firewall rules across network zones. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each effective inbound and outbound path matches the approved source, destination, protocol and service boundary, including inherited rules",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for network diagram legends is missed.",
+      "fail_criteria": "A previously restricted service accepts an unapproved source after a rule change.",
+      "required_evidence": "Dated host and upstream rule sets mapped to approved traffic flows and denial records",
+      "verification": "Compare dated host and upstream rule sets mapped to approved traffic flows and denial records for the reviewed environment, asset and period. Record expected and observed outcomes for an authorized source and an adjacent denied network. Match the host record to the tenant workloads actually served.",
+      "remediation": "Remove the extra path and reconcile inherited and local rules with the approved flow map.",
+      "retest": "Obtain fresh results for an authorized source and an adjacent denied network after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of effective firewall rules across network zones. Record the inventory reference and reason.",
+      "id": "LINUX.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated host record for asset A7 showing dated host and upstream rule sets mapped to approved traffic flows and denial records for the affected scope.",
+      "insufficient_evidence": "A generic statement about effective firewall rules across network zones without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An upstream mandatory control blocks the apparent path on every affected interface. Confirm independently before dismissal.",
+      "review_digest": "3e9672129aaf563d41b0ee911c82ff68441a7f97604a61189075011bda6b6e6b"
     }
   ],
   "LINUX.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.03.",
       "legacy_binding": "8ac0e79587c32f1cf7a2f50a709364076492ab3dbd02b2bf1eee05e7cc5b938b"
+    },
+    {
+      "objective": "Host review of SSH identities and privilege assignments. All interactive keys, service logins and direct or inherited administrative grants have current owner reviews within the agreed interval.",
+      "applicability": "Host evidence for SSH identities and privilege assignments. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "All interactive keys, service logins and direct or inherited administrative grants have current owner reviews within the agreed interval",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for review meeting labels is missed.",
+      "fail_criteria": "A retired identity retains administrative access after its revocation deadline.",
+      "required_evidence": "Identity roster with key aliases, effective privileges, review dates and revocation outcomes",
+      "verification": "Compare identity roster with key aliases, effective privileges, review dates and revocation outcomes for the reviewed environment, asset and period. Record expected and observed outcomes for a retired key and an active limited operator. Match the host record to the tenant workloads actually served.",
+      "remediation": "Revoke obsolete grants and reconcile group membership against the active roster.",
+      "retest": "Obtain fresh results for a retired key and an active limited operator after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of SSH identities and privilege assignments. Record the inventory reference and reason.",
+      "id": "LINUX.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated host record for asset A7 showing identity roster with key aliases, effective privileges, review dates and revocation outcomes for the affected scope.",
+      "insufficient_evidence": "A generic statement about SSH identities and privilege assignments without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The same display name refers to a replacement identity with a separately approved key. Confirm independently before dismissal.",
+      "review_digest": "5386c8f2650938bb643a86441672334797d6f0f62cbafaa885db0f10fbcf3300"
     }
   ],
   "LINUX.04": [
@@ -127,6 +217,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.04.",
       "legacy_binding": "874a9dd63c12f659746d5403d54947d7c650e639bfe72c6f1bb9ca1ce417dc20"
+    },
+    {
+      "objective": "Shared service review of PHP-FPM pools serving separate owners. Pools for different owners use distinct effective identities and exclude cross-owner access to private files and sockets.",
+      "applicability": "Shared service evidence for PHP-FPM pools serving separate owners. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Pools for different owners use distinct effective identities and exclude cross-owner access to private files and sockets",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for pool display names is missed.",
+      "fail_criteria": "Two unrelated owners share a worker identity with write access to both private trees.",
+      "required_evidence": "Pool-to-identity map with socket grants, file ownership and cross-owner denial results",
+      "verification": "Compare pool-to-identity map with socket grants, file ownership and cross-owner denial results for the reviewed environment, asset and period. Record expected and observed outcomes for a permitted pool read and a denied cross-owner write. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Separate pool identities and restrict sockets and private directories to the assigned owner.",
+      "retest": "Obtain fresh results for a permitted pool read and a denied cross-owner write after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of PHP-FPM pools serving separate owners. Record the inventory reference and reason.",
+      "id": "LINUX.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "FPM.01"
+      ],
+      "evidence_example": "Dated shared service record for asset A7 showing pool-to-identity map with socket grants, file ownership and cross-owner denial results for the affected scope.",
+      "insufficient_evidence": "A generic statement about PHP-FPM pools serving separate owners without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Identical account names resolve to isolated identities in separate execution namespaces. Confirm independently before dismissal.",
+      "review_digest": "0d29d0dbf75b212566ea8b314948085028e50de6b701e510408aacacced7c889"
     }
   ],
   "LINUX.05": [
@@ -159,6 +281,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.05.",
       "legacy_binding": "1b6e9a4562d879668721cec6a247418c91ab0da1755012af64956f3aa6228336"
+    },
+    {
+      "objective": "Host review of system and service logs including rotated copies. Each log stream rotates within its configured limit, permits only assigned readers and expires all copies by the retention deadline.",
+      "applicability": "Host evidence for system and service logs including rotated copies. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each log stream rotates within its configured limit, permits only assigned readers and expires all copies by the retention deadline",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for archive naming conventions is missed.",
+      "fail_criteria": "Rotated files inherit public read access or outlive the retention deadline.",
+      "required_evidence": "Rotation outcomes and effective grants for active and archived logs with purge timestamps",
+      "verification": "Compare rotation outcomes and effective grants for active and archived logs with purge timestamps for the reviewed environment, asset and period. Record expected and observed outcomes for a newly rotated file and an archive at the deletion boundary. Match the host record to the tenant workloads actually served.",
+      "remediation": "Correct archive permissions and enforce the retention schedule on every copy.",
+      "retest": "Obtain fresh results for a newly rotated file and an archive at the deletion boundary after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of system and service logs including rotated copies. Record the inventory reference and reason.",
+      "id": "LINUX.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated host record for asset A7 showing rotation outcomes and effective grants for active and archived logs with purge timestamps for the affected scope.",
+      "insufficient_evidence": "A generic statement about system and service logs including rotated copies without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The apparent old log is an empty placeholder recreated by the rotation service. Confirm independently before dismissal.",
+      "review_digest": "ed391f54b8609873227fb922d66de07eef49d77d5eba86f78c9d8838dbade764"
     }
   ],
   "LINUX.06": [
@@ -191,6 +343,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LINUX.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LINUX.06.",
       "legacy_binding": "c38802ac1c3492148a6ee08c80a3340361dbf915f956cd81dbf414bd55544c4e"
+    },
+    {
+      "objective": "Provider review of managed and host-operated certificate renewals. Each serving certificate has automatic renewal and a delivered expiry warning at or before the local advance notice deadline.",
+      "applicability": "Provider evidence for managed and host-operated certificate renewals. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each serving certificate has automatic renewal and a delivered expiry warning at or before the local advance notice deadline",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for certificate grouping labels is missed.",
+      "fail_criteria": "The warning reaches its owner after the agreed lead time has elapsed.",
+      "required_evidence": "Renewal job outcomes, certificate expiry and timestamped warning receipts matched to the local threshold",
+      "verification": "Compare renewal job outcomes, certificate expiry and timestamped warning receipts matched to the local threshold for the reviewed environment, asset and period. Record expected and observed outcomes for a renewed certificate and an expiry warning at the configured lead time. Link provider evidence to the tenant resource and confirm customer-side settings. For self-hosting use equivalent host records.",
+      "remediation": "Repair automatic renewal and route advance alerts to the named operator.",
+      "retest": "Obtain fresh results for a renewed certificate and an expiry warning at the configured lead time after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of managed and host-operated certificate renewals. Record the inventory reference and reason.",
+      "id": "LINUX.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/LINUX.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated provider record for asset A7 showing renewal job outcomes, certificate expiry and timestamped warning receipts matched to the local threshold for the affected scope.",
+      "insufficient_evidence": "A generic statement about managed and host-operated certificate renewals without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A delegated edge service renews the serving certificate independently of the origin schedule. Confirm independently before dismissal.",
+      "review_digest": "d9c58150aca358e456ce1e3b65bba9c2b1d1a13613dd894d7510e6beedad4a5d"
     }
   ]
 }

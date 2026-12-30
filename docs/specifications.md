@@ -18,9 +18,9 @@ The standard view includes the current edition, status, PASS criterion and evide
 | P0 | AUTH, APP, SEC, DEP, PRIV, CI | 89 | 0 |
 | P1 | MAG, MEX, HYVA, MARKET, EC | 49 | 0 |
 | P2 | WP, WPL, WOO, LAR, SYMFONY | 35 | 0 |
-| P3 | LINUX, DOCKER, DB, WEB, BACKUP | 0 | 32 |
+| P3 | LINUX, DOCKER, DB, WEB, BACKUP | 32 | 0 |
 | P4 | Remaining specialized profiles including MFA | 1 | 249 |
-| Total | 61 profiles | 174 | 281 |
+| Total | 61 profiles | 206 | 249 |
 
 MFA.01 retains its individual treatment alongside the P0 policy control AUTH.15. See the [complete ID inventory](../standards/control-cohorts.json). Reviewed means the control text has a specific editorial review. This does not attest to a project's implementation, certify a control or represent owner approval. Provisional entries share guidance and require individual review. Their last_reviewed date is null. Apply the full approved scope even when an entry is provisional.
 
@@ -66,6 +66,31 @@ python mb-audit plan --reviewer QA --project shop --env staging --revision r8 --
 ~~~
 
 For example, a plugin may delegate authorization to a shared dispatcher. Verify that it covers the exact action before proposing a false positive. A candidate explanation alone cannot dismiss the finding. Record N/A only for verified absence, MANUAL for incomplete evidence and BLOCKED for unavailable access. A correction needs fresh evidence on the affected path and a boundary case. The [synthetic cases](../scripts/test_framework_precision.py) cover these decision paths without running a target application.
+
+## Infrastructure review
+
+The 32 P3 controls cover Linux (6), Docker (5), database services (4), web delivery (12) and recovery (5). Select by actual asset and responsibility. The 20 infrastructure composites reuse controls across profiles. Their selection does not imply that every specialized P4 control has been reviewed. The [inventory](../standards/control-cohorts.json) lists all remaining IDs under P4.pending.
+
+~~~sh
+python mb-audit context QUICK --control BACKUP.03 --context detailed
+python mb-audit context QUICK --control BACKUP.03 --control-version 1.0.0
+python mb-audit plan --reviewer QA --project shop --env staging --revision r9 --scope infrastructure --profiles LINUX DOCKER DB WEB BACKUP --guidance --out ../infra-r9
+~~~
+
+| Evidence source | What to reconcile |
+|---|---|
+| Host | Effective identities, grants, jobs and network rules for the workloads actually served |
+| Tenant | Approved application settings, workloads and recovery objectives against deployed results |
+| Provider | Dated service records tied to the exact resource, region, account and covered period |
+| Shared service | Both sides of the handoff, such as a gateway event and its tenant-specific alert receipt |
+
+Confirm the assignment against the service agreement. A self-hosted operator may hold several roles. Delegating an obligation does not justify N/A. For missing delegated records, record MANUAL for inconclusive evidence or BLOCKED for unavailable access and identify the next owner.
+
+Compare redacted settings for the same resource and scope. Missing fields on both sides still require review. Drift is advisory and needs assessment against the approved configuration. The support warning window includes its last day. The end-of-life date itself counts as EOL. A refresh due today is stale even if the service is supported. No recorded end date means UNKNOWN.
+
+For recovery, link scheduled job coverage to retained artifact IDs, protection records and an isolated drill. Measure RPO from the last recovered data timestamp to the incident and RTO from the agreed start to accepted service restoration on the same time basis. With targets of 15 and 60 minutes, a 10-minute data gap and 61-minute recovery fail the time objective. A completed backup alone cannot close a failed restore drill. Record a fresh drill receipt for retest.
+
+These are review criteria. The reviewer verifies timestamps, responsibilities and the substance of approved records. The [synthetic tests](../scripts/test_infrastructure_precision.py) exercise decision handling without accessing deployed services.
 
 ## Maintaining an edition
 

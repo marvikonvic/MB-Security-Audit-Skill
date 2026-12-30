@@ -1,6 +1,6 @@
 # Skill SDK v1 and reviewed plugins
 
-The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.1.2 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
+The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.1.3 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
 
 ## Install and verify
 

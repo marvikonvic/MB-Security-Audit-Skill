@@ -1,4 +1,8 @@
-# Upgrading to 3.1.2
+# Upgrading to 3.1.3
+
+The 32 LINUX, DOCKER, DB, WEB and BACKUP controls now use edition 1.1.0. Retain previous plans and baselines. Generate fresh affected plans and reassess decisions under the [infrastructure criteria](../docs/specifications.md#infrastructure-review), including those selected through composite profiles.
+
+## Changes in 3.1.2
 
 All WP, WPL, WOO, LAR and SYMFONY controls now use edition 1.1.0. Keep earlier records, regenerate affected plans in separate folders and reassess decisions against the [deployment evidence requirements](../docs/specifications.md#framework-review).
 

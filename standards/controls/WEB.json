@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.01.",
       "legacy_binding": "36979528a10776bcab55ef7070a647d913f72f13bc3887fd014cfeb29251bfe4"
+    },
+    {
+      "objective": "Shared service review of public HTTP and HTTPS entry points. Each HTTP entry returns 301 or 308 to its approved HTTPS destination and the final HTTPS route serves the intended content.",
+      "applicability": "Shared service evidence for public HTTP and HTTPS entry points. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each HTTP entry returns 301 or 308 to its approved HTTPS destination and the final HTTPS route serves the intended content",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for redirect map annotations is missed.",
+      "fail_criteria": "An HTTP alias serves content directly or redirects to an unapproved destination.",
+      "required_evidence": "Paired HTTP redirect status, resolved destination and final HTTPS response by hostname",
+      "verification": "Compare paired HTTP redirect status, resolved destination and final HTTPS response by hostname for the reviewed environment, asset and period. Record expected and observed outcomes for the canonical host and an alternate public name. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Align edge and origin redirects with the approved HTTPS host map.",
+      "retest": "Obtain fresh results for the canonical host and an alternate public name after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of public HTTP and HTTPS entry points. Record the inventory reference and reason.",
+      "id": "WEB.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated shared service record for asset A7 showing paired HTTP redirect status, resolved destination and final HTTPS response by hostname for the affected scope.",
+      "insufficient_evidence": "A generic statement about public HTTP and HTTPS entry points without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The direct HTTP sample came from a private health listener outside the public entry inventory. Confirm independently before dismissal.",
+      "review_digest": "33f45183fc3bb06008237a04a615500b89c5ee92564776a1866371ed3217c4b2"
     }
   ],
   "WEB.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.02.",
       "legacy_binding": "2cc6f3f2387fde281545cd023d82a3d3fec7fbef8c6d3fdbc7fd514c1ffcc044"
+    },
+    {
+      "objective": "Provider review of TLS termination points and certificates. Each served certificate is current, chains to an approved trust anchor, covers the requested name and has renewal evidence, with only TLS 1.2 or later enabled.",
+      "applicability": "Provider evidence for TLS termination points and certificates. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each served certificate is current, chains to an approved trust anchor, covers the requested name and has renewal evidence, with only TLS 1.2 or later enabled",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for certificate inventory sorting is missed.",
+      "fail_criteria": "A serving listener permits an older protocol or presents a certificate outside its name coverage.",
+      "required_evidence": "Dated chain and hostname validation, renewal records and effective protocol policy per listener",
+      "verification": "Compare dated chain and hostname validation, renewal records and effective protocol policy per listener for the reviewed environment, asset and period. Record expected and observed outcomes for the primary hostname and a secondary listener during certificate rollover. Link provider evidence to the tenant resource and confirm customer-side settings. For self-hosting use equivalent host records.",
+      "remediation": "Deploy the correct chain and enforce the protocol floor on every termination point.",
+      "retest": "Obtain fresh results for the primary hostname and a secondary listener during certificate rollover after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of TLS termination points and certificates. Record the inventory reference and reason.",
+      "id": "WEB.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated provider record for asset A7 showing dated chain and hostname validation, renewal records and effective protocol policy per listener for the affected scope.",
+      "insufficient_evidence": "A generic statement about TLS termination points and certificates without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An internal certificate chains to a separately approved private trust anchor. Confirm independently before dismissal.",
+      "review_digest": "cc21a4cc0d87af61183b3c845fe62012b2c2fc110927e302d22f92282d6ae335"
     }
   ],
   "WEB.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.03.",
       "legacy_binding": "272ddbe84bfa9d978e6b0e668c89ce588749154a72109fd8c86231e0e4ace378"
+    },
+    {
+      "objective": "Tenant review of HSTS policy for HTTPS domains. Each effective HSTS lifetime meets the approved duration and subdomain coverage follows policy with documented HTTPS readiness for affected descendants.",
+      "applicability": "Tenant evidence for HSTS policy for HTTPS domains. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each effective HSTS lifetime meets the approved duration and subdomain coverage follows policy with documented HTTPS readiness for affected descendants",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for domain inventory formatting is missed.",
+      "fail_criteria": "Subdomain enforcement covers a descendant that still requires HTTP.",
+      "required_evidence": "Effective HTTPS headers and dated descendant inventory with readiness decisions",
+      "verification": "Compare effective HTTPS headers and dated descendant inventory with readiness decisions for the reviewed environment, asset and period. Record expected and observed outcomes for the parent domain and a recently delegated child. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Reconcile the domain inventory and complete descendant HTTPS readiness before extending coverage.",
+      "retest": "Obtain fresh results for the parent domain and a recently delegated child after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of HSTS policy for HTTPS domains. Record the inventory reference and reason.",
+      "id": "WEB.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing effective HTTPS headers and dated descendant inventory with readiness decisions for the affected scope.",
+      "insufficient_evidence": "A generic statement about HSTS policy for HTTPS domains without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A child omitted from the local list is covered by a linked provider readiness record. Confirm independently before dismissal.",
+      "review_digest": "f590b55fd9a103d44a0114c186c841dfb45740686ddef178f6b7978b88d6f095"
     }
   ],
   "WEB.04": [
@@ -128,6 +218,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.04.",
       "legacy_binding": "f05de08d2fc47aa075a5bd0af361d0f2269bc250e9a82d2e0d6507df007286ca"
+    },
+    {
+      "objective": "Tenant review of script policies on rendered pages. An enforced CSP limits script execution to approved sources or mechanisms and records exceptions separately from report-only policies.",
+      "applicability": "Tenant evidence for script policies on rendered pages. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "An enforced CSP limits script execution to approved sources or mechanisms and records exceptions separately from report-only policies",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for report collection labels is missed.",
+      "fail_criteria": "A protected page sends only a report-only policy or permits an unapproved script source.",
+      "required_evidence": "Effective script directives, enforcement modes and dated exception decisions by page type",
+      "verification": "Compare effective script directives, enforcement modes and dated exception decisions by page type for the reviewed environment, asset and period. Record expected and observed outcomes for a normal page and a page using an approved third-party script. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Apply the approved enforcing directive and reconcile script exceptions.",
+      "retest": "Obtain fresh results for a normal page and a page using an approved third-party script after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of script policies on rendered pages. Record the inventory reference and reason.",
+      "id": "WEB.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "MAG.05",
+        "HYVA.04"
+      ],
+      "evidence_example": "Dated tenant record for asset A7 showing effective script directives, enforcement modes and dated exception decisions by page type for the affected scope.",
+      "insufficient_evidence": "A generic statement about script policies on rendered pages without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A permissive reporting policy accompanies a separate restrictive enforcing policy. Confirm independently before dismissal.",
+      "review_digest": "438c6679b6dd2abbcd7bebb9253ce8a557602b17c97bfc73fcc1551bc1d64c38"
     }
   ],
   "WEB.05": [
@@ -160,6 +283,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.05.",
       "legacy_binding": "ade8bb0341f3f6897c66a9dbb2690da05bd1af86fb3fa98b8e0de9e200fe3695"
+    },
+    {
+      "objective": "Tenant review of embeddable HTML views. Effective frame-ancestors or X-Frame-Options restrictions allow only approved embedding contexts on every covered view.",
+      "applicability": "Tenant evidence for embeddable HTML views. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Effective frame-ancestors or X-Frame-Options restrictions allow only approved embedding contexts on every covered view",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for embedding partner aliases is missed.",
+      "fail_criteria": "A protected page is embeddable by an unapproved origin.",
+      "required_evidence": "Embedding policy matrix and effective response directives with permitted and denied frame results",
+      "verification": "Compare embedding policy matrix and effective response directives with permitted and denied frame results for the reviewed environment, asset and period. Record expected and observed outcomes for a permitted embedding partner and a disallowed origin. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Apply the approved framing policy to every response variant and reconcile conflicting directives.",
+      "retest": "Obtain fresh results for a permitted embedding partner and a disallowed origin after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of embeddable HTML views. Record the inventory reference and reason.",
+      "id": "WEB.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing embedding policy matrix and effective response directives with permitted and denied frame results for the affected scope.",
+      "insufficient_evidence": "A generic statement about embeddable HTML views without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An enforced frame-ancestors policy already restricts embedding without the legacy header. Confirm independently before dismissal.",
+      "review_digest": "59d136d16b9a48becb25e9c93722b4b89f3e6775008ce2575090e126561c8b31"
     }
   ],
   "WEB.06": [
@@ -192,6 +345,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.06.",
       "legacy_binding": "6fac42aa7245e5cf0c533c6b781d1e61d06973eeec7700367b02b1185ecce46f"
+    },
+    {
+      "objective": "Shared service review of served content types and MIME handling. Each covered response carries X-Content-Type-Options nosniff and the declared media type matches the delivered resource.",
+      "applicability": "Shared service evidence for served content types and MIME handling. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each covered response carries X-Content-Type-Options nosniff and the declared media type matches the delivered resource",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for media inventory categories is missed.",
+      "fail_criteria": "An edge cache drops nosniff on a covered static resource.",
+      "required_evidence": "Effective content types and nosniff values across dynamic and cached resource classes",
+      "verification": "Compare effective content types and nosniff values across dynamic and cached resource classes for the reviewed environment, asset and period. Record expected and observed outcomes for a cache hit and an origin response for the same asset. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Preserve the directive through caching and correct resource media types.",
+      "retest": "Obtain fresh results for a cache hit and an origin response for the same asset after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of served content types and MIME handling. Record the inventory reference and reason.",
+      "id": "WEB.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated shared service record for asset A7 showing effective content types and nosniff values across dynamic and cached resource classes for the affected scope.",
+      "insufficient_evidence": "A generic statement about served content types and MIME handling without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The capture lists the same header using different letter casing. Confirm independently before dismissal.",
+      "review_digest": "e8c16e6567b4a94cf2a029c149c0db33eeed179ee97a5b18027ad401a4740fb5"
     }
   ],
   "WEB.07": [
@@ -224,6 +407,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.07.",
       "legacy_binding": "78827a8c405917c7b69a61a16be055091301f6e4533447d60ab4f60ef01ead0b"
+    },
+    {
+      "objective": "Tenant review of navigation from private pages. Effective referrer directives and link overrides prevent disclosure of private paths to unauthorized destinations.",
+      "applicability": "Tenant evidence for navigation from private pages. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Effective referrer directives and link overrides prevent disclosure of private paths to unauthorized destinations",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for navigation report grouping is missed.",
+      "fail_criteria": "An external navigation includes a private path beyond the approved disclosure boundary.",
+      "required_evidence": "Document policies and redacted referrer outcomes by source and destination class",
+      "verification": "Compare document policies and redacted referrer outcomes by source and destination class for the reviewed environment, asset and period. Record expected and observed outcomes for an internal navigation and an external destination from the same private page. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Restrict referrer disclosure and reconcile page and link overrides.",
+      "retest": "Obtain fresh results for an internal navigation and an external destination from the same private page after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of navigation from private pages. Record the inventory reference and reason.",
+      "id": "WEB.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing document policies and redacted referrer outcomes by source and destination class for the affected scope.",
+      "insufficient_evidence": "A generic statement about navigation from private pages without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The recorded external referrer includes only an approved origin. Confirm independently before dismissal.",
+      "review_digest": "c8f40572ea002abe2df543a35f3a22b091d774f3909ff0b1cf15bbfb83ad6d20"
     }
   ],
   "WEB.08": [
@@ -256,6 +469,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.08.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.08.",
       "legacy_binding": "b01dcbcc51a481f65baf759a04558f056034228c5f554486a96755a74213de40"
+    },
+    {
+      "objective": "Tenant review of browser feature delegation. The effective Permissions Policy limits each governed feature to approved origins and excludes unauthorized embedded contexts.",
+      "applicability": "Tenant evidence for browser feature delegation. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "The effective Permissions Policy limits each governed feature to approved origins and excludes unauthorized embedded contexts",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for feature register ordering is missed.",
+      "fail_criteria": "A third-party frame receives a feature absent from the approved list.",
+      "required_evidence": "Feature-to-origin approvals compared with response directives and frame delegation outcomes",
+      "verification": "Compare feature-to-origin approvals compared with response directives and frame delegation outcomes for the reviewed environment, asset and period. Record expected and observed outcomes for the permitted first-party use and an unrelated embedded origin. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Narrow feature directives and align frame delegation with approved origins.",
+      "retest": "Obtain fresh results for the permitted first-party use and an unrelated embedded origin after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of browser feature delegation. Record the inventory reference and reason.",
+      "id": "WEB.08",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing feature-to-origin approvals compared with response directives and frame delegation outcomes for the affected scope.",
+      "insufficient_evidence": "A generic statement about browser feature delegation without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The frame requests a feature but the effective parent policy denies it. Confirm independently before dismissal.",
+      "review_digest": "e7dabde22973485f641d423c79557244cdf2c2038439321ba211df19c75af3f3"
     }
   ],
   "WEB.09": [
@@ -288,6 +531,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.09.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.09.",
       "legacy_binding": "3dbc64fe749cf86591acff5644c8975018fdee8258b34782b803191e18d01bbd"
+    },
+    {
+      "objective": "Shared service review of public response metadata and error templates. Public response headers and error bodies omit internal hostnames and software build versions across edge and origin paths.",
+      "applicability": "Shared service evidence for public response metadata and error templates. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Public response headers and error bodies omit internal hostnames and software build versions across edge and origin paths",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for response sample labels is missed.",
+      "fail_criteria": "A gateway error discloses the internal upstream name.",
+      "required_evidence": "Redacted header and error field samples for normal, cached and failure responses",
+      "verification": "Compare redacted header and error field samples for normal, cached and failure responses for the reviewed environment, asset and period. Record expected and observed outcomes for a successful request and an upstream error response. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Remove private metadata from the affected response layer and standardize error templates.",
+      "retest": "Obtain fresh results for a successful request and an upstream error response after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of public response metadata and error templates. Record the inventory reference and reason.",
+      "id": "WEB.09",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated shared service record for asset A7 showing redacted header and error field samples for normal, cached and failure responses for the affected scope.",
+      "insufficient_evidence": "A generic statement about public response metadata and error templates without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The visible hostname is an approved public service name. Confirm independently before dismissal.",
+      "review_digest": "41bf0623deaaef29b53e959a7d0dc95dfcf6cdb040fe5f27f852764d90b81b72"
     }
   ],
   "WEB.10": [
@@ -320,6 +593,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.10.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.10.",
       "legacy_binding": "7ebdc2ff9183ae9696211e6954b8df3b1a39844d57098d3f24e07cd65e9d5ffd"
+    },
+    {
+      "objective": "Tenant review of production diagnostics and error handling. All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details.",
+      "applicability": "Tenant evidence for production diagnostics and error handling. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for error reference formatting is missed.",
+      "fail_criteria": "A stale production worker emits a verbose diagnostic page.",
+      "required_evidence": "Effective production flags joined to sanitized application and fallback error samples",
+      "verification": "Compare effective production flags joined to sanitized application and fallback error samples for the reviewed environment, asset and period. Record expected and observed outcomes for a refreshed worker and an application startup failure. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Refresh production configuration and replace verbose public error handlers.",
+      "retest": "Obtain fresh results for a refreshed worker and an application startup failure after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production diagnostics and error handling. Record the inventory reference and reason.",
+      "id": "WEB.10",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing effective production flags joined to sanitized application and fallback error samples for the affected scope.",
+      "insufficient_evidence": "A generic statement about production diagnostics and error handling without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The detailed trace is confined to a restricted internal log. Confirm independently before dismissal.",
+      "review_digest": "ca1c03b0860d34c34c091c0776c715ac0f9b8ba3901925dc34d1f15e902ebc6f"
     }
   ],
   "WEB.11": [
@@ -352,6 +655,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.11.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.11.",
       "legacy_binding": "07793d5592598b84e10f315c637026b79779648bd07aa1f15990273d9da89e8d"
+    },
+    {
+      "objective": "Tenant review of production accounts and deployment artifacts. Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps.",
+      "applicability": "Tenant evidence for production accounts and deployment artifacts. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for artifact category labels is missed.",
+      "fail_criteria": "A production deployment publishes an internal source map or keeps a working demo account.",
+      "required_evidence": "Account status and deployment inventory matched to published paths and documented access denials",
+      "verification": "Compare account status and deployment inventory matched to published paths and documented access denials for the reviewed environment, asset and period. Record expected and observed outcomes for a retired demo identity and private files after a clean deployment. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Disable demo identities and exclude private artifacts and data from publication.",
+      "retest": "Obtain fresh results for a retired demo identity and private files after a clean deployment after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production accounts and deployment artifacts. Record the inventory reference and reason.",
+      "id": "WEB.11",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing account status and deployment inventory matched to published paths and documented access denials for the affected scope.",
+      "insufficient_evidence": "A generic statement about production accounts and deployment artifacts without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The public map contains only explicitly released client assets and no internal sources. Confirm independently before dismissal.",
+      "review_digest": "b91f577598be2620c374c0a09e7bab556c3a80a630dc2f260c68c0b2c0bdc1da"
     }
   ],
   "WEB.12": [
@@ -387,6 +720,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WEB.12.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WEB.12.",
       "legacy_binding": "cc3982fc51f82fe60db28d9acae9e405140dca615302e4582bec4b452348ebe2"
+    },
+    {
+      "objective": "Shared service review of authentication and authorization event delivery. Failed logins and denied privilege attempts produce redacted events and reach the designated alert channel under the approved trigger rules.",
+      "applicability": "Shared service evidence for authentication and authorization event delivery. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Failed logins and denied privilege attempts produce redacted events and reach the designated alert channel under the approved trigger rules",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for notification subject style is missed.",
+      "fail_criteria": "A qualifying denial sequence produces no alert within the promised delivery window.",
+      "required_evidence": "Paired redacted authentication and authorization events with rule thresholds and receipt times",
+      "verification": "Compare paired redacted authentication and authorization events with rule thresholds and receipt times for the reviewed environment, asset and period. Record expected and observed outcomes for a failed login and a denied privilege sequence at the trigger threshold. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Restore event forwarding, remove private fields and align triggers with the notification policy.",
+      "retest": "Obtain fresh results for a failed login and a denied privilege sequence at the trigger threshold after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of authentication and authorization event delivery. Record the inventory reference and reason.",
+      "id": "WEB.12",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.03",
+        "AUTH.10"
+      ],
+      "evidence_example": "Dated shared service record for asset A7 showing paired redacted authentication and authorization events with rule thresholds and receipt times for the affected scope.",
+      "insufficient_evidence": "A generic statement about authentication and authorization event delivery without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Events are grouped into a single delivered alert with matching correlation identifiers. Confirm independently before dismissal.",
+      "review_digest": "c7047119d633c3c0e5ed14b7476c79720116988023b7a3d534ed79cc00b6dc94"
     }
   ]
 }

@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.01.",
       "legacy_binding": "5467d2b9babb61f15dd326f31fc48ef33c27d424e7b863a0a331958b6a723e9a"
+    },
+    {
+      "objective": "Tenant review of automated database and file backup coverage. Scheduled jobs include the database and every required file set in the approved restore inventory with a successful run in the agreed window.",
+      "applicability": "Tenant evidence for automated database and file backup coverage. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Scheduled jobs include the database and every required file set in the approved restore inventory with a successful run in the agreed window",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for backup job labels is missed.",
+      "fail_criteria": "A new required file set is excluded from all scheduled backups.",
+      "required_evidence": "Restore inventory joined to job selections, exclusions and last successful artifact manifests",
+      "verification": "Compare restore inventory joined to job selections, exclusions and last successful artifact manifests for the reviewed environment, asset and period. Record expected and observed outcomes for a database recovery point and a newly added file set. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Update job selection and confirm the next completed artifact contains the missing set.",
+      "retest": "Obtain fresh results for a database recovery point and a newly added file set after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of automated database and file backup coverage. Record the inventory reference and reason.",
+      "id": "BACKUP.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing restore inventory joined to job selections, exclusions and last successful artifact manifests for the affected scope.",
+      "insufficient_evidence": "A generic statement about automated database and file backup coverage without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A separate scheduled job covers the apparently missing directory under another artifact name. Confirm independently before dismissal.",
+      "review_digest": "15ee47240b54fcc7e26c421d836c0f5ccbd8c3694b4b66f0aa02848c607e14ae"
     }
   ],
   "BACKUP.02": [
@@ -64,6 +94,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.02.",
       "legacy_binding": "bb1b7449df79ed2a0435aa3903034e13e56930cf08e150cb26e1e3b10bf82c50"
+    },
+    {
+      "objective": "Provider review of backup encryption and production separation. Every retained copy is encrypted and isolated from the production failure domain with independent access and recovery key controls.",
+      "applicability": "Provider evidence for backup encryption and production separation. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Every retained copy is encrypted and isolated from the production failure domain with independent access and recovery key controls",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for vault display names is missed.",
+      "fail_criteria": "A production identity can delete all recovery copies or a retained copy is unencrypted.",
+      "required_evidence": "Copy-level encryption state, recovery key grants and failure-domain separation records",
+      "verification": "Compare copy-level encryption state, recovery key grants and failure-domain separation records for the reviewed environment, asset and period. Record expected and observed outcomes for authorized recovery access and a production identity denied deletion. Link provider evidence to the tenant resource and confirm customer-side settings. For self-hosting use equivalent host records.",
+      "remediation": "Isolate recovery copies and key access from production and replace unprotected copies.",
+      "retest": "Obtain fresh results for authorized recovery access and a production identity denied deletion after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of backup encryption and production separation. Record the inventory reference and reason.",
+      "id": "BACKUP.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.29",
+        "MYSQL.06"
+      ],
+      "evidence_example": "Dated provider record for asset A7 showing copy-level encryption state, recovery key grants and failure-domain separation records for the affected scope.",
+      "insufficient_evidence": "A generic statement about backup encryption and production separation without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Identical storage branding masks separately controlled accounts and independent failure domains. Confirm independently before dismissal.",
+      "review_digest": "bfe5fd01a7567bd5c424ed00b9201ef256d5f93be35ae0fcbebe73aa2e1c4fa5"
     }
   ],
   "BACKUP.03": [
@@ -99,6 +162,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.03.",
       "legacy_binding": "c54f56409c0f72919b8b5c72e5df649ea1988535560c6f93535d83518229637a"
+    },
+    {
+      "objective": "Shared service review of isolated recovery exercises. A completed drill within the required interval restores the selected database and files in isolation and verifies integrity and application usability.",
+      "applicability": "Shared service evidence for isolated recovery exercises. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "A completed drill within the required interval restores the selected database and files in isolation and verifies integrity and application usability",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for drill report layout is missed.",
+      "fail_criteria": "A completed drill reports inconsistent data or a required usability check fails.",
+      "required_evidence": "Dated drill record with source artifact IDs, isolated destination, integrity results and functional acceptance",
+      "verification": "Compare dated drill record with source artifact IDs, isolated destination, integrity results and functional acceptance for the reviewed environment, asset and period. Record expected and observed outcomes for the corrected recovery point and a separate retained copy. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Correct the failed restore step and repeat the full exercise in an isolated destination.",
+      "retest": "Obtain fresh results for the corrected recovery point and a separate retained copy after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of isolated recovery exercises. Record the inventory reference and reason.",
+      "id": "BACKUP.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "BACKUP.04",
+        "DR.07"
+      ],
+      "evidence_example": "Dated shared service record for asset A7 showing dated drill record with source artifact IDs, isolated destination, integrity results and functional acceptance for the affected scope.",
+      "insufficient_evidence": "A generic statement about isolated recovery exercises without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A failed preliminary attempt is followed by a documented successful complete drill within the same interval. Confirm independently before dismissal.",
+      "review_digest": "7b76e85d6b0d1c9f306f9b8517211748e7222530249c6312a6f09ab21e01bdea"
     }
   ],
   "BACKUP.04": [
@@ -134,6 +230,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.04.",
       "legacy_binding": "ba1c6423b8bf94187d8f90e5d6439e08cac4d4548941651f4f283ab331db2822"
+    },
+    {
+      "objective": "Tenant review of recovery point and service restoration objectives. Both measured data loss and elapsed time to accepted service restoration are at or below the owner's approved RPO and RTO respectively.",
+      "applicability": "Tenant evidence for recovery point and service restoration objectives. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Both measured data loss and elapsed time to accepted service restoration are at or below the owner's approved RPO and RTO respectively",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for timing chart units is missed.",
+      "fail_criteria": "Either measured recovery interval exceeds its own approved limit.",
+      "required_evidence": "Approved targets and aligned incident, last recovered data and service acceptance timestamps",
+      "verification": "Compare approved targets and aligned incident, last recovered data and service acceptance timestamps for the reviewed environment, asset and period. Record expected and observed outcomes for a recovery exactly at both limits and a delayed service acceptance. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Adjust backup frequency or recovery steps for the missed objective and repeat the timed drill.",
+      "retest": "Obtain fresh results for a recovery exactly at both limits and a delayed service acceptance after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of recovery point and service restoration objectives. Record the inventory reference and reason.",
+      "id": "BACKUP.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "BACKUP.03",
+        "DR.07"
+      ],
+      "evidence_example": "Dated tenant record for asset A7 showing approved targets and aligned incident, last recovered data and service acceptance timestamps for the affected scope.",
+      "insufficient_evidence": "A generic statement about recovery point and service restoration objectives without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Apparent excess comes from different time zones that reconcile within both targets. Confirm independently before dismissal.",
+      "review_digest": "90097cee40970374a44a976fcba4b0205f0222b1861b5d9b7a9df8ee31ac8227"
     }
   ],
   "BACKUP.05": [
@@ -166,6 +295,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for BACKUP.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming BACKUP.05.",
       "legacy_binding": "fea58f7df3b9ccace0f49d01c3f5ffc66bb91851950b3ddc526d7b18e3b4027e"
+    },
+    {
+      "objective": "Shared service review of failed backup notification delivery. Each qualifying backup failure reaches its assigned recipient within the approved notification window and follows the escalation policy.",
+      "applicability": "Shared service evidence for failed backup notification delivery. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each qualifying backup failure reaches its assigned recipient within the approved notification window and follows the escalation policy",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for alert title formatting is missed.",
+      "fail_criteria": "A failed job is recorded but the assigned recipient receives no notice by the deadline.",
+      "required_evidence": "Failure event timestamps and correlated delivery and escalation receipts",
+      "verification": "Compare failure event timestamps and correlated delivery and escalation receipts for the reviewed environment, asset and period. Record expected and observed outcomes for an ordinary backup failure and an unavailable primary notification channel. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Repair the alert routing and verify escalation when primary delivery fails.",
+      "retest": "Obtain fresh results for an ordinary backup failure and an unavailable primary notification channel after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of failed backup notification delivery. Record the inventory reference and reason.",
+      "id": "BACKUP.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/BACKUP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated shared service record for asset A7 showing failure event timestamps and correlated delivery and escalation receipts for the affected scope.",
+      "insufficient_evidence": "A generic statement about failed backup notification delivery without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An aggregated incident receipt includes the failed job within its allowed window. Confirm independently before dismissal.",
+      "review_digest": "e7837f1d5a46d88b6c1423854fecd7c36f13c8ca1993721ed69f6ac940515bc4"
     }
   ]
 }

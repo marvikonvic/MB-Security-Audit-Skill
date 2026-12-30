@@ -1,3 +1,10 @@
+# 3.1.3 · Infrastructure & Cloud Control Precision
+
+- Publish edition 1.1.0 for the 32 P3 controls across Linux, Docker, database, web and backup profiles. Retain earlier editions and stable IDs.
+- Identify host, tenant, provider and shared-service evidence. Separate backup coverage, recovery drills and measured recovery objectives.
+- Add nine tests for inventory, edition changes, recovery, configuration drift and support boundaries. The [inventory](standards/control-cohorts.json) tracks 206 individual reviews and 249 pending P4 entries.
+- Regenerate affected plans in new directories and review [infrastructure evidence](docs/specifications.md#infrastructure-review) before carrying decisions forward.
+
 # 3.1.2 · PHP, WordPress & Framework Control Precision
 
 - Publish edition 1.1.0 for 7 WP, 5 WPL, 3 WOO, 13 LAR and 7 SYMFONY controls. Preserve the earlier criteria and IDs.

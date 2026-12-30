@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.2 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.3 covers P3. P4 and later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -97,7 +97,7 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 - [x] Version each control independently with `version`, `last_reviewed`, `status` and `review_required`. Distinguish a changed criterion from a project regression. Preserve prior versions and flag affected decisions for reassessment without rewriting history.
 - [x] Start with P0 profiles AUTH, APP, SEC, DEP, PRIV and CI. Count a control as individually specified only after review of its specific criteria, evidence examples, correction and boundary retests. Track the remaining IDs by cohort. Shared template text alone does not qualify.
 
-[Current and historical specifications](docs/specifications.md) cover 455 IDs. The [cohort inventory](standards/control-cohorts.json) now records 174 individually reviewed controls and 281 pending.
+[Current and historical specifications](docs/specifications.md) cover 455 IDs. The [cohort inventory](standards/control-cohorts.json) now records 206 individually reviewed controls and 249 pending.
 
 ### v3.1.1 · Magento & eCommerce Control Precision
 
@@ -121,8 +121,11 @@ See the [framework review procedure](docs/specifications.md#framework-review) an
 
 **Priority: High**
 
-- [ ] Complete P3 specifications for LINUX, DOCKER, DB, WEB and BACKUP. Distinguish host, tenant, provider and shared-service responsibilities. Test configuration drift, recovery evidence and service lifecycle boundaries.
-- [ ] Complete P4 for every remaining specialized profile, including the cloud and infrastructure catalog. Reconcile the reviewed ID inventory against all 455 controls. Keep a list of gaps until every control has an independent specification and review.
+- [x] Complete P3 specifications for LINUX, DOCKER, DB, WEB and BACKUP. Distinguish host, tenant, provider and shared-service responsibilities. Test configuration drift, recovery evidence and service lifecycle boundaries.
+- [ ] Complete P4 for every remaining specialized profile, including the cloud and infrastructure catalog.
+- [x] Reconcile the reviewed ID inventory against all 455 controls. Keep a list of gaps until every control has an independent specification and review.
+
+The [P3 procedure](docs/specifications.md#infrastructure-review) covers 32 controls. The [inventory](standards/control-cohorts.json) lists the remaining 249 IDs under P4.pending. See the [synthetic cases](scripts/test_infrastructure_precision.py).
 
 ### v3.1.4 · Compliance Mapping Quality & Traceability
 

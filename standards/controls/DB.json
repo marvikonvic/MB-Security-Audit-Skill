@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.01.",
       "legacy_binding": "de2cdd68bca25042466fd1f9a2c3928aeab206aea1158e84db47a7fec6b04094"
+    },
+    {
+      "objective": "Tenant review of application database principals. Each effective grant including inherited roles is justified by the workload and restricted to its assigned objects and operations.",
+      "applicability": "Tenant evidence for application database principals. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each effective grant including inherited roles is justified by the workload and restricted to its assigned objects and operations",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for role display descriptions is missed.",
+      "fail_criteria": "A reporting principal can modify an unrelated tenant schema.",
+      "required_evidence": "Role expansion and object grants mapped to required application operations",
+      "verification": "Compare role expansion and object grants mapped to required application operations for the reviewed environment, asset and period. Record expected and observed outcomes for an approved read and a denied cross-schema write. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Restrict role inheritance and remove unrelated schema privileges.",
+      "retest": "Obtain fresh results for an approved read and a denied cross-schema write after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of application database principals. Record the inventory reference and reason.",
+      "id": "DB.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing role expansion and object grants mapped to required application operations for the affected scope.",
+      "insufficient_evidence": "A generic statement about application database principals without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The same role name exists on isolated instances with different grants. Confirm independently before dismissal.",
+      "review_digest": "307f2dbec4964ad1ca50818448040fe0b1edecd45110928728f83e539a7fd2a5"
     }
   ],
   "DB.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.02.",
       "legacy_binding": "c540c47d0d544999273f3a5e75dabc7d22ff9a03356cf6110af9000cfd590655"
+    },
+    {
+      "objective": "Tenant review of migration identities and daily runtime accounts. Schema changes use a separate authorized migration identity and runtime accounts cannot assume its elevated permissions.",
+      "applicability": "Tenant evidence for migration identities and daily runtime accounts. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Schema changes use a separate authorized migration identity and runtime accounts cannot assume its elevated permissions",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for deployment ticket categories is missed.",
+      "fail_criteria": "The application retains migration privileges after deployment.",
+      "required_evidence": "Migration job identity and time-bounded grants compared with effective application roles",
+      "verification": "Compare migration job identity and time-bounded grants compared with effective application roles for the reviewed environment, asset and period. Record expected and observed outcomes for the migration window and an ordinary runtime session after deployment. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Split migration credentials from runtime assignments and withdraw temporary grants.",
+      "retest": "Obtain fresh results for the migration window and an ordinary runtime session after deployment after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of migration identities and daily runtime accounts. Record the inventory reference and reason.",
+      "id": "DB.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing migration job identity and time-bounded grants compared with effective application roles for the affected scope.",
+      "insufficient_evidence": "A generic statement about migration identities and daily runtime accounts without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A common connection alias resolves to different authenticated principals per job. Confirm independently before dismissal.",
+      "review_digest": "bd6b55a2f5296dc686298ff0e91df57428740ca40d15952ee2d5827cbb3c23f4"
     }
   ],
   "DB.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.03.",
       "legacy_binding": "d850ad871e463a8907f83057dddda498b497070bd3dcb0a46f01d2b43ee4e02a"
+    },
+    {
+      "objective": "Provider review of managed database ingress and service identities. Each database endpoint admits only approved services through both effective network restrictions and authenticated service assignments.",
+      "applicability": "Provider evidence for managed database ingress and service identities. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each database endpoint admits only approved services through both effective network restrictions and authenticated service assignments",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for endpoint inventory labels is missed.",
+      "fail_criteria": "A retired service still reaches the database with an active account.",
+      "required_evidence": "Endpoint allowlists and connection decisions correlated to tenant service identities",
+      "verification": "Compare endpoint allowlists and connection decisions correlated to tenant service identities for the reviewed environment, asset and period. Record expected and observed outcomes for an active service and a retired identity through the same connection pool. Link provider evidence to the tenant resource and confirm customer-side settings. For self-hosting use equivalent host records.",
+      "remediation": "Withdraw obsolete service grants and restrict database ingress to current workloads.",
+      "retest": "Obtain fresh results for an active service and a retired identity through the same connection pool after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of managed database ingress and service identities. Record the inventory reference and reason.",
+      "id": "DB.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated provider record for asset A7 showing endpoint allowlists and connection decisions correlated to tenant service identities for the affected scope.",
+      "insufficient_evidence": "A generic statement about managed database ingress and service identities without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A shared proxy address represents only approved independently authenticated services. Confirm independently before dismissal.",
+      "review_digest": "c9d0b6f6cb7e659d687a2661cf1cd02eac6fc6ceae4ce5eb801c5ac5b77d9504"
     }
   ],
   "DB.04": [
@@ -127,6 +217,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DB.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DB.04.",
       "legacy_binding": "f467cecd417a3c11e49f4e3019f99a63c73efd3873d14332a9d4509f62e7526f"
+    },
+    {
+      "objective": "Shared service review of application, proxy and replica database connections. Each connection segment satisfies the approved data transport policy including required encryption and peer verification.",
+      "applicability": "Shared service evidence for application, proxy and replica database connections. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each connection segment satisfies the approved data transport policy including required encryption and peer verification",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for transport inventory ordering is missed.",
+      "fail_criteria": "The proxy connects to a remote database without the encryption required by policy.",
+      "required_evidence": "Effective client, proxy and server settings with negotiated transport evidence for each segment",
+      "verification": "Compare effective client, proxy and server settings with negotiated transport evidence for each segment for the reviewed environment, asset and period. Record expected and observed outcomes for the direct database link and a failover through the proxy. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Enforce the required transport and trust policy on each affected connection leg.",
+      "retest": "Obtain fresh results for the direct database link and a failover through the proxy after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of application, proxy and replica database connections. Record the inventory reference and reason.",
+      "id": "DB.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "MYSQL.02"
+      ],
+      "evidence_example": "Dated shared service record for asset A7 showing effective client, proxy and server settings with negotiated transport evidence for each segment for the affected scope.",
+      "insufficient_evidence": "A generic statement about application, proxy and replica database connections without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A local socket is explicitly covered by an approved host isolation policy. Confirm independently before dismissal.",
+      "review_digest": "09b2d99f917e0421df81fc9c83192f2420fa5fe51d526de129d947e668cfb53e"
     }
   ]
 }

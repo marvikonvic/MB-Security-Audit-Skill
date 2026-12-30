@@ -188,8 +188,7 @@
     "pending": []
   },
   "P3": {
-    "reviewed": [],
-    "pending": [
+    "reviewed": [
       "BACKUP.01",
       "BACKUP.02",
       "BACKUP.03",
@@ -222,7 +221,8 @@
       "WEB.10",
       "WEB.11",
       "WEB.12"
-    ]
+    ],
+    "pending": []
   },
   "P4": {
     "reviewed": [

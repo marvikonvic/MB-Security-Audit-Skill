@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.01.",
       "legacy_binding": "82465c612b8134bf8f8a0bb4c68f9c6761489cda5f13f6487c74fc98e450187c"
+    },
+    {
+      "objective": "Tenant review of deployed container image identities. Each running image resolves to an immutable digest approved for its release and platform, including replicas.",
+      "applicability": "Tenant evidence for deployed container image identities. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Each running image resolves to an immutable digest approved for its release and platform, including replicas",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for image repository aliases is missed.",
+      "fail_criteria": "A replica runs a digest outside the approved release set.",
+      "required_evidence": "Approved artifact digests joined to runtime image identities and platform manifests",
+      "verification": "Compare approved artifact digests joined to runtime image identities and platform manifests for the reviewed environment, asset and period. Record expected and observed outcomes for the corrected replica and a second platform variant. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Pin the approved artifact and replace mismatched replicas.",
+      "retest": "Obtain fresh results for the corrected replica and a second platform variant after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of deployed container image identities. Record the inventory reference and reason.",
+      "id": "DOCKER.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing approved artifact digests joined to runtime image identities and platform manifests for the affected scope.",
+      "insufficient_evidence": "A generic statement about deployed container image identities without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A platform-specific child digest is listed in the approved multi-platform manifest. Confirm independently before dismissal.",
+      "review_digest": "5125008696407d529d87fe15ee51a23f4e0fbdb8902724ec09113fdbb1cac543"
     }
   ],
   "DOCKER.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.02.",
       "legacy_binding": "c9928f9cedcaddd8a2b4d5495f3bbf153ca8ee703a46a57d463e4839511b978b"
+    },
+    {
+      "objective": "Host review of effective container privileges. Runtime user, capabilities, devices and host namespace access stay within the authorized minimum or a signed, scoped and unexpired exception.",
+      "applicability": "Host evidence for effective container privileges. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Runtime user, capabilities, devices and host namespace access stay within the authorized minimum or a signed, scoped and unexpired exception",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for workload descriptions is missed.",
+      "fail_criteria": "A workload retains elevated capabilities after its exception expires.",
+      "required_evidence": "Effective runtime grants compared with workload needs and exception validity periods",
+      "verification": "Compare effective runtime grants compared with workload needs and exception validity periods for the reviewed environment, asset and period. Record expected and observed outcomes for normal workload execution and a replacement after exception expiry. Match the host record to the tenant workloads actually served.",
+      "remediation": "Remove the unneeded grants from the deployment definition and recreate affected workloads.",
+      "retest": "Obtain fresh results for normal workload execution and a replacement after exception expiry after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of effective container privileges. Record the inventory reference and reason.",
+      "id": "DOCKER.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated host record for asset A7 showing effective runtime grants compared with workload needs and exception validity periods for the affected scope.",
+      "insufficient_evidence": "A generic statement about effective container privileges without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The requested capability was dropped before the application process started. Confirm independently before dismissal.",
+      "review_digest": "0ac9b03fb4a058ff2543c0995c7eb5e211b684ed3b4cdf69be6c7e37e355d514"
     }
   ],
   "DOCKER.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.03.",
       "legacy_binding": "d01e7a3e0b2965b2367482fe31107932c40b6b4dc7895880b5c7e750f022dc91"
+    },
+    {
+      "objective": "Host review of container daemon control interfaces. Only approved management identities can reach the daemon through socket grants, mounts or delegated endpoints.",
+      "applicability": "Host evidence for container daemon control interfaces. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Only approved management identities can reach the daemon through socket grants, mounts or delegated endpoints",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for management group aliases is missed.",
+      "fail_criteria": "An ordinary workload has direct access to the host daemon socket.",
+      "required_evidence": "Effective socket groups, mount inventory and management endpoint authorization records",
+      "verification": "Compare effective socket groups, mount inventory and management endpoint authorization records for the reviewed environment, asset and period. Record expected and observed outcomes for an authorized management identity and a restricted workload. Match the host record to the tenant workloads actually served.",
+      "remediation": "Remove unauthorized mounts and narrow daemon access to the approved management service.",
+      "retest": "Obtain fresh results for an authorized management identity and a restricted workload after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of container daemon control interfaces. Record the inventory reference and reason.",
+      "id": "DOCKER.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated host record for asset A7 showing effective socket groups, mount inventory and management endpoint authorization records for the affected scope.",
+      "insufficient_evidence": "A generic statement about container daemon control interfaces without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A similarly named socket exposes only an independently restricted application service. Confirm independently before dismissal.",
+      "review_digest": "4e3b6defc4438ae9b598950763758a0c0ef3794c09fd7924554a73bf3c717a31"
     }
   ],
   "DOCKER.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.04.",
       "legacy_binding": "153d01bf904598963a0194465e77a8c188662eaf24288407f99b3921b88e374a"
+    },
+    {
+      "objective": "Tenant review of container builds and published layers. Build credentials use transient inputs and no secret values persist in distributable layers, metadata or retained build artifacts.",
+      "applicability": "Tenant evidence for container builds and published layers. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Build credentials use transient inputs and no secret values persist in distributable layers, metadata or retained build artifacts",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for build stage descriptions is missed.",
+      "fail_criteria": "A credential remains in an earlier exported layer after deletion in a later step.",
+      "required_evidence": "Redacted build input map and layer, history and artifact review for the exact digest",
+      "verification": "Compare redacted build input map and layer, history and artifact review for the exact digest for the reviewed environment, asset and period. Record expected and observed outcomes for the rebuilt final image and its retained intermediate artifacts. Reconcile tenant settings with the effective host or provider outcome.",
+      "remediation": "Replace persistent build inputs with transient secrets, rebuild and rotate exposed credentials.",
+      "retest": "Obtain fresh results for the rebuilt final image and its retained intermediate artifacts after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of container builds and published layers. Record the inventory reference and reason.",
+      "id": "DOCKER.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing redacted build input map and layer, history and artifact review for the exact digest for the affected scope.",
+      "insufficient_evidence": "A generic statement about container builds and published layers without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The flagged identifier is a documented placeholder with no credential value. Confirm independently before dismissal.",
+      "review_digest": "d6631bab8e3e6b57ffd9dbe38babc81a5272ab3deb278ecc9115d54c97ca6a96"
     }
   ],
   "DOCKER.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for DOCKER.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming DOCKER.05.",
       "legacy_binding": "70268d4c1bb4e71961dd720aaf785af64d07c21e2e7521c026914699e028b6d7"
+    },
+    {
+      "objective": "Shared service review of network and volume assignments per workload owner. Every network attachment and volume mount is owner-scoped or explicitly authorized for sharing with bounded access.",
+      "applicability": "Shared service evidence for network and volume assignments per workload owner. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Every network attachment and volume mount is owner-scoped or explicitly authorized for sharing with bounded access",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for resource naming style is missed.",
+      "fail_criteria": "An unrelated tenant mounts another owner's private volume.",
+      "required_evidence": "Owner inventory joined to actual network attachments, mount modes and approved sharing records",
+      "verification": "Compare owner inventory joined to actual network attachments, mount modes and approved sharing records for the reviewed environment, asset and period. Record expected and observed outcomes for the intended owner and a second tenant on the same host. Correlate shared-service records with the tenant result for the same resource and interval.",
+      "remediation": "Separate private resources and restrict authorized shared mounts to the required access mode.",
+      "retest": "Obtain fresh results for the intended owner and a second tenant on the same host after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of network and volume assignments per workload owner. Record the inventory reference and reason.",
+      "id": "DOCKER.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P3",
+      "references": [
+        "profiles/DOCKER.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated shared service record for asset A7 showing owner inventory joined to actual network attachments, mount modes and approved sharing records for the affected scope.",
+      "insufficient_evidence": "A generic statement about network and volume assignments per workload owner without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Matching volume labels refer to independent provider resource identifiers. Confirm independently before dismissal.",
+      "review_digest": "e5860147b5f4f055b2ff9c54616725b787acd26521e87d7bdd1ca910633d7c71"
     }
   ]
 }
