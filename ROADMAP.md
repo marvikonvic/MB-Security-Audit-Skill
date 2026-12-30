@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.4 completes P4. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.5 completes the selected mapping review. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -140,8 +140,10 @@ The separate P4 release moves the six subsequent 3.1 milestones forward by one p
 
 **Priority: High**
 
-- [ ] Reconcile all 36 frameworks, 238 selected references and 546 existing links against versioned control IDs. Record source edition, applicability, rationale, required proof, scope limitations and review date.
-- [ ] Test missing, obsolete, duplicate and contradictory mappings. Show uncovered requirements, retain historical mappings and distinguish a changed standard from a changed project. Never infer compliance or certification from a CI gate.
+- [x] Reconcile all 36 frameworks, 238 selected references and 546 existing links against versioned control IDs. Record source edition, applicability, rationale, required proof, scope limitations and review date.
+- [x] Test missing, obsolete, duplicate and contradictory mappings. Show uncovered requirements, retain historical mappings and distinguish a changed standard from a changed project. Never infer compliance or certification from a CI gate.
+
+See the [traceability guide](references/compliance.md#mapping-trace), [review register](standards/mapping-review.json) and [regression tests](scripts/test_mapping_trace.py).
 
 <a id="v315--advanced-testing--regression-prevention"></a>
 

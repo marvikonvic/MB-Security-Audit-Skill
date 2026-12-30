@@ -113,7 +113,8 @@
           "enum": [
             "1.3.0",
             "2.0.0",
-            "2.5.0"
+            "2.5.0",
+            "3.1.5"
           ]
         },
         "additional_references": {
@@ -595,7 +596,8 @@
           "enum": [
             "1.3.0",
             "2.0.0",
-            "2.5.0"
+            "2.5.0",
+            "3.1.5"
           ]
         },
         "notice": {
@@ -800,6 +802,156 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "trace": {
+          "type": "object",
+          "properties": {
+            "reviewed_on": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "review_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "scopes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "applicability": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "limitations": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "references": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "role": {
+                            "enum": [
+                              "CONTEXT",
+                              "SUPPORTING"
+                            ]
+                          },
+                          "rationale": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "required": [
+                          "role",
+                          "rationale"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "applicability",
+                  "limitations",
+                  "references"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "controls": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "criterion_sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "applicability": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "required_proof": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "version",
+                  "criterion_sha256",
+                  "applicability",
+                  "required_proof"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "gaps": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "NO_MAPPING",
+                  "CONTEXT_ONLY",
+                  "OUTSIDE_PLAN",
+                  "PARTIAL_SCOPE",
+                  "REVIEW",
+                  "FINDING",
+                  "EXCEPTION"
+                ]
+              }
+            },
+            "comparison": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "enum": [
+                    "NO_MAPPING_BASELINE",
+                    "CHANGED",
+                    "UNCHANGED"
+                  ]
+                },
+                "changes": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "enum": [
+                      "SELECTION_ADDED",
+                      "SELECTION_REMOVED",
+                      "SOURCE_EDITION_CHANGED",
+                      "MAPPING_CHANGED"
+                    ]
+                  }
+                },
+                "previous_version": {
+                  "enum": [
+                    "1.3.0",
+                    "2.0.0",
+                    "2.5.0",
+                    "3.1.5"
+                  ]
+                }
+              },
+              "required": [
+                "state",
+                "changes"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "reviewed_on",
+            "review_sha256",
+            "scopes",
+            "controls",
+            "gaps"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -809,7 +961,26 @@
         "controls",
         "unmapped_controls"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "version": {
+            "const": "3.1.5"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "trace"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "trace"
+          ]
+        }
+      }
     },
     "release_review": {
       "type": "object",

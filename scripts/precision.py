@@ -3,6 +3,7 @@ from collections import Counter
 from datetime import date
 from unicodedata import normalize
 
+import mapping_trace
 from specifications import criterion, edition, pins
 from evidence_trust import fingerprint, suspicious
 from mb_engine.assessment import evaluate as engine_evaluate, index, require, validate
@@ -168,6 +169,15 @@ def evaluate(plan, data, base=None, exceptions=None, *, trusted=False, details=N
     result["input"] = data
     if versions:
         snapshot["criteria"] = versions
+    previous = (base or {}).get("mapping")
+    if "compliance" in result:
+        matrix = result["compliance"]
+        snapshot["mapping"] = mapping_trace.snapshot(matrix)
+        if "trace" in matrix:
+            matrix["trace"]["comparison"] = mapping_trace.compare(previous, snapshot["mapping"])
+    elif previous:
+        snapshot["mapping"] = previous
+    if versions or "mapping" in snapshot:
         validate("baseline", snapshot)
     for key, event in changed.items():
         event["comparison"] = result["changes"].get(key)

@@ -1,4 +1,8 @@
-# Upgrading to 3.1.4
+# Upgrading to 3.1.5
+
+New managed compliance plans use mapping version 3.1.5. Keep previous artifacts and create a fresh plan in a new directory. Old baselines without a mapping snapshot cannot prove earlier coverage. See [mapping history](../references/compliance.md#mapping-trace).
+
+## Changes in 3.1.4
 
 Edition 1.1.0 replaces 249 provisional P4 entries. MFA.01 is unchanged. Preserve historical artifacts, regenerate affected plans in new directories and reassess changed criteria before reusing decisions. See [specialized review](../docs/specifications.md#specialized-review).
 

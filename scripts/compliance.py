@@ -4,16 +4,17 @@ from pathlib import Path
 import json
 import re
 
+import mapping_trace
 from catalog import load_rows
 from report_languages import translator
 
 ROOT = Path(__file__).resolve().parents[1]
-REVISION = "2.5.0"
+REVISION = mapping_trace.REVISION
 LEGACY = ("ASVS", "TOP10", "API10", "CWE", "CIS", "PCI", "GDPR", "ISO27001", "NIST")
 V2 = LEGACY + ('SAMM', 'MASVS', 'LLM10', 'SSDF', 'SP80053', 'SOC2', 'ISO27002', 'ISO27701', 'ISO22301', 'CISCONTROLS', 'NIS2', 'DORA')
 KEYS = V2 + ("ISO27017", "ISO27018", "ISO27005", "ISO27035", "ISO42001", "ISO23894",
              "NISTPF", "AIRMF", "SP800171", "CSACCM", "SLSA", "SCORECARD", "CRA", "AIACT", "ZZPL")
-EDITIONS = {"1.3.0": LEGACY, "2.0.0": V2, REVISION: KEYS}
+EDITIONS = {"1.3.0": LEGACY, "2.0.0": V2, "2.5.0": KEYS, REVISION: KEYS}
 NOTICE = ("Izbor referenci MB 2.5.0. Statusi opisuju lokalne dokaze. "
           "Nema potvrde usklađenosti, sertifikacije ili ukupnog procenta standarda.")
 
@@ -25,12 +26,11 @@ def unique_fields(pairs):
     return obj
 
 
-def registry():
-    path = ROOT / "standards/crosswalk.json"
-    book = json.loads(path.read_text("utf8"), object_pairs_hook=unique_fields)
-    if set(book) != set(KEYS):
-        raise ValueError("Unexpected framework set")
-    return book
+def registry(version=REVISION):
+    if version not in EDITIONS:
+        raise ValueError("Unsupported crosswalk version")
+    book, _ = mapping_trace.load(version, unique_fields)
+    return {key: book[key] for key in EDITIONS[version]}
 
 
 def select(value, version=REVISION):
@@ -66,7 +66,10 @@ def references(plan, book):
         for item in section["items"]:
             for code in item["controls"]:
                 links[code].append(f"{key}@{section['edition']}:{item['id']}")
-    for raw in plan.get("additional_references", []):
+    extra = plan.get("additional_references", [])
+    if len(extra) != len(set(extra)):
+        raise ValueError("Repeated additional reference")
+    for raw in extra:
         key, _, ref = raw.partition(":")
         if key not in keys or not re.fullmatch(r"[A-Za-z0-9.()_:-]{1,64}", ref):
             raise ValueError("Use a selected standard and reference ID")
@@ -120,7 +123,7 @@ def outcome(mapped, rows, decisions):
 
 def assess(plan, rows, decisions):
     keys = select(plan["standard"], plan["mapping_version"])
-    book = registry()
+    book, review = mapping_trace.load(plan["mapping_version"], unique_fields)
     details = control_metadata(plan, book)
     if any(row.get("standard") != details[key]["references"] for key, row in rows.items()):
         raise ValueError("Row references differ from approved mapping")
@@ -131,42 +134,73 @@ def assess(plan, rows, decisions):
         for extra in plan.get("additional_references", []):
             group, _, code = extra.partition(":")
             if group == key:
-                items.append(dict(id=code, topic="Dodatna referenca vlasnika", controls=[]))
+                items.append(dict(id=code, topic="Owner reference" if review else "Dodatna referenca vlasnika", controls=[]))
         results[key] = {k: v for k, v in section.items() if k != "items"}
         entries = []
         for item in items:
             codes = item["controls"]
-            entries.append(dict(item, status=outcome(codes, rows, decisions),
+            status = outcome(codes, rows, decisions)
+            if review and status == "EVIDENCED":
+                links = review["frameworks"][key]["references"][item["id"]]["links"]
+                if not any(link["role"] == "SUPPORTING" for link in links.values()):
+                    status = "REVIEW"
+            entries.append(dict(item, status=status,
                                 missing=[c for c in codes if c not in rows],
                                 records=[dict(id=c, status=rows[c]["status"], evidence=rows[c]["evidence"],
                                               decision=decisions.get(c)) for c in codes if c in rows]))
         results[key].update(items=entries, counts=dict(Counter(e["status"] for e in entries)))
-    return dict(version=plan["mapping_version"], notice=notice(plan["mapping_version"], "en"),
-                frameworks=results, controls=details,
-                unmapped_controls=sorted(c for c, info in details.items() if info["references"] == "UNMAPPED"))
+    matrix = dict(version=plan["mapping_version"], notice=notice(plan["mapping_version"], "en"),
+                  frameworks=results, controls=details,
+                  unmapped_controls=sorted(c for c, info in details.items() if info["references"] == "UNMAPPED"))
+    if review:
+        matrix["trace"] = mapping_trace.describe(review, results)
+    return matrix
 
 
 def notice(version, language):
     tr = translator(language)
     if version == REVISION:
+        return tr("MB 3.1.5 evidence links only. MB- IDs are local topics. A gate or evidence status cannot "
+                  "establish compliance or certification. Verify scope and editions independently.",
+                  "MB 3.1.5 veze dokaza. MB- oznake su lokalne teme. CI odluka i status dokaza ne potvrđuju "
+                  "usklađenost niti sertifikaciju. Proveri obim i izdanja zasebno.")
+    if version == "2.5.0":
         return tr("Selected evidence links for MB 2.5.0. MB- identifiers are local topics. "
                   "Verify applicability and editions independently. No certification or legal conclusion.",
                   "Izabrane veze dokaza za MB 2.5.0. MB- oznake su lokalne teme. "
                   "Proveri primenljivost i izdanja. Bez sertifikacije ili pravnog zaključka.")
     return tr(f"MB {version} reference selection. Local evidence only. No certification or overall score.",
-              NOTICE.replace(REVISION, version))
+              NOTICE.replace("2.5.0", version))
 
 
 def render(matrix, clean, language="en"):
     tr = translator(language)
     lines = [tr("# Compliance", "# Usklađenost"), notice(matrix["version"], language)]
+    trace = matrix.get("trace")
+    if trace:
+        lines.append(tr("Mapping review", "Pregled mapiranja") + " · " + trace["reviewed_on"])
+        comparison = trace.get("comparison")
+        if comparison:
+            lines.append(tr("Mapping comparison", "Poređenje mapiranja") + " · " + comparison["state"])
+            lines.extend(f"- {clean(ref)} · {reason}" for ref, reason in comparison["changes"].items())
+        if trace["gaps"]:
+            lines.append(tr("## Mapping and evidence gaps", "## Praznine mapiranja i dokaza"))
+        lines.extend(f"- {clean(ref)} · {reason}" for ref, reason in trace["gaps"].items())
     for key, section in matrix["frameworks"].items():
         lines.append(f"## {section['name']} · {section['edition']} ({section['kind']})")
         lines.append(section["url"])
+        if trace:
+            scope = trace["scopes"][key]
+            lines.append(clean(scope["applicability"]) + " · " + clean(scope["limitations"]))
         lines.append(" · ".join(f"{k} {v}" for k, v in section["counts"].items()))
         for item in section["items"]:
             level = " " + item["level"] if "level" in item else ""
             lines.append(f"### {key} {item['id']}{level} · {item['topic']} · {item['status']}")
+            if trace:
+                for code, link in scope["references"][item["id"]].items():
+                    control = trace["controls"][code]
+                    lines.append(f"- {code} v{control['version']} · {link['role']} · {clean(link['rationale'])}")
+                    lines.append(tr("Required proof — ", "Potreban dokaz — ") + clean(control["required_proof"]))
             if item["missing"]:
                 lines.append(tr("Outside plan — ", "Van plana — ") + ", ".join(item["missing"]))
             for record in item["records"]:

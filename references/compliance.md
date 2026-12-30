@@ -1,8 +1,33 @@
-# COMPLIANCE · 2.5.0
+# COMPLIANCE · 3.1.5
 
 ## What the matrix measures
 
 MB links local records to selected identifiers from 36 sources. Mappings indicate relevant evidence. Control owners assess applicability and adequacy. Results provide neither certification nor legal advice or a percentage for an entire standard. Use the planned edition and approved source copy. Never transfer conclusions across editions based on similar IDs alone.
+
+## Mapping trace
+
+The [review register](../standards/mapping-review.json) reconciles the local [crosswalk](../standards/crosswalk.json) with control editions. It contains 36 sources, 238 selected references and 546 distinct reference-to-control relationships. There are 313 mapped controls and 142 without a selected link. Nine references have no mapped control. This review concerns the supplied catalog and cited editions. It does not verify the full source texts, legal applicability or current regulatory status.
+
+~~~sh
+python mb-audit plan --reviewer QA --project demo --env staging --revision r1 --scope delivery --profiles GHA SUPPLY --mode COMPLIANCE --standard SSDF,SLSA --out ../trace-plan
+python mb-audit compliance --reviewer QA --plan ../trace-plan/plan.json --input ../trace-plan/input.json --out ../trace-report
+~~~
+
+Read COMPLIANCE.md for scoped evidence and gaps. In compliance.json join frameworks by key and item ID to trace.scopes, then use the linked ID in trace.controls for the edition, criterion digest, applicability and required proof. Source edition and URL are in frameworks. The review date and register digest apply to every link. The register uses English editorial notes. MB- identifiers are local themes.
+
+| Classification | Action |
+|---|---|
+| SUPPORTING | Confirm scope and obtain the specified proof. The relationship covers only the stated aspect. |
+| CONTEXT_ONLY | Obtain direct evidence. A contextual link alone cannot produce EVIDENCED. |
+| NO_MAPPING | Supply independent evidence or commission a mapping review. Owner additions stay unmapped. |
+| OUTSIDE_PLAN or PARTIAL_SCOPE | Review missing control IDs before interpreting the result. |
+| FINDING, REVIEW or EXCEPTION | Inspect the evidence or decision record. A recorded exception does not establish conformity. |
+
+Twelve links supply context only. For example, GHA.07 records authorization for fork runs. For [SSDF PS.2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf), inspect release integrity information available to recipients separately. No matrix state, including EVIDENCED or NOT_APPLICABLE, confers certification.
+
+Keep the independent anchor and baseline.json. Its mapping snapshot records the selected editions and fingerprints of reference membership and link roles. trace.comparison separates SOURCE_EDITION_CHANGED, MAPPING_CHANGED and selection changes from project findings and changed control criteria. Wording alone does not change link identity. NO_MAPPING_BASELINE means the prior selection is unknown. A mapping version change can occur without a source edition change.
+
+The [archived crosswalk](../standards/crosswalk-2.5.0.json) retains the previous local topics and links. Older mapping versions use their released framework subsets. Keep the original report for historical evidence and exact control wording. For a future mapping release, preserve the previous book and receipts, reconcile source and control versions, update reviewed digests after review and rerun the [mapping tests](../scripts/test_mapping_trace.py). Never infer coverage of requirements outside this selection.
 
 ## Scope
 
@@ -89,7 +114,7 @@ The missing list retains unselected local IDs even if another control produced F
 
 ## Edition and source boundaries
 
-An ALL plan retains its original set of nine sources for 1.3.0 or 21 for 2.0.0. New 2.5.0 plans use 36. Regenerate a new plan and review the evidence to adopt newer mappings. The [gap review](../standards/gap-review.json) records each of the 194 previously unlinked controls. A list contains newly selected links. An empty list preserves a gap where the selected topics lack a specific connection. These are local evidence judgments.
+An ALL plan retains its original set of nine sources for 1.3.0 or 21 for 2.0.0. Versions 2.5.0 and 3.1.5 select 36 sources. Regenerate a new plan and review the evidence to adopt newer mappings. The [gap review](../standards/gap-review.json) records each of the 194 previously unlinked controls. A list contains newly selected links. An empty list preserves a gap where the selected topics lack a specific connection. These are local evidence judgments.
 
 The table links each edition to its publisher. MB- identifiers describe original local topics for ISO, CSA and SLSA. They do not identify official clauses or assurance levels. The package contains no ISO text, CSA questionnaire or standards copies. Consult [ISO copyright guidance](https://www.iso.org/copyright.html) and [CSA licensing](https://cloudsecurityalliance.org/research/cloud-controls-matrix) before integrating source material. The OpenSSF names identify checks from the linked version. No external score is calculated. Use NIST publications for the specified editions and review their third-party notices. EU regulation links identify the selected legal instruments. Verify amendments, applicable dates, entity roles and jurisdiction separately.
 

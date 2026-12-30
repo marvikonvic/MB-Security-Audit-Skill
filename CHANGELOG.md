@@ -1,3 +1,9 @@
+# 3.1.5 · Compliance Mapping Quality & Traceability
+
+- Reconcile 36 selected sources, 238 references and 546 links with 313 versioned controls. Document 12 contextual relationships and nine references without a mapping.
+- Add scoped review records, explicit evidence gaps and an independent baseline comparison for standards and mapping changes. Keep project history and CI decisions separate.
+- Preserve earlier selections and the 2.5.0 crosswalk. Add 12 offline regression tests. See the [mapping guide](references/compliance.md#mapping-trace).
+
 # 3.1.4 · Specialized Control Precision
 
 - Complete the 249 pending P4 specifications across 40 profiles. Retain the existing MFA.01 edition. All 455 stable IDs now have individually reviewed specifications.
