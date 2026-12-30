@@ -147,6 +147,17 @@ async function test() {
             assert.deepEqual(result.violations.map(v => [name, v.id, v.nodes[0].failureSummary]), []);
         }
         console.log("PASS 18 audience reports, mobile layout, isolation and axe");
+        await page.goto(pathToFileURL(path.join(folder,"gaps","report.html")).href);
+        const card=await page.innerText("#scorecard");
+        for(const part of ["100/100","42%","INCOMPLETE","Required gaps (8)","HOLD","Insufficient coverage"]) {
+            assert(card.includes(part),card);
+        }
+        assert.match(await page.innerText("#verdict"), /CI\s+·\s+BLOCK/);
+        assert.equal(await page.locator("#scorecard .good,#metrics .good,#verdict .good").count(),0);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        await checkAccessibility();
+        await page.click("#language");
+        assert.match(await page.innerText("#scorecard"), /Obavezne provere/);
         assert.deepEqual(errors,[]);
         console.log("PASS offline dashboard, filters, history, draft, export, mobile and axe");
     } finally {

@@ -15,6 +15,7 @@ from report_languages import labels, language_option, translator
 import release_review
 from reliability import VERSION, CATALOG, check_evidence, group_issues, migrate, redact, update_history
 from precision import evaluate
+from scorecard import narrative, overview
 
 
 def read(name, path):
@@ -26,7 +27,7 @@ def clean(value):
     return escape(" ".join(str(value).split()), quote=False).replace("|", "&#124;").replace("[", "&#91;")
 
 
-def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, policy_gate=None, denied=False, precision=None, **preferences):
+def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, policy_gate=None, denied=False, precision=None, minimum_coverage=0, **preferences):
     tr = translator(language)
     if warnings is None:
         warnings = conflicts(result["plan"], result["input"], exceptions=exceptions)
@@ -46,9 +47,10 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
         release_review.localize(result, language)
     issues = sorted((r for r in rows if r["status"] in {"FAIL","WARN"}), key=lambda r: RANK.index(r["severity"]))
     issues = group_issues(issues, result["decisions"])
+    card = overview(result, policy_gate, minimum_coverage)
     summary = [f"# MB Security Audit · {plan['project']} / {plan['env']} / {plan['revision']}",
                f"{data['run_date']} · {plan['mode']} · {result['completion']} · CI {result['gate']}",
-               clean(plan["scope"]), clean(data["limits"]),
+               narrative(card, tr), clean(plan["scope"]), clean(data["limits"]),
                f"{coverage} {cov['evaluated']}/{cov['applicable']} ({cov['percent']}%)" if cov["applicable"] else coverage + " N/A",
                " · ".join(f"{k} {v}" for k,v in cov["counts"].items()), priorities]
     for r in [r for r in issues if r["id"] not in result["decisions"]][:3]:
@@ -94,7 +96,7 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
     if appendix:
         summary.append(matrix["notice"])
         full.extend(appendix)
-    page = dashboard.build(result, snapshot, exceptions, language=dashboard_language, **preferences)
+    page = dashboard.build(result, snapshot, exceptions, language=dashboard_language, scorecard=card, **preferences)
     private_dir(out)
 
     def save(name, value):
@@ -144,6 +146,7 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
                         ("accepted-risks.json",exceptions.get("accepted",[])),("false-positives.json",exceptions.get("false_positives",[]))]:
         save(name,json.dumps(value,ensure_ascii=False,indent=2))
     summary_data = summarize(result, warnings, policy_gate, denied)
+    summary_data["score"] = card
     save("summary.json", json.dumps(summary_data, separators=(",", ":")))
     save("report.html", page)
     return summary_data

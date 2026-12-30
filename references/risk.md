@@ -117,3 +117,7 @@ Start with the [example](../assets/risk/business.json) and [schema](../schemas/b
 Use one currency code per review and integer minor units for all amounts. Provide each budget owner, total limit, prior spending and remaining hours. Enter outstanding treatment costs and remaining effort_hours. Sort by descending residual score, then inherent score, then ascending finding ID. Each budget reserves a whole treatment only when both money and hours fit. An unfunded item leaves capacity available for smaller items. This is a priority queue without partial funding or automatic transfers. Closed findings and active false positives are excluded. Accepted risks retain outstanding costs. Shortfall measures total demand beyond capacity and includes prior overspending.
 
 In the example, BACKUP.03 scores 60 from an impact of 5 and a residual rating of 3. That equals tolerance and exceeds appetite. The recovery budget has EUR 750 available after spending. The EUR 900 treatment needs another EUR 150 even though eight hours fit. The gate remains BLOCK.
+
+## Score reliability
+
+See [score interpretation](../docs/scoring.md) for mandatory gaps, confidence, coverage and release holds. Review original snapshots separately from regenerated reports.

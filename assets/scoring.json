@@ -1,0 +1,58 @@
+{
+  "low coverage": {
+    "value": 100.0,
+    "coverage": 42.0,
+    "previous": "INCOMPLETE",
+    "current": "INCOMPLETE",
+    "gate": "BLOCK"
+  },
+  "mandatory gap": {
+    "value": 100.0,
+    "coverage": 98.0,
+    "previous": "COMPLETE",
+    "current": "INCOMPLETE",
+    "gate": "BLOCK"
+  },
+  "optional gap": {
+    "value": 100.0,
+    "coverage": 98.0,
+    "previous": "COMPLETE",
+    "current": "COMPLETE",
+    "gate": "REVIEW"
+  },
+  "optional exclusion": {
+    "value": 100.0,
+    "coverage": 100.0,
+    "previous": "COMPLETE",
+    "current": "COMPLETE",
+    "gate": "ALLOW"
+  },
+  "required exclusion": {
+    "value": 100.0,
+    "coverage": 100.0,
+    "previous": "COMPLETE",
+    "current": "INCOMPLETE",
+    "gate": "BLOCK"
+  },
+  "partial proof": {
+    "value": 98.93,
+    "coverage": 100.0,
+    "previous": "COMPLETE",
+    "current": "INCOMPLETE",
+    "gate": "BLOCK"
+  },
+  "shared finding": {
+    "value": 97.86,
+    "coverage": 100.0,
+    "previous": "COMPLETE",
+    "current": "COMPLETE",
+    "gate": "BLOCK"
+  },
+  "expired exception": {
+    "value": 98.93,
+    "coverage": 100.0,
+    "previous": "COMPLETE",
+    "current": "COMPLETE",
+    "gate": "REVIEW"
+  }
+}

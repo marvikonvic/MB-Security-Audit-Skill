@@ -108,8 +108,9 @@ aside{{display:none;position:fixed;bottom:1rem;right:3vw;opacity:.18;font-size:2
                 output.append("</tr></thead><tbody>")
                 for row in block["rows"]:
                     output.append("<tr>")
+                    complete = dict(zip(block["columns"], row, strict=True)).get("status") == "COMPLETE"
                     for key, value in zip(block["columns"], row, strict=True):
-                        meter = f'<meter aria-hidden="true" max="100" value="{value}"></meter>' if key == "score" and value != "—" else ""
+                        meter = f'<meter aria-hidden="true" max="100" value="{value}"></meter>' if complete and key == "score" and value != "—" else ""
                         output.append("<td>"+escape(value)+meter+"</td>")
                     output.append("</tr>")
                 output.append("</tbody></table></div>")

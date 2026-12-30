@@ -54,7 +54,7 @@ def history_points(previous, current):
 
 
 def build(result, snapshot, exceptions, *, history=(), organization="", logo=None,
-          language="en", theme="light"):
+          language="en", theme="light", scorecard=None):
     if language not in ("sr-Latn", "en") or theme not in ("light", "dark"):
         raise ValueError("Invalid dashboard preferences")
     if len(organization) > 100:
@@ -62,7 +62,10 @@ def build(result, snapshot, exceptions, *, history=(), organization="", logo=Non
     accepted = [item for item in exceptions.get("accepted", [])
                 if item["revision"] == result["plan"]["revision"]
                 and result["decisions"].get(item["id"]) == "ACCEPTED"]
-    payload = redact(dict(result=result, baseline=snapshot["records"], accepted=accepted,
+    if scorecard is None:
+        from scorecard import overview
+        scorecard = overview(result)
+    payload = redact(dict(score=scorecard, result=result, baseline=snapshot["records"], accepted=accepted,
                           timeline=history_points(history, result), organization=organization,
                           language=language, theme=theme, version=VERSION))
     # Only the fixed raster prefixes and base64 bytes from logo_uri enter the attribute.

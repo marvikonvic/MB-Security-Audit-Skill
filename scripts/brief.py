@@ -37,6 +37,11 @@ def present(summary, level):
     if level == "minimal":
         for key in ("missing_evidence", "uncertain"):
             view[key] = len(view[key])
+    if level != "detailed" and "score" in view:
+        card = view["score"].copy()
+        for field in ("partial_evidence", "excluded"):
+            card[field] = len(card[field])
+        view["score"] = card
     if view["conflicts"]:
         view["review"] = "evidence-conflicts.json"
     if view["uncertain"] or view["missing_evidence"]:

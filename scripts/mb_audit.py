@@ -180,6 +180,7 @@ def assessment(args, read):
     dashboard_language = args.dashboard_language or settings.get("dashboard_language", "en")
     summary = write_reports(args.out, result, snapshot, exceptions or {},
                             precision=response["precision"], policy_gate=decision["policy_gate"],
+                            minimum_coverage=settings["minimum_coverage"],
                             denied="approval" in response,
                             warnings=response.get("evidence_conflicts", []),
                             language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)

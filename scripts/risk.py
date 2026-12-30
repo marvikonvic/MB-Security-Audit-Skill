@@ -9,6 +9,7 @@ from pathlib import Path
 from private_io import private_dir, staging, write_new
 from catalog import load_controls
 from control_quality import distinct
+from scorecard import explain
 from precision import CONFIDENCE
 from evidence_io import decode, local_file
 from reliability import VERSION, redact
@@ -48,7 +49,8 @@ def area_for(key, overrides):
 def score(result, config):
     distinct([row["id"] for row in result["input"]["rows"]])
     weights = {**WEIGHTS, **config.get("weights", {})}
-    require(sum(weights.values()) == 100, "Area weights must sum to 100")
+    require(set(weights) == set(WEIGHTS) and all(type(w) is int and w > 0 for w in weights.values())
+            and sum(weights.values()) == 100, "Use positive area weights totaling 100")
     overrides = config.get("areas", {})
     require(set(overrides) <= set(result["plan"]["controls"]), "Unknown area override")
     threshold = config.get("minimum_coverage", 90)
@@ -73,14 +75,12 @@ def score(result, config):
     total = sum(weights[a] for a in points if points[a])
     areas = {}
     for name, values in points.items():
-        contribution = sum(values) * weights[name] / len(values) / total if values else 0
+        contribution = sum(values) * weights[name] / len(values) / total if values and total else 0
         areas[name] = dict(weight=weights[name], applicable=applicable[name], evaluated=len(values),
                            score=average(values), contribution=round(contribution, 6))
     coverage = result["coverage"]["percent"]
-    complete = bool(total and coverage is not None and coverage >= threshold
-                    and result["input"]["stop"] == "NONE")
     rating = round(sum(a["contribution"] for a in areas.values()), 2) if total else None
-    return dict(value=rating, status="COMPLETE" if complete else "INCOMPLETE", areas=areas,
+    return dict(value=rating, areas=areas, **explain(result, threshold, rating),
                 coverage=coverage, minimum_coverage=threshold, confidence=average(confidence),
                 severity={key: severity[key] for key in RANK}, previous=None, delta=None)
 
@@ -196,6 +196,10 @@ def markdown(report):
              "Scores are advisory. Manual approval is required for release.",
              f"**{display(rating['value'])} / 100** · {rating['status']} · "
              f"Coverage (%) {display(rating['coverage'])} · Finding confidence (%) {display(rating['confidence'])}",
+             f"Minimum coverage {rating['minimum_coverage']}% · Release advice {rating['release_advice']}",
+             "Missing required evidence " + (", ".join(rating["missing_required"]) or "—"),
+             "Open required failures " + (", ".join(rating["failed_required"]) or "—"),
+             "Score gaps " + (", ".join(rating["reasons"]) or "—"),
              f"Previous {display(rating['previous'])} · Change {display(rating['delta'])}",
              " · ".join(f"{k} {v}" for k, v in rating["severity"].items())]
     if report["mode"] == "RISK_ASSESSMENT":

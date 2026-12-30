@@ -33,3 +33,8 @@ tr,article{break-inside:avoid}table{table-layout:fixed}th,td,th button,.pill{fon
 :root,:root[data-theme=dark]{--red:#92213a;--rose:#ffe8ec;--gold:#754100;--sand:#fff1d5;--tint:#def4ed}
 .register{break-before:page}.tabs,#message,summary{break-after:avoid}table{overflow-wrap:anywhere}
 }
+#scorecard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-bottom:18px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#scorecard h2{margin:0;font-size:18px}
+#scorecard div{flex-basis:100%;overflow-wrap:anywhere}
+#scorecard[data-hold="true"]{background:var(--sand);border-color:var(--gold)}
+#scorecard[data-hold="true"] strong{color:var(--gold)}

@@ -64,7 +64,7 @@ def generate(out):
             plan["base_ref"] = baseline["revision"]
         rows = sample_rows(day, codes, titles, failures)
         prepare(plan,rows,[])
-        data=dict(meta,run_date=str(day),rows=rows,tools="MB 3.0.8",limits="Synthetic evidence",stop="NONE")
+        data=dict(meta,run_date=str(day),rows=rows,tools="MB 3.0.9",limits="Synthetic evidence",stop="NONE")
         exceptions = dict(project=plan["project"],env=plan["env"],accepted=[],false_positives=[])
         if n==4:
             exceptions["accepted"].append(dict(id=codes[1],revision=revision,owner="Operations",
@@ -82,6 +82,10 @@ def generate(out):
 
 if __name__ == "__main__":
     generate(Path(sys.argv[1]))
+    from test_scoring import gap_fixture
+    plan, data = gap_fixture()
+    result, snapshot = evaluate(plan, data)
+    write_reports(Path(sys.argv[1]) / "gaps", result, snapshot, {})
 
     manifest = Path(__file__).resolve().parents[2]/"assets/portfolio/manifest.json"
     export(Path(sys.argv[1])/"portfolio", *build(manifest, "PORTFOLIO_REVIEW"))

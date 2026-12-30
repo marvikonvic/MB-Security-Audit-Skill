@@ -36,3 +36,7 @@ Draft owners, dates and remediation stages remain in memory until reload. Export
 ## Logo handling in 2.0.2
 
 The generator embeds a local PNG or JPEG directly in the image element after checking its size and signature. Report data cannot set an image URL. Use trusted images only. Regenerate older standalone HTML files from their original records to update embedded scripts. Do not copy an old script into a new report.
+
+## Score reliability
+
+See [score interpretation](../docs/scoring.md) for mandatory gaps, confidence, coverage and release holds. Review original snapshots separately from regenerated reports.

@@ -1,3 +1,9 @@
+# 3.0.9 · Assessment Accuracy & Scoring Reliability
+
+- Display weighted points with coverage, confidence, score completeness, missing mandatory evidence and release advice. Keep CI and formal release decisions separate.
+- Prevent positive dashboard signals for incomplete assessments and unresolved mandatory failures. Check the 100/100 at 42% coverage example in both dashboard languages.
+- Reject duplicated or inconsistent score inputs. Add 16 regression tests and compare eight fixtures with the [previous scoring results](docs/scoring.md). Existing snapshots remain readable.
+
 # 3.0.8 · Evidence Precision & False Positive Management
 
 - Separate five confidence levels from severity. Keep historical labels and treat Unknown conservatively.

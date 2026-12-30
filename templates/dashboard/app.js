@@ -63,13 +63,39 @@ function dueLabels() {
 function stateLabels() {
     return {todo:t("Planirano","Planned"),doing:t("U radu","In progress"),verify:t("Za proveru","Ready for review")};
 }
+function showScore() {
+    const score=data.score, node=byId("scorecard");
+    const hold=score.release_advice==="HOLD";
+    const weighted=score.value==null?"N/A":score.value.toLocaleString(language)+"/100";
+    const gaps=score.missing_required;
+    node.dataset.hold=String(hold);
+    node.replaceChildren(
+        el("h2",t("Ponderisana ocena","Weighted score")+" · "+weighted),
+        pill(score.status,score.status==="INCOMPLETE"?"REVIEW":"COMPLETE"),
+        el("span",t("Pokrivenost","Coverage")+" "+pct(score.coverage)+" (min. "+pct(score.minimum_coverage)+")"),
+        el("span",t("Pouzdanost nalaza","Finding confidence")+" "+pct(score.confidence)),
+        el("strong",t("Preporuka za izdanje","Release advice")+" · "+score.release_advice)
+    );
+    const reasons={
+        NO_SCORE:t("Nema ocenjenih oblasti","No weighted areas evaluated"),
+        COVERAGE:t("Nedovoljna pokrivenost","Insufficient coverage"),
+        MANDATORY_EVIDENCE:t("Nedostaju obavezni dokazi","Missing mandatory evidence"),
+        STOPPED:t("Pregled je zaustavljen","Assessment stopped")
+    };
+    if(score.reasons.length) node.append(el("div",score.reasons.map(key=>reasons[key]).join(" · ")));
+    if(gaps.length) node.append(el("div",t("Obavezne provere","Required gaps")+" ("+gaps.length+") · "+gaps.join(", ")));
+    if(score.failed_required.length) node.append(el("div",t("Otvorena obavezna odstupanja","Open required failures")+" · "+score.failed_required.join(", ")));
+    if(score.policy_gate) node.append(el("span",t("Pravila","Policy")+" · "+score.policy_gate));
+}
 function metrics() {
+    showScore();
+    const positive=data.score.release_advice==="HOLD"?"warn":"good";
     const totals=coverage.counts;
     const items=[
-        [t("Pokrivenost","Coverage"),pct(coverage.percent),coverage.evaluated+" / "+coverage.applicable+" "+t("primenljivih","applicable"),"good","M4 12l5 5L20 6"],
+        [t("Pokrivenost","Coverage"),pct(coverage.percent),coverage.evaluated+" / "+coverage.applicable+" "+t("primenljivih","applicable"),positive,"M4 12l5 5L20 6"],
         [t("Odstupanja","Failed controls"),totals.FAIL||0,t("Uključuje izuzetke","Includes exceptions"),"bad","M12 3 2 21h20L12 3M12 9v5m0 3v1"],
         [t("Preporuke","Recommendations"),totals.WARN||0,t("Za unapređenje","For improvement"),"warn","M12 8v5m0 3v1M12 2a10 10 0 1 0 .01 0"],
-        [t("Prihvaćeni rizici","Accepted risks"),accepted.size,t("Na datum pregleda","At assessment"),"good","M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6"]
+        [t("Prihvaćeni rizici","Accepted risks"),accepted.size,t("Na datum pregleda","At assessment"),positive,"M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6"]
     ];
     byId("metrics").replaceChildren(...items.map(([name,value,hint,cls,path])=>{
         const node=el("article"), icon=el("span",null,cls);
@@ -409,7 +435,7 @@ function render() {
     text("project",plan.project);
     text("context",[plan.env,plan.revision,input.run_date,result.completion].join("   ·   "));
     const verdict = byId("verdict");
-    verdict.replaceChildren(pill("CI  ·  "+result.gate,result.gate));
+    verdict.replaceChildren(pill("CI  ·  "+result.gate,result.gate==="ALLOW" && data.score.release_advice==="HOLD"?"REVIEW":result.gate));
     if (result.release_review) {
       const decision = result.release_review.decision;
       verdict.append(pill("Release · "+decision,decision === "BLOCK" ? "BLOCK" : "REVIEW"));

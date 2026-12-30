@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.0.8 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.0.9 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -83,9 +83,11 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 
 **Priority: High**
 
-- [ ] Show the weighted score alongside completeness, coverage, confidence, missing mandatory evidence and release advice. Prevent a green dashboard state for insufficient coverage or unresolved required checks.
-- [ ] Test a synthetic 100/100 result at 42% coverage with eight required gaps. Mark it INCOMPLETE and show why the release remains on hold. Preserve the separate CI decision.
-- [ ] Compare previous and proposed scoring on the same reviewed fixtures. Explain all changes, including excluded controls, partial evidence, shared findings and expired exceptions. Verify that repeated rows cannot increase a score.
+- [x] Show the weighted score alongside completeness, coverage, confidence, missing mandatory evidence and release advice. Prevent a green dashboard state for insufficient coverage or unresolved required checks.
+- [x] Test a synthetic 100/100 result at 42% coverage with eight required gaps. Mark it INCOMPLETE and show why the release remains on hold. Preserve the separate CI decision.
+- [x] Compare previous and proposed scoring on the same reviewed fixtures. Explain all changes, including excluded controls, partial evidence, shared findings and expired exceptions. Verify that repeated rows cannot increase a score.
+
+[Comparison and interpretation](docs/scoring.md) cover eight synthetic snapshots and the dashboard hold state.
 
 ### v3.1.0 · Individual Control Specifications
 

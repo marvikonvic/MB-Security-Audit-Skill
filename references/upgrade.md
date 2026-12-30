@@ -1,4 +1,4 @@
-# Upgrading to 3.0.8
+# Upgrading to 3.0.9
 
 Review [confidence and exception compatibility](../docs/precision.md). Keep historical snapshots. Reconfirm legacy false positives before applying exemptions.
 
@@ -83,3 +83,7 @@ Provider integrations support preview and local export only. Remove delivery cre
 ## Language settings in 3.0.3
 
 English is the default. Review the [language settings and migration guide](../docs/languages.md) for independent dashboard preferences, CLI precedence and Serbian Latin. Preserve historical snapshots and original evidence.
+
+## Score reliability
+
+See [score interpretation](../docs/scoring.md) for mandatory gaps, confidence, coverage and release holds. Review original snapshots separately from regenerated reports.

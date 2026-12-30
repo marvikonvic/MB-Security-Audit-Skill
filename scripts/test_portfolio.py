@@ -141,6 +141,7 @@ class Reporting(unittest.TestCase):
         rows = self.tables()[0]["rows"]
         self.assertEqual([r[1] for r in rows], ["release-1", "release-2"])
         self.assertLess(float(rows[1][3]), 0)
+        self.assertEqual([row[4] for row in rows], ["INCOMPLETE", "INCOMPLETE"])
         self.assertEqual(rows[1][-1], "—")
 
     def test_changed_scope(self):
