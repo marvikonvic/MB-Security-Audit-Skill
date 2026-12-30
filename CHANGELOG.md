@@ -1,3 +1,10 @@
+# 3.0.7 · Token Optimization & Progressive Disclosure 2.0
+
+- Select mode instructions, profile criteria and standard mappings locally. Load examples on demand.
+- Choose minimal, standard or detailed presentation. Keep complete assessment reports and a private summary. Six verified views retain global blockers.
+- Enforce budgets on all 20 routes and compare CLI decisions with SDK results. Add 19 regression tests.
+- No migration is needed. Use new sealed runs for selective views. See [usage and measurements](docs/context-budget.md).
+
 # 3.0.6 · Internal Security Hardening & Technical Debt
 
 - Guard local reads and private exports, reject linked paths and refuse replacement during publication.

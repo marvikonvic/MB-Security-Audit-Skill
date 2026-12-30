@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.0.6 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.0.7 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -61,11 +61,13 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 
 **Priority: High**
 
-- [ ] Let Python select the required procedures, sections, profile rows and mappings. Separate operational instructions from explanatory material. Load examples on demand and keep mandatory rules visible.
-- [ ] Offer `--context minimal`, `standard` and `detailed`. Vary presentation only. Require identical scope, evidence requirements, decisions, exceptions and gate results across all three levels.
-- [ ] Generate a small private `summary.json` with mode, completion, gate, evaluated and total controls, coverage, severity counts, missing evidence and priority IDs. Retain full local reports. Show short findings and references first, expanding conflicts, uncertainty or requested detail.
-- [ ] Design selective reads through `summary`, `findings --severity High`, `control APP.29`, `evidence --missing`, `changes --new` and `exceptions --expiring`. Verify that filters never hide mandatory blockers in the overall summary.
-- [ ] Add per-route CI budgets for all 20 modes. Use the published limits above and establish explicit limits for remaining routes from reproducible measurements. Report overruns and require decision parity and safety tests before accepting savings.
+- [x] Let Python select the required procedures, sections, profile rows and mappings. Separate operational instructions from explanatory material. Load examples on demand and keep mandatory rules visible.
+- [x] Offer `--context minimal`, `standard` and `detailed`. Vary presentation only. Require identical scope, evidence requirements, decisions, exceptions and gate results across all three levels.
+- [x] Generate a small private `summary.json` with mode, completion, gate, evaluated and total controls, coverage, severity counts, missing evidence and priority IDs. Retain full local reports. Show short findings and references first, expanding conflicts, uncertainty or requested detail.
+- [x] Design selective reads through `summary`, `findings --severity High`, `control APP.29`, `evidence --missing`, `changes --new` and `exceptions --expiring`. Verify that filters never hide mandatory blockers in the overall summary.
+- [x] Add per-route CI budgets for all 20 modes. Use the published limits above and establish explicit limits for remaining routes from reproducible measurements. Report overruns and require decision parity and safety tests before accepting savings.
+
+[Measured limits and selective commands](docs/context-budget.md) cover all 20 routes. The four common workflows use 65.3% fewer instruction tokens combined.
 
 ### v3.0.8 · Evidence Precision & False Positive Management
 

@@ -7,6 +7,8 @@ import sys
 import subprocess
 import yaml
 import readiness
+import brief
+import procedures
 from installation import preflight, isolate
 from private_io import checked_path, private_dir, staging
 from provenance import classify, bindings
@@ -25,7 +27,8 @@ from reporting.package import distribution
 from report_languages import NARRATIVE, language_option
 
 ASSESS = ("report", "compliance", "release-review")
-COMMANDS = (*ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
+VIEWS = ("summary", "findings", "control", "evidence", "changes", "exceptions")
+COMMANDS = ("context", *VIEWS, *ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
             "privacy-review", "continuous-review", "infrastructure-review", "extension-passport", "marketplace-review",
             "validate", "compare", "portfolio",
             "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
@@ -40,6 +43,29 @@ def draft_path(value):
 
 def parser_for(command):
     parser = argparse.ArgumentParser(prog="mb-audit "+command, allow_abbrev=False)
+    if command in (*ASSESS, *VIEWS, "context"):
+        parser.add_argument("--context", choices=procedures.LEVELS, default="standard")
+    if command == "context":
+        parser.add_argument("mode", choices=procedures.ROUTES)
+        parser.add_argument("--control", action="append", default=[])
+        parser.add_argument("--standard", action="append", default=[])
+        parser.add_argument("--examples", action="store_true")
+        return parser
+    if command in VIEWS:
+        parser.add_argument("--folder", required=True, type=draft_path)
+        parser.add_argument("--anchor", required=True)
+        if command == "findings":
+            parser.add_argument("--severity", choices=brief.RANK)
+        if command == "control":
+            parser.add_argument("id")
+        if command == "evidence":
+            parser.add_argument("--missing", action="store_true")
+        if command == "changes":
+            parser.add_argument("--new", action="store_true")
+        if command == "exceptions":
+            parser.add_argument("--expiring", action="store_true")
+            parser.add_argument("--as-of")
+        return parser
     if command == "send":
         parser.description = "Deprecated. External delivery is disabled. Use draft --preview or draft --out."
         return parser
@@ -148,8 +174,10 @@ def assessment(args, read):
         settings["language"] = args.language
     language = settings["language"]
     dashboard_language = args.dashboard_language or settings.get("dashboard_language", "en")
-    write_reports(args.out, result, snapshot, exceptions or {}, warnings=response.get("evidence_conflicts", []),
-                  language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)
+    summary = write_reports(args.out, result, snapshot, exceptions or {},
+                            policy_gate=decision["policy_gate"], denied="approval" in response,
+                            warnings=response.get("evidence_conflicts", []),
+                            language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)
     save(args.out/"policy.json", decision)
     distribution(args.out, redact(result), settings, safe_label(args.reviewer))
     if response["plugins"]:
@@ -172,6 +200,9 @@ def assessment(args, read):
                                approved=item["approved"], reference=safe_label(item["ticket"])))
     gate = decision["policy_gate"]
     print("Assessment", result["gate"], "Policy", gate)
+    brief.display(brief.present(summary, args.context))
+    if args.context == "detailed":
+        brief.display([brief.project(row, result, True) for row in brief.findings(result)])
     if "approval" in response:
         print("Approval denied. Independent authority required.", file=sys.stderr)
         return events, 3
@@ -210,6 +241,23 @@ def run(argv):
     for path in vars(args).values():
         if isinstance(path, Path):
             checked_path(path)
+    if command == "context":
+        print(procedures.procedure(args.mode, args.context, args.control, args.standard, args.examples))
+        return 0
+    if command in VIEWS:
+        verify(args.folder, args.anchor)
+        records = read_json(args.folder / "trail.json")
+        require(digest(encoded(records[-1])) == args.anchor, "Changed trail")
+        files = records[-1]["event"]["files"]
+
+        def read_view(key):
+            name = key + ".json"
+            raw = artifact(args.folder, name)
+            require(digest(raw) == files[name], "Changed report")
+            return decode(raw)
+
+        brief.display(brief.select(args, read_view))
+        return 0
     if command == "plan":
         output = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
         output.add_argument("--out", type=Path, required=True)

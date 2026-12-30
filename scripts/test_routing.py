@@ -25,7 +25,7 @@ SCRIPTS = {m.__name__: m for m in (evidence, integrations, plan, portfolio, repo
 
 
 def table(section):
-    body = SKILL.split("## " + section + "\n", 1)[1].split("\n## ", 1)[0]
+    body = (ROOT / "references/routes.md").read_text("utf8").split("## " + section + "\n", 1)[1].split("\n## ", 1)[0]
     return [[cell.strip() for cell in line.strip("|").split("|")]
             for line in body.splitlines() if line.startswith("|")][2:]
 

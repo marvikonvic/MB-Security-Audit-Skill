@@ -1,5 +1,6 @@
 """Offline MB policy report. Input is already reviewed, redacted evidence."""
 import argparse
+from brief import summarize
 from html import escape
 import json
 from pathlib import Path
@@ -24,7 +25,7 @@ def clean(value):
     return escape(" ".join(str(value).split()), quote=False).replace("|", "&#124;").replace("[", "&#91;")
 
 
-def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, **preferences):
+def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, policy_gate=None, denied=False, **preferences):
     tr = translator(language)
     if warnings is None:
         warnings = conflicts(result["plan"], result["input"], exceptions=exceptions)
@@ -127,7 +128,10 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
                         ("findings.json",issues),("run-metadata.json",meta),("results.sarif",sarif),
                         ("accepted-risks.json",exceptions.get("accepted",[])),("false-positives.json",exceptions.get("false_positives",[]))]:
         save(name,json.dumps(value,ensure_ascii=False,indent=2))
+    summary_data = summarize(result, warnings, policy_gate, denied)
+    save("summary.json", json.dumps(summary_data, separators=(",", ":")))
     save("report.html", page)
+    return summary_data
 
 
 def main():

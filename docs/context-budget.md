@@ -1,45 +1,59 @@
-# Instruction and context budget
+# Selective instructions and report views
 
-Use the [mode table](../SKILL.md#modes) directly. For SELF_TEST, run the trusted script and report the result. For other tasks select only relevant procedures, control profiles and requested standards. Open the platform guide for platform operations and the upgrade guide for upgrades. Keep safety rules visible even when loading a single section.
+Use the [command index](../references/routes.md#modes) when the mode is unknown. Run commands from the verified installation root. For SELF_TEST run only the self-test. Other routes select the workflow row, safety rules and relevant procedures. Keep the mandatory boundaries in SKILL.md visible throughout. Full references remain available for unusual cases.
 
-## Reproducible comparison
+~~~sh
+python mb-audit context QUICK
+python mb-audit context COMPLIANCE --control APP.01 --standard ASVS
+python mb-audit context RELEASE_REVIEW --context detailed --examples
+~~~
 
-In a full checkout containing tag v3.0.0, run `python ci/context_budget.py` with tiktoken 0.14.0 and the o200k_base encoding available in a separate maintainer environment. Prepare the encoding cache in advance for offline measurement. The installed Skill and SELF_TEST require neither this tokenizer nor a token service.
+Repeat --control and --standard to request more rows. Standards alone list their mappings. Missing links do not establish compliance. Presentation selectors cannot narrow a plan or waive required evidence. Use plan --guidance for the complete scoped criteria and retest procedures.
 
-| Synthetic task | Cold v3.0.0 | Cold v3.0.1 | Repeat v3.0.0 | Repeat v3.0.1 |
-|---|---:|---:|---:|---:|
-| SELF_TEST | 1,644 | 975 | 1,644 | 975 |
-| QUICK | 9,105 | 5,140 | 1,644 | 975 |
-| COMPLIANCE | 12,097 | 7,312 | 1,644 | 975 |
-| RELEASE_REVIEW | 9,695 | 4,910 | 1,644 | 975 |
-| CLIENT_REPORT | 7,757 | 2,972 | 1,644 | 975 |
+## Private results
 
-These counts measure UTF-8 instruction files with LF endings. Cold means one full read of SKILL.md and each selected procedure. Both versions exclude optional examples and README. For non-test tasks the baseline includes the previous general platform, workflow and upgrade instructions. The candidate reads those guides only when routed to them. Repeat models an unchanged task with references already available and only SKILL.md read again. Hosts may cache differently. The 669-token reduction in the entry file is 40.7%. Session savings depend on the actual route.
+Choose --context minimal, standard (default) or detailed on context, report, compliance, release-review and the views below. Minimal compresses the gap and uncertainty lists to counts. Standard keeps IDs. Detailed adds review information. Always inspect disagreements, low confidence and evidence gaps before making a recommendation. Report commands keep full local output at every level, including a compact summary.json. The summary counts FAIL and WARN by severity before exceptions, lists MANUAL, BLOCKED and SKIPPED as missing evidence, and highlights up to three priorities. A stop, policy rule, denial or release hold can prevent progress even with no blocking ID. The CI exit code depends on --ci and the command. Never equate it with release approval.
 
-## What to compare
+Use a new unified CLI assessment and keep its TRAIL anchor independently. Substitute its directory and anchor for RUN and ANCHOR. Views check the complete sealed inventory locally before returning selected fields. Never derive a trusted anchor from an incoming report.
 
-- Record instructions, referenced sections, evidence files, tool output and the final answer separately. Use host telemetry for actual model input, output and cached tokens if available. Never infer a bill from file sizes. No host usage was measured in this comparison.
-- For QUICK use assets/plan.json and assets/input.json. For COMPLIANCE plan BACKUP with ALL standards. For RELEASE_REVIEW use the bundled release plan and input. Use the approved Atlas snapshots for CLIENT_REPORT. Keep the same policy date and compare decisions, scope, coverage, gaps, baseline and client isolation. Ignore only expected version metadata and separate trail anchors.
-- The synthetic CLI replay used 490, 827, 1,090 and 4,333 tokens of local input files respectively, unchanged across versions. CLI stdout ranged from 39 to 53 tokens including variable trail digests. The CLI reads the inputs locally. Do not paste them into chat just to run a command. SELF_TEST uses packaged fixtures and needs no target evidence.
-- Keep complete records privately. Summarize with stable IDs, gaps and artifact locations. Inspect detailed rows for conflicts, missing evidence or explicit requests. Reuse previously verified records only within an identical client, environment, scope, revision, policy and evidence digest. Recheck expiry and authorization. Never share cached records across clients or skip mandatory review.
+~~~sh
+python mb-audit summary --folder RUN --anchor ANCHOR
+python mb-audit findings --folder RUN --anchor ANCHOR --severity High
+python mb-audit control APP.29 --folder RUN --anchor ANCHOR
+python mb-audit evidence --missing --folder RUN --anchor ANCHOR
+python mb-audit changes --new --folder RUN --anchor ANCHOR
+python mb-audit exceptions --expiring --folder RUN --anchor ANCHOR
+~~~
 
-The optional benchmark rejects entry files above 990 tokens or routes without a reduction against v3.0.0. Offline routing tests check the 20 modes, procedure files, CLI help and examples in both READMEs without executing target code.
+Filters preserve the overall summary and blockers. Exceptions include approved-risk and false-positive records supplied with the assessment. Expiring includes overdue entries and the next 30 days from the report date or explicit --as-of YYYY-MM-DD. Expiry is exclusive. Inspect the original decision and scope before relying on a record. Legacy and direct-script reports remain readable locally. Do not edit them to add a summary or a trail.
 
-## 3.0.5 workflow replay
+## Reproducible measurement
 
-The same benchmark now covers all 20 routes. Each row groups modes that read the same files. Compare the same procedures for both versions, with the common platform, upgrade and workflow reads added to the original baseline. Conditional deep dives such as a receipt investigation are excluded.
+Run python ci/context_budget.py in a separate maintainer environment with tiktoken 0.14.0 and the o200k_base encoding cached. CI pins Linux x86-64 Python 3.13 wheels in ci/context-requirements.txt. Installed reviews require neither tokenizer nor network. CI runs safety and decision comparisons before accepting route budgets and reports every overrun.
 
-| Modes | Cold 3.0.0 | Cold 3.0.5 |
-|---|---:|---:|
-| SELF_TEST | 1,644 | 986 |
-| QUICK, FULL, DIFF, PR_REVIEW, INCREMENTAL, RETEST | 9,105 | 5,226 |
-| COMPLIANCE | 12,097 | 7,398 |
-| RELEASE_REVIEW | 9,695 | 4,996 |
-| CLIENT_REPORT, PORTFOLIO_REVIEW, EXECUTIVE_REPORT | 7,757 | 3,017 |
-| GUIDANCE | 6,079 | 2,163 |
-| THREAT_MODEL | 6,210 | 1,474 |
-| REPORT_ONLY | 6,922 | 2,203 |
-| EVIDENCE_IMPORT, DEPENDENCY_REVIEW | 8,590 | 3,854 |
-| RISK_ASSESSMENT, REMEDIATION_REVIEW, SLA_REVIEW | 11,829 | 7,130 |
+Cold counts SKILL.md and the actual standard procedure output with LF endings. SELF_TEST reads only the entry. Repeat assumes an unchanged procedure already in context. FULL covers common instructions. Count optional control rows, mappings, examples, evidence, other tool output and responses separately. These numbers measure instruction text and do not predict total session cost.
 
-Repeated entry costs 986 tokens for every route, unchanged from 3.0.4. The safety note adds 38 tokens to cold non-test routes. The file benchmark measures instructions only. The safety suite compares the three shared CLI and SDK assessment commands, including incomplete coverage, redaction and denied requests. CLI-only modes retain their separate workflow tests. Compare release reasons after applying the CLI export language to a copy of the SDK result. No live credentials or external service are used.
+Compared with v3.0.5, entry instructions fell from 986 to 609 tokens (38.2%). QUICK fell from 5,226 to 1,692 (67.6%), COMPLIANCE from 7,398 to 2,119 (71.4%), RELEASE_REVIEW from 4,996 to 1,944 (61.1%) and CLIENT_REPORT from 3,017 to 1,401 (53.6%). Combined instructions fell from 20,637 to 7,156 (65.3%). The remaining route limits round measured costs upward with room for maintenance.
+
+| Mode | Cold | Repeat | Limit |
+|---|---:|---:|---:|
+| SELF_TEST | 609 | 609 | 700 |
+| QUICK | 1692 | 609 | 2500 |
+| FULL | 1692 | 609 | 3500 |
+| COMPLIANCE | 2119 | 609 | 3500 |
+| RELEASE_REVIEW | 1944 | 609 | 2500 |
+| CLIENT_REPORT | 1401 | 609 | 1800 |
+| EVIDENCE_IMPORT | 1774 | 609 | 2000 |
+| RISK_ASSESSMENT | 2349 | 609 | 3500 |
+| GUIDANCE | 1012 | 609 | 1150 |
+| THREAT_MODEL | 1151 | 609 | 1300 |
+| REPORT_ONLY | 1693 | 609 | 1900 |
+| DEPENDENCY_REVIEW | 1646 | 609 | 1850 |
+| REMEDIATION_REVIEW | 2124 | 609 | 2400 |
+| SLA_REVIEW | 2211 | 609 | 2500 |
+| PORTFOLIO_REVIEW | 1408 | 609 | 1600 |
+| EXECUTIVE_REPORT | 1401 | 609 | 1600 |
+| DIFF | 1695 | 609 | 1900 |
+| PR_REVIEW | 1700 | 609 | 1900 |
+| INCREMENTAL | 1703 | 609 | 1900 |
+| RETEST | 1699 | 609 | 1900 |

@@ -197,20 +197,21 @@ class EvidenceTests(unittest.TestCase):
             path = self.folder / name
             path.write_text(json.dumps(obj), "utf8")
             paths.extend(["--" + name, str(path)])
-        out = self.folder / "result"
         result = mb_sdk.assess(plan, data, as_of=data["run_date"])
-        process = subprocess.run([sys.executable, "-B", "mb-audit", command, "--reviewer", "QA",
-                                  "--out", str(out), "--as-of", data["run_date"], *paths],
-                                 cwd=ROOT, capture_output=True, timeout=90)
-        self.assertEqual(process.returncode, 0, process.stderr)
-        exported = deepcopy(result["report"])
-        if command == "release-review":
-            self.assertEqual("HOLD", exported["release_review"]["decision"])
-            release_review.localize(exported, "en")
-        self.assertEqual(exported, load(out / "final.json"))
-        self.assertEqual(result["baseline"], load(out / "baseline.json"))
-        self.assertEqual(result["policy"], load(out / "policy.json"))
-        self.assertEqual(result["evidence_conflicts"], load(out / "evidence-conflicts.json"))
+        for level in ("minimal", "standard", "detailed"):
+            out = self.folder / level
+            process = subprocess.run([sys.executable, "-B", "mb-audit", command, "--context", level, "--reviewer", "QA",
+                                      "--out", str(out), "--as-of", data["run_date"], *paths],
+                                     cwd=ROOT, capture_output=True, timeout=90)
+            self.assertEqual(process.returncode, 0, process.stderr)
+            exported = deepcopy(result["report"])
+            if command == "release-review":
+                self.assertEqual("HOLD", exported["release_review"]["decision"])
+                release_review.localize(exported, "en")
+            self.assertEqual(exported, load(out / "final.json"))
+            self.assertEqual(result["baseline"], load(out / "baseline.json"))
+            self.assertEqual(result["policy"], load(out / "policy.json"))
+            self.assertEqual(result["evidence_conflicts"], load(out / "evidence-conflicts.json"))
 
     def test_release_parity(self):
         self.compare_assessment("release-review", load(ROOT / "assets/release-plan.json"),

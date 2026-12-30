@@ -2,52 +2,15 @@
 name: mb-security-audit
 description: "Offline security control reviews using approved evidence for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, AI, REST, GraphQL and infrastructure. Use for compliance, threat models, risk, releases, PRs, retests, remediation and client reporting. Excludes vulnerability hunting, penetration testing and routine development."
 ---
-# MB Security Audit · 3.0.6
+# MB Security Audit · 3.0.7
 
-Reply in the user's language. Reports and dashboards default to English. Select sr-Latn independently with --language or --dashboard-language. Read only the selected procedure under references/ unless another path is shown. Do not preload README or unrelated guides. Use trusted scripts, approved policies and local inputs. For SELF_TEST run only its script in a prepared installation, report actual results and stop.
+Reply in the user's language. Reports default to English. Set --language and --dashboard-language independently for sr-Latn.
 
 ## Modes
 
-Run python mb-audit COMMAND or python scripts/FILE.py from the installation root. Check --help for arguments. Pass --mode to plan, risk.py and portfolio. The arrow separates planning from evaluation. Import mode follows the bundle. The CLI alias for SELF_TEST is self-test. Record the initiating reviewer and retain the independent trail anchor.
+For SELF_TEST run only python scripts/self_test.py in the prepared installation, report results and stop. The alias for SELF_TEST is self-test.
 
-| Mode | Procedure | Entry |
-|---|---|---|
-| SELF_TEST | — | self_test.py |
-| GUIDANCE | workflows.md | Answer only |
-| THREAT_MODEL | templates/THREAT-MODEL.md | Manual |
-| REPORT_ONLY | reporting.md | report.py |
-| QUICK | workflows.md | plan → report |
-| FULL | workflows.md | plan → report |
-| DIFF | workflows.md | plan → report |
-| PR_REVIEW | workflows.md | plan → report |
-| INCREMENTAL | workflows.md | plan → report |
-| RETEST | workflows.md | plan → report |
-| COMPLIANCE | compliance.md | plan → compliance |
-| RELEASE_REVIEW | release-review.md | plan → release-review |
-| EVIDENCE_IMPORT | evidence.md | import |
-| DEPENDENCY_REVIEW | evidence.md | import |
-| RISK_ASSESSMENT | risk.md | risk.py |
-| REMEDIATION_REVIEW | risk.md | risk.py |
-| SLA_REVIEW | risk.md | risk.py |
-| PORTFOLIO_REVIEW | portfolio.md | portfolio |
-| EXECUTIVE_REPORT | portfolio.md | portfolio |
-| CLIENT_REPORT | portfolio.md | export |
-
-## Other commands
-
-| Commands | Procedure |
-|---|---|
-| version doctor integrity upgrade-check ci | docs/readiness.md |
-| engine-check | docs/engine.md |
-| sdk-info | docs/sdk.md |
-| init validate compare shared record verify migrate rollback draft send | docs/platform.md |
-| evidence-review | evidence.md |
-| business-review | risk.md |
-| privacy-review | privacy.md |
-| extension-passport marketplace-review | commerce.md |
-| infrastructure-review | infrastructure.md |
-| continuous-review | continuous-review.md |
-| integrations.py | integrations.md |
+For other modes run python mb-audit context MODE from the trusted installation. Start with standard instructions. Add --control ID and --standard CODE for selected criteria and mappings. Use --context detailed for uncertainty, --examples on request. See references/routes.md for mode names and other commands. Never preload whole guides. Follow --help. Record reviewer and independent trail anchor.
 
 ## Mandatory rules
 

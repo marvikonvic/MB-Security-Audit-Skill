@@ -4,9 +4,9 @@
 
 [![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
-[![v3.0.6](https://img.shields.io/badge/release-v3.0.6-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.6)
+[![v3.0.7](https://img.shields.io/badge/release-v3.0.7-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.7)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![718 tests](https://img.shields.io/badge/SELF__TEST-718_tests-08776c)
+![737 tests](https://img.shields.io/badge/SELF__TEST-737_tests-08776c)
 
 Lokalni pregled bezbednosnih kontrola na osnovu dokaza za Magento 2, WordPress, Laravel, PHP i infrastrukturu. Napravljen za Codex i Claude Code. Ne služi za skeniranje ranjivosti ili penetraciono testiranje.
 
@@ -53,15 +53,15 @@ Koristi odobrene dokaze da utvrdiš šta nedostaje, odrediš odgovorne osobe i u
 | Režimi rada | **20** |
 | Tipovi profesionalnih izveštaja | **18** |
 | Jezici profesionalnog izvoza | **13** |
-| Automatizovani testovi | **718** |
-| Početne instrukcije u `SKILL.md` | **986 tokena** |
-| Smanjenje početnih instrukcija od v3.0.0 | **40%** (1.644 → 986) |
-| Smanjenje obima instrukcija u četiri česta režima | **39–61%** |
+| Automatizovani testovi | **737** |
+| Početne instrukcije u `SKILL.md` | **609 tokena** |
+| Smanjenje početnih instrukcija od v3.0.0 | **63%** (1.644 → 609) |
+| Smanjenje obima instrukcija u četiri česta režima | **54–71%** |
 | Podržani operativni sistemi | **3** |
 | Obavezni eksterni servisi tokom rada | **0** |
 | Licenca | **MIT** |
 
-[Merenje](docs/context-budget.md) obuhvata fajlove sa instrukcijama uz `o200k_base`. Raspon od 39–61% odnosi se na QUICK, COMPLIANCE, RELEASE_REVIEW i CLIENT_REPORT u poređenju sa v3.0.0. Stvarna potrošnja sesije zavisi i od dokaza, izlaza alata i razgovora.
+[Merenje](docs/context-budget.md) obuhvata fajlove sa instrukcijama uz `o200k_base`. Raspon od 54–71% odnosi se na QUICK, COMPLIANCE, RELEASE_REVIEW i CLIENT_REPORT u poređenju sa v3.0.5. Stvarna potrošnja sesije zavisi i od dokaza, izlaza alata i razgovora.
 
 ### Kako se koristi
 
@@ -75,7 +75,7 @@ Komande za terminal pronaći ćeš u odeljcima [Prvi pregled](#prvi-pregled) i [
 
 ### Izbor načina rada
 
-Ovaj repozitorijum sadrži **samostalni Skill v3.0.6**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
+Ovaj repozitorijum sadrži **samostalni Skill v3.0.7**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
 
 | Želim da… | Odakle da krenem |
 |---|---|
@@ -98,7 +98,7 @@ python mb-audit upgrade-check
 python mb-audit ci
 ~~~
 
-Skill v3.0.6 uključuje [provereni paket Engine modula](docs/engine.md) iz razvojnog snimka verzije 2.1.0. Komanda engine-check poredi odluke u osam sintetičkih scenarija bez pristupa registru. Postojeće komande i svih 455 kontrola ostaju dostupni.
+Skill v3.0.7 uključuje [provereni paket Engine modula](docs/engine.md) iz razvojnog snimka verzije 2.1.0. Komanda engine-check poredi odluke u osam sintetičkih scenarija bez pristupa registru. Postojeće komande i svih 455 kontrola ostaju dostupni.
 
 Komandom [evidence-review](references/evidence.md) proveri integritet uvoza, šest faktora kvaliteta, neslaganja i rokove važenja. Zabeleži nezavisne odluke o dokazima. Obavezno čuvanje važi za sve verzije dokaza. Fajlovi ostaju na svom mestu.
 
@@ -126,7 +126,7 @@ Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.
 
 **Kako da pročitaš rezultat**
 
-1. SELF_TEST proverava paket. Očekuj 718 uspešnih testova.
+1. SELF_TEST proverava paket. Očekuj 737 uspešnih testova.
 2. Otvori `../demo-v2/report.html`. Kontrola `BACKUP.01` je prošla, `BACKUP.02` čeka ručnu proveru, a `BACKUP.03` beleži propuštenu vežbu oporavka. Dve od tri kontrole su ocenjene. Zato je pokrivenost 66,67%, iako je samo jedna kontrola prošla.
 3. U `../demo-v2/REMEDIATION-PLAN.md` pronađi predloženu ispravku. Za ponovnu proveru pripremi novi zapis o uspešnom vraćanju podataka.
 4. U `../vps-v2/shared.json` pogledaj zašto je odluka `REVIEW`. Aplikacije Shop i News dele isti obim rezervnih kopija, a prijavile su različite verzije PHP-a. Proveri sa administratorom da li je to planirano.
@@ -362,7 +362,9 @@ python mb-audit draft --provider github --reviewer QA --source assets/portfolio/
 python mb-audit draft --provider github --reviewer QA --source assets/portfolio/Atlas/sample-1.json --out ../private-draft
 ```
 
-Počni od [tabele sa 20 režima](SKILL.md#modes). Otvori uputstvo za odabrani zadatak i čuvaj detaljne dokaze u privatnim fajlovima. Za proveru paketa pokreni samo SELF_TEST. [Merenje potrošnje tokena](docs/context-budget.md) razlikuje dužinu uputstava od stvarne potrošnje tokom sesije.
+Počni od [tabele sa 20 režima](references/routes.md#modes). Otvori uputstvo za odabrani zadatak i čuvaj detaljne dokaze u privatnim fajlovima. Za proveru paketa pokreni samo SELF_TEST. [Merenje potrošnje tokena](docs/context-budget.md) razlikuje dužinu uputstava od stvarne potrošnje tokom sesije.
+
+Pokreni `python mb-audit context QUICK` za izbor uputstava. Za pregled izaberi `--context minimal`, `standard` ili `detailed`. Sačuvaj TRAIL vrednost odvojeno i koristi `python mb-audit summary --folder RUN --anchor ANCHOR` za provereni sažetak. [Filtriraj nalaze, izmene i izuzetke](docs/context-budget.md#private-results) uz prikaz svih blokada.
 
 [Python SDK v1 i prenosivi instalater](docs/sdk.md) koriste isti provereni ZIP na Windowsu, macOS-u i Linuxu. Pokreni `python mb-audit sdk-info` za spisak pregledanih dodataka. Dodaj `--plugin status-summary` komandi za izveštaj da dobiješ broj kontrola po statusu. Dodatke uključuješ po izboru i oni ne mogu da promene odluke procene ili politike.
 
@@ -411,7 +413,7 @@ Oba interaktivna izveštaja su generisana verzijom v2.0.2. Svaki prikazuje tri s
 ### Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v3.0.6](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.6), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v3.0.7](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.7), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 
@@ -441,11 +443,11 @@ Tim može lokalno da pregleda odobrene dokaze i ponovi procenu izdanja sa istim 
 
 ### Podržane verzije i provera izdanja
 
-Koristi najnoviju podržanu zakrpu iz serije 3.0.x. Preuzmi ZIP i potpisane kontrolne sume sa [stranice izdanja](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.6). Prvo [proveri ključ i potpis](docs/distribution.md). Pre raspakivanja uporedi celu SHA-256 vrednost ZIP paketa sa zapisom u SHA256SUMS.
+Koristi najnoviju podržanu zakrpu iz serije 3.0.x. Preuzmi ZIP i potpisane kontrolne sume sa [stranice izdanja](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.0.7). Prvo [proveri ključ i potpis](docs/distribution.md). Pre raspakivanja uporedi celu SHA-256 vrednost ZIP paketa sa zapisom u SHA256SUMS.
 
-- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.0.6.zip -Algorithm SHA256`
-- macOS — `shasum -a 256 mb-security-audit-3.0.6.zip`
-- Linux — `sha256sum mb-security-audit-3.0.6.zip`
+- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.0.7.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 mb-security-audit-3.0.7.zip`
+- Linux — `sha256sum mb-security-audit-3.0.7.zip`
 
 ### Doprinos i podrška
 
