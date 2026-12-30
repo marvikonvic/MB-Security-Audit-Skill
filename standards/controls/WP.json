@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.01.",
       "legacy_binding": "3cc61e3989d49de1290b72d03830681d385c0a1c47452247d7a752b2357d8c93"
+    },
+    {
+      "objective": "Site configuration review of installed core, themes and plugins. Every deployed component is within its documented support window on the review date.",
+      "applicability": "Site configuration responsibility for installed core, themes and plugins. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Every deployed component is within its documented support window on the review date",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for support calendar labels is missed.",
+      "fail_criteria": "An installed plugin is past its last supported date.",
+      "required_evidence": "Deployment evidence required — installed versions joined to dated support records for each distribution",
+      "verification": "Compare installed versions joined to dated support records for each distribution for the reviewed build and scope. Record expected and observed outcomes for the upgraded package and a retained maintenance branch.",
+      "remediation": "Replace or upgrade the unsupported component and refresh the inventory.",
+      "retest": "Obtain fresh results for the upgraded package and a retained maintenance branch after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of installed core, themes and plugins. Record the inventory reference and reason.",
+      "id": "WP.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing installed versions joined to dated support records for each distribution for the affected scope.",
+      "insufficient_evidence": "A generic statement about installed core, themes and plugins without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The distributor documents extended maintenance for this exact build. Confirm independently before dismissal.",
+      "review_digest": "dd7118cc47a0bc564028d1c5e5a3da64fd2b3513ee1b10880bfaad58b8deaf42"
     }
   ],
   "WP.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.02.",
       "legacy_binding": "cc4b3cc3b8e2e93374e59b62bdeb5fbd8eab9c91a06a52ad96bb15831e2360ad"
+    },
+    {
+      "objective": "Site configuration review of inactive themes and plugins. Each unused component is removed by its policy deadline or retained under a current scoped exception.",
+      "applicability": "Site configuration responsibility for inactive themes and plugins. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each unused component is removed by its policy deadline or retained under a current scoped exception",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for removal ticket categories is missed.",
+      "fail_criteria": "A disabled plugin remains installed beyond its removal deadline.",
+      "required_evidence": "Deployment evidence required — activation inventory across sites and removal dates matched to retention decisions",
+      "verification": "Compare activation inventory across sites and removal dates matched to retention decisions for the reviewed build and scope. Record expected and observed outcomes for the retired plugin and a required inactive fallback theme.",
+      "remediation": "Remove retired files after checking network usage and parent theme dependencies.",
+      "retest": "Obtain fresh results for the retired plugin and a required inactive fallback theme after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of inactive themes and plugins. Record the inventory reference and reason.",
+      "id": "WP.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing activation inventory across sites and removal dates matched to retention decisions for the affected scope.",
+      "insufficient_evidence": "A generic statement about inactive themes and plugins without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A network-enabled plugin appears inactive in one site's list. Confirm independently before dismissal.",
+      "review_digest": "fbf619200d6e4f2c0ff9b76b34e312e3a876031c3d17543e147c59916bd6bfad"
     }
   ],
   "WP.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.03.",
       "legacy_binding": "418fcd3bef9627a78eed10b31e811956097ed08cd706f82f2a660dc9ae1890f8"
+    },
+    {
+      "objective": "Site configuration review of wp-config.php and referenced secrets. Only assigned runtime and maintenance identities can read configuration secrets and only approved maintainers can change them.",
+      "applicability": "Site configuration responsibility for wp-config.php and referenced secrets. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Only assigned runtime and maintenance identities can read configuration secrets and only approved maintainers can change them",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for grant descriptions is missed.",
+      "fail_criteria": "An unrelated hosting account can read the effective configuration.",
+      "required_evidence": "Deployment evidence required — redacted file and secret grants with inherited access and serving exclusions",
+      "verification": "Compare redacted file and secret grants with inherited access and serving exclusions for the reviewed build and scope. Record expected and observed outcomes for runtime access and an unrelated account denial.",
+      "remediation": "Restrict inherited grants and rotate any exposed keys under the recovery procedure.",
+      "retest": "Obtain fresh results for runtime access and an unrelated account denial after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of wp-config.php and referenced secrets. Record the inventory reference and reason.",
+      "id": "WP.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing redacted file and secret grants with inherited access and serving exclusions for the affected scope.",
+      "insufficient_evidence": "A generic statement about wp-config.php and referenced secrets without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A visible example configuration contains placeholders only. Confirm independently before dismissal.",
+      "review_digest": "19f538b12756d7eb0c44b863625d38d275231aee16cc7a88c508b878bf67a14c"
     }
   ],
   "WP.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.04.",
       "legacy_binding": "cf47d67ac89dfcee65946c3d0cfdd638e61021e8d502c6a9ad9360e351ffc8b7"
+    },
+    {
+      "objective": "Site configuration review of production theme and plugin editors. Production blocks PHP file editing through every site and network administration interface.",
+      "applicability": "Site configuration responsibility for production theme and plugin editors. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Production blocks PHP file editing through every site and network administration interface",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for administration menu labels is missed.",
+      "fail_criteria": "A network administrator can save executable changes in production.",
+      "required_evidence": "Deployment evidence required — resolved editor restrictions and denial results for privileged roles",
+      "verification": "Compare resolved editor restrictions and denial results for privileged roles for the reviewed build and scope. Record expected and observed outcomes for theme and plugin editor denials for both administrator scopes.",
+      "remediation": "Disable built-in PHP editing for the site and network administration surfaces.",
+      "retest": "Obtain fresh results for theme and plugin editor denials for both administrator scopes after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production theme and plugin editors. Record the inventory reference and reason.",
+      "id": "WP.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing resolved editor restrictions and denial results for privileged roles for the affected scope.",
+      "insufficient_evidence": "A generic statement about production theme and plugin editors without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A visible editor menu opens a read-only view with writes independently denied. Confirm independently before dismissal.",
+      "review_digest": "5e2e732156bc2b1ba748df92837f3b430ae26e21503db68a846dc9ad9676f2da"
     }
   ],
   "WP.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.05.",
       "legacy_binding": "4472b4addcc70b420b19054809242a9a931ce114c77ac392e18471ebd48a10b5"
+    },
+    {
+      "objective": "Site configuration review of media upload storage and serving aliases. Uploaded content stays outside executable application paths or every serving mapping treats it as non-executable data.",
+      "applicability": "Site configuration responsibility for media upload storage and serving aliases. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Uploaded content stays outside executable application paths or every serving mapping treats it as non-executable data",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for media origin descriptions is missed.",
+      "fail_criteria": "A secondary upload mapping permits script execution.",
+      "required_evidence": "Deployment evidence required — storage mappings and effective handler decisions for each upload origin",
+      "verification": "Compare storage mappings and effective handler decisions for each upload origin for the reviewed build and scope. Record expected and observed outcomes for the primary media origin and an alternate host mapping.",
+      "remediation": "Separate media storage from application code and remove script handlers on media mappings.",
+      "retest": "Obtain fresh results for the primary media origin and an alternate host mapping after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of media upload storage and serving aliases. Record the inventory reference and reason.",
+      "id": "WP.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing storage mappings and effective handler decisions for each upload origin for the affected scope.",
+      "insufficient_evidence": "A generic statement about media upload storage and serving aliases without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A shared filesystem path is served only through a non-executing media origin. Confirm independently before dismissal.",
+      "review_digest": "1100fc9d1dd8735c968c11341b4fe4d3d68ba4422d151113d5bcd7d97f95d475"
     }
   ],
   "WP.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.06.",
       "legacy_binding": "dd79880269c45af6e150eeffdb7d1c4a2405cb3f316ddb2df87514632635db30"
+    },
+    {
+      "objective": "Site configuration review of site and network role assignments. Every effective capability including direct user grants maps to an approved duty for that site or network.",
+      "applicability": "Site configuration responsibility for site and network role assignments. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Every effective capability including direct user grants maps to an approved duty for that site or network",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for role display names is missed.",
+      "fail_criteria": "A contributor retains a direct plugin management grant after a role change.",
+      "required_evidence": "Deployment evidence required — effective role and direct grants compared with the approved duty matrix",
+      "verification": "Compare effective role and direct grants compared with the approved duty matrix for the reviewed build and scope. Record expected and observed outcomes for an authorized administrator and a reassigned contributor.",
+      "remediation": "Revoke the unrelated capability and reconcile direct assignments with role policy.",
+      "retest": "Obtain fresh results for an authorized administrator and a reassigned contributor after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of site and network role assignments. Record the inventory reference and reason.",
+      "id": "WP.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing effective role and direct grants compared with the approved duty matrix for the affected scope.",
+      "insufficient_evidence": "A generic statement about site and network role assignments without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An inherited grant belongs to an explicitly assigned network duty. Confirm independently before dismissal.",
+      "review_digest": "233ee3a295adfc88cd29d1ec8ad56a034373c080347876c6397b6aeb973477cf"
     }
   ],
   "WP.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WP.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WP.07.",
       "legacy_binding": "3294a8257f197e39f1f0c83c7a4661765b17bc51952e121e7168f112c3b3d4d0"
+    },
+    {
+      "objective": "Site configuration review of production debugging and diagnostic logs. Each enabled debug destination excludes public access, limits readers and expires records within policy.",
+      "applicability": "Site configuration responsibility for production debugging and diagnostic logs. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each enabled debug destination excludes public access, limits readers and expires records within policy",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for rotation job labels is missed.",
+      "fail_criteria": "Debug records remain publicly readable or survive their retention limit.",
+      "required_evidence": "Deployment evidence required — effective logging destinations joined to access decisions and deletion timestamps",
+      "verification": "Compare effective logging destinations joined to access decisions and deletion timestamps for the reviewed build and scope. Record expected and observed outcomes for denied public reads and records immediately before and after expiry.",
+      "remediation": "Move logs behind restricted storage and enforce timed deletion.",
+      "retest": "Obtain fresh results for denied public reads and records immediately before and after expiry after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production debugging and diagnostic logs. Record the inventory reference and reason.",
+      "id": "WP.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing effective logging destinations joined to access decisions and deletion timestamps for the affected scope.",
+      "insufficient_evidence": "A generic statement about production debugging and diagnostic logs without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The historical path is no longer a configured destination and holds no retained records. Confirm independently before dismissal.",
+      "review_digest": "7c163f243c192216cf697f7c50c1e52cbbda698e5340825f7b261dd4d0d5e972"
     }
   ]
 }

@@ -32,6 +32,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.01.",
       "legacy_binding": "5524390f37c2f3ad98b2af49e94df4e927132a309769ed2308c50ac697a453ce"
+    },
+    {
+      "objective": "Plugin code review of privileged handlers and cookie-authenticated writes. Every privileged action checks the acting user's capability for the target and cookie-authenticated writes also verify an action-specific nonce before mutation.",
+      "applicability": "Plugin code responsibility for privileged handlers and cookie-authenticated writes. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Every privileged action checks the acting user's capability for the target and cookie-authenticated writes also verify an action-specific nonce before mutation",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for handler group labels is missed.",
+      "fail_criteria": "A valid nonce allows a user without the target capability to write.",
+      "required_evidence": "Revision evidence — handler map with separate denied capability and invalid nonce outcomes",
+      "verification": "Compare handler map with separate denied capability and invalid nonce outcomes for the reviewed build and scope. Record expected and observed outcomes for a valid nonce without permission and a permitted actor with an invalid nonce. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Require object-level capability and nonce checks before the write.",
+      "retest": "Obtain fresh results for a valid nonce without permission and a permitted actor with an invalid nonce after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of privileged handlers and cookie-authenticated writes. Record the inventory reference and reason.",
+      "id": "WPL.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.07",
+        "MEX.04"
+      ],
+      "evidence_example": "Dated plugin code record for build R7 showing handler map with separate denied capability and invalid nonce outcomes for the affected scope.",
+      "insufficient_evidence": "A generic statement about privileged handlers and cookie-authenticated writes without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A shared dispatcher completes both checks before the callback runs. Confirm independently before dismissal.",
+      "review_digest": "8ad6d1f834c47078019e23c0792bc7b6eab08c48c61cb44005b63cf9803cc9a8"
     }
   ],
   "WPL.02": [
@@ -64,6 +97,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.02.",
       "legacy_binding": "8d6b7bdd11898552cd84eac126bcb5752dc48c5fe23353995edd8296342a865d"
+    },
+    {
+      "objective": "Plugin code review of registered REST methods. Each route method has a permission callback enforcing its resource policy or an explicitly approved public purpose limited to the documented response.",
+      "applicability": "Plugin code responsibility for registered REST methods. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each route method has a permission callback enforcing its resource policy or an explicitly approved public purpose limited to the documented response",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for endpoint descriptions is missed.",
+      "fail_criteria": "A read permission callback also permits an unauthorized update.",
+      "required_evidence": "Revision evidence — method and permission mapping with anonymous and restricted response examples",
+      "verification": "Compare method and permission mapping with anonymous and restricted response examples for the reviewed build and scope. Record expected and observed outcomes for a permitted read and a rejected write on the same resource. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Separate method permissions and check access to the requested resource.",
+      "retest": "Obtain fresh results for a permitted read and a rejected write on the same resource after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of registered REST methods. Record the inventory reference and reason.",
+      "id": "WPL.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated plugin code record for build R7 showing method and permission mapping with anonymous and restricted response examples for the affected scope.",
+      "insufficient_evidence": "A generic statement about registered REST methods without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The public callback applies only to a documented public read method. Confirm independently before dismissal.",
+      "review_digest": "d32e56d6139fee42c8426e30474e993ef036b7a330f11e0a90822af88d714c62"
     }
   ],
   "WPL.03": [
@@ -99,6 +162,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.03.",
       "legacy_binding": "0889740fe030a762105aeeb9223c4594809ddacfa2423983292e0daf4903b783"
+    },
+    {
+      "objective": "Plugin code review of variable SQL values and identifiers. Every variable value uses a typed placeholder and dynamic identifiers are restricted to an approved set or an identifier-safe binding.",
+      "applicability": "Plugin code responsibility for variable SQL values and identifiers. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Every variable value uses a typed placeholder and dynamic identifiers are restricted to an approved set or an identifier-safe binding",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for query inventory labels is missed.",
+      "fail_criteria": "A variable filter value enters the SQL text without a binding.",
+      "required_evidence": "Revision evidence — query templates with parameter types and identifier selection records",
+      "verification": "Compare query templates with parameter types and identifier selection records for the reviewed build and scope. Record expected and observed outcomes for a variable filter and an unlisted sort column. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Use typed value placeholders and constrain selectable identifiers.",
+      "retest": "Obtain fresh results for a variable filter and an unlisted sort column after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of variable SQL values and identifiers. Record the inventory reference and reason.",
+      "id": "WPL.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.01",
+        "LAR.04"
+      ],
+      "evidence_example": "Dated plugin code record for build R7 showing query templates with parameter types and identifier selection records for the affected scope.",
+      "insufficient_evidence": "A generic statement about variable SQL values and identifiers without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An apparent interpolation is a fixed placeholder sequence with separately bound values. Confirm independently before dismissal.",
+      "review_digest": "a26c893460863fe7676a5f60a54edf4c0f219afd03d4ae07902c2e52b909e799"
     }
   ],
   "WPL.04": [
@@ -136,6 +232,41 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.04.",
       "legacy_binding": "8c220a4185a0f5480baf2d3229d0d461fe6e41cbe401b5404e3fc7df786c2894"
+    },
+    {
+      "objective": "Plugin code review of input boundaries and rendered values. Each input is checked against its field contract and each dynamic output uses encoding or filtering matched to the final context.",
+      "applicability": "Plugin code responsibility for input boundaries and rendered values. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each input is checked against its field contract and each dynamic output uses encoding or filtering matched to the final context",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for field help text is missed.",
+      "fail_criteria": "A stored field is encoded for text but reused unencoded in an attribute.",
+      "required_evidence": "Revision evidence — field constraints paired with rejection results and rendered text, URL and attribute samples",
+      "verification": "Compare field constraints paired with rejection results and rendered text, URL and attribute samples for the reviewed build and scope. Record expected and observed outcomes for a rejected field value and the same accepted value rendered in two contexts. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Validate before persistence and encode separately at each output boundary.",
+      "retest": "Obtain fresh results for a rejected field value and the same accepted value rendered in two contexts after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of input boundaries and rendered values. Record the inventory reference and reason.",
+      "id": "WPL.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "MEX.02",
+        "HYVA.03",
+        "LAR.03"
+      ],
+      "evidence_example": "Dated plugin code record for build R7 showing field constraints paired with rejection results and rendered text, URL and attribute samples for the affected scope.",
+      "insufficient_evidence": "A generic statement about input boundaries and rendered values without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The final rendering helper already performs the matching context encoding. Confirm independently before dismissal.",
+      "review_digest": "d2634ffb42e82199c4af63dbcd245ebb7b3607fa5e426cd121a7481b065ebf7e"
     }
   ],
   "WPL.05": [
@@ -168,6 +299,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WPL.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WPL.05.",
       "legacy_binding": "37b112a28139cade7a22458122408f011567ec97da896d489cae2b2d98799136"
+    },
+    {
+      "objective": "Plugin code review of internal PHP files with executable side effects. Internal files cannot perform privileged work outside the approved application bootstrap and authorized entry points.",
+      "applicability": "Plugin code responsibility for internal PHP files with executable side effects. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Internal files cannot perform privileged work outside the approved application bootstrap and authorized entry points",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for entry point grouping is missed.",
+      "fail_criteria": "An internal include performs a write before its bootstrap guard.",
+      "required_evidence": "Revision evidence — entry point inventory and control flow showing guards precede side effects",
+      "verification": "Compare entry point inventory and control flow showing guards precede side effects for the reviewed build and scope. Record expected and observed outcomes for an uninitialized include and an authorized application invocation. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Move side effects behind an authorized handler and guard the internal entry.",
+      "retest": "Obtain fresh results for an uninitialized include and an authorized application invocation after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of internal PHP files with executable side effects. Record the inventory reference and reason.",
+      "id": "WPL.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WPL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated plugin code record for build R7 showing entry point inventory and control flow showing guards precede side effects for the affected scope.",
+      "insufficient_evidence": "A generic statement about internal PHP files with executable side effects without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The file only declares a class and performs no direct operation. Confirm independently before dismissal.",
+      "review_digest": "bafe457ce26232a87ba9d9022be6d12c5012bad108a0c0951c55d2e7a5ed872a"
     }
   ]
 }

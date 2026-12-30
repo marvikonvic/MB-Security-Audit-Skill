@@ -1,4 +1,8 @@
-# Upgrading to 3.1.1
+# Upgrading to 3.1.2
+
+All WP, WPL, WOO, LAR and SYMFONY controls now use edition 1.1.0. Keep earlier records, regenerate affected plans in separate folders and reassess decisions against the [deployment evidence requirements](../docs/specifications.md#framework-review).
+
+## Changes in 3.1.1
 
 All MAG, MEX, HYVA, MARKET and EC controls have new criteria. Preserve existing results and regenerate affected plans in new folders. Recheck any exemptions against the new edition and [separate commerce scopes](../docs/specifications.md#commerce-review).
 

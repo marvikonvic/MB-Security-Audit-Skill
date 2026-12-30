@@ -17,10 +17,10 @@ The standard view includes the current edition, status, PASS criterion and evide
 |---|---|---:|---:|
 | P0 | AUTH, APP, SEC, DEP, PRIV, CI | 89 | 0 |
 | P1 | MAG, MEX, HYVA, MARKET, EC | 49 | 0 |
-| P2 | WP, WPL, WOO, LAR, SYMFONY | 0 | 35 |
+| P2 | WP, WPL, WOO, LAR, SYMFONY | 35 | 0 |
 | P3 | LINUX, DOCKER, DB, WEB, BACKUP | 0 | 32 |
 | P4 | Remaining specialized profiles including MFA | 1 | 249 |
-| Total | 61 profiles | 139 | 316 |
+| Total | 61 profiles | 174 | 281 |
 
 MFA.01 retains its individual treatment alongside the P0 policy control AUTH.15. See the [complete ID inventory](../standards/control-cohorts.json). Reviewed means the control text has a specific editorial review. This does not attest to a project's implementation, certify a control or represent owner approval. Provisional entries share guidance and require individual review. Their last_reviewed date is null. Apply the full approved scope even when an entry is provisional.
 
@@ -44,6 +44,28 @@ Use a distinct project identifier and output directory for each independently as
 Compare each selected obligation with the approved inventory. Document N/A only for verified absence. Missing provider records require MANUAL or BLOCKED. Shared headers can support MAG.05 and HYVA.04, but each needs its own decision. A repeated ID contributes once across composite profiles. Distinct IDs remain separate even when the same artifact supports both. Keep secrets, personal data and payment details out of fixtures.
 
 Use synthetic replays only. These tests verify the review workflow and do not establish behavior of an installed store or payment service.
+
+## Framework review
+
+Use the approved site, plugin, application and environment inventory to select the relevant obligations. Review each site's effective settings independently of its installed plugin code. A framework default or a sample environment file cannot establish a deployed setting.
+
+| Profile | Deployment evidence required | Revision evidence with matching tests |
+|---|---|---|
+| WordPress | WP.01–07 | None |
+| WordPress plugins | Conditional | WPL.01–05 |
+| WooCommerce | WOO.01–03 | None |
+| Laravel | LAR.05–10, LAR.12–13 | LAR.01–04, LAR.11 |
+| Symfony | SYMFONY.01–02, SYMFONY.04–05, SYMFONY.07 | SYMFONY.03, SYMFONY.06 |
+
+For the 23 deployment controls, obtain dated, redacted records from the reviewed environment tied to the release. For the other 12, require deployment records too if runtime settings or a different deployed build could change the result. The reviewer checks this boundary. The tool cannot establish the origin or truth of a free-text claim.
+
+~~~sh
+python mb-audit context QUICK --control LAR.05 --context detailed
+python mb-audit context QUICK --control WPL.01 --control-version 1.0.0
+python mb-audit plan --reviewer QA --project shop --env staging --revision r8 --scope storefront --profiles WP WPL WOO --guidance --out ../shop-review
+~~~
+
+For example, a plugin may delegate authorization to a shared dispatcher. Verify that it covers the exact action before proposing a false positive. A candidate explanation alone cannot dismiss the finding. Record N/A only for verified absence, MANUAL for incomplete evidence and BLOCKED for unavailable access. A correction needs fresh evidence on the affected path and a boundary case. The [synthetic cases](../scripts/test_framework_precision.py) cover these decision paths without running a target application.
 
 ## Maintaining an edition
 

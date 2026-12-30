@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.1 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.2 implemented. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -97,7 +97,7 @@ Repeat the [context benchmark](docs/context-budget.md) with the same UTF-8 files
 - [x] Version each control independently with `version`, `last_reviewed`, `status` and `review_required`. Distinguish a changed criterion from a project regression. Preserve prior versions and flag affected decisions for reassessment without rewriting history.
 - [x] Start with P0 profiles AUTH, APP, SEC, DEP, PRIV and CI. Count a control as individually specified only after review of its specific criteria, evidence examples, correction and boundary retests. Track the remaining IDs by cohort. Shared template text alone does not qualify.
 
-[Current and historical specifications](docs/specifications.md) cover 455 IDs. The [cohort inventory](standards/control-cohorts.json) now records 139 individually reviewed controls and 316 pending.
+[Current and historical specifications](docs/specifications.md) cover 455 IDs. The [cohort inventory](standards/control-cohorts.json) now records 174 individually reviewed controls and 281 pending.
 
 ### v3.1.1 · Magento & eCommerce Control Precision
 
@@ -112,8 +112,10 @@ See the [commerce review procedure](docs/specifications.md#commerce-review) and 
 
 **Priority: High**
 
-- [ ] Complete P2 specifications for WP, WPL, WOO, LAR and SYMFONY. Distinguish site configuration, plugin obligations, application code and framework defaults.
-- [ ] For each profile test an applicable case, a justified exclusion, insufficient evidence, a known false-positive condition and a verified correction. Record when deployment evidence is required.
+- [x] Complete P2 specifications for WP, WPL, WOO, LAR and SYMFONY. Distinguish site configuration, plugin obligations, application code and framework defaults.
+- [x] For each profile test an applicable case, a justified exclusion, insufficient evidence, a known false-positive condition and a verified correction. Record when deployment evidence is required.
+
+See the [framework review procedure](docs/specifications.md#framework-review) and [synthetic cases](scripts/test_framework_precision.py).
 
 ### v3.1.3 · Infrastructure & Cloud Control Precision
 

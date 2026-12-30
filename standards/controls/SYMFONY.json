@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.01.",
       "legacy_binding": "5e72f95e2c34191f9a82e192f3e3198473fc32d079f2a34a6b360772e6f8d00c"
+    },
+    {
+      "objective": "Framework configuration review of ordered security firewalls. Each route matches the intended first firewall under deployed ordering and every public exception has a documented boundary.",
+      "applicability": "Framework configuration responsibility for ordered security firewalls. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each route matches the intended first firewall under deployed ordering and every public exception has a documented boundary",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for zone display names is missed.",
+      "fail_criteria": "An earlier public firewall captures a route assigned to a protected zone.",
+      "required_evidence": "Deployment evidence required — resolved firewall order joined to representative route match results by host and path",
+      "verification": "Compare resolved firewall order joined to representative route match results by host and path for the reviewed build and scope. Record expected and observed outcomes for the protected route and an adjacent public prefix.",
+      "remediation": "Narrow the earlier matcher and align firewall order with the zone map.",
+      "retest": "Obtain fresh results for the protected route and an adjacent public prefix after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of ordered security firewalls. Record the inventory reference and reason.",
+      "id": "SYMFONY.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing resolved firewall order joined to representative route match results by host and path for the affected scope.",
+      "insufficient_evidence": "A generic statement about ordered security firewalls without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An apparent overlap is excluded by a verified host matcher. Confirm independently before dismissal.",
+      "review_digest": "772bec0a44e050d4ef197f4e5f1e80915affdf19cbad835301260dd6640ee30f"
     }
   ],
   "SYMFONY.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.02.",
       "legacy_binding": "10d71434b221d6dca77689751d98b63bfe1f880717faf8de40991fcab9c40380"
+    },
+    {
+      "objective": "Framework configuration review of access_control route groups. The first matching access rule enforces the approved role for each path, method and host combination including explicit public exceptions.",
+      "applicability": "Framework configuration responsibility for access_control route groups. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "The first matching access rule enforces the approved role for each path, method and host combination including explicit public exceptions",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for route group descriptions is missed.",
+      "fail_criteria": "A broad earlier rule permits an operation reserved for a narrower role.",
+      "required_evidence": "Deployment evidence required — effective ordered rule matrix with allowed and denied route decisions",
+      "verification": "Compare effective ordered rule matrix with allowed and denied route decisions for the reviewed build and scope. Record expected and observed outcomes for a public read and a restricted write on the same path.",
+      "remediation": "Place specific access rules before broad matches and scope them by method and host.",
+      "retest": "Obtain fresh results for a public read and a restricted write on the same path after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of access_control route groups. Record the inventory reference and reason.",
+      "id": "SYMFONY.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing effective ordered rule matrix with allowed and denied route decisions for the affected scope.",
+      "insufficient_evidence": "A generic statement about access_control route groups without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The broad rule is limited to a different request method. Confirm independently before dismissal.",
+      "review_digest": "76e3051b30078a32fb1865a16249abb62313e79e6c9183330a413ee518d8da8e"
     }
   ],
   "SYMFONY.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.03.",
       "legacy_binding": "30c9b2beba0c1ae959f6a3ab4e1e3d1e276cb706fe87fdad3f785b9637c01b5a"
+    },
+    {
+      "objective": "Framework configuration review of authorization voters and decision strategies. The configured decision strategy matches approved outcomes for conflicting votes and all-abstain cases on protected subjects.",
+      "applicability": "Framework configuration responsibility for authorization voters and decision strategies. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "The configured decision strategy matches approved outcomes for conflicting votes and all-abstain cases on protected subjects",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for voter service labels is missed.",
+      "fail_criteria": "An all-abstain outcome grants access contrary to the approved policy.",
+      "required_evidence": "Revision evidence — strategy configuration and observed decisions for grant, denial and abstention combinations",
+      "verification": "Compare strategy configuration and observed decisions for grant, denial and abstention combinations for the reviewed build and scope. Record expected and observed outcomes for mixed grant and denial votes and all voters abstaining. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Set the intended decision strategy and explicit abstention behavior for the protected subject.",
+      "retest": "Obtain fresh results for mixed grant and denial votes and all voters abstaining after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of authorization voters and decision strategies. Record the inventory reference and reason.",
+      "id": "SYMFONY.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing strategy configuration and observed decisions for grant, denial and abstention combinations for the affected scope.",
+      "insufficient_evidence": "A generic statement about authorization voters and decision strategies without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The apparent denying voter does not support the subject and abstains. Confirm independently before dismissal.",
+      "review_digest": "4c779ddad867547c310d3a4f0163fed5b7f03343f6c95ed51dffd5b9a75a6b08"
     }
   ],
   "SYMFONY.04": [
@@ -125,6 +215,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.04.",
       "legacy_binding": "f2af5d04daf8d4854e02e47a9fcc488135c24bdc9608d1145b8117287c48db67"
+    },
+    {
+      "objective": "Framework configuration review of user providers and identity lookup. Each firewall resolves users only through approved identity sources with deterministic handling of duplicate identifiers.",
+      "applicability": "Framework configuration responsibility for user providers and identity lookup. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each firewall resolves users only through approved identity sources with deterministic handling of duplicate identifiers",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for realm descriptions is missed.",
+      "fail_criteria": "A shared login name resolves to an account in the wrong realm.",
+      "required_evidence": "Deployment evidence required — deployed provider chains and redacted identity decisions for duplicate names across realms",
+      "verification": "Compare deployed provider chains and redacted identity decisions for duplicate names across realms for the reviewed build and scope. Record expected and observed outcomes for a unique identity and duplicate names in two realms.",
+      "remediation": "Bind the firewall to its intended provider and enforce realm-specific identity resolution.",
+      "retest": "Obtain fresh results for a unique identity and duplicate names in two realms after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of user providers and identity lookup. Record the inventory reference and reason.",
+      "id": "SYMFONY.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing deployed provider chains and redacted identity decisions for duplicate names across realms for the affected scope.",
+      "insufficient_evidence": "A generic statement about user providers and identity lookup without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Matching usernames represent the same approved federated identity. Confirm independently before dismissal.",
+      "review_digest": "6421be3c93836b5136eb7a55e2891d62c636b1da577bb5cf5e79f05fc4fa2e9c"
     }
   ],
   "SYMFONY.05": [
@@ -157,6 +277,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.05.",
       "legacy_binding": "5d494307d1775c0fe15d2eb5758a9ab078bbdae3625c4912ab6cd06afef7640b"
+    },
+    {
+      "objective": "Framework configuration review of profiler registration and routes. Each environment loads only the approved profiler services and production exposes no unauthorized profiler routes or collected traces.",
+      "applicability": "Framework configuration responsibility for profiler registration and routes. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each environment loads only the approved profiler services and production exposes no unauthorized profiler routes or collected traces",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for bundle inventory labels is missed.",
+      "fail_criteria": "A production route exposes profiler data to an unauthorized visitor.",
+      "required_evidence": "Deployment evidence required — effective bundle, collector and route inventory by environment with access outcomes",
+      "verification": "Compare effective bundle, collector and route inventory by environment with access outcomes for the reviewed build and scope. Record expected and observed outcomes for the deployed production container and an approved development setup.",
+      "remediation": "Exclude development profiler services and routes from production and rebuild the container.",
+      "retest": "Obtain fresh results for the deployed production container and an approved development setup after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of profiler registration and routes. Record the inventory reference and reason.",
+      "id": "SYMFONY.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing effective bundle, collector and route inventory by environment with access outcomes for the affected scope.",
+      "insufficient_evidence": "A generic statement about profiler registration and routes without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The bundle is installed as a dependency but absent from the production container. Confirm independently before dismissal.",
+      "review_digest": "bda0afac3f9d2f25c2cf7c724e988f04807eca8a726085d01013d22d52a34950"
     }
   ],
   "SYMFONY.06": [
@@ -189,6 +339,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.06.",
       "legacy_binding": "ca69e8454d098cb4c8ca0c52053865e6e5f34dde0cd04dad473fcbfb33b7d703"
+    },
+    {
+      "objective": "Application code review of serializer groups and response views. Each view emits only the fields in its approved audience contract including nested objects and optional expansions.",
+      "applicability": "Application code responsibility for serializer groups and response views. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each view emits only the fields in its approved audience contract including nested objects and optional expansions",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for view contract annotations is missed.",
+      "fail_criteria": "A public nested response includes a staff-only field.",
+      "required_evidence": "Revision evidence — serializer group mapping and redacted field sets by audience and nesting level",
+      "verification": "Compare serializer group mapping and redacted field sets by audience and nesting level for the reviewed build and scope. Record expected and observed outcomes for a public nested view and an authorized staff projection. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Restrict serializer groups and nested projections to the audience contract.",
+      "retest": "Obtain fresh results for a public nested view and an authorized staff projection after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of serializer groups and response views. Record the inventory reference and reason.",
+      "id": "SYMFONY.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated application code record for build R7 showing serializer group mapping and redacted field sets by audience and nesting level for the affected scope.",
+      "insufficient_evidence": "A generic statement about serializer groups and response views without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The extra field appears only in the approved staff view. Confirm independently before dismissal.",
+      "review_digest": "42fdb66b1c1257d1ac065632a0a81acb38776eb9b0d1dbe4b5879142f6ce5f41"
     }
   ],
   "SYMFONY.07": [
@@ -221,6 +401,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for SYMFONY.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming SYMFONY.07.",
       "legacy_binding": "028c95f4eecbd78c5d18864a6d3dd8c31724555a5d13bee465e80483e3140d6e"
+    },
+    {
+      "objective": "Framework configuration review of Messenger failure transports. Each asynchronous transport has a named failure owner, a documented handling path and evidence that exhausted messages reach that path.",
+      "applicability": "Framework configuration responsibility for Messenger failure transports. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each asynchronous transport has a named failure owner, a documented handling path and evidence that exhausted messages reach that path",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for transport display labels is missed.",
+      "fail_criteria": "An exhausted message reaches a failure queue without an assigned owner.",
+      "required_evidence": "Deployment evidence required — deployed transport routing joined to ownership and redacted exhausted-retry dispositions",
+      "verification": "Compare deployed transport routing joined to ownership and redacted exhausted-retry dispositions for the reviewed build and scope. Record expected and observed outcomes for an exhausted retry and a successful controlled replay.",
+      "remediation": "Assign failure ownership and route exhausted retries to the monitored destination.",
+      "retest": "Obtain fresh results for an exhausted retry and a successful controlled replay after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of Messenger failure transports. Record the inventory reference and reason.",
+      "id": "SYMFONY.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/SYMFONY.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing deployed transport routing joined to ownership and redacted exhausted-retry dispositions for the affected scope.",
+      "insufficient_evidence": "A generic statement about Messenger failure transports without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Two transport aliases resolve to one monitored failure queue with an assigned owner. Confirm independently before dismissal.",
+      "review_digest": "7bc6f580c98c440edcf561d0615c8b1b844e8991beb798bd37709473b8a49400"
     }
   ]
 }

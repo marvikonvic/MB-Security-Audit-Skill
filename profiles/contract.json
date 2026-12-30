@@ -1,7 +1,7 @@
 {
   "module": "profiles",
   "interface": 1,
-  "release": "3.1.1",
+  "release": "3.1.2",
   "entry": "scripts/catalog.py",
   "compatible": [
     "1.x",

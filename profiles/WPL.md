@@ -6,8 +6,8 @@ Apply the [decision and retest rules](../docs/control-quality.md) to each row.
 
 | ID | PASS criterion | Required evidence or equivalent |
 |---|---|---|
-| WPL.01 | Privileged actions verify capabilities and validate a nonce for cookie-authenticated state changes | Capability and nonce validation records |
-| WPL.02 | REST routes have a justified permission_callback | Route permission callback inventory |
-| WPL.03 | Variable SQL parameters use prepared statements | Query placeholders and binding examples |
-| WPL.04 | Input is validated and output encoded for its context | Input schema and output context matrix |
-| WPL.05 | Direct access to internal PHP components is restricted | Public entry point list and internal file guards |
+| WPL.01 | Every privileged action checks the acting user's capability for the target and cookie-authenticated writes also verify an action-specific nonce before mutation | Revision evidence — handler map with separate denied capability and invalid nonce outcomes |
+| WPL.02 | Each route method has a permission callback enforcing its resource policy or an explicitly approved public purpose limited to the documented response | Revision evidence — method and permission mapping with anonymous and restricted response examples |
+| WPL.03 | Every variable value uses a typed placeholder and dynamic identifiers are restricted to an approved set or an identifier-safe binding | Revision evidence — query templates with parameter types and identifier selection records |
+| WPL.04 | Each input is checked against its field contract and each dynamic output uses encoding or filtering matched to the final context | Revision evidence — field constraints paired with rejection results and rendered text, URL and attribute samples |
+| WPL.05 | Internal files cannot perform privileged work outside the approved application bootstrap and authorized entry points | Revision evidence — entry point inventory and control flow showing guards precede side effects |

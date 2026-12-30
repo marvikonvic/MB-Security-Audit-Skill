@@ -1,3 +1,9 @@
+# 3.1.2 · PHP, WordPress & Framework Control Precision
+
+- Publish edition 1.1.0 for 7 WP, 5 WPL, 3 WOO, 13 LAR and 7 SYMFONY controls. Preserve the earlier criteria and IDs.
+- Document the [deployment evidence boundary](docs/specifications.md#framework-review) for each control. Regenerate affected plans and reassess changed decisions.
+- Add six regression tests covering catalog parity and 25 synthetic profile scenarios, including trusted and untrusted decisions and verified retests.
+
 # 3.1.1 · Magento & eCommerce Control Precision
 
 - Publish edition 1.1.0 for 17 MAG, 9 MEX, 4 HYVA, 7 MARKET and 12 EC controls. Preserve all prior editions and IDs.

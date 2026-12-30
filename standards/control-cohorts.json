@@ -148,8 +148,7 @@
     "pending": []
   },
   "P2": {
-    "reviewed": [],
-    "pending": [
+    "reviewed": [
       "LAR.01",
       "LAR.02",
       "LAR.03",
@@ -185,7 +184,8 @@
       "WPL.03",
       "WPL.04",
       "WPL.05"
-    ]
+    ],
+    "pending": []
   },
   "P3": {
     "reviewed": [],

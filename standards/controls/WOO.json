@@ -29,6 +29,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WOO.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WOO.01.",
       "legacy_binding": "300b1ec566f2554894866b4001c168d2ac26bd2e8039dfc2d595e30af567b98a"
+    },
+    {
+      "objective": "Site configuration review of WooCommerce integration keys. Each active key is bound to an approved identity with the minimum operation permissions and a future review deadline.",
+      "applicability": "Site configuration responsibility for WooCommerce integration keys. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each active key is bound to an approved identity with the minimum operation permissions and a future review deadline",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for review calendar annotations is missed.",
+      "fail_criteria": "A reporting integration retains write permission without an approved need.",
+      "required_evidence": "Deployment evidence required — opaque key IDs joined to user capabilities, integration purpose and next review date",
+      "verification": "Compare opaque key IDs joined to user capabilities, integration purpose and next review date for the reviewed build and scope. Record expected and observed outcomes for an approved read and a denied update for that integration.",
+      "remediation": "Reissue the credential with restricted rights and record its next review.",
+      "retest": "Obtain fresh results for an approved read and a denied update for that integration after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of WooCommerce integration keys. Record the inventory reference and reason.",
+      "id": "WOO.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WOO.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing opaque key IDs joined to user capabilities, integration purpose and next review date for the affected scope.",
+      "insufficient_evidence": "A generic statement about WooCommerce integration keys without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The displayed write grant belongs to an already revoked key. Confirm independently before dismissal.",
+      "review_digest": "a40bcafc9cf5cd16b3e8be5a1a6146dc2cc3a14559a64cc64fba4e26aa0cea1d"
     }
   ],
   "WOO.02": [
@@ -61,6 +91,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WOO.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WOO.02.",
       "legacy_binding": "bc9dd0a9de3010f553bb1381af685eadf98293878a11094999e68ac9f497b0b7"
+    },
+    {
+      "objective": "Plugin configuration review of enabled payment gateways by store. Every enabled gateway has a named responsible owner and its active merchant and mode match the approved store environment.",
+      "applicability": "Plugin configuration responsibility for enabled payment gateways by store. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Every enabled gateway has a named responsible owner and its active merchant and mode match the approved store environment",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for gateway display names is missed.",
+      "fail_criteria": "A production gateway resolves to an unapproved test account.",
+      "required_evidence": "Deployment evidence required — gateway inventory joined to owner, effective mode and redacted merchant environment records",
+      "verification": "Compare gateway inventory joined to owner, effective mode and redacted merchant environment records for the reviewed build and scope. Record expected and observed outcomes for the live store and a sandbox store using the same plugin.",
+      "remediation": "Assign an owner and align the active gateway account with the deployment approval.",
+      "retest": "Obtain fresh results for the live store and a sandbox store using the same plugin after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of enabled payment gateways by store. Record the inventory reference and reason.",
+      "id": "WOO.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WOO.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated plugin configuration record for build R7 showing gateway inventory joined to owner, effective mode and redacted merchant environment records for the affected scope.",
+      "insufficient_evidence": "A generic statement about enabled payment gateways by store without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A sandbox configuration is saved but disabled in the reviewed store. Confirm independently before dismissal.",
+      "review_digest": "d1a91630daa0530ccd2834936dade5e66649aa5e4f28d3b44d1a80d748592ea4"
     }
   ],
   "WOO.03": [
@@ -93,6 +153,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for WOO.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming WOO.03.",
       "legacy_binding": "d5e1036c2e13ff3dc9a889b2c1e6c0aada497522ea033ab6ad610ecd1c53aff2"
+    },
+    {
+      "objective": "Site configuration review of customer and order export delivery. Only approved roles can generate private exports and each delivery and retrieval is limited to recipients authorized for that store and dataset.",
+      "applicability": "Site configuration responsibility for customer and order export delivery. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Only approved roles can generate private exports and each delivery and retrieval is limited to recipients authorized for that store and dataset",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for recipient team descriptions is missed.",
+      "fail_criteria": "A scheduled export reaches a recipient after entitlement was revoked.",
+      "required_evidence": "Deployment evidence required — export role decisions and redacted delivery and retrieval records matched to recipient grants",
+      "verification": "Compare export role decisions and redacted delivery and retrieval records matched to recipient grants for the reviewed build and scope. Record expected and observed outcomes for an approved recipient and a revoked scheduled recipient.",
+      "remediation": "Remove stale recipients and recheck authorization at delivery and retrieval.",
+      "retest": "Obtain fresh results for an approved recipient and a revoked scheduled recipient after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of customer and order export delivery. Record the inventory reference and reason.",
+      "id": "WOO.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/WOO.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated site configuration record for build R7 showing export role decisions and redacted delivery and retrieval records matched to recipient grants for the affected scope.",
+      "insufficient_evidence": "A generic statement about customer and order export delivery without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A group alias expands exclusively to recipients approved for the export. Confirm independently before dismissal.",
+      "review_digest": "72abb9007b6012124ddf68d24bcc1dfc301b7426ce99a5d5e0f30745293f3fab"
     }
   ]
 }

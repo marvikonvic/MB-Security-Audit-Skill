@@ -31,6 +31,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.01.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.01.",
       "legacy_binding": "85ee96f327451fec6b5eb4e0fa5836fd30bf9232c1abe021466db787256885d8"
+    },
+    {
+      "objective": "Application code review of model create and update flows. Every mass assignment path limits writable attributes to the approved fields for that operation and actor.",
+      "applicability": "Application code responsibility for model create and update flows. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Every mass assignment path limits writable attributes to the approved fields for that operation and actor",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for model field descriptions is missed.",
+      "fail_criteria": "An ordinary update persists a privileged attribute outside the approved field set.",
+      "required_evidence": "Revision evidence — model assignment rules and recorded persisted fields from create and update cases",
+      "verification": "Compare model assignment rules and recorded persisted fields from create and update cases for the reviewed build and scope. Record expected and observed outcomes for ordinary updates and privileged fields submitted during creation. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Pass an explicit writable field set and guard privileged attributes at the model boundary.",
+      "retest": "Obtain fresh results for ordinary updates and privileged fields submitted during creation after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of model create and update flows. Record the inventory reference and reason.",
+      "id": "LAR.01",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.22"
+      ],
+      "evidence_example": "Dated application code record for build R7 showing model assignment rules and recorded persisted fields from create and update cases for the affected scope.",
+      "insufficient_evidence": "A generic statement about model create and update flows without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An unguarded model receives only explicitly constructed server-owned fields. Confirm independently before dismissal.",
+      "review_digest": "38e1304b69d66e36fba1ea5ff799bddbc55245b222264700c3f2caf9051f19d3"
     }
   ],
   "LAR.02": [
@@ -63,6 +95,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.02.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.02.",
       "legacy_binding": "29c046e15e7ec195b9c2797795317c00bdf4ca6baa816b572c36a92b163c70e1"
+    },
+    {
+      "objective": "Application code review of protected routes accepting input. Each protected operation authorizes its subject and validates accepted fields before any side effect through policies, Form Requests or equivalent checks.",
+      "applicability": "Application code responsibility for protected routes accepting input. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each protected operation authorizes its subject and validates accepted fields before any side effect through policies, Form Requests or equivalent checks",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for route documentation labels is missed.",
+      "fail_criteria": "A valid request changes a resource without subject authorization.",
+      "required_evidence": "Revision evidence — route-to-policy and validator mapping with denial and invalid-input state comparisons",
+      "verification": "Compare route-to-policy and validator mapping with denial and invalid-input state comparisons for the reviewed build and scope. Record expected and observed outcomes for a valid request by an unrelated user and invalid input by the owner. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Apply subject authorization and input validation before invoking the mutation.",
+      "retest": "Obtain fresh results for a valid request by an unrelated user and invalid input by the owner after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of protected routes accepting input. Record the inventory reference and reason.",
+      "id": "LAR.02",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated application code record for build R7 showing route-to-policy and validator mapping with denial and invalid-input state comparisons for the affected scope.",
+      "insufficient_evidence": "A generic statement about protected routes accepting input without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A shared middleware and validator pair supplies both checks before dispatch. Confirm independently before dismissal.",
+      "review_digest": "b39b1d28e86fb1ffe9af2732f46fb49145a3f5cde0b0690263a1ecb6c7f2cc48"
     }
   ],
   "LAR.03": [
@@ -100,6 +162,41 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.03.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.03.",
       "legacy_binding": "57ecf35142dd3b992e88452788f175b181d81ffdd3bc1827f17fbadcd342bcef"
+    },
+    {
+      "objective": "Application code review of raw Blade output and HTML-capable values. Each raw output has a traced fixed trusted source or a reviewed sanitizer matching its exact rendering context.",
+      "applicability": "Application code responsibility for raw Blade output and HTML-capable values. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each raw output has a traced fixed trusted source or a reviewed sanitizer matching its exact rendering context",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for view annotations is missed.",
+      "fail_criteria": "Customer content reaches unescaped HTML without a reviewed sanitizer.",
+      "required_evidence": "Revision evidence — source-to-template traces and sanitized output examples for each raw sink",
+      "verification": "Compare source-to-template traces and sanitized output examples for each raw sink for the reviewed build and scope. Record expected and observed outcomes for a plain user value and permitted formatted content. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Use escaped Blade output for plain text and a restricted sanitizer for allowed HTML.",
+      "retest": "Obtain fresh results for a plain user value and permitted formatted content after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of raw Blade output and HTML-capable values. Record the inventory reference and reason.",
+      "id": "LAR.03",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.02",
+        "MEX.02",
+        "HYVA.03",
+        "WPL.04"
+      ],
+      "evidence_example": "Dated application code record for build R7 showing source-to-template traces and sanitized output examples for each raw sink for the affected scope.",
+      "insufficient_evidence": "A generic statement about raw Blade output and HTML-capable values without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The raw slot contains only a static server-owned fragment. Confirm independently before dismissal.",
+      "review_digest": "ec659314f001ff33da026326709fa875bd9744d08a99243d98d64b4b4daa29da"
     }
   ],
   "LAR.04": [
@@ -135,6 +232,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.04.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.04.",
       "legacy_binding": "b72ae1975225d6704fed083bb9f3bd0d066f3841b8ad3beafef483e2c5959828"
+    },
+    {
+      "objective": "Application code review of raw query expressions. All external values use query bindings and variable SQL structure is selected from fixed approved expressions.",
+      "applicability": "Application code responsibility for raw query expressions. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "All external values use query bindings and variable SQL structure is selected from fixed approved expressions",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for expression labels is missed.",
+      "fail_criteria": "A request filter is concatenated into a raw predicate.",
+      "required_evidence": "Revision evidence — raw expression inventory with separate binding lists and sort mappings",
+      "verification": "Compare raw expression inventory with separate binding lists and sort mappings for the reviewed build and scope. Record expected and observed outcomes for a bound search filter and an unsupported sort selection. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Bind predicate values and map requested sort terms to fixed expressions.",
+      "retest": "Obtain fresh results for a bound search filter and an unsupported sort selection after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of raw query expressions. Record the inventory reference and reason.",
+      "id": "LAR.04",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "APP.01",
+        "WPL.03"
+      ],
+      "evidence_example": "Dated application code record for build R7 showing raw expression inventory with separate binding lists and sort mappings for the affected scope.",
+      "insufficient_evidence": "A generic statement about raw query expressions without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The assembled fragment contains fixed SQL tokens with all variable values bound. Confirm independently before dismissal.",
+      "review_digest": "ecc6adcfac33086147521e41a1614c90ce5b62129934ea93ec99b4cdf8acf1e5"
     }
   ],
   "LAR.05": [
@@ -167,6 +297,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.05.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.05.",
       "legacy_binding": "17bded3ebcdadb02d211439a99ac8b563016f97411d55b08adc9c766ed9ab9eb"
+    },
+    {
+      "objective": "Framework configuration review of production error handling. The effective debug flag is false across production processes and external error responses omit diagnostics.",
+      "applicability": "Framework configuration responsibility for production error handling. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "The effective debug flag is false across production processes and external error responses omit diagnostics",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for worker pool annotations is missed.",
+      "fail_criteria": "A serving worker still returns debug diagnostics after configuration changes.",
+      "required_evidence": "Deployment evidence required — resolved debug flags after configuration caching and redacted production error dispositions",
+      "verification": "Compare resolved debug flags after configuration caching and redacted production error dispositions for the reviewed build and scope. Record expected and observed outcomes for a fresh worker and a previously long-lived process.",
+      "remediation": "Disable debug in the production configuration, rebuild the cache and refresh workers.",
+      "retest": "Obtain fresh results for a fresh worker and a previously long-lived process after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production error handling. Record the inventory reference and reason.",
+      "id": "LAR.05",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing resolved debug flags after configuration caching and redacted production error dispositions for the affected scope.",
+      "insufficient_evidence": "A generic statement about production error handling without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The diagnostic record came from an isolated development process. Confirm independently before dismissal.",
+      "review_digest": "0f77da8557ad9a5abaadd66865762db596495df9a4b44f8776be5fe6456a51e7"
     }
   ],
   "LAR.06": [
@@ -202,6 +362,39 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.06.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.06.",
       "legacy_binding": "cedf1c7158e3956fe59888c071b91efa9be12848647db1fcf26634a9d2e60b59"
+    },
+    {
+      "objective": "Application configuration review of APP_KEY separation and access. Each environment has independent key material with effective grants limited to its approved runtime and maintenance identities.",
+      "applicability": "Application configuration responsibility for APP_KEY separation and access. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each environment has independent key material with effective grants limited to its approved runtime and maintenance identities",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for key alias descriptions is missed.",
+      "fail_criteria": "A staging identity can access the current production application key.",
+      "required_evidence": "Deployment evidence required — opaque key identities and environment-specific grant records including any rotation overlap",
+      "verification": "Compare opaque key identities and environment-specific grant records including any rotation overlap for the reviewed build and scope. Record expected and observed outcomes for the production runtime and a denied staging identity during rotation.",
+      "remediation": "Separate grants and migrate shared key material under a documented rotation plan.",
+      "retest": "Obtain fresh results for the production runtime and a denied staging identity during rotation after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of APP_KEY separation and access. Record the inventory reference and reason.",
+      "id": "LAR.06",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "SEC.06",
+        "MAG.09"
+      ],
+      "evidence_example": "Dated application configuration record for build R7 showing opaque key identities and environment-specific grant records including any rotation overlap for the affected scope.",
+      "insufficient_evidence": "A generic statement about APP_KEY separation and access without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "Matching key names point to independently generated material. Confirm independently before dismissal.",
+      "review_digest": "dbd338347680bef4b9695eeba05071828b4848862ec505e7e4c1c9377fe5e363"
     }
   ],
   "LAR.07": [
@@ -234,6 +427,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.07.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.07.",
       "legacy_binding": "01084765cc9775feb158f149ff82cab118e2b1dc79d60f0840d3d3118ad629ac"
+    },
+    {
+      "objective": "Application configuration review of public web roots and aliases. Each serving root exposes only the public entry directory or an equivalent mapping excluding private application files.",
+      "applicability": "Application configuration responsibility for public web roots and aliases. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each serving root exposes only the public entry directory or an equivalent mapping excluding private application files",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for virtual host descriptions is missed.",
+      "fail_criteria": "An alternate host serves files outside the public directory.",
+      "required_evidence": "Deployment evidence required — effective origin mappings and approved denial records for nonpublic paths",
+      "verification": "Compare effective origin mappings and approved denial records for nonpublic paths for the reviewed build and scope. Record expected and observed outcomes for the default host and an alternate virtual host.",
+      "remediation": "Restrict serving mappings to published files and remove private directory aliases.",
+      "retest": "Obtain fresh results for the default host and an alternate virtual host after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of public web roots and aliases. Record the inventory reference and reason.",
+      "id": "LAR.07",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated application configuration record for build R7 showing effective origin mappings and approved denial records for nonpublic paths for the affected scope.",
+      "insufficient_evidence": "A generic statement about public web roots and aliases without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A broad build context is separate from the effective web root. Confirm independently before dismissal.",
+      "review_digest": "bd758c74c2717fe6525ae362d7e0651a2b6646b9503d641f4d4f64dc2570de27"
     }
   ],
   "LAR.08": [
@@ -266,6 +489,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.08.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.08.",
       "legacy_binding": "632475d8047c04ec43ea0f1167769d7daf90413afc3321df0c22ca1687881048"
+    },
+    {
+      "objective": "Framework configuration review of enabled Telescope and Horizon dashboards. Each enabled dashboard requires an approved authenticated role on every exposed route and rejects unauthorized users.",
+      "applicability": "Framework configuration responsibility for enabled Telescope and Horizon dashboards. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each enabled dashboard requires an approved authenticated role on every exposed route and rejects unauthorized users",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for dashboard navigation labels is missed.",
+      "fail_criteria": "An ordinary account can open a protected diagnostic view.",
+      "required_evidence": "Deployment evidence required — deployed route inventory with gate outcomes for guest, ordinary and authorized users",
+      "verification": "Compare deployed route inventory with gate outcomes for guest, ordinary and authorized users for the reviewed build and scope. Record expected and observed outcomes for a permitted operator and an ordinary user on each dashboard.",
+      "remediation": "Apply the dashboard authorization gate to all enabled routes or disable the unused dashboard.",
+      "retest": "Obtain fresh results for a permitted operator and an ordinary user on each dashboard after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of enabled Telescope and Horizon dashboards. Record the inventory reference and reason.",
+      "id": "LAR.08",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing deployed route inventory with gate outcomes for guest, ordinary and authorized users for the affected scope.",
+      "insufficient_evidence": "A generic statement about enabled Telescope and Horizon dashboards without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A development-only route is absent from the deployed route set. Confirm independently before dismissal.",
+      "review_digest": "e1bcae7f46a9256095d70bbb958f372dda3a9ebcc6989ec70af0a76035a72071"
     }
   ],
   "LAR.09": [
@@ -298,6 +551,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.09.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.09.",
       "legacy_binding": "c1fe619f261b3ffaec85074a763c694c3f2d66834a829f157749ddfc38ad6411"
+    },
+    {
+      "objective": "Framework configuration review of Sanctum and Passport token flows. Token operations enforce approved abilities or scopes and revoked credentials lose access by the policy deadline.",
+      "applicability": "Framework configuration responsibility for Sanctum and Passport token flows. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Token operations enforce approved abilities or scopes and revoked credentials lose access by the policy deadline",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for token client labels is missed.",
+      "fail_criteria": "A revoked token still authorizes an operation after its deadline.",
+      "required_evidence": "Deployment evidence required — token-to-operation permission map and redacted before and after revocation decisions",
+      "verification": "Compare token-to-operation permission map and redacted before and after revocation decisions for the reviewed build and scope. Record expected and observed outcomes for a permitted token, a missing scope and a revoked token.",
+      "remediation": "Enforce token permissions at the route and propagate revocation to active validators.",
+      "retest": "Obtain fresh results for a permitted token, a missing scope and a revoked token after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of Sanctum and Passport token flows. Record the inventory reference and reason.",
+      "id": "LAR.09",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated framework configuration record for build R7 showing token-to-operation permission map and redacted before and after revocation decisions for the affected scope.",
+      "insufficient_evidence": "A generic statement about Sanctum and Passport token flows without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "An authenticated first-party cookie session is independent of the revoked token. Confirm independently before dismissal.",
+      "review_digest": "1a18b65f2c1f7cc1a7e19d0d939290fcfdd659e86c5883713a77e3b3a418d2ef"
     }
   ],
   "LAR.10": [
@@ -330,6 +613,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.10.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.10.",
       "legacy_binding": "864fc3ef1cd4dfe7acab4fff6333fb490dff4136b58b8def197284ef9e41854a"
+    },
+    {
+      "objective": "Application configuration review of private disks and download routes. Private objects reject anonymous and unrelated access and delegated access expires under the approved policy.",
+      "applicability": "Application configuration responsibility for private disks and download routes. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Private objects reject anonymous and unrelated access and delegated access expires under the approved policy",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for disk alias labels is missed.",
+      "fail_criteria": "A private object is accessible through an unrestricted storage URL.",
+      "required_evidence": "Deployment evidence required — effective disk and object grants with download decisions by identity and expiry",
+      "verification": "Compare effective disk and object grants with download decisions by identity and expiry for the reviewed build and scope. Record expected and observed outcomes for an entitled download and an expired delegation.",
+      "remediation": "Remove public storage grants and bind downloads to entitlements and expiry.",
+      "retest": "Obtain fresh results for an entitled download and an expired delegation after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of private disks and download routes. Record the inventory reference and reason.",
+      "id": "LAR.10",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated application configuration record for build R7 showing effective disk and object grants with download decisions by identity and expiry for the affected scope.",
+      "insufficient_evidence": "A generic statement about private disks and download routes without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The public URL points to an explicitly public derivative only. Confirm independently before dismissal.",
+      "review_digest": "1d4ac35127d1bc61f4a49429a3ad763dbd88593b82a256109c87da5cb0186368"
     }
   ],
   "LAR.11": [
@@ -362,6 +675,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.11.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.11.",
       "legacy_binding": "e7411b19ba3e185bc814e9963899bcb8a74a6083a18f3edf3143e35b9af8059c"
+    },
+    {
+      "objective": "Application code review of queued jobs and failed job payloads. Serialized jobs and failure records contain only fields required for processing or approved diagnostics and exclude credentials.",
+      "applicability": "Application code responsibility for queued jobs and failed job payloads. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Serialized jobs and failure records contain only fields required for processing or approved diagnostics and exclude credentials",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for queue routing descriptions is missed.",
+      "fail_criteria": "A failed job retains an unnecessary credential in serialized arguments.",
+      "required_evidence": "Revision evidence — redacted serialized payload fields mapped to worker needs and failure storage",
+      "verification": "Compare redacted serialized payload fields mapped to worker needs and failure storage for the reviewed build and scope. Record expected and observed outcomes for a normal dispatch and an exhausted retry payload. Require deployment evidence if runtime overrides or the deployed build can change the reviewed behavior.",
+      "remediation": "Queue identifiers instead of sensitive objects and redact failure details.",
+      "retest": "Obtain fresh results for a normal dispatch and an exhausted retry payload after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of queued jobs and failed job payloads. Record the inventory reference and reason.",
+      "id": "LAR.11",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated application code record for build R7 showing redacted serialized payload fields mapped to worker needs and failure storage for the affected scope.",
+      "insufficient_evidence": "A generic statement about queued jobs and failed job payloads without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The displayed token is an opaque job identifier with no authorization function. Confirm independently before dismissal.",
+      "review_digest": "754459ac50694266e12706adafbe535413d9d606aefa1f9a84eead26e81eeff4"
     }
   ],
   "LAR.12": [
@@ -394,6 +737,36 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.12.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.12.",
       "legacy_binding": "58293b5103f737ad87708c9c5fb44a8ac80ef65dfd241fb67adee7ed381935f3"
+    },
+    {
+      "objective": "Application configuration review of production mail and payment services. Each resolved primary and fallback mail or payment transport uses an approved provider account for its production purpose.",
+      "applicability": "Application configuration responsibility for production mail and payment services. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Each resolved primary and fallback mail or payment transport uses an approved provider account for its production purpose",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for provider contact labels is missed.",
+      "fail_criteria": "An unapproved fallback mail service is active in production.",
+      "required_evidence": "Deployment evidence required — effective transport and fallback bindings matched to provider approvals by environment",
+      "verification": "Compare effective transport and fallback bindings matched to provider approvals by environment for the reviewed build and scope. Record expected and observed outcomes for primary delivery and an approved failover path.",
+      "remediation": "Remove the unapproved transport and pin approved accounts in deployment configuration.",
+      "retest": "Obtain fresh results for primary delivery and an approved failover path after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production mail and payment services. Record the inventory reference and reason.",
+      "id": "LAR.12",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated application configuration record for build R7 showing effective transport and fallback bindings matched to provider approvals by environment for the affected scope.",
+      "insufficient_evidence": "A generic statement about production mail and payment services without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A test adapter exists in source but is excluded from the effective production configuration. Confirm independently before dismissal.",
+      "review_digest": "04ec45dc0093b4f91a92c8500ec52389b87f8ec96ae3419c6b5386756bd47852"
     }
   ],
   "LAR.13": [
@@ -428,6 +801,38 @@
       "insufficient_evidence": "A policy statement alone cannot replace dated proof for LAR.13.",
       "false_positive_conditions": "Check for an approved equivalent covering the same scope before confirming LAR.13.",
       "legacy_binding": "2700fcdc4a82cf31dd3da86e51d0d0b619227111c7224b5be34b339612abe8a1"
+    },
+    {
+      "objective": "Application code review of tenant-scoped background jobs. Workers restore the authorized tenant before access and clear it on success, retry and failure without crossing tenant boundaries.",
+      "applicability": "Application code responsibility for tenant-scoped background jobs. Check each applicable entry in the approved inventory.",
+      "pass_criteria": "Workers restore the authorized tenant before access and clear it on success, retry and failure without crossing tenant boundaries",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for tenant alias formatting is missed.",
+      "fail_criteria": "A second job accesses resources using the previous tenant's context.",
+      "required_evidence": "Deployment evidence required — redacted tenant and resource traces for sequential jobs on the same deployed worker",
+      "verification": "Compare redacted tenant and resource traces for sequential jobs on the same deployed worker for the reviewed build and scope. Record expected and observed outcomes for sequential tenants on one worker and a retried failed job.",
+      "remediation": "Resolve tenant identity per job and clear state on every exit path.",
+      "retest": "Obtain fresh results for sequential tenants on one worker and a retried failed job after correction.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of tenant-scoped background jobs. Record the inventory reference and reason.",
+      "id": "LAR.13",
+      "version": "1.1.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-30",
+      "cohort": "P2",
+      "references": [
+        "profiles/LAR.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "AUTH.19"
+      ],
+      "evidence_example": "Dated application code record for build R7 showing redacted tenant and resource traces for sequential jobs on the same deployed worker for the affected scope.",
+      "insufficient_evidence": "A generic statement about tenant-scoped background jobs without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "A shared resource is explicitly global in the approved data model. Confirm independently before dismissal.",
+      "review_digest": "4321083c528c241d3f6b99380aca084e742ec1ea6c8c3e7b52e531557c15d8ae"
     }
   ]
 }
