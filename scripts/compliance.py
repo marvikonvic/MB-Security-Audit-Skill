@@ -161,9 +161,9 @@ def notice(version, language):
     tr = translator(language)
     if version == REVISION:
         return tr("MB 3.1.5 evidence links only. MB- IDs are local topics. A gate or evidence status cannot "
-                  "establish compliance or certification. Verify scope and editions independently.",
+                  "establish compliance. No certification or legal conclusion. Verify scope and editions independently.",
                   "MB 3.1.5 veze dokaza. MB- oznake su lokalne teme. CI odluka i status dokaza ne potvrđuju "
-                  "usklađenost niti sertifikaciju. Proveri obim i izdanja zasebno.")
+                  "usklađenost. Bez sertifikacije ili pravnog zaključka. Proveri obim i izdanja zasebno.")
     if version == "2.5.0":
         return tr("Selected evidence links for MB 2.5.0. MB- identifiers are local topics. "
                   "Verify applicability and editions independently. No certification or legal conclusion.",
