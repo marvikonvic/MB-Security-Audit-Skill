@@ -183,6 +183,36 @@
       "insufficient_evidence": "Operation cost policy without a matching scope, date or outcome for a request at budget and one above cannot establish a pass.",
       "false_positive_conditions": "A cached resolver has an approved lower measured cost. Verify the explanation independently before dismissal.",
       "review_digest": "d84eeaa518d0bf2117406a6abd1b3ccb1291f49c9513de34d5cd9cc0098698b0"
+    },
+    {
+      "objective": "Account for nested work under the approved cost ceiling.",
+      "applicability": "GraphQL in the approved scope. Include applicable instances covering a request at budget and one above.",
+      "pass_criteria": "Operation complexity has an approved resource budget. Account for nested work under the approved cost ceiling. Apply depth and aggregate cost limits across batched operations.",
+      "warn_criteria": "Only for Medium or lower impact when mandatory criteria hold and a documented advisory target for cost trend summaries is missed.",
+      "fail_criteria": "An accepted operation exceeds its documented cost budget. A batch exceeds the approved aggregate cost.",
+      "required_evidence": "Operation cost policy with dated outcomes for a request at budget and one above plus recorded depth and total cost decisions for simple and batched queries.",
+      "verification": "Account for nested work under the approved cost ceiling. Confirm revision and scope against this record — Operation cost policy. Compare expected and actual outcomes for a request at budget and one above. Check recorded depth and total cost decisions for simple and batched queries for the same release.",
+      "remediation": "Enforce aggregate cost limits before processing. Apply depth and aggregate cost limits across batched operations.",
+      "retest": "Obtain fresh results for a request at budget and one above after correction. Confirm the earlier failure no longer occurs. Confirm updated recorded depth and total cost decisions for simple and batched queries.",
+      "MANUAL": "Request clarification from the owner when records for a request at budget and one above conflict or are stale.",
+      "BLOCKED": "Record the access barrier, owner and next request for Operation cost policy or equivalent proof.",
+      "SKIPPED": "Record why the planned comparison of a request at budget and one above was interrupted and who will resume it.",
+      "N/A": "Cite the approved inventory showing why the following obligation is outside scope — Operation complexity has an approved resource budget.",
+      "id": "GQL.03",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P4",
+      "references": [
+        "profiles/GQL.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Operation cost policy for revision R7 with dated, redacted comparisons of a request at budget and one above.",
+      "insufficient_evidence": "Operation cost policy without a matching scope, date or outcome for a request at budget and one above cannot establish a pass.",
+      "false_positive_conditions": "A cached resolver has an approved lower measured cost. Verify the explanation independently before dismissal. A deep operation within both approved bounds is permitted.",
+      "review_digest": "464bcbfaf092b1b2ba3840d6ceefec368f4a4d3a3219c3fb791fad88b644943d"
     }
   ],
   "GQL.04": [

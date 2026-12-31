@@ -4,9 +4,9 @@
 
 [![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
-[![v3.1.5](https://img.shields.io/badge/release-v3.1.5-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.5)
+[![v3.1.6](https://img.shields.io/badge/release-v3.1.6-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.6)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![840 tests](https://img.shields.io/badge/SELF__TEST-840_tests-08776c)
+![852 tests](https://img.shields.io/badge/SELF__TEST-852_tests-08776c)
 
 Lokalni pregled bezbednosnih kontrola na osnovu dokaza za Magento 2, WordPress, Laravel, PHP i infrastrukturu. Napravljen za Codex i Claude Code. Ne služi za skeniranje ranjivosti ili penetraciono testiranje.
 
@@ -56,7 +56,7 @@ Koristi odobrene dokaze da utvrdiš šta nedostaje, odrediš odgovorne osobe i u
 | Režimi rada | **20** |
 | Tipovi profesionalnih izveštaja | **18** |
 | Jezici profesionalnog izvoza | **13** |
-| Automatizovani testovi | **840** |
+| Automatizovani testovi | **852** |
 | Početne instrukcije u `SKILL.md` | **609 tokena** |
 | Smanjenje početnih instrukcija od v3.0.0 | **63%** (1.644 → 609) |
 | Smanjenje obima instrukcija u četiri česta režima | **54–71%** |
@@ -78,7 +78,9 @@ Komande za terminal pronaći ćeš u odeljcima [Prvi pregled](#prvi-pregled) i [
 
 ### Izbor načina rada
 
-Ovaj repozitorijum sadrži **samostalni Skill v3.1.5**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
+Ovaj repozitorijum sadrži **samostalni Skill v3.1.6**. Posle instalacije možeš da radiš lokalno, bez Docker okruženja, baze podataka i web servera. Za prvi primer dovoljni su priloženi sintetički podaci. Za pregled svog projekta pripremi odobreni obim, oznaku izdanja i dokaze koji se odnose na to izdanje.
+
+Koristi `--profiles BUILD API --guidance` za [20 produkcionih provera](docs/production.md). Svaka kontrola ima jedan red za dokaze. Za uži pregled izaberi pojedinačne provere poput `BUILD.01` ili `API.02`.
 
 | Želim da… | Odakle da krenem |
 |---|---|
@@ -101,7 +103,7 @@ python mb-audit upgrade-check
 python mb-audit ci
 ~~~
 
-Skill v3.1.5 uključuje [provereni paket Engine modula](docs/engine.md) iz razvojnog snimka verzije 2.1.0. Komanda engine-check poredi odluke u osam sintetičkih scenarija bez pristupa registru. Postojeće komande i svih 455 kontrola ostaju dostupni.
+Skill v3.1.6 uključuje [provereni paket Engine modula](docs/engine.md) iz razvojnog snimka verzije 2.1.0. Komanda engine-check poredi odluke u osam sintetičkih scenarija bez pristupa registru. Postojeće komande i svih 455 kontrola ostaju dostupni.
 
 Komandom [evidence-review](references/evidence.md) proveri integritet uvoza, šest faktora kvaliteta, neslaganja i rokove važenja. Zabeleži nezavisne odluke o dokazima. Obavezno čuvanje važi za sve verzije dokaza. Fajlovi ostaju na svom mestu.
 
@@ -129,7 +131,7 @@ Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.
 
 **Kako da pročitaš rezultat**
 
-1. SELF_TEST proverava paket. Očekuj 840 uspešnih testova.
+1. SELF_TEST proverava paket. Očekuj 852 uspešnih testova.
 2. Otvori `../demo-v2/report.html`. Kontrola `BACKUP.01` je prošla, `BACKUP.02` čeka ručnu proveru, a `BACKUP.03` beleži propuštenu vežbu oporavka. Dve od tri kontrole su ocenjene. Zato je pokrivenost 66,67%, iako je samo jedna kontrola prošla.
 3. U `../demo-v2/REMEDIATION-PLAN.md` pronađi predloženu ispravku. Za ponovnu proveru pripremi novi zapis o uspešnom vraćanju podataka.
 4. U `../vps-v2/shared.json` pogledaj zašto je odluka `REVIEW`. Aplikacije Shop i News dele isti obim rezervnih kopija, a prijavile su različite verzije PHP-a. Proveri sa administratorom da li je to planirano.
@@ -418,7 +420,7 @@ Oba interaktivna izveštaja su generisana verzijom v2.0.2. Svaki prikazuje tri s
 ### Nadogradnja
 
 1. Sačuvaj prethodnu instalaciju, odobreni baseline i privatne radne fajlove odvojeno.
-2. Preuzmi [paket v3.1.5](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.5), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
+2. Preuzmi [paket v3.1.6](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.6), proveri SHA-256 i raspakuj u novi direktorijum. Iz korena instaliraj zavisnosti i pokreni SELF_TEST.
 3. U novom pregledu koristi osnovu v1 ili v2 i odgovarajući base_ref. Proveri [migraciju](references/upgrade.md) pre odobrenja snimka kataloga 1.2.
 4. Zameni instalaciju tek nakon provere. Za povratak koristi sačuvanu kopiju i njenu izvornu osnovu. Verzija 1.4 zadržava postojeće formate osnove i planova.
 
@@ -448,11 +450,11 @@ Tim može lokalno da pregleda odobrene dokaze i ponovi procenu izdanja sa istim 
 
 ### Podržane verzije i provera izdanja
 
-Koristi najnoviju podržanu zakrpu iz serije 3.1.x. Preuzmi ZIP i potpisane kontrolne sume sa [stranice izdanja](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.5). Prvo [proveri ključ i potpis](docs/distribution.md). Pre raspakivanja uporedi celu SHA-256 vrednost ZIP paketa sa zapisom u SHA256SUMS.
+Koristi najnoviju podržanu zakrpu iz serije 3.1.x. Preuzmi ZIP i potpisane kontrolne sume sa [stranice izdanja](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.6). Prvo [proveri ključ i potpis](docs/distribution.md). Pre raspakivanja uporedi celu SHA-256 vrednost ZIP paketa sa zapisom u SHA256SUMS.
 
-- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.1.5.zip -Algorithm SHA256`
-- macOS — `shasum -a 256 mb-security-audit-3.1.5.zip`
-- Linux — `sha256sum mb-security-audit-3.1.5.zip`
+- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.1.6.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 mb-security-audit-3.1.6.zip`
+- Linux — `sha256sum mb-security-audit-3.1.6.zip`
 
 ### Doprinos i podrška
 

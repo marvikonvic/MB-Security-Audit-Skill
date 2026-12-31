@@ -373,6 +373,36 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Archive file list compared to the approved release manifest.",
       "false_positive_conditions": "A generated license file is explicitly required by the approved manifest. Verify scope and timing before dismissal.",
       "review_digest": "e4a309640768d9b3cda3b4c2f8129f19250a4a95a566afaa592d7a15cce690bd"
+    },
+    {
+      "objective": "Verify in GitHub and CI/CD — Distribution packages contain only intended files",
+      "applicability": "Distribution archives in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Distribution packages contain only intended files. Match final compiled outputs to the approved manifest and digests. Strip unnecessary HTML, CSS and JavaScript comments including internal notes while retaining mandatory license and copyright notices.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. Inventory reports omit optional size summaries.",
+      "fail_criteria": "An unapproved file ships or a required file is absent. A private implementation note survives minification.",
+      "required_evidence": "Package file list and release manifest plus final artifact hashes, file diff and sanitized comment review.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — an unapproved file ships or a required file is absent. Check final artifact hashes, file diff and sanitized comment review for the same release.",
+      "remediation": "Build from an explicit distribution allowlist and verify final contents. Match final compiled outputs to the approved manifest and digests. Strip unnecessary HTML, CSS and JavaScript comments including internal notes while retaining mandatory license and copyright notices.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare clean and incremental packages including hidden files. Confirm updated final artifact hashes, file diff and sanitized comment review.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "CI.06",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/CI.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Archive file list compared to the approved release manifest.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Archive file list compared to the approved release manifest.",
+      "false_positive_conditions": "A generated license file is explicitly required by the approved manifest. Verify scope and timing before dismissal. A license banner is expected.",
+      "review_digest": "a0343ade9e07990a1fe0c4ddc4c6ffa15e483bbbf6dd8dc7b1a9618820c80ef4"
     }
   ],
   "CI.07": [

@@ -30,7 +30,7 @@ Use both flags to select Serbian Latin for both outputs. Changing the language b
 For report, compliance and release-review, explicit CLI options override the corresponding output preferences for the current run. The existing policy layers are applied in order from defaults and preset through company, project and environment. An omitted dashboard_language starts the dashboard in English independently of language. The policy record retains its original values. The audit trail records run overrides and run-metadata.json records the resolved narrative and dashboard languages. Existing policies without the new field remain valid if their locale is supported.
 
 ```yaml
-version: 3.1.5
+version: 3.1.6
 reporting:
   language: sr-Latn
   dashboard_language: en

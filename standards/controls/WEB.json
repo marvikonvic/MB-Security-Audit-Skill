@@ -561,6 +561,36 @@
       "insufficient_evidence": "A generic statement about public response metadata and error templates without matching scope, date, revision and observed outcome cannot establish a pass.",
       "false_positive_conditions": "The visible hostname is an approved public service name. Confirm independently before dismissal.",
       "review_digest": "41bf0623deaaef29b53e959a7d0dc95dfcf6cdb040fe5f27f852764d90b81b72"
+    },
+    {
+      "objective": "Shared service review of public response metadata and error templates. Public response headers and error bodies omit internal hostnames and software build versions across edge and origin paths.",
+      "applicability": "Shared service evidence for public response metadata and error templates. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Public response headers and error bodies omit internal hostnames and software build versions across edge and origin paths. Exclude absolute internal paths and private build metadata from headers and public errors.",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for response sample labels is missed.",
+      "fail_criteria": "A gateway error discloses the internal upstream name. An error body includes a private source path.",
+      "required_evidence": "Redacted header and error field samples for normal, cached and failure responses plus edge and origin header and error comparisons by build.",
+      "verification": "Compare redacted header and error field samples for normal, cached and failure responses for the reviewed environment, asset and period. Record expected and observed outcomes for a successful request and an upstream error response. Correlate shared-service records with the tenant result for the same resource and interval. Check edge and origin header and error comparisons by build for the same release.",
+      "remediation": "Remove private metadata from the affected response layer and standardize error templates. Exclude absolute internal paths and private build metadata from headers and public errors.",
+      "retest": "Obtain fresh results for a successful request and an upstream error response after correction. Confirm updated edge and origin header and error comparisons by build.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of public response metadata and error templates. Record the inventory reference and reason.",
+      "id": "WEB.09",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated shared service record for asset A7 showing redacted header and error field samples for normal, cached and failure responses for the affected scope.",
+      "insufficient_evidence": "A generic statement about public response metadata and error templates without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The visible hostname is an approved public service name. Confirm independently before dismissal. An opaque public correlation ID can be retained.",
+      "review_digest": "25361d9f29e24bf6ba91ed9dc85d9f8b58bd157ff30e0fbd78c31925ff6bb02e"
     }
   ],
   "WEB.10": [
@@ -623,6 +653,36 @@
       "insufficient_evidence": "A generic statement about production diagnostics and error handling without matching scope, date, revision and observed outcome cannot establish a pass.",
       "false_positive_conditions": "The detailed trace is confined to a restricted internal log. Confirm independently before dismissal.",
       "review_digest": "ca1c03b0860d34c34c091c0776c715ac0f9b8ba3901925dc34d1f15e902ebc6f"
+    },
+    {
+      "objective": "Tenant review of production diagnostics and error handling. All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details.",
+      "applicability": "Tenant evidence for production diagnostics and error handling. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details. Remove console.log, console.debug, debugger, var_dump, print_r, dd, dump and debug logs from shipped paths. Disable developer modes, toolbars, profilers and diagnostic endpoints. Restrict Swagger UI, GraphiQL and API docs to approved audiences.",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for error reference formatting is missed.",
+      "fail_criteria": "A stale production worker emits a verbose diagnostic page. A public toolbar or leftover debug statement exposes application state.",
+      "required_evidence": "Effective production flags joined to sanitized application and fallback error samples plus compiled output review, runtime mode and documentation access matrix.",
+      "verification": "Compare effective production flags joined to sanitized application and fallback error samples for the reviewed environment, asset and period. Record expected and observed outcomes for a refreshed worker and an application startup failure. Reconcile tenant settings with the effective host or provider outcome. Check compiled output review, runtime mode and documentation access matrix for the same release.",
+      "remediation": "Refresh production configuration and replace verbose public error handlers. Remove console.log, console.debug, debugger, var_dump, print_r, dd, dump and debug logs from shipped paths. Disable developer modes, toolbars, profilers and diagnostic endpoints. Restrict Swagger UI, GraphiQL and API docs to approved audiences.",
+      "retest": "Obtain fresh results for a refreshed worker and an application startup failure after correction. Confirm updated compiled output review, runtime mode and documentation access matrix.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production diagnostics and error handling. Record the inventory reference and reason.",
+      "id": "WEB.10",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing effective production flags joined to sanitized application and fallback error samples for the affected scope.",
+      "insufficient_evidence": "A generic statement about production diagnostics and error handling without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The detailed trace is confined to a restricted internal log. Confirm independently before dismissal. Approved redacted operational telemetry can remain.",
+      "review_digest": "580ec12c859e480e6ecfc1a835bd6db635035db9c07ccf8ced090a178dcb752e"
     }
   ],
   "WEB.11": [
@@ -685,6 +745,36 @@
       "insufficient_evidence": "A generic statement about production accounts and deployment artifacts without matching scope, date, revision and observed outcome cannot establish a pass.",
       "false_positive_conditions": "The public map contains only explicitly released client assets and no internal sources. Confirm independently before dismissal.",
       "review_digest": "b91f577598be2620c374c0a09e7bab556c3a80a630dc2f260c68c0b2c0bdc1da"
+    },
+    {
+      "objective": "Tenant review of production accounts and deployment artifacts. Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps.",
+      "applicability": "Tenant evidence for production accounts and deployment artifacts. Confirm the actual operator and delegated duties against the service agreement.",
+      "pass_criteria": "Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps. Exclude mock fixtures, .env, .git, internal paths and build details from public assets. Block public standalone .map files, inline data maps and sourceMappingURL delivery.",
+      "warn_criteria": "Only for Medium or lower impact when all requirements hold and an advisory target for artifact category labels is missed.",
+      "fail_criteria": "A production deployment publishes an internal source map or keeps a working demo account. An unlinked map remains public.",
+      "required_evidence": "Account status and deployment inventory matched to published paths and documented access denials plus release inventory, public asset and CDN access records including inline content.",
+      "verification": "Compare account status and deployment inventory matched to published paths and documented access denials for the reviewed environment, asset and period. Record expected and observed outcomes for a retired demo identity and private files after a clean deployment. Reconcile tenant settings with the effective host or provider outcome. Check release inventory, public asset and CDN access records including inline content for the same release.",
+      "remediation": "Disable demo identities and exclude private artifacts and data from publication. Exclude mock fixtures, .env, .git, internal paths and build details from public assets. Block public standalone .map files, inline data maps and sourceMappingURL delivery.",
+      "retest": "Obtain fresh results for a retired demo identity and private files after a clean deployment after correction. Confirm updated release inventory, public asset and CDN access records including inline content.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Only when the approved scope inventory confirms absence of production accounts and deployment artifacts. Record the inventory reference and reason.",
+      "id": "WEB.11",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P3",
+      "references": [
+        "profiles/WEB.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Dated tenant record for asset A7 showing account status and deployment inventory matched to published paths and documented access denials for the affected scope.",
+      "insufficient_evidence": "A generic statement about production accounts and deployment artifacts without matching scope, date, revision and observed outcome cannot establish a pass.",
+      "false_positive_conditions": "The public map contains only explicitly released client assets and no internal sources. Confirm independently before dismissal. Maps uploaded only to a private error tracker are allowed.",
+      "review_digest": "0a6ab3436fc1fc1dfe7eaf2ff03030e1ad2a2ad632e3514689be9ed94acf421e"
     }
   ],
   "WEB.12": [

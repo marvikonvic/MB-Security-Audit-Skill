@@ -48,8 +48,10 @@ class SpecializedPrecision(unittest.TestCase):
         guides = guidance(PROFILES, NEW)
         for key, row in guides.items():
             with self.subTest(key=key):
+                self.assertEqual(edition(key, "1.1.0")["status"], "reviewed")
+                expected = "1.2.0" if key in {"REST.01", "REST.03", "REST.04", "REST.05", "REST.07", "GQL.03"} else "1.1.0"
                 old = edition(key, "1.0.0")
-                self.assertEqual((row["version"], row["status"]), ("1.1.0", "reviewed"))
+                self.assertEqual((row["version"], row["status"]), (expected, "reviewed"))
                 self.assertNotEqual(row["PASS"], old["pass_criteria"])
                 self.assertNotEqual(row["required_evidence"], old["required_evidence"])
                 current = binding({"id": key})["criterion_sha256"]

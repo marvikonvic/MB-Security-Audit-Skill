@@ -261,6 +261,36 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Rejected update response and unchanged record snapshot.",
       "false_positive_conditions": "A rejected request created an audit entry without changing business data. Verify scope and timing before dismissal.",
       "review_digest": "128229f29b3d9e4e2266a7b645c9d84a9f7cf3d9136c24f88a0134b9fa0da359"
+    },
+    {
+      "objective": "Verify in PHP and application security — Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change",
+      "applicability": "Validated writes in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change. Validate request types, ranges and structure against the active schema before side effects.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. Error responses omit an optional field hint.",
+      "fail_criteria": "A rejected value persists or receives a response outside the error contract. A wrong-type input persists despite validation failure.",
+      "required_evidence": "Contract and invalid input test results plus schema revision and accepted and rejected payload outcomes with unchanged state on rejection.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — a rejected value persists or receives a response outside the error contract. Check schema revision and accepted and rejected payload outcomes with unchanged state on rejection for the same release.",
+      "remediation": "Validate before mutation and roll back rejected operations. Validate request types, ranges and structure against the active schema before side effects.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare the largest valid value and first invalid value with before-and-after state. Confirm updated schema revision and accepted and rejected payload outcomes with unchanged state on rejection.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "APP.04",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/APP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Rejected update response and unchanged record snapshot.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Rejected update response and unchanged record snapshot.",
+      "false_positive_conditions": "A rejected request created an audit entry without changing business data. Verify scope and timing before dismissal. A documented optional property may be absent.",
+      "review_digest": "a759ef9965b028d66d0557f87a3e6cbb7d66cd3edebbbd381f2817445776ce98"
     }
   ],
   "APP.05": [
@@ -447,6 +477,36 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Bundle variable manifest including lazy chunks.",
       "false_positive_conditions": "An exposed client identifier is explicitly classified as public. Verify scope and timing before dismissal.",
       "review_digest": "fb3571e091ea7e8c956aec0513dd9b374df086d6c92539056f8af3daf9618b50"
+    },
+    {
+      "objective": "Verify in PHP and application security — Client bundles contain only public configuration",
+      "applicability": "Browser bundles in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Client bundles contain only public configuration. Allowlist exposed environment keys and production destinations. Exclude localhost, test and staging URLs from shipped configuration.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. The public variable list lacks optional descriptions.",
+      "fail_criteria": "A client artifact contains a nonpublic configuration value. A production bundle references a staging host.",
+      "required_evidence": "Build manifest and public variable list plus public key names and final endpoint origins compared with the release allowlist.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — a client artifact contains a nonpublic configuration value. Check public key names and final endpoint origins compared with the release allowlist for the same release.",
+      "remediation": "Export only approved public configuration at build time. Allowlist exposed environment keys and production destinations. Exclude localhost, test and staging URLs from shipped configuration.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare primary and deferred bundles after removing a server-only setting. Confirm updated public key names and final endpoint origins compared with the release allowlist.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "APP.07",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/APP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Bundle variable manifest including lazy chunks.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Bundle variable manifest including lazy chunks.",
+      "false_positive_conditions": "An exposed client identifier is explicitly classified as public. Verify scope and timing before dismissal. An approved public client identifier is intentional.",
+      "review_digest": "c020ba2743b515eac5e00d82bbd958aa9d98daf793a88215b4e15fb8b91e9e04"
     }
   ],
   "APP.08": [
@@ -943,6 +1003,36 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Same resource serialized for customer and operator roles.",
       "false_positive_conditions": "A field is present only in a separately authorized staff representation. Verify scope and timing before dismissal.",
       "review_digest": "7a3aa742bca3fd811cfa2dc6b8f3ecf951b8a09a2f54a77540913cdf89230f31"
+    },
+    {
+      "objective": "Verify in PHP and application security — API fields match the role and response purpose",
+      "applicability": "API representations in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "API fields match the role and response purpose. Return only authorized response fields including nested data, exports and error details.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. Approved field descriptions lack optional examples.",
+      "fail_criteria": "A response includes a field outside the role or purpose matrix. A response includes a private field hidden by the user interface.",
+      "required_evidence": "Role to response field matrix plus role-specific response projections against the approved field list.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — a response includes a field outside the role or purpose matrix. Check role-specific response projections against the approved field list for the same release.",
+      "remediation": "Use role-specific response schemas and remove unnecessary attributes. Return only authorized response fields including nested data, exports and error details.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare single-object and collection responses for the least privileged role. Confirm updated role-specific response projections against the approved field list.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "APP.15",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/APP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Same resource serialized for customer and operator roles.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Same resource serialized for customer and operator roles.",
+      "false_positive_conditions": "A field is present only in a separately authorized staff representation. Verify scope and timing before dismissal. A privileged projection can include separately approved fields.",
+      "review_digest": "f1f6a2382e223331786f5a29f83f8663141dc3d9cd5ff2510bbdf4bd5dc3d080"
     }
   ],
   "APP.16": [
@@ -1389,6 +1479,38 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Before-and-after record with protected fields omitted.",
       "false_positive_conditions": "A privileged change was made through a distinct authorized workflow. Verify scope and timing before dismissal.",
       "review_digest": "e443110889cc27adc2efa8c2257e9c0ccd19a38e5f65594ab9389f119969a000"
+    },
+    {
+      "objective": "Verify in PHP and application security — Writes are limited to permitted fields",
+      "applicability": "Writable request fields in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Writes are limited to permitted fields. Enforce server-side write allowlists on nested and bulk updates.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. The writable-field list lacks optional display descriptions.",
+      "fail_criteria": "A protected field changes through a general update endpoint. A protected field changes through bulk assignment.",
+      "required_evidence": "Write schema and rejected field test plus before and after records for approved and restricted field changes.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — a protected field changes through a general update endpoint. Check before and after records for approved and restricted field changes for the same release.",
+      "remediation": "Allow only approved writable attributes per action and role. Enforce server-side write allowlists on nested and bulk updates.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare a permitted update and an attempted protected-field change in nested data. Confirm updated before and after records for approved and restricted field changes.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "APP.22",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/APP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "LAR.01"
+      ],
+      "evidence_example": "Before-and-after record with protected fields omitted.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Before-and-after record with protected fields omitted.",
+      "false_positive_conditions": "A privileged change was made through a distinct authorized workflow. Verify scope and timing before dismissal. An ignored input that cannot affect state is not a write.",
+      "review_digest": "b79351b091940b504b2fd539f2466c000a7b377ca81960c588e44cdab123393e"
     }
   ],
   "APP.23": [
@@ -1455,6 +1577,38 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Provider event receipt and authentication outcome.",
       "false_positive_conditions": "A trusted gateway authenticates and binds the event before forwarding. Verify scope and timing before dismissal.",
       "review_digest": "b05439dde0fc9ee045bad2ac5b928c367da62f28b99639fc739bec56b3bfed0b"
+    },
+    {
+      "objective": "Verify in PHP and application security — Integrations authenticate webhook events",
+      "applicability": "Inbound webhooks in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Integrations authenticate webhook events. Verify sender identity and freshness before processing events and reject replayed deliveries.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. Sender rotation notices omit an optional contact.",
+      "fail_criteria": "A sender event is processed without valid sender-specific authentication. An unsigned event triggers processing.",
+      "required_evidence": "Sender authentication records by integration plus accepted, stale and duplicate event records with sender verification.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — a sender event is processed without valid sender-specific authentication. Check accepted, stale and duplicate event records with sender verification for the same release.",
+      "remediation": "Authenticate events before processing using the approved sender configuration. Verify sender identity and freshness before processing events and reject replayed deliveries.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare accepted and missing sender proof for each configured provider. Confirm updated accepted, stale and duplicate event records with sender verification.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "APP.23",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/APP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [
+        "HOOK.01"
+      ],
+      "evidence_example": "Provider event receipt and authentication outcome.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Provider event receipt and authentication outcome.",
+      "false_positive_conditions": "A trusted gateway authenticates and binds the event before forwarding. Verify scope and timing before dismissal. A verified webhook need not use interactive sign-in.",
+      "review_digest": "b35e69263fa6006c4b6ff53d7020ff8cad7ea5e4805314bb7b0cce6afabf2601"
     }
   ],
   "APP.24": [

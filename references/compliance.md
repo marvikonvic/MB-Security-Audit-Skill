@@ -1,4 +1,4 @@
-# COMPLIANCE · 3.1.5
+# COMPLIANCE · 3.1.6
 
 ## What the matrix measures
 
@@ -114,7 +114,7 @@ The missing list retains unselected local IDs even if another control produced F
 
 ## Edition and source boundaries
 
-An ALL plan retains its original set of nine sources for 1.3.0 or 21 for 2.0.0. Versions 2.5.0 and 3.1.5 select 36 sources. Regenerate a new plan and review the evidence to adopt newer mappings. The [gap review](../standards/gap-review.json) records each of the 194 previously unlinked controls. A list contains newly selected links. An empty list preserves a gap where the selected topics lack a specific connection. These are local evidence judgments.
+An ALL plan retains its original set of nine sources for 1.3.0 or 21 for 2.0.0. Versions 2.5.0, 3.1.5 and 3.1.6 select 36 sources. The 3.1.6 review updates criterion bindings without changing the 546 relationships. The [3.1.5 record](../standards/mapping-review-3.1.5.json) preserves earlier evidence requirements. Regenerate a new plan and review the evidence to adopt newer mappings. The [gap review](../standards/gap-review.json) records each of the 194 previously unlinked controls. A list contains newly selected links. An empty list preserves a gap where the selected topics lack a specific connection. These are local evidence judgments.
 
 The table links each edition to its publisher. MB- identifiers describe original local topics for ISO, CSA and SLSA. They do not identify official clauses or assurance levels. The package contains no ISO text, CSA questionnaire or standards copies. Consult [ISO copyright guidance](https://www.iso.org/copyright.html) and [CSA licensing](https://cloudsecurityalliance.org/research/cloud-controls-matrix) before integrating source material. The OpenSSF names identify checks from the linked version. No external score is calculated. Use NIST publications for the specified editions and review their third-party notices. EU regulation links identify the selected legal instruments. Verify amendments, applicable dates, entity roles and jurisdiction separately.
 

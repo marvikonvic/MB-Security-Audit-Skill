@@ -1,6 +1,6 @@
 {
-  "version": "3.1.5",
-  "reviewed_on": "2026-12-30",
+  "version": "3.1.6",
+  "reviewed_on": "2026-12-31",
   "frameworks": {
     "ASVS": {
       "applicability": "Application functions and declared verification level",
@@ -31,7 +31,7 @@
           "links": {
             "APP.04": {
               "role": "SUPPORTING",
-              "rationale": "Validation design — Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change."
+              "rationale": "Validation design — Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change. Validate request types, ranges and structure against the active schema before side effects."
             },
             "LAMINAS.05": {
               "role": "SUPPORTING",
@@ -156,7 +156,7 @@
           "links": {
             "AUTH.03": {
               "role": "SUPPORTING",
-              "rationale": "Request limits — Rate limits cover login, OTP, reset, registration and expensive calls."
+              "rationale": "Request limits — Rate limits cover login, OTP, reset, registration and expensive calls. Apply per-actor or source rate and workload limits to public and protected operations including request size and concurrency."
             }
           }
         },
@@ -254,7 +254,7 @@
           "links": {
             "GQL.03": {
               "role": "SUPPORTING",
-              "rationale": "Query cost — Operation complexity has an approved resource budget. Account for nested work under the approved cost ceiling."
+              "rationale": "Query cost — Operation complexity has an approved resource budget. Account for nested work under the approved cost ceiling. Apply depth and aggregate cost limits across batched operations."
             },
             "GQL.04": {
               "role": "SUPPORTING",
@@ -312,7 +312,7 @@
           "links": {
             "AUTH.03": {
               "role": "SUPPORTING",
-              "rationale": "Sign-in limits — Rate limits cover login, OTP, reset, registration and expensive calls."
+              "rationale": "Sign-in limits — Rate limits cover login, OTP, reset, registration and expensive calls. Apply per-actor or source rate and workload limits to public and protected operations including request size and concurrency."
             },
             "AUTH.10": {
               "role": "SUPPORTING",
@@ -401,7 +401,7 @@
           "links": {
             "REST.03": {
               "role": "SUPPORTING",
-              "rationale": "Operation permission design — Each operation documents required client permissions. Map each method and resource to effective client rights."
+              "rationale": "Operation permission design — Each operation documents required client permissions. Map each method and resource to effective client rights. Enforce authorization server-side for every operation before returning data or applying changes."
             },
             "MEX.01": {
               "role": "SUPPORTING",
@@ -469,7 +469,7 @@
           "links": {
             "APP.15": {
               "role": "SUPPORTING",
-              "rationale": "Field access — API fields match the role and response purpose."
+              "rationale": "Field access — API fields match the role and response purpose. Return only authorized response fields including nested data, exports and error details."
             },
             "GQL.02": {
               "role": "SUPPORTING",
@@ -582,11 +582,11 @@
           "links": {
             "WEB.11": {
               "role": "SUPPORTING",
-              "rationale": "Release metadata — Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps."
+              "rationale": "Release metadata — Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps. Exclude mock fixtures, .env, .git, internal paths and build details from public assets. Block public standalone .map files, inline data maps and sourceMappingURL delivery."
             },
             "CI.06": {
               "role": "SUPPORTING",
-              "rationale": "Release metadata — Distribution packages contain only intended files."
+              "rationale": "Release metadata — Distribution packages contain only intended files. Match final compiled outputs to the approved manifest and digests. Strip unnecessary HTML, CSS and JavaScript comments including internal notes while retaining mandatory license and copyright notices."
             }
           }
         },
@@ -595,7 +595,7 @@
           "links": {
             "WEB.10": {
               "role": "SUPPORTING",
-              "rationale": "Production debug output — All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details."
+              "rationale": "Production debug output — All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details. Remove console.log, console.debug, debugger, var_dump, print_r, dd, dump and debug logs from shipped paths. Disable developer modes, toolbars, profilers and diagnostic endpoints. Restrict Swagger UI, GraphiQL and API docs to approved audiences."
             },
             "LAR.05": {
               "role": "SUPPORTING",
@@ -621,7 +621,7 @@
           "links": {
             "WEB.09": {
               "role": "SUPPORTING",
-              "rationale": "Version disclosure — Public response headers and error bodies omit internal hostnames and software build versions across edge and origin paths."
+              "rationale": "Version disclosure — Public response headers and error bodies omit internal hostnames and software build versions across edge and origin paths. Exclude absolute internal paths and private build metadata from headers and public errors."
             }
           }
         },
@@ -745,7 +745,7 @@
           "links": {
             "DEP.06": {
               "role": "SUPPORTING",
-              "rationale": "Production content — Development dependencies stay out of the production package."
+              "rationale": "Production content — Development dependencies stay out of the production package. Exclude development tools and test runners from the deployed runtime."
             },
             "WP.02": {
               "role": "SUPPORTING",
@@ -779,7 +779,7 @@
           "links": {
             "APP.15": {
               "role": "SUPPORTING",
-              "rationale": "Output fields — API fields match the role and response purpose."
+              "rationale": "Output fields — API fields match the role and response purpose. Return only authorized response fields including nested data, exports and error details."
             },
             "SYMFONY.06": {
               "role": "SUPPORTING",
@@ -796,7 +796,7 @@
           "links": {
             "APP.22": {
               "role": "SUPPORTING",
-              "rationale": "Writable fields — Writes are limited to permitted fields."
+              "rationale": "Writable fields — Writes are limited to permitted fields. Enforce server-side write allowlists on nested and bulk updates."
             },
             "LAR.01": {
               "role": "SUPPORTING",
@@ -838,7 +838,7 @@
             },
             "AUTH.06": {
               "role": "SUPPORTING",
-              "rationale": "Access control — Object permissions respect ownership or explicit delegation."
+              "rationale": "Access control — Object permissions respect ownership or explicit delegation. Enforce tenant boundaries for each object including nested and bulk access."
             },
             "APP.13": {
               "role": "SUPPORTING",
@@ -863,11 +863,11 @@
           "links": {
             "WEB.10": {
               "role": "SUPPORTING",
-              "rationale": "Configuration — All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details."
+              "rationale": "Configuration — All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details. Remove console.log, console.debug, debugger, var_dump, print_r, dd, dump and debug logs from shipped paths. Disable developer modes, toolbars, profilers and diagnostic endpoints. Restrict Swagger UI, GraphiQL and API docs to approved audiences."
             },
             "WEB.11": {
               "role": "SUPPORTING",
-              "rationale": "Configuration — Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps."
+              "rationale": "Configuration — Production excludes usable test accounts and demo data and prevents public access to backups, private metadata and internal source maps. Exclude mock fixtures, .env, .git, internal paths and build details from public assets. Block public standalone .map files, inline data maps and sourceMappingURL delivery."
             },
             "MAG.01": {
               "role": "SUPPORTING",
@@ -1041,7 +1041,7 @@
             },
             "APP.23": {
               "role": "SUPPORTING",
-              "rationale": "Integrity — Integrations authenticate webhook events."
+              "rationale": "Integrity — Integrations authenticate webhook events. Verify sender identity and freshness before processing events and reject replayed deliveries."
             }
           }
         },
@@ -1092,7 +1092,7 @@
           "links": {
             "AUTH.06": {
               "role": "SUPPORTING",
-              "rationale": "Object permissions — Object permissions respect ownership or explicit delegation."
+              "rationale": "Object permissions — Object permissions respect ownership or explicit delegation. Enforce tenant boundaries for each object including nested and bulk access."
             }
           }
         },
@@ -1101,7 +1101,7 @@
           "links": {
             "AUTH.01": {
               "role": "SUPPORTING",
-              "rationale": "Identity — Public and private APIs have approved identity policies."
+              "rationale": "Identity — Public and private APIs have approved identity policies. All API routes require authentication by default. Public exceptions require explicit declaration, justification, documentation and independent review by method, route and version with owner, purpose and allowed fields. Verify user or service identity before protected access."
             },
             "AUTH.18": {
               "role": "SUPPORTING",
@@ -1122,11 +1122,11 @@
           "links": {
             "APP.15": {
               "role": "SUPPORTING",
-              "rationale": "Property access — API fields match the role and response purpose."
+              "rationale": "Property access — API fields match the role and response purpose. Return only authorized response fields including nested data, exports and error details."
             },
             "APP.22": {
               "role": "SUPPORTING",
-              "rationale": "Property access — Writes are limited to permitted fields."
+              "rationale": "Property access — Writes are limited to permitted fields. Enforce server-side write allowlists on nested and bulk updates."
             },
             "GQL.02": {
               "role": "SUPPORTING",
@@ -1139,11 +1139,11 @@
           "links": {
             "REST.04": {
               "role": "SUPPORTING",
-              "rationale": "Resource consumption — Pagination specifies a maximum response size. Enforce a bounded page size on every list route."
+              "rationale": "Resource consumption — Pagination specifies a maximum response size. Enforce a bounded page size on every list route. Bound returned records and bytes even with client-selected page sizes."
             },
             "GQL.03": {
               "role": "SUPPORTING",
-              "rationale": "Resource consumption — Operation complexity has an approved resource budget. Account for nested work under the approved cost ceiling."
+              "rationale": "Resource consumption — Operation complexity has an approved resource budget. Account for nested work under the approved cost ceiling. Apply depth and aggregate cost limits across batched operations."
             }
           }
         },
@@ -1152,7 +1152,7 @@
           "links": {
             "REST.03": {
               "role": "SUPPORTING",
-              "rationale": "Function permissions — Each operation documents required client permissions. Map each method and resource to effective client rights."
+              "rationale": "Function permissions — Each operation documents required client permissions. Map each method and resource to effective client rights. Enforce authorization server-side for every operation before returning data or applying changes."
             },
             "AUTH.05": {
               "role": "SUPPORTING",
@@ -1173,7 +1173,7 @@
           "links": {
             "AUTH.03": {
               "role": "SUPPORTING",
-              "rationale": "Sensitive workflows — Rate limits cover login, OTP, reset, registration and expensive calls."
+              "rationale": "Sensitive workflows — Rate limits cover login, OTP, reset, registration and expensive calls. Apply per-actor or source rate and workload limits to public and protected operations including request size and concurrency."
             },
             "EC.02": {
               "role": "SUPPORTING",
@@ -1199,7 +1199,7 @@
             },
             "WEB.10": {
               "role": "SUPPORTING",
-              "rationale": "Configuration — All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details."
+              "rationale": "Configuration — All serving processes disable debug output and return generic public errors without stack traces or internal diagnostic details. Remove console.log, console.debug, debugger, var_dump, print_r, dd, dump and debug logs from shipped paths. Disable developer modes, toolbars, profilers and diagnostic endpoints. Restrict Swagger UI, GraphiQL and API docs to approved audiences."
             }
           }
         },
@@ -1208,11 +1208,11 @@
           "links": {
             "REST.01": {
               "role": "SUPPORTING",
-              "rationale": "API inventory — Published specifications match approved service versions. Compare published operations and schemas to the deployed release."
+              "rationale": "API inventory — Published specifications match approved service versions. Compare published operations and schemas to the deployed release. Reconcile deployed method, path and version inventories with documentation and flag undocumented operations."
             },
             "REST.07": {
               "role": "SUPPORTING",
-              "rationale": "API inventory — Version retirement includes a deadline and records of notified users. Reconcile active client identities with notification receipts and cutoff dates."
+              "rationale": "API inventory — Version retirement includes a deadline and records of notified users. Reconcile active client identities with notification receipts and cutoff dates. Track deprecated routes through cutoff and confirm retired versions no longer serve operations."
             },
             "GQL.01": {
               "role": "SUPPORTING",
@@ -1229,11 +1229,11 @@
           "links": {
             "APP.04": {
               "role": "SUPPORTING",
-              "rationale": "External integrations — Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change."
+              "rationale": "External integrations — Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change. Validate request types, ranges and structure against the active schema before side effects."
             },
             "APP.23": {
               "role": "SUPPORTING",
-              "rationale": "External integrations — Integrations authenticate webhook events."
+              "rationale": "External integrations — Integrations authenticate webhook events. Verify sender identity and freshness before processing events and reject replayed deliveries."
             },
             "APP.30": {
               "role": "SUPPORTING",
@@ -1258,7 +1258,7 @@
           "links": {
             "APP.04": {
               "role": "SUPPORTING",
-              "rationale": "Validation — Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change."
+              "rationale": "Validation — Invalid input returns the contract error code such as 400 or 422 without persisting the rejected change. Validate request types, ranges and structure against the active schema before side effects."
             },
             "WPL.04": {
               "role": "SUPPORTING",
@@ -1344,7 +1344,7 @@
           "links": {
             "AUTH.01": {
               "role": "SUPPORTING",
-              "rationale": "Authentication — Public and private APIs have approved identity policies."
+              "rationale": "Authentication — Public and private APIs have approved identity policies. All API routes require authentication by default. Public exceptions require explicit declaration, justification, documentation and independent review by method, route and version with owner, purpose and allowed fields. Verify user or service identity before protected access."
             }
           }
         },
@@ -1414,7 +1414,7 @@
           "links": {
             "AUTH.06": {
               "role": "SUPPORTING",
-              "rationale": "Ownership — Object permissions respect ownership or explicit delegation."
+              "rationale": "Ownership — Object permissions respect ownership or explicit delegation. Enforce tenant boundaries for each object including nested and bulk access."
             },
             "MEX.05": {
               "role": "SUPPORTING",
@@ -1436,11 +1436,11 @@
           "links": {
             "SEC.03": {
               "role": "SUPPORTING",
-              "rationale": "Credentials — Release evidence confirms the absence of embedded credentials."
+              "rationale": "Credentials — Release evidence confirms the absence of embedded credentials. Exclude secrets from generated files, embedded environment values and package layers."
             },
             "APP.07": {
               "role": "SUPPORTING",
-              "rationale": "Credentials — Client bundles contain only public configuration."
+              "rationale": "Credentials — Client bundles contain only public configuration. Allowlist exposed environment keys and production destinations. Exclude localhost, test and staging URLs from shipped configuration."
             },
             "DOCKER.04": {
               "role": "SUPPORTING",
@@ -1664,7 +1664,7 @@
             },
             "APP.15": {
               "role": "SUPPORTING",
-              "rationale": "Data minimization — API fields match the role and response purpose."
+              "rationale": "Data minimization — API fields match the role and response purpose. Return only authorized response fields including nested data, exports and error details."
             },
             "MEX.07": {
               "role": "SUPPORTING",
@@ -1733,7 +1733,7 @@
           "links": {
             "APP.15": {
               "role": "SUPPORTING",
-              "rationale": "Default processing scope — API fields match the role and response purpose."
+              "rationale": "Default processing scope — API fields match the role and response purpose. Return only authorized response fields including nested data, exports and error details."
             },
             "PRIV.04": {
               "role": "SUPPORTING",
@@ -2097,7 +2097,7 @@
           "links": {
             "AUTH.01": {
               "role": "SUPPORTING",
-              "rationale": "Authentication — Public and private APIs have approved identity policies."
+              "rationale": "Authentication — Public and private APIs have approved identity policies. All API routes require authentication by default. Public exceptions require explicit declaration, justification, documentation and independent review by method, route and version with owner, purpose and allowed fields. Verify user or service identity before protected access."
             },
             "AUTH.15": {
               "role": "SUPPORTING",
@@ -3666,8 +3666,8 @@
       "criterion_sha256": "3dd1182aa6ae6bb5c058564fa866d247bf55b75448125dd46bf912cccfc80cdb"
     },
     "APP.04": {
-      "version": "1.1.0",
-      "criterion_sha256": "5e152eb4cfdbd2a04284013e7e4bfa95726aa68353890ed5ece29cf5eeff2386"
+      "version": "1.2.0",
+      "criterion_sha256": "12c8f257f3e4f1ee44155aa1e61871deb8007f5e9da2a6e04292513c9901a544"
     },
     "LAMINAS.05": {
       "version": "1.1.0",
@@ -3738,8 +3738,8 @@
       "criterion_sha256": "1cf6ea5150e7a43ff31b07231aa5808d00dbcc3a0c53eaf90a2facd1ab493b45"
     },
     "AUTH.03": {
-      "version": "1.1.0",
-      "criterion_sha256": "7bebad100779a85fad5f707a8b7ade60eabeff54bc263c003e7833403e514cdd"
+      "version": "1.2.0",
+      "criterion_sha256": "ba6799ddb053c7ed1ac5f8b5832ed2a6a6986f42661109e5d93a05e8fad037c6"
     },
     "AUTH.02": {
       "version": "1.1.0",
@@ -3782,8 +3782,8 @@
       "criterion_sha256": "0900a1d319aa9a6ce6b8c534ee8ddba7ea72a4c7846d3b59b88b083a48105fe2"
     },
     "GQL.03": {
-      "version": "1.1.0",
-      "criterion_sha256": "ef4cc0e40ed2d43d94cebeabc68637559f2986b3bf5b64afb47bc33be8c03d37"
+      "version": "1.2.0",
+      "criterion_sha256": "c5972a03559cd9a87c106a939a7ac7b5b03fd35d1984bab55ea03b65a5aae777"
     },
     "GQL.04": {
       "version": "1.1.0",
@@ -3834,8 +3834,8 @@
       "criterion_sha256": "d550e7111f7425cfcc5fa8fa301a31350344ea7b4e48ef56b1d39b3b5eb0c9d0"
     },
     "REST.03": {
-      "version": "1.1.0",
-      "criterion_sha256": "370698283078734058a82819cddea1bf851b35e5e23590a08fa1b7061dd8c0c9"
+      "version": "1.2.0",
+      "criterion_sha256": "428b46c64a37aecb6c4d39dde792d87a56de2aea59a07100d41d087f4e645a33"
     },
     "MEX.01": {
       "version": "1.1.0",
@@ -3878,8 +3878,8 @@
       "criterion_sha256": "c18ef83509aeee2a94d40e911bdef1de60fee0ee84668db0839e373919043d84"
     },
     "APP.15": {
-      "version": "1.1.0",
-      "criterion_sha256": "562a6b94c93b204da27e67fa519f22943e454e325034e8b90101216a48cf5be4"
+      "version": "1.2.0",
+      "criterion_sha256": "8fdeb8b3d0c30076a841bf49be5009c5683606b8417d8f3a2e10c6b69f359c32"
     },
     "AUTH.19": {
       "version": "1.1.0",
@@ -3938,16 +3938,16 @@
       "criterion_sha256": "e8fddc29fa3e3d342cfe0c1565127f1391a4adc83aad58e63c379f780d060a1e"
     },
     "WEB.11": {
-      "version": "1.1.0",
-      "criterion_sha256": "ee5431ca9b4e9610d6178db5a9291a8da2473377b0f3908d6dbc222b2e9ed123"
+      "version": "1.2.0",
+      "criterion_sha256": "76a40768dce7e03de645a912ef15f6d14dbc075711ee71e207c71177eefcd1e3"
     },
     "CI.06": {
-      "version": "1.1.0",
-      "criterion_sha256": "50c49885e6a1c6d546e2f23c8794afa797ff73788386e979900ef8d1fa0f3f0b"
+      "version": "1.2.0",
+      "criterion_sha256": "781a893231fcfb059233d50e793fb4482a2eed53e68e5d30f9ed468a2985828a"
     },
     "WEB.10": {
-      "version": "1.1.0",
-      "criterion_sha256": "de8f95aed2f1640eef800862e2a15b1185dcc56d9b234fa7bb350f9af3d84775"
+      "version": "1.2.0",
+      "criterion_sha256": "f610342b011b1eb4d73f124a08076629d5d97d956e455702885c1227bde42e3e"
     },
     "LAR.05": {
       "version": "1.1.0",
@@ -3962,8 +3962,8 @@
       "criterion_sha256": "7df41496a595d882bdf36a838c89431c8309d192e5fd9bf690efc23cfda41eef"
     },
     "WEB.09": {
-      "version": "1.1.0",
-      "criterion_sha256": "449a568754c62e8c10121979679d50f8e6b98a09657785f3e5ef369217f1e580"
+      "version": "1.2.0",
+      "criterion_sha256": "6adc200e6801f53f3da3b9270fe5058e4470ab353ea240dcf5dce2ec511be742"
     },
     "PRIV.01": {
       "version": "1.1.0",
@@ -4046,8 +4046,8 @@
       "criterion_sha256": "b1fa471f233b983ab28ef9581406a13e24e9f473c505b43904bc277bd9b15f4e"
     },
     "DEP.06": {
-      "version": "1.1.0",
-      "criterion_sha256": "bc581461c48426495a7e4b3dc24b2127d1716c790614b52f94351a9110d82a5d"
+      "version": "1.2.0",
+      "criterion_sha256": "49f11fd3df809682e71dc5d52f389180853a80e0a0c6e2ffb01fad2f6eee23b1"
     },
     "WP.02": {
       "version": "1.1.0",
@@ -4078,8 +4078,8 @@
       "criterion_sha256": "eb36a6fd7e1bcd64da9d1e5629f4176ad2f0fad96892907b2585cd9e26af6452"
     },
     "APP.22": {
-      "version": "1.1.0",
-      "criterion_sha256": "71acbcb30c4c1ca53a60d0abd77c2a0055e0647529d3f1bc6169789470a5803a"
+      "version": "1.2.0",
+      "criterion_sha256": "c45b39a6daa3084ce3415cca5af85d256b5a140fad07ed1c2c0629b169e80fa3"
     },
     "LAR.01": {
       "version": "1.1.0",
@@ -4102,8 +4102,8 @@
       "criterion_sha256": "5f62bd2a79d677c44ddc5ecdd1f527416ee13f9ebcb2b566a8b2eff3fbc908e8"
     },
     "AUTH.06": {
-      "version": "1.1.0",
-      "criterion_sha256": "4d710ad0999bfd53f93d7e820356cfd23e9d0a8a662b8f321920909efe1dd15c"
+      "version": "1.2.0",
+      "criterion_sha256": "6a65ef9df3ec431eb03bbba76de4d7e44a608582fd1cbe889a6fbcc49f08de9d"
     },
     "WP.06": {
       "version": "1.1.0",
@@ -4210,8 +4210,8 @@
       "criterion_sha256": "33363ac74cbcc9715888235eb1a472c766679b0dbf320cc4428fe8ebec07e0a9"
     },
     "APP.23": {
-      "version": "1.1.0",
-      "criterion_sha256": "7af1685681ebed66a3bfa2cc85e02569f6af8aa73a86b5efa450f8c2a6d989a3"
+      "version": "1.2.0",
+      "criterion_sha256": "8d4feeeccd3056a020a1b1351d9ae347cdb27a3fdf936df9ff341b9fa62a6145"
     },
     "WEB.12": {
       "version": "1.1.0",
@@ -4234,8 +4234,8 @@
       "criterion_sha256": "c00a42a19f4a882bb1cd96c6c970853fcfb655430980f865717f8a3f77bcb970"
     },
     "AUTH.01": {
-      "version": "1.1.0",
-      "criterion_sha256": "d3c65c7243a86952b0a39656fb8b77f14ebb1c5caad0e394f28233f6a4affc85"
+      "version": "1.2.0",
+      "criterion_sha256": "ac9240bf8ee29cc3e9c631e83b1fabba4cee66449dc1578c64aca3623194bbb6"
     },
     "AUTH.18": {
       "version": "1.1.0",
@@ -4250,20 +4250,20 @@
       "criterion_sha256": "99fe532b705fefa0513162c15744adedad84bdda857964266b469ff6cf48d73b"
     },
     "REST.04": {
-      "version": "1.1.0",
-      "criterion_sha256": "4df7b42e8c2eaf8569f9d5e49ce7d00e0b50b3304966645764523a766d078e0f"
+      "version": "1.2.0",
+      "criterion_sha256": "45b8c6b4f4826e88cf6e7c38ccb06f93e9d284389900d7d4550f8d0f8bc6e345"
     },
     "MAG.10": {
       "version": "1.1.0",
       "criterion_sha256": "a62da09c5f494fa53c377009ac3b6f8af8e506ab5c67618970592b8ed889bc63"
     },
     "REST.01": {
-      "version": "1.1.0",
-      "criterion_sha256": "e81b65d9f5a5470ebbc715e619bc0c5dc0bda53904e7c94c5bab84db8d6ea4b0"
+      "version": "1.2.0",
+      "criterion_sha256": "eb5fffdf2c1b84c9f3a020155ae6b0b8a757c89cb1ce0de88d29e993872c44bd"
     },
     "REST.07": {
-      "version": "1.1.0",
-      "criterion_sha256": "d5ec15cc0c77654701569ff4f092f3e4cbfe69dc9a66830e5d1684c5ac28983b"
+      "version": "1.2.0",
+      "criterion_sha256": "1c32c44d7e42755be762a98d9a1ec11cdef545b30e98cb8a7600fb91a3245fe1"
     },
     "GQL.01": {
       "version": "1.1.0",
@@ -4306,12 +4306,12 @@
       "criterion_sha256": "55c143cddbe78d663f50ab688ed7d7efdc883b00df785d3932b09b6bcf862914"
     },
     "SEC.03": {
-      "version": "1.1.0",
-      "criterion_sha256": "e8a8dafd2a88742b29c6fddeea4bf5dab3a3cdbd59bcaa76de8bdfda8a1de0d8"
+      "version": "1.2.0",
+      "criterion_sha256": "2a8ed978ecd5d42e1203e0e8c16e7d5ef79e118ff0bcc15679217146a8de0547"
     },
     "APP.07": {
-      "version": "1.1.0",
-      "criterion_sha256": "43f77770694588b8aaf2aab364948ed00a2c82397566ed1fc0a8acbe2fca4ede"
+      "version": "1.2.0",
+      "criterion_sha256": "2ec3df8f480593256c43c3cd98928f8779aace00a7975e5b31e9c39a147c31b2"
     },
     "DOCKER.04": {
       "version": "1.1.0",

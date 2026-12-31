@@ -1,3 +1,9 @@
+# 3.1.6 · Production Build & API Hardening
+
+- Select BUILD, API or individual checks and inspect the [production scope](docs/production.md). Overlapping checks share evidence rows across 455 canonical controls.
+- Update 20 criteria to edition 1.2.0, retain earlier editions and refresh mapping evidence without changing framework links. Reassess changed criteria before carrying evidence forward.
+- Add 12 regression tests for a total of 852.
+
 # 3.1.5 · Compliance Mapping Quality & Traceability
 
 - Reconcile 36 selected sources, 238 references and 546 links with 313 versioned controls. Document 12 contextual relationships and nine references without a mapping.

@@ -15,12 +15,28 @@ from reliability import VERSION, CATALOG, select_profiles
 from pathlib import Path
 
 
-def expand_profiles(requested, profiles, scopes=None, infrastructure=None):
+def production_checks():
+    checks = json.loads((ROOT / "standards/production.json").read_text("utf8"), object_pairs_hook=unique)
+    expected = {f"{group}.{n:02}" for group in ("BUILD", "API") for n in range(1, 11)}
+    if set(checks) != expected:
+        raise ValueError("Incomplete production checklist")
+    for key, item in checks.items():
+        ids = item["include"]
+        if (not item["name"].strip() or not isinstance(ids, list) or not ids or len(set(ids)) != len(ids)
+                or any("." not in code for code in ids)):
+            raise ValueError(f"Invalid production check {key}")
+    return checks
+
+
+def expand_profiles(requested, profiles, scopes=None, infrastructure=None, production=None):
     """Resolve composite selections in order and keep each evidence row once."""
     commerce = json.loads((ROOT/"standards/commerce.json").read_text("utf8"), object_pairs_hook=unique)
     cloud = json.loads((ROOT/"standards/infrastructure.json").read_text("utf8"), object_pairs_hook=unique)
     groups = {"M2-ALL": commerce, "INFRA-ALL": cloud}
-    composites = {**commerce, **cloud}
+    checks = production_checks()
+    for group in ("BUILD", "API"):
+        groups[group] = [key for key in checks if key.startswith(group + ".")]
+    composites = {**commerce, **cloud, **checks}
     ids = {}
     loaded = {}
     for name in dict.fromkeys(requested):
@@ -41,6 +57,8 @@ def expand_profiles(requested, profiles, scopes=None, infrastructure=None):
                 else:
                     raise ValueError("Unknown composite control")
             ids.update(selected)
+            if key in checks and production is not None:
+                production[key] = dict(name=checks[key]["name"], controls=list(selected))
             if key in commerce and scopes is not None:
                 scopes[key] = dict(name=commerce[key]["name"], controls=list(selected),
                                    evidence=commerce[key]["evidence"])
@@ -56,7 +74,7 @@ def main(argv=None):
         parser.add_argument("--"+name,required=True)
     parser.add_argument("--guidance", action="store_true", help="Write control-guidance.json for selected controls")
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument("--profiles",nargs="+")
+    source.add_argument("--profiles", nargs="+", help="Profiles or selectors such as BUILD, API, API.04")
     source.add_argument("--metadata",type=Path)
     parser.add_argument("--expected-commit")
     parser.add_argument("--max-age-days",type=int)
@@ -74,9 +92,9 @@ def main(argv=None):
         if not isinstance(metadata,dict):
             parser.error("Metadata must be an object")
         args.profiles = select_profiles(metadata, profiles)
-    scopes, infrastructure = {}, {}
+    scopes, infrastructure, production = {}, {}, {}
     try:
-        ids = expand_profiles(args.profiles, profiles, scopes, infrastructure)
+        ids = expand_profiles(args.profiles, profiles, scopes, infrastructure, production)
     except ValueError as error:
         parser.error(str(error))
     if not set(args.required) <= set(ids):
@@ -116,6 +134,8 @@ def main(argv=None):
     }
     if guides:
         documents["control-guidance"] = guides
+    if production:
+        documents["production-scope"] = dict(**meta, checks=production)
     if scopes:
         documents["commerce-scope"] = dict(**meta, profiles=scopes)
     if infrastructure:

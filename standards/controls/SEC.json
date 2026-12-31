@@ -183,6 +183,36 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Artifact digest and redacted credential review disposition.",
       "false_positive_conditions": "A credential-shaped string is a documented dummy fixture. Verify scope and timing before dismissal.",
       "review_digest": "2ee2eb249edbf4277d29200e215ae89e5f2d1f9fc2453cf0af3f485c00204d4a"
+    },
+    {
+      "objective": "Verify in Secrets — Release evidence confirms the absence of embedded credentials",
+      "applicability": "Release payloads in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Release evidence confirms the absence of embedded credentials. Exclude secrets from generated files, embedded environment values and package layers.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. The clean result lacks optional package labels.",
+      "fail_criteria": "Embedded credentials appear in the approved release review. A generated file embeds a private token.",
+      "required_evidence": "Release credential review record plus redacted release secret review by artifact digest.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — embedded credentials appear in the approved release review. Check redacted release secret review by artifact digest for the same release.",
+      "remediation": "Remove credentials from packaging inputs and rebuild after rotation. Exclude secrets from generated files, embedded environment values and package layers.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare the rebuilt archive and nested deployment package against the reviewed digest. Confirm updated redacted release secret review by artifact digest.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "SEC.03",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/SEC.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Artifact digest and redacted credential review disposition.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Artifact digest and redacted credential review disposition.",
+      "false_positive_conditions": "A credential-shaped string is a documented dummy fixture. Verify scope and timing before dismissal. A placeholder without a usable value is not a credential.",
+      "review_digest": "ebcfccf64744ccafcc9d7370a4b3b060a6975f94351ec5cb3f27b34e5b7c83c1"
     }
   ],
   "SEC.04": [

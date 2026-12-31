@@ -8,9 +8,11 @@ from evidence_trust import fingerprint
 from specifications import criterion, edition
 
 ROOT = Path(__file__).resolve().parents[1] / "standards"
-REVISION = "3.1.5"
+REVISION = "3.1.6"
+PREVIOUS = "3.1.5"
 BOOK = "9123897520ca1439692b27d8862bc6a4e06d3dca0d55fbe057ccd39a5120006a"
-REVIEW = "1f3dfc2fbbbd9d2ad2fe44dc1c0ba814b77ca6af7b3cc1ad13ec9bfe66551001"
+REVIEW = "11d4825ce24f38efd5c730d73aa075476bb5fabffb787028b01b31852797c7db"
+PREVIOUS_REVIEW = "1f3dfc2fbbbd9d2ad2fe44dc1c0ba814b77ca6af7b3cc1ad13ec9bfe66551001"
 ARCHIVE = "23b929aaa388bae331743c98517093f87b4885eda17536a6442e484c16199702"
 
 
@@ -51,12 +53,18 @@ def reconcile(book, review):
 
 
 def load(version, unique):
-    if version != REVISION:
+    if version not in (PREVIOUS, REVISION):
         book = json.loads(read_bytes(ROOT / "crosswalk-2.5.0.json", root=ROOT), object_pairs_hook=unique)
         if fingerprint(book) != ARCHIVE:
             raise ValueError("Historical mapping changed")
         return book, None
     book = json.loads(read_bytes(ROOT / "crosswalk.json", root=ROOT), object_pairs_hook=unique)
+    if version == PREVIOUS:
+        saved = read_bytes(ROOT / "mapping-review-3.1.5.json", root=ROOT)
+        review = json.loads(saved, object_pairs_hook=unique)
+        if fingerprint(book) != BOOK or fingerprint(review) != PREVIOUS_REVIEW:
+            raise ValueError("Historical mapping review changed")
+        return book, review
     review = json.loads(read_bytes(ROOT / "mapping-review.json", root=ROOT), object_pairs_hook=unique)
     try:
         reconcile(book, review)
@@ -92,7 +100,7 @@ def describe(review, frameworks):
             refs[ref] = links
         scopes[key] = dict(applicability=scope["applicability"], limitations=scope["limitations"],
                            references=refs)
-    return dict(reviewed_on=review["reviewed_on"], review_sha256=REVIEW, scopes=scopes,
+    return dict(reviewed_on=review["reviewed_on"], review_sha256=fingerprint(review), scopes=scopes,
                 controls=controls, gaps=gaps)
 
 

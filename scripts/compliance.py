@@ -14,7 +14,7 @@ LEGACY = ("ASVS", "TOP10", "API10", "CWE", "CIS", "PCI", "GDPR", "ISO27001", "NI
 V2 = LEGACY + ('SAMM', 'MASVS', 'LLM10', 'SSDF', 'SP80053', 'SOC2', 'ISO27002', 'ISO27701', 'ISO22301', 'CISCONTROLS', 'NIS2', 'DORA')
 KEYS = V2 + ("ISO27017", "ISO27018", "ISO27005", "ISO27035", "ISO42001", "ISO23894",
              "NISTPF", "AIRMF", "SP800171", "CSACCM", "SLSA", "SCORECARD", "CRA", "AIACT", "ZZPL")
-EDITIONS = {"1.3.0": LEGACY, "2.0.0": V2, "2.5.0": KEYS, REVISION: KEYS}
+EDITIONS = {"1.3.0": LEGACY, "2.0.0": V2, "2.5.0": KEYS, mapping_trace.PREVIOUS: KEYS, REVISION: KEYS}
 NOTICE = ("Izbor referenci MB 2.5.0. Statusi opisuju lokalne dokaze. "
           "Nema potvrde usklađenosti, sertifikacije ili ukupnog procenta standarda.")
 
@@ -159,10 +159,10 @@ def assess(plan, rows, decisions):
 
 def notice(version, language):
     tr = translator(language)
-    if version == REVISION:
-        return tr("MB 3.1.5 evidence links only. MB- IDs are local topics. A gate or evidence status cannot "
+    if version in (mapping_trace.PREVIOUS, REVISION):
+        return tr(f"MB {version} evidence links only. MB- IDs are local topics. A gate or evidence status cannot "
                   "establish compliance. No certification or legal conclusion. Verify scope and editions independently.",
-                  "MB 3.1.5 veze dokaza. MB- oznake su lokalne teme. CI odluka i status dokaza ne potvrđuju "
+                  f"MB {version} veze dokaza. MB- oznake su lokalne teme. CI odluka i status dokaza ne potvrđuju "
                   "usklađenost. Bez sertifikacije ili pravnog zaključka. Proveri obim i izdanja zasebno.")
     if version == "2.5.0":
         return tr("Selected evidence links for MB 2.5.0. MB- identifiers are local topics. "

@@ -375,6 +375,36 @@
       "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Final image inventory and development-only package list.",
       "false_positive_conditions": "The component is also required by an approved runtime dependency. Verify scope and timing before dismissal.",
       "review_digest": "8affb241cfbf1b1d760e4085a93e069bf43c8db337cd8040bcb3641684d9a132"
+    },
+    {
+      "objective": "Verify in Dependencies — Development dependencies stay out of the production package",
+      "applicability": "Production package contents in the approved inventory, including alternate paths and delegated providers.",
+      "pass_criteria": "Development dependencies stay out of the production package. Exclude development tools and test runners from the deployed runtime.",
+      "warn_criteria": "Only when all mandatory clauses hold and a documented advisory target is missed. Package reports lack optional dependency-purpose labels.",
+      "fail_criteria": "A development-only component is present in the shipped runtime. A test runner ships in the final image.",
+      "required_evidence": "Production package list and development dependency list plus final layer inventory compared with runtime dependency lock.",
+      "verification": "Match the dated record to the reviewed release and compare expected and observed outcomes. Check for this deviation — a development-only component is present in the shipped runtime. Check final layer inventory compared with runtime dependency lock for the same release.",
+      "remediation": "Remove development dependencies from the final packaging stage. Exclude development tools and test runners from the deployed runtime.",
+      "retest": "Obtain fresh approved records for the corrected revision. Compare build-stage contents and the final artifact including optional tools. Confirm updated final layer inventory compared with runtime dependency lock.",
+      "MANUAL": "Record inconclusive, stale or conflicting evidence and the owner needed to resolve it.",
+      "BLOCKED": "Identify unavailable evidence or access, responsible owner and next request.",
+      "SKIPPED": "Explain why the planned check was incomplete and name its owner.",
+      "N/A": "Cite the approved inventory and reason that the operation or asset is absent.",
+      "id": "DEP.06",
+      "version": "1.2.0",
+      "status": "reviewed",
+      "review_required": false,
+      "last_reviewed": "2026-12-31",
+      "cohort": "P0",
+      "references": [
+        "profiles/DEP.md",
+        "references/decisions.md"
+      ],
+      "related_controls": [],
+      "evidence_example": "Final image inventory and development-only package list.",
+      "insufficient_evidence": "A claim without revision and scope or without equivalent proof of the following is insufficient. Final image inventory and development-only package list.",
+      "false_positive_conditions": "The component is also required by an approved runtime dependency. Verify scope and timing before dismissal. A compiler confined to a discarded build stage is allowed.",
+      "review_digest": "c260207f78dce75775578eb95d281fb230a171fd843089349a694d7b44991020"
     }
   ],
   "DEP.07": [

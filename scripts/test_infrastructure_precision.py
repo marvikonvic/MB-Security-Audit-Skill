@@ -42,8 +42,10 @@ class InfrastructurePrecision(unittest.TestCase):
         for key in keys:
             with self.subTest(key=key):
                 current = guides[key]
+                self.assertEqual(edition(key, "1.1.0")["status"], "reviewed")
+                expected = "1.2.0" if key in {"WEB.09", "WEB.10", "WEB.11"} else "1.1.0"
                 old = edition(key, "1.0.0")
-                self.assertEqual(current["version"], "1.1.0")
+                self.assertEqual(current["version"], expected)
                 self.assertNotEqual(criterion(old), criterion(current))
                 self.assertNotEqual(old["legacy_binding"], binding({"id": key})["criterion_sha256"])
                 self.assertIn("service agreement", current["applicability"])

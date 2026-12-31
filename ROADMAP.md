@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.5 completes the selected mapping review. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.6 adds production build and API checks. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -145,9 +145,40 @@ The separate P4 release moves the six subsequent 3.1 milestones forward by one p
 
 See the [traceability guide](references/compliance.md#mapping-trace), [review register](standards/mapping-review.json) and [regression tests](scripts/test_mapping_trace.py).
 
+### v3.1.6 · Production Build & API Hardening
+
+**Priority: High**
+
+- [x] BUILD.01 — Block public source maps, including inline maps and referenced files (WEB.11).
+- [x] BUILD.02 — Strip development comments from HTML, CSS and JavaScript while preserving required notices (CI.06).
+- [x] BUILD.03 — Remove debug logging, dumps and breakpoints from production builds (WEB.10).
+- [x] BUILD.04 — Exclude development dependencies and tooling from runtime packages (DEP.06).
+- [x] BUILD.05 — Keep credentials out of releases and limit browser configuration to public values (SEC.03 APP.07).
+- [x] BUILD.06 — Remove localhost, test and staging URLs from production configuration (APP.07).
+- [x] BUILD.07 — Remove test fixtures, mock data and usable demo accounts (WEB.11).
+- [x] BUILD.08 — Disable developer modes, toolbars, profilers and diagnostic endpoints (WEB.10).
+- [x] BUILD.09 — Verify the final compiled artifacts against the release manifest (CI.06).
+- [x] BUILD.10 — Exclude private files, backups, internal paths and build metadata from public delivery (WEB.11 WEB.09).
+- [x] API.01 — Require authentication by default and verify service and webhook identities (AUTH.01 APP.23).
+- [x] API.02 — Allow only explicitly documented, justified and independently reviewed public endpoints (AUTH.01).
+- [x] API.03 — Enforce server-side authorization for every operation (REST.03).
+- [x] API.04 — Check tenant isolation, ownership and explicit delegation per object (AUTH.06).
+- [x] API.05 — Authorize readable and writable fields separately (APP.15 APP.22).
+- [x] API.06 — Bound request rates, payloads, pagination and operation cost (AUTH.03 REST.04 GQL.03).
+- [x] API.07 — Validate request and response schemas including errors (APP.04 REST.05).
+- [x] API.08 — Restrict API documentation and interactive development consoles (WEB.10).
+- [x] API.09 — Minimize returned fields for each role and purpose (APP.15).
+- [x] API.10 — Reconcile undocumented, deprecated and retired routes with deployed versions (REST.01 REST.07).
+
+- [x] Select both groups or individual checks. Preserve 455 control IDs and one scored row per control even across overlapping profiles. Retain previous criterion and mapping editions.
+
+See the [evidence guide](docs/production.md), [selectors](standards/production.json) and [regression tests](scripts/test_production.py).
+
 <a id="v315--advanced-testing--regression-prevention"></a>
 
-### v3.1.6 · Advanced Testing & Regression Prevention
+<a id="v316--advanced-testing--regression-prevention"></a>
+
+### v3.1.7 · Advanced Testing & Regression Prevention
 
 **Priority: High**
 
@@ -158,7 +189,9 @@ See the [traceability guide](references/compliance.md#mapping-trace), [review re
 
 <a id="v316--verified-cache--incremental-context"></a>
 
-### v3.1.7 · Verified Cache & Incremental Context
+<a id="v317--verified-cache--incremental-context"></a>
+
+### v3.1.8 · Verified Cache & Incremental Context
 
 **Priority: Medium**
 
@@ -168,7 +201,9 @@ See the [traceability guide](references/compliance.md#mapping-trace), [review re
 
 <a id="v317--simplified-workflows--user-experience"></a>
 
-### v3.1.8 · Simplified Workflows & User Experience
+<a id="v318--simplified-workflows--user-experience"></a>
+
+### v3.1.9 · Simplified Workflows & User Experience
 
 **Priority: Medium**
 
@@ -179,7 +214,9 @@ See the [traceability guide](references/compliance.md#mapping-trace), [review re
 
 <a id="v318--report-accuracy--data-minimization"></a>
 
-### v3.1.9 · Report Accuracy & Data Minimization
+<a id="v319--report-accuracy--data-minimization"></a>
+
+### v3.1.10 · Report Accuracy & Data Minimization
 
 **Priority: High**
 
@@ -189,7 +226,9 @@ See the [traceability guide](references/compliance.md#mapping-trace), [review re
 
 <a id="v319--cross-platform-reliability--performance"></a>
 
-### v3.1.10 · Cross-platform Reliability & Performance
+<a id="v3110--cross-platform-reliability--performance"></a>
+
+### v3.1.11 · Cross-platform Reliability & Performance
 
 **Priority: Medium**
 
