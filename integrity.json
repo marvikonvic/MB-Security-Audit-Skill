@@ -36,7 +36,7 @@
       "sha256": "32540598863e1e3603ec1633e615c81bbfb12b588e6da772e2b48e901a602a0b"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "829b2b402de14e0fb087fc2db5c5824ebb369d56f41bd3bb8f0197b99c03f113"
+      "sha256": "d5e92fbf2627ce6522335fe686943028d53513bdeefb879654e2dbc9059f0249"
     },
     ".gitignore": {
       "sha256": "73f2467614b816d2e8bd98beba5769237e9dbcfe85015d62e394ee420c805743"
