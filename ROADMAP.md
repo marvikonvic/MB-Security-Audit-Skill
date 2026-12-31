@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.6 adds production build and API checks. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.7 adds advanced regression testing. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -182,10 +182,12 @@ See the [evidence guide](docs/production.md), [selectors](standards/production.j
 
 **Priority: High**
 
-- [ ] Build an independently reviewed synthetic golden dataset with expected outcomes for complete evidence, missing mandatory proof, wrong revisions, expiry, conflicts, valid owner exceptions, altered archives, cross-client imports, embedded instructions and incomplete assessments.
-- [ ] Use mutation tests on CI decisions, scoring, coverage, expiry, exceptions, client isolation and access to results. Report surviving mutations and investigate gaps in meaningful assertions.
-- [ ] Use property-based tests for duplicate and reordered controls, missing evidence, expired approvals and unchanged decisions across languages, report formats and context levels.
-- [ ] Preserve a regression fixture for every confirmed bug. Track false positives, false negatives, incorrect scoring, data loss, CLI/SDK divergence, security regressions and token growth. Require scenario coverage alongside the test-count target.
+- [x] Build an independently reviewed synthetic golden dataset with expected outcomes for complete evidence, missing mandatory proof, wrong revisions, expiry, conflicts, valid owner exceptions, altered archives, cross-client imports, embedded instructions and incomplete assessments.
+- [x] Use mutation tests on CI decisions, scoring, coverage, expiry, exceptions, client isolation and access to results. Report surviving mutations and investigate gaps in meaningful assertions.
+- [x] Use property-based tests for duplicate and reordered controls, missing evidence, expired approvals and unchanged decisions across languages, report formats and context levels.
+- [x] Preserve a regression fixture for every confirmed bug. Track false positives, false negatives, incorrect scoring, data loss, CLI/SDK divergence, security regressions and token growth. Require scenario coverage alongside the test-count target.
+
+See the [regression guide](docs/regression.md), [expected outcomes](assets/regression.json) and [fixture register](assets/regression-index.json). The 1,000-test target remains scheduled for v3.2.0.
 
 <a id="v316--verified-cache--incremental-context"></a>
 

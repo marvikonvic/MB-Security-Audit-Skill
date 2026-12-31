@@ -82,6 +82,9 @@ jobs:
           python -m pip check
       - name: Check profiles, documentation, schemas and synthetic tests
         run: python mb-audit ci
+      - name: Check decision mutations and report survivors
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: python -B ci/mutations.py
       - name: Install and test the release archive in a clean directory
         if: matrix.python == '3.13'
         run: python ci/smoke_package.py

@@ -6,6 +6,7 @@ import unittest
 from jsonschema import Draft202012Validator
 from catalog import CONTROL_COUNT, PROFILE_COUNT, NEW_CODES, load_controls
 from reliability import VERSION
+from regression_checks import check_suite
 from report import ROOT, read, unique
 
 
@@ -85,9 +86,10 @@ def main():
     template = (ROOT / "templates/dashboard/index.html").read_text("utf8")
     check("v" + VERSION in template, "Dashboard version mismatch")
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
+    protected = check_suite(suite)
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 852 and not result.skipped,"Incomplete tests")
-    print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} base profiles, 15 commerce profiles, 20 infrastructure profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests")
+    check(result.wasSuccessful() and result.testsRun >= 878 and not result.skipped,"Incomplete tests")
+    print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} base profiles, 15 commerce profiles, 20 infrastructure profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests,", protected, "protected scenarios")
 
 
 if __name__ == "__main__":

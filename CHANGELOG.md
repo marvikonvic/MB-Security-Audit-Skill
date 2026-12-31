@@ -1,3 +1,9 @@
+# 3.1.7 · Advanced Testing & Regression Prevention
+
+- Add 26 tests for a total of 878, including 12 independently reviewed synthetic cases. Verify required scenario coverage alongside the minimum count.
+- Exercise decision boundaries with generated inputs. Run nine targeted mutations in disposable copies and report survivors in CI. Track token changes on 20 routes.
+- Retain the 3.1.6 mapping, existing control editions and record formats. See the [regression guide](docs/regression.md).
+
 # 3.1.6 · Production Build & API Hardening
 
 - Select BUILD, API or individual checks and inspect the [production scope](docs/production.md). Overlapping checks share evidence rows across 455 canonical controls.

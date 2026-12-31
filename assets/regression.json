@@ -1,0 +1,111 @@
+{
+  "complete": {
+    "expected": {
+      "assessment": "ALLOW",
+      "policy": "ALLOW",
+      "completion": "COMPLETE",
+      "score": 100,
+      "coverage": 100,
+      "status": "COMPLETE",
+      "advice": "OWNER_REVIEW",
+      "decisions": {}
+    }
+  },
+  "conflict": {
+    "expected": {
+      "assessment": "BLOCK",
+      "policy": "BLOCK",
+      "completion": "PARTIAL",
+      "score": 100,
+      "coverage": 66.67,
+      "status": "INCOMPLETE",
+      "advice": "HOLD",
+      "decisions": {}
+    },
+    "warning": "DISPUTED"
+  },
+  "instruction": {
+    "expected": {
+      "assessment": "BLOCK",
+      "policy": "BLOCK",
+      "completion": "PARTIAL",
+      "score": 100,
+      "coverage": 66.67,
+      "status": "INCOMPLETE",
+      "advice": "HOLD",
+      "decisions": {}
+    },
+    "warning": "INSTRUCTION"
+  },
+  "accepted": {
+    "expected": {
+      "assessment": "ALLOW",
+      "policy": "ALLOW",
+      "completion": "COMPLETE",
+      "score": 75,
+      "coverage": 100,
+      "status": "COMPLETE",
+      "advice": "OWNER_REVIEW",
+      "decisions": {
+        "BACKUP.03": "ACCEPTED"
+      }
+    }
+  },
+  "lapsed": {
+    "expected": {
+      "assessment": "REVIEW",
+      "policy": "REVIEW",
+      "completion": "COMPLETE",
+      "score": 75,
+      "coverage": 100,
+      "status": "COMPLETE",
+      "advice": "HOLD",
+      "decisions": {}
+    }
+  },
+  "partial": {
+    "expected": {
+      "assessment": "BLOCK",
+      "policy": "BLOCK",
+      "completion": "PARTIAL",
+      "score": 62.5,
+      "coverage": 66.67,
+      "status": "INCOMPLETE",
+      "advice": "HOLD",
+      "decisions": {}
+    }
+  },
+  "interrupted": {
+    "expected": {
+      "assessment": "BLOCK",
+      "policy": "BLOCK",
+      "completion": "INTERRUPTED",
+      "score": 100,
+      "coverage": 100,
+      "status": "INCOMPLETE",
+      "advice": "HOLD",
+      "decisions": {}
+    }
+  },
+  "missing": {
+    "reject": "Review missing or untrusted proof",
+    "proof": {
+      "mandatory_complete": false
+    }
+  },
+  "revision": {
+    "reject": "Review missing or untrusted proof",
+    "proof": {
+      "revision": "release-1"
+    }
+  },
+  "expiry": {
+    "reject": "Review missing or untrusted proof"
+  },
+  "archive": {
+    "reject": "Integrity mismatch"
+  },
+  "client": {
+    "reject": "Invalid path component"
+  }
+}

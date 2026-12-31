@@ -22,6 +22,10 @@ Run all three [risk examples](references/risk.md). Verify the 62.5 incomplete sc
 
 Run both [synthetic examples](references/evidence.md) from the repository root. Expect two imported records and a STALE pip alert. Repeat the import with --previous pointing at its registry and a new output path. Unchanged entries must retain one history event. Never use production reports in fixtures.
 
+## Regression checks
+
+Run `python -B ci/mutations.py` from the project root. Follow the [regression guide](docs/regression.md). Every confirmed defect needs a minimal offline reproducer, its expected outcome, a permanent test and an entry in the fixture register. Obtain a separate review of any changed golden decision. Document the reason and keep prior fixtures reproducible.
+
 ## Dashboard checks
 
 Run these commands from the project root with the Python environment active, Node.js 24 and local Chrome available. To use Edge, set MB_BROWSER to msedge. Choose a new output directory. The Node dependencies are for testing only.

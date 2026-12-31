@@ -1,0 +1,95 @@
+[
+  {
+    "id": "owner-review",
+    "category": "false_positive",
+    "expected": "Honor an independently confirmed owner decision",
+    "tests": [
+      "test_precision.PrecisionTests.test_owner_decision"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "untrusted-proof",
+    "category": "false_negative",
+    "expected": "Untrusted proof cannot exempt an open finding",
+    "tests": [
+      "test_precision.PrecisionTests.test_invalid_proof_cannot_exempt"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "partial-score",
+    "category": "scoring",
+    "expected": "Keep partial coverage and the numeric score separate",
+    "tests": [
+      "test_regression.GoldenTests.test_partial"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "rollback",
+    "category": "data_loss",
+    "expected": "Restore the legacy baseline byte for byte",
+    "tests": [
+      "test_platform.PlatformTests.test_baseline_rollback"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "shared-decisions",
+    "category": "cli_sdk",
+    "expected": "Keep CLI and SDK policy, baseline and assessment equal",
+    "tests": [
+      "test_sdk.SDKTests.test_cli_sdk_equivalence"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "client-isolation",
+    "category": "security",
+    "expected": "Restrict all exported formats to one client",
+    "tests": [
+      "test_portfolio.Reporting.test_isolation_all_formats"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "delivery",
+    "category": "security",
+    "expected": "Environment values cannot enable external delivery",
+    "tests": [
+      "test_delivery.DraftBoundary.test_environment_cannot_enable_delivery"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "context",
+    "category": "token_growth",
+    "expected": "Keep compact instructions selective and projections equivalent",
+    "tests": [
+      "test_context.ProcedureTests.test_expansion",
+      "test_context.ProjectionTests.test_parity"
+    ],
+    "state": "protected"
+  },
+  {
+    "id": "dashboard-2.0.2",
+    "category": "security",
+    "expected": "Never set logo paths from report data or render untrusted markup",
+    "tests": [
+      "test_dashboard.DashboardTests.test_no_logo_source_from_report_data",
+      "test_dashboard.DashboardTests.test_no_markup_sinks",
+      "test_dashboard.DashboardTests.test_logo_marker_in_report_text_stays_literal"
+    ],
+    "state": "fixed"
+  },
+  {
+    "id": "utc-64f8802",
+    "category": "scoring",
+    "expected": "Use the supplied UTC instant for historical SLA fixtures",
+    "tests": [
+      "test_portfolio.Reporting.test_risk_link"
+    ],
+    "state": "fixed"
+  }
+]
