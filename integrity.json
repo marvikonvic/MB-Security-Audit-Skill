@@ -1080,7 +1080,7 @@
       "sha256": "b31ec001163e3eba04c85389fcf767e84a2b386ced8b961a377c7505116856e1"
     },
     "standards/contract.json": {
-      "sha256": "a7679c742c1070cb831c609b8b6142a0a4ad5c8611373ca6902200d7384b6d4c"
+      "sha256": "7d5eb1315b4f719e403baeddccfe2afe881f4f3454897c68a94dfb13298fc452"
     },
     "standards/control-cohorts.json": {
       "sha256": "7cfcb0066c7c632bbd431a20b2c26ced56f27545bc23366824ff7a9e4255ebe9"
@@ -1315,7 +1315,7 @@
     }
   },
   "format": 2,
-  "runtime_sha256": "d4a96ef88f30fed28dd21d7652267b3b0079d557dac77011f747a0843a595770",
+  "runtime_sha256": "abd288a7d03916ca372c9fac4bda3d7963a04218cd6d0b4ac587cc54e1c19c3f",
   "schemas": {
     "schemas/baseline-v1.schema.json": "bbfcfbe3a1f5d47b0befc819982e63574f3bc7efae643f432e94f36d5505f94a",
     "schemas/baseline.schema.json": "dec84c38eb0d1406c9307afcdfefaaf4436c67b6e051deaae7c533251a36a8e4",
