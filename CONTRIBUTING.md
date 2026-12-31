@@ -26,6 +26,10 @@ Run both [synthetic examples](references/evidence.md) from the repository root. 
 
 Run `python -B ci/mutations.py` from the project root. Follow the [regression guide](docs/regression.md). Every confirmed defect needs a minimal offline reproducer, its expected outcome, a permanent test and an entry in the fixture register. Obtain a separate review of any changed golden decision. Document the reason and keep prior fixtures reproducible.
 
+## Incremental context checks
+
+Run the [cache benchmark](docs/cache.md#reproduce-the-measurement) with the same tokenizer as the route checks. Compare the complete decision artifacts before reporting savings. Use synthetic grants only.
+
 ## Dashboard checks
 
 Run these commands from the project root with the Python environment active, Node.js 24 and local Chrome available. To use Edge, set MB_BROWSER to msedge. Choose a new output directory. The Node dependencies are for testing only.

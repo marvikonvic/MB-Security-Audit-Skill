@@ -31,10 +31,14 @@ PREVIOUS = {
 }
 
 
-def main():
+def context_encoder():
     if version("tiktoken") != "0.14.0" or set(ROUTES) != set(LIMITS) or len(ROUTES) != 20:
         raise SystemExit("Review tokenizer and route inventory")
-    encoder = tiktoken.get_encoding("o200k_base")
+    return tiktoken.get_encoding("o200k_base")
+
+
+def main():
+    encoder = context_encoder()
     repeat = len(encoder.encode((ROOT / "SKILL.md").read_text("utf8")))
     failures = []
     combined = 0

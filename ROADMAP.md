@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.7 adds advanced regression testing. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.8 adds verified incremental context. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -197,9 +197,11 @@ See the [regression guide](docs/regression.md), [expected outcomes](assets/regre
 
 **Priority: Medium**
 
-- [ ] Scope cached results to client, project, environment, revision, approved scope, Skill and Engine versions, control and policy versions, evidence digests, validity windows, approval state and exceptions. Verify integrity and authorization on every reuse.
-- [ ] Invalidate affected entries and dependent results when inputs change. Recheck time-based expiry, revocation and permissions even on a cache hit. Refuse tampered or cross-client entries and fall back to a fresh review when verification fails.
-- [ ] Compare cold and resumed runs for identical decisions, coverage and isolation. Measure tokens saved by reading verified changes and open items only.
+- [x] Scope cached results to client, project, environment, revision, approved scope, Skill and Engine versions, control and policy versions, evidence digests, validity windows, approval state and exceptions. Verify integrity and authorization on every reuse.
+- [x] Invalidate affected entries and dependent results when inputs change. Recheck time-based expiry, revocation and permissions even on a cache hit. Refuse tampered or cross-client entries and fall back to a fresh review when verification fails.
+- [x] Compare cold and resumed runs for identical decisions, coverage and isolation. Measure tokens saved by reading verified changes and open items only.
+
+The [context guide](docs/cache.md) documents operator permissions, invalidation and the 20-control [measurement](ci/cache_budget.py).
 
 <a id="v317--simplified-workflows--user-experience"></a>
 

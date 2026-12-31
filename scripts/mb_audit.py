@@ -22,6 +22,7 @@ from core.records import compare, convert, digest, encoded, read_json, restore, 
 from evidence_io import artifact, decode, local_file, safe_label
 from adapters.drafts import DESTINATIONS, draft
 import plan
+import verified_cache
 from reliability import VERSION, redact
 from report import ROOT, evaluate, require, validate, write_reports
 from reporting.package import distribution
@@ -80,6 +81,7 @@ def parser_for(command):
     if command not in ("self-test", "validate", "verify", "draft", "migrate", "plan"):
         paths("out")
     if command in ASSESS:
+        verified_cache.options(parser, draft_path)
         parser.add_argument("--offline-strict", action="store_true",
                             help="Require signed proof, verified inputs and kernel isolation on Linux with python -I")
         parser.add_argument("--release-proof", type=draft_path)
@@ -156,7 +158,7 @@ def parser_for(command):
     return parser
 
 
-def assessment(args, read):
+def assessment(args, read, inputs):
     scope = read("plan", "plan")
     expected = {"compliance": "COMPLIANCE", "release-review": "RELEASE_REVIEW"}.get(args.command)
     require(not expected or scope["mode"] == expected, "Wrong plan mode")
@@ -207,6 +209,11 @@ def assessment(args, read):
         if result["decisions"].get(item["id"]) == "ACCEPTED" and item["revision"] == scope["revision"]:
             events.append(dict(action="risk-accepted", id=item["id"], owner=safe_label(item["owner"]),
                                approved=item["approved"], reference=safe_label(item["ticket"])))
+    if any(value is not None for value in (args.cache_client, args.cache_grant, args.grant_sha256, args.resume_cache)):
+        require(args.cache_client and args.cache_grant and args.grant_sha256, "Incomplete cache authorization")
+        context = verified_cache.publish(args, inputs, data, response, summary, as_of)
+        events.append(dict(action="context", mode=context["mode"], reused=context["reused"]))
+        print("Context", context["mode"], "reused", context["reused"], "incremental-context.json")
     gate = decision["policy_gate"]
     print("Assessment", result["gate"], "Policy", gate)
     brief.display(brief.present(summary, args.context))
@@ -416,7 +423,7 @@ def execute(args, rest=None):
         private_dir(args.out)
         save(args.out / "evidence-review.json", result)
     elif command in ASSESS:
-        events, code = assessment(args, read)
+        events, code = assessment(args, read, inputs)
     elif command == "compare":
         changes = compare(read("before", "report"), read("after", "report"))
         private_dir(args.out)

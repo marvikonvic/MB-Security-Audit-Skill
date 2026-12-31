@@ -1,3 +1,9 @@
+# 3.1.8 · Verified Cache & Incremental Context
+
+- Add opt-in, operator-pinned [context reuse](docs/cache.md) to report, compliance and release review. Reassess every run, keep changed and dependent controls visible and preserve open items.
+- Verify fresh and resumed decisions, isolate clients and reject expired or revoked access. Add 37 tests for a total of 915.
+- Compare actual serialized context on 20 synthetic controls. The measured example saves 716 tokens. Existing commands and record formats remain usable without cache flags.
+
 # 3.1.7 · Advanced Testing & Regression Prevention
 
 - Add 26 tests for a total of 878, including 12 independently reviewed synthetic cases. Verify required scenario coverage alongside the minimum count.
