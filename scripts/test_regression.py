@@ -5,10 +5,11 @@ from itertools import permutations
 import json
 from pathlib import Path
 import random
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-import mb_audit
+sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 from brief import present
 from core.policy import decide, effective
 from core.records import seal, verify
