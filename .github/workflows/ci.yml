@@ -199,6 +199,10 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.13"
+      - name: Install Qt headless runtime libraries for the CLI benchmark
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0
       - name: Measure all routes after safety and parity tests pass
         run: |
           python -m pip install --require-hashes --only-binary=:all: -r ci/requirements-pip.txt
