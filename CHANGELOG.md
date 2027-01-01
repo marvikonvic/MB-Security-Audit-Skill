@@ -1,3 +1,9 @@
+# 3.1.9 · Simplified Workflows & User Experience (unreleased)
+
+- Propose profiles from a short task description. Require explicit scope confirmation before preparing a plan and requesting evidence.
+- Add checklist, explain and resume for independently anchored reports. Compare the approved scope, policy, evidence, expiry and prior decisions. See the [walkthrough](docs/workflows.md).
+- Add 26 regression tests, including a Magento extension example and the APP.29 backup encryption gap. No control IDs or record schemas changed.
+
 # 3.1.8 · Verified Cache & Incremental Context
 
 - Add opt-in, operator-pinned [context reuse](docs/cache.md) to report, compliance and release review. Reassess every run, keep changed and dependent controls visible and preserve open items.

@@ -88,7 +88,7 @@ def main():
     suite=unittest.defaultTestLoader.discover(str(ROOT/"scripts"),pattern="test_*.py")
     protected = check_suite(suite)
     result=unittest.TextTestRunner().run(suite)
-    check(result.wasSuccessful() and result.testsRun >= 915 and not result.skipped,"Incomplete tests")
+    check(result.wasSuccessful() and result.testsRun >= 941 and not result.skipped,"Incomplete tests")
     print("SELF_TEST PASS",VERSION,f"{PROFILE_COUNT} base profiles, 15 commerce profiles, 20 infrastructure profiles, {CONTROL_COUNT} controls,",result.testsRun,"tests,", protected, "protected scenarios")
 
 

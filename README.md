@@ -6,7 +6,7 @@
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
 [![v3.1.8](https://img.shields.io/badge/release-v3.1.8-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.8)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![915 tests](https://img.shields.io/badge/SELF__TEST-915_tests-08776c)
+![941 tests](https://img.shields.io/badge/SELF__TEST-941_tests-08776c)
 
 Offline, evidence-based security control reviews for Magento 2, WordPress, Laravel, PHP and infrastructure. Built for Codex and Claude Code. Not a vulnerability scanner or penetration testing tool.
 
@@ -56,7 +56,7 @@ Use approved evidence to identify gaps, assign follow-up work and compare releas
 | Review modes | **20** |
 | Professional report types | **18** |
 | Professional export languages | **13** |
-| Automated tests | **915** |
+| Automated tests | **941** |
 | Entry instructions in `SKILL.md` | **609 tokens** |
 | Reduction in entry instructions since v3.0.0 | **63%** (1,644 → 609) |
 | Reduction in instructions for four common workflows | **54–71%** |
@@ -85,6 +85,8 @@ Use `--profiles BUILD API --guidance` for [20 production checks](docs/production
 [Regression checks](docs/regression.md) cover 12 independently reviewed synthetic scenarios. SELF_TEST verifies that the named cases are still present. Maintainer CI runs nine targeted mutations separately.
 
 [Verified incremental context](docs/cache.md) keeps changed controls, dependent results and open items visible. An optional current operator grant enables reuse. The synthetic 20-control example reduced the context from 1,096 to 380 tokens (65.3%). Actual savings vary.
+
+The v3.1.9 development branch adds [guided workflows](docs/workflows.md). Try `python mb-audit guide "Review a Magento 2 extension"`. Confirm scope before preparing the plan. Use `checklist` for missing proof, `explain APP.29` for a decision and `resume` to compare verified reviews.
 
 | I want to… | Start here |
 |---|---|
@@ -135,7 +137,7 @@ The example intentionally returns `Assessment BLOCK Policy BLOCK`. The [CLI guid
 
 **How to read the results**
 
-1. SELF_TEST checks the package. Expect 915 passing tests.
+1. SELF_TEST checks the package. Expect 941 passing tests.
 2. Open `../demo-v2/report.html`. Control `BACKUP.01` passed, `BACKUP.02` awaits manual review and `BACKUP.03` records a missed recovery drill. Two of three controls were evaluated. This explains the 66.67% coverage even though only one control passed.
 3. Find the proposed fix in `../demo-v2/REMEDIATION-PLAN.md`. For the retest, obtain a new record of a successful restore.
 4. Open `../vps-v2/shared.json` to see why the decision is `REVIEW`. Shop and News share a backup scope and report different PHP versions. Ask the administrator whether both choices are intentional.

@@ -23,6 +23,7 @@ from evidence_io import artifact, decode, local_file, safe_label
 from adapters.drafts import DESTINATIONS, draft
 import plan
 import verified_cache
+import guided
 from reliability import VERSION, redact
 from report import ROOT, evaluate, require, validate, write_reports
 from reporting.package import distribution
@@ -30,7 +31,7 @@ from report_languages import NARRATIVE, language_option
 
 ASSESS = ("report", "compliance", "release-review")
 VIEWS = ("summary", "findings", "control", "evidence", "changes", "exceptions")
-COMMANDS = ("context", *VIEWS, *ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
+COMMANDS = (*guided.COMMANDS, "context", *VIEWS, *ASSESS, "self-test", "init", "plan", "import", "evidence-review", "business-review",
             "privacy-review", "continuous-review", "infrastructure-review", "extension-passport", "marketplace-review",
             "validate", "compare", "portfolio",
             "export", "shared", "record", "verify", "migrate", "rollback", "draft", "send")
@@ -45,6 +46,9 @@ def draft_path(value):
 
 def parser_for(command):
     parser = argparse.ArgumentParser(prog="mb-audit "+command, allow_abbrev=False)
+    if command in guided.COMMANDS:
+        guided.options(parser, command, draft_path)
+        return parser
     if command in (*ASSESS, *VIEWS, "context"):
         parser.add_argument("--context", choices=procedures.LEVELS, default="standard")
     if command == "context":
@@ -257,6 +261,9 @@ def run(argv):
     for path in vars(args).values():
         if isinstance(path, Path):
             checked_path(path)
+    if command in guided.COMMANDS:
+        guided.run(args)
+        return 0
     if command == "context":
         print(procedures.procedure(args.mode, args.context, args.control, args.standard, args.examples, args.control_version))
         return 0
@@ -475,6 +482,9 @@ def execute(args, rest=None):
 def main():
     try:
         return run(sys.argv[1:])
+    except guided.WorkflowError as error:
+        print(str(error), file=sys.stderr)
+        return 3
     except (ValueError, OSError, csv.Error, IndexError, OverflowError, KeyError, AttributeError,
             TypeError, RecursionError, subprocess.SubprocessError, yaml.YAMLError) as error:
         print("Command rejected. Check scope, input contract and destination.", type(error).__name__, file=sys.stderr)

@@ -2,15 +2,15 @@
 name: mb-security-audit
 description: "Offline security control reviews using approved evidence for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, AI, REST, GraphQL and infrastructure. Use for compliance, threat models, risk, releases, PRs, retests, remediation and client reporting. Excludes vulnerability hunting, penetration testing and routine development."
 ---
-# MB Security Audit · 3.1.8
+# MB Security Audit · 3.1.9
 
 Reply in the user's language. Reports default to English. Set --language and --dashboard-language independently for sr-Latn.
 
 ## Modes
 
-For SELF_TEST run only python scripts/self_test.py in the prepared installation, report results and stop. The alias for SELF_TEST is self-test.
+For SELF_TEST run only python scripts/self_test.py, report results and stop. The alias for SELF_TEST is self-test.
 
-For other modes run python mb-audit context MODE from the trusted installation. Start with standard instructions. Add --control ID and --standard CODE for selected criteria and mappings. Use --context detailed for uncertainty, --examples on request. See references/routes.md for mode names and other commands. Never preload whole guides. Follow --help. Record reviewer and independent trail anchor.
+Run python mb-audit context MODE from the trusted installation. Select --control ID or --standard CODE. Use --context detailed for uncertainty, --examples on request. Use guide for plain requests. Confirm scope before planning. For checklist, explain or resume see docs/workflows.md. See references/routes.md and --help. Never preload guides. Record reviewer and independent trail anchor.
 
 ## Mandatory rules
 

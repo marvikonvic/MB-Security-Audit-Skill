@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.8 adds verified incremental context. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.9 guided workflows are in development. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -211,10 +211,12 @@ The [context guide](docs/cache.md) documents operator permissions, invalidation 
 
 **Priority: Medium**
 
-- [ ] Let users describe the task in plain language. Propose profiles, confirm authorized scope, request evidence, prepare a plan, review supplied records and summarize priorities. Test a Magento extension example without executing the target.
-- [ ] Produce a missing-evidence checklist with control ID, precise missing proof, priority, responsible owner and next step. Distinguish missing policy, deployment and independent verification records.
-- [ ] Design `resume --review REVIEW-ID` to verify anchors, scope, changed evidence, expiry and prior decisions before presenting open work and changes. Require a fresh assessment for incompatible scope changes.
-- [ ] Design `explain APP.29` to show status, decisive evidence references, unmet requirements, reason and next action. Test primary storage with missing backup encryption proof.
+- [x] Let users describe the task in plain language. Propose profiles, confirm authorized scope, request evidence, prepare a plan, review supplied records and summarize priorities. Test a Magento extension example without executing the target.
+- [x] Produce a missing-evidence checklist with control ID, precise missing proof, priority, responsible owner and next step. Distinguish missing policy, deployment and independent verification records.
+- [x] Design `resume --review REVIEW-ID` to verify anchors, scope, changed evidence, expiry and prior decisions before presenting open work and changes. Require a fresh assessment for incompatible scope changes.
+- [x] Design `explain APP.29` to show status, decisive evidence references, unmet requirements, reason and next action. Test primary storage with missing backup encryption proof.
+
+See the [guided workflow](docs/workflows.md) and [synthetic tests](scripts/test_guided.py).
 
 <a id="v318--report-accuracy--data-minimization"></a>
 

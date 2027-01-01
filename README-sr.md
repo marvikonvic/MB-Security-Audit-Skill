@@ -6,7 +6,7 @@
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
 [![v3.1.8](https://img.shields.io/badge/release-v3.1.8-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.8)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
-![915 tests](https://img.shields.io/badge/SELF__TEST-915_tests-08776c)
+![941 tests](https://img.shields.io/badge/SELF__TEST-941_tests-08776c)
 
 Lokalni pregled bezbednosnih kontrola na osnovu dokaza za Magento 2, WordPress, Laravel, PHP i infrastrukturu. Napravljen za Codex i Claude Code. Ne služi za skeniranje ranjivosti ili penetraciono testiranje.
 
@@ -56,7 +56,7 @@ Koristi odobrene dokaze da utvrdiš šta nedostaje, odrediš odgovorne osobe i u
 | Režimi rada | **20** |
 | Tipovi profesionalnih izveštaja | **18** |
 | Jezici profesionalnog izvoza | **13** |
-| Automatizovani testovi | **915** |
+| Automatizovani testovi | **941** |
 | Početne instrukcije u `SKILL.md` | **609 tokena** |
 | Smanjenje početnih instrukcija od v3.0.0 | **63%** (1.644 → 609) |
 | Smanjenje obima instrukcija u četiri česta režima | **54–71%** |
@@ -85,6 +85,8 @@ Koristi `--profiles BUILD API --guidance` za [20 produkcionih provera](docs/prod
 [Regresione provere](docs/regression.md) obuhvataju 12 nezavisno pregledanih sintetičkih scenarija. SELF_TEST proverava da li su obavezni testovi i dalje prisutni. CI zasebno proverava devet ciljanih mutacija.
 
 [Provereni inkrementalni kontekst](docs/cache.md) prikazuje promenjene kontrole, zavisne rezultate i otvorene stavke. Za ponovno korišćenje potrebno je važeće odobrenje operatera. Na sintetičkom primeru sa 20 kontrola kontekst je smanjen sa 1.096 na 380 tokena (65,3%). Ušteda zavisi od pregleda.
+
+Razvojna verzija v3.1.9 uvodi [vođeni pregled](docs/workflows.md). Probaj `python mb-audit guide "Proveri Magento 2 ekstenziju"`. Potvrdi obim pre pravljenja plana. Koristi `checklist` za dokaze koji nedostaju, `explain APP.29` za objašnjenje odluke i `resume` za poređenje proverenih pregleda.
 
 | Želim da… | Odakle da krenem |
 |---|---|
@@ -135,7 +137,7 @@ Primer namerno daje `Assessment BLOCK Policy BLOCK`. [CLI vodič](docs/platform.
 
 **Kako da pročitaš rezultat**
 
-1. SELF_TEST proverava paket. Očekuj 915 uspešnih testova.
+1. SELF_TEST proverava paket. Očekuj 941 uspešnih testova.
 2. Otvori `../demo-v2/report.html`. Kontrola `BACKUP.01` je prošla, `BACKUP.02` čeka ručnu proveru, a `BACKUP.03` beleži propuštenu vežbu oporavka. Dve od tri kontrole su ocenjene. Zato je pokrivenost 66,67%, iako je samo jedna kontrola prošla.
 3. U `../demo-v2/REMEDIATION-PLAN.md` pronađi predloženu ispravku. Za ponovnu proveru pripremi novi zapis o uspešnom vraćanju podataka.
 4. U `../vps-v2/shared.json` pogledaj zašto je odluka `REVIEW`. Aplikacije Shop i News dele isti obim rezervnih kopija, a prijavile su različite verzije PHP-a. Proveri sa administratorom da li je to planirano.

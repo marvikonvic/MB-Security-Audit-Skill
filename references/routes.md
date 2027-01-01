@@ -31,6 +31,7 @@ Run python mb-audit COMMAND or python scripts/FILE.py from the installation root
 
 | Commands | Procedure |
 |---|---|
+| guide checklist resume explain | docs/workflows.md |
 | context summary findings control evidence changes exceptions | docs/context-budget.md |
 | version doctor integrity upgrade-check ci | docs/readiness.md |
 | engine-check | docs/engine.md |
