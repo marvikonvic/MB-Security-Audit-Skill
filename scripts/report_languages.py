@@ -35,6 +35,7 @@ comparison|Environment comparison|Poređenje okruženja|Umgebungsvergleich|Uspor
 register|Register|Registar|Register|Registar|Registar|Registre|Registro|Registro|Registo|Register|Rejestr|Registr|Registru
 status|Status|Status|Status|Status|Status|État|Estado|Stato|Estado|Status|Stan|Stav|Stare
 impact|Business impact|Poslovni uticaj|Geschäftsfolgen|Poslovni utjecaj|Poslovni utjecaj|Impact métier|Impacto empresarial|Impatto aziendale|Impacto empresarial|Bedrijfsimpact|Wpływ na biznes|Dopad na podnikání|Impact asupra afacerii
+limits|Limitations|Ograničenja|Einschränkungen|Ograničenja|Ograničenja|Limites|Limitaciones|Limitazioni|Limitações|Beperkingen|Ograniczenia|Omezení|Limitări
 decision|Decision|Odluka|Entscheidung|Odluka|Odluka|Décision|Decisión|Decisione|Decisão|Besluit|Decyzja|Rozhodnutí|Decizie
 owner|Owner|Odgovorna osoba|Verantwortung|Odgovorna osoba|Odgovorna osoba|Responsable|Responsable|Responsabile|Responsável|Verantwoordelijke|Osoba odpowiedzialna|Odpovědná osoba|Responsabil
 deadline|Deadline|Rok|Frist|Rok|Rok|Échéance|Fecha límite|Scadenza|Prazo|Uiterste datum|Termin|Termín|Termen

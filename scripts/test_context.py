@@ -1,5 +1,5 @@
 """Verify routing, privacy and presentation invariants using synthetic reports."""
-from contextlib import redirect_stdout
+from contextlib import redirect_stdout, redirect_stderr
 from io import StringIO
 import json
 from pathlib import Path
@@ -17,6 +17,36 @@ def invoke(*args):
     with redirect_stdout(StringIO()) as stream:
         code = mb_audit.run(list(map(str, args)))
     return code, stream.getvalue()
+
+
+class ReportPrivacyTests(unittest.TestCase):
+    def test_argument_error(self):
+        with redirect_stderr(StringIO()) as errors, self.assertRaises(SystemExit):
+            invoke("report", "--redaction", "/home/PRIVATE_NAME/input")
+        self.assertNotIn("PRIVATE_NAME", errors.getvalue())
+
+    def test_export_cannot_override_mode(self):
+        with TemporaryDirectory() as tmp, self.assertRaises(ValueError):
+            invoke("export", "--manifest", ROOT / "assets/portfolio/manifest.json",
+                   "--mode", "PORTFOLIO_REVIEW", "--out", Path(tmp)/"out", "--reviewer", "QA")
+
+    def test_export_trail_and_console(self):
+        import shutil
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "PRIVATE_ROOT"
+            shutil.copytree(ROOT / "assets/portfolio", root)
+            path = root / "manifest.json"
+            manifest = json.loads(path.read_bytes())
+            entry = manifest["clients"]["Atlas"]["snapshots"][0]
+            original = root / "Atlas" / entry["file"]
+            entry["file"] = "PRIVATE_NAME.json"
+            original.rename(root / "Atlas" / entry["file"])
+            path.write_text(json.dumps(manifest), "utf8")
+            out = root / "out"
+            code, output = invoke("export", "--manifest", path, "--out", out, "--client", "Atlas",
+                                  "--reviewer", "PRIVATE_REVIEWER", "--redaction", "standard")
+            self.assertEqual(code, 0)
+            self.assertNotRegex(output + (out/"trail.json").read_text("utf8"), "PRIVATE_|Boreal")
 
 
 class ProcedureTests(unittest.TestCase):

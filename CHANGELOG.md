@@ -1,3 +1,9 @@
+# 3.1.10 · Report Accuracy & Data Minimization
+
+- Apply standard, strict or client masking before rendering. Remove image metadata and keep input paths out of portfolio trails.
+- Check the single-client projection, controls, coverage, decisions, attachments and staged files before publication. Keep private limitations traceable by revision.
+- Add 23 synthetic tests. Existing records are unchanged. Review [export boundaries](docs/redaction.md) before sharing new files.
+
 # 3.1.9 · Simplified Workflows & User Experience
 
 - Propose profiles from a short task description. Require explicit scope confirmation before preparing a plan and requesting evidence.

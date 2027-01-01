@@ -62,20 +62,31 @@ class DashboardTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.page(**options)
 
-    def test_png(self):
-        logo = self.folder / "logo.png"
-        logo.write_bytes(base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a7zQAAAAASUVORK5CYII="))
-        page = self.page(logo=logo)
-        uri = re.search(r'<img [^>]*src="([^"]+)"', page)[1]
+    def check_image(self, suffix):
+        from PySide6.QtGui import QImage
+        logo = self.folder / ("logo." + suffix)
+        image = QImage(20, 20, QImage.Format.Format_RGB32)
+        image.fill(0)
+        image.setText("Author", "PRIVATE_METADATA")
+        self.assertTrue(image.save(str(logo)))
+        uri = re.search(r'<img [^>]*src="([^"]+)"', self.page(logo=logo))[1]
         self.assertNotIn("logo", self.payload(logo=logo))
         self.assertTrue(uri.startswith("data:image/png;base64,"))
-        self.assertEqual(base64.b64decode(uri.split(",")[1]), logo.read_bytes())
+        raw = base64.b64decode(uri.split(",")[1])
+        self.assertFalse(QImage.fromData(raw).isNull())
+        self.assertNotIn(b"PRIVATE_METADATA", raw)
+
+    def test_png(self):
+        self.check_image("png")
+
+    def test_corrupt_logo(self):
+        logo = self.folder / "broken.jpg"
+        logo.write_bytes(bytes.fromhex("ffd8ffe00010ffd9"))
+        with self.assertRaises(ValueError):
+            logo_uri(logo)
 
     def test_static_jpeg(self):
-        logo = self.folder / "test.jpg"
-        logo.write_bytes(bytes.fromhex("ffd8ffe00010ffd9"))
-        uri = "data:image/jpeg;base64," + base64.b64encode(logo.read_bytes()).decode()
-        self.assertIn('src="' + uri + '"', self.page(logo=logo))
+        self.check_image("jpg")
 
     def test_no_logo_source_from_report_data(self):
         for page in (self.page(), (ROOT / "docs/examples/dashboard.html").read_text("utf8")):

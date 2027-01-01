@@ -24,7 +24,7 @@ from adapters.drafts import DESTINATIONS, draft
 import plan
 import verified_cache
 import guided
-from reliability import VERSION, redact
+from reliability import VERSION, ReportParser, redact, redaction_option
 from report import ROOT, evaluate, require, validate, write_reports
 from reporting.package import distribution
 from report_languages import NARRATIVE, language_option
@@ -45,7 +45,11 @@ def draft_path(value):
 
 
 def parser_for(command):
-    parser = argparse.ArgumentParser(prog="mb-audit "+command, allow_abbrev=False)
+    reporting = command in (*ASSESS, "portfolio", "export")
+    parser_class = ReportParser if reporting else argparse.ArgumentParser
+    parser = parser_class(prog="mb-audit "+command, allow_abbrev=False)
+    if reporting:
+        redaction_option(parser)
     if command in guided.COMMANDS:
         guided.options(parser, command, draft_path)
         return parser
@@ -186,17 +190,18 @@ def assessment(args, read, inputs):
     language = settings["language"]
     dashboard_language = args.dashboard_language or settings.get("dashboard_language", "en")
     summary = write_reports(args.out, result, snapshot, exceptions or {},
-                            precision=response["precision"], policy_gate=decision["policy_gate"],
+                            redaction=args.redaction, precision=response["precision"], policy_gate=decision["policy_gate"],
                             minimum_coverage=settings["minimum_coverage"],
                             denied="approval" in response,
                             warnings=response.get("evidence_conflicts", []),
                             language=language if language in NARRATIVE else "en", dashboard_language=dashboard_language)
-    save(args.out/"policy.json", decision)
+    save(args.out/"policy.json", redact(decision, args.redaction))
     if response["precision"].get("reassessment"):
         print("Criteria changed. Reassess affected decisions in precision.json.", file=sys.stderr)
-    distribution(args.out, redact(result), settings, safe_label(args.reviewer))
+    result = redact(result, args.redaction)
+    distribution(args.out, result, settings, safe_label(args.reviewer) if args.redaction == "standard" else "[REDACTED]")
     if response["plugins"]:
-        save(args.out/"plugins.json", response["plugins"])
+        save(args.out/"plugins.json", redact(response["plugins"], args.redaction))
     events = [dict(action="policy", decision=decision, as_of=as_of, plugins=args.plugin,
                    language=language, dashboard_language=dashboard_language),
               dict(action="assessment", project=scope["project"], env=scope["env"],
@@ -449,6 +454,9 @@ def execute(args, rest=None):
     elif command in ("portfolio", "export"):
         from portfolio import build, export
         require(args.mode != "CLIENT_REPORT" or args.client, "Client ID required")
+        require(command != "export" or args.mode == "CLIENT_REPORT", "Client export required")
+        if args.mode == "CLIENT_REPORT":
+            args.redaction = "client"
         manifest = read("manifest", "portfolio")
         for name, account in manifest["clients"].items():
             if args.client and args.client != name:
@@ -457,8 +465,9 @@ def execute(args, rest=None):
                 for key in ("file", "risk"):
                     if key in item:
                         path = name + "/" + item[key]
-                        inputs[path] = digest(artifact(args.manifest.parent, path))
-        model, images = build(args.manifest, args.mode, args.client, args.type, args.language or "en")
+                        inputs[f"{key}-{len(inputs):04}"] = digest(artifact(args.manifest.parent, path))
+        model, images = build(args.manifest, args.mode, args.client, args.type, args.language or "en",
+                              args.redaction, manifest=manifest)
         export(args.out, model, images)
     elif command == "draft":
         args.source = draft_path(args.source)
@@ -474,7 +483,12 @@ def execute(args, rest=None):
         save(args.out / "input-provenance.json", trust)
     elif trust:
         events.append(dict(action="input-provenance", installation=args.installation, sources=trust))
-    anchor = seal(args.out, args.reviewer, command, inputs, events, started)
+    reviewer = args.reviewer
+    if hasattr(args, "redaction"):
+        events = redact(events, args.redaction)
+        if args.redaction != "standard":
+            reviewer = "[REDACTED]"
+    anchor = seal(args.out, reviewer, command, inputs, events, started)
     print("TRAIL", anchor)
     return code
 

@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.9 adds guided reviews and evidence checklists. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.10 adds report redaction and client export checks. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -226,9 +226,11 @@ See the [guided workflow](docs/workflows.md) and [synthetic tests](scripts/test_
 
 **Priority: High**
 
-- [ ] Offer `--redaction standard`, `strict` and `client`. Cover API keys, OAuth tokens, session IDs, connection strings, private keys, credentials, email addresses, phone numbers, user identifiers and usernames in local paths. Mask private IPs and internal hostnames for client exports.
-- [ ] Check filenames, errors, logs, metadata, attachments and every output format, including hidden workbook data, document XML, PDF text and embedded dashboard content. Use synthetic canaries to detect cross-client disclosure and accidental secret retention.
-- [ ] Require an additional pre-export check for client packages. Keep complete records private and ensure summaries, translations and redaction preserve decisions, coverage, limitations and traceable references.
+- [x] Offer `--redaction standard`, `strict` and `client`. Cover API keys, OAuth tokens, session IDs, connection strings, private keys, credentials, email addresses, phone numbers, user identifiers and usernames in local paths. Mask private IPs and internal hostnames for client exports.
+- [x] Check filenames, errors, logs, metadata, attachments and every output format, including hidden workbook data, document XML, PDF text and embedded dashboard content. Use synthetic canaries to detect cross-client disclosure and accidental secret retention.
+- [x] Require an additional pre-export check for client packages. Keep complete records private and ensure summaries, translations and redaction preserve decisions, coverage, limitations and traceable references.
+
+See [report boundaries](docs/redaction.md) and the [export checks](scripts/export_guard.py).
 
 <a id="v319--cross-platform-reliability--performance"></a>
 

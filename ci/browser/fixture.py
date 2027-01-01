@@ -64,7 +64,7 @@ def generate(out):
             plan["base_ref"] = baseline["revision"]
         rows = sample_rows(day, codes, titles, failures)
         prepare(plan,rows,[])
-        data=dict(meta,run_date=str(day),rows=rows,tools="MB 3.1.9",limits="Synthetic evidence",stop="NONE")
+        data=dict(meta,run_date=str(day),rows=rows,tools="MB 3.1.10",limits="Synthetic evidence",stop="NONE")
         exceptions = dict(project=plan["project"],env=plan["env"],accepted=[],false_positives=[])
         if n==4:
             exceptions["accepted"].append(dict(id=codes[1],revision=revision,owner="Operations",
@@ -75,7 +75,7 @@ def generate(out):
             write_reports(out,result,baseline,exceptions,history=history,organization="Atlas Group")
             logo = out / "logo.png"
             logo.write_bytes(base64.b64decode(
-                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a7zQAAAAASUVORK5CYII="))
+                "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGMwLp8JAAIkAUSAgrgxAAAAAElFTkSuQmCC"))
             write_reports(out / "branded", result, baseline, exceptions, logo=logo)
         history.append(result)
 

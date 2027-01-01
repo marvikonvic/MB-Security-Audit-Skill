@@ -385,12 +385,93 @@ class Reporting(unittest.TestCase):
                     self.assertIn(t[model["kind"]], markdown(template, t))
                     self.assertNotRegex(page, "Boreal|privateShop|QA-rollback")
 
+    def test_client_scoped_before_language(self):
+        self.only(1)
+        english = self.view("CLIENT_REPORT")[0]
+        for language in LANGUAGES:
+            translated = self.view("CLIENT_REPORT", language=language)[0]
+            self.assertEqual(english["groups"], translated["groups"])
+            tables = {b["name"]: b for b in translated["groups"][0]["views"][0]["tables"]}
+            summary = tables["limits"]["rows"][0]
+            self.assertEqual(summary[1], self.r["completion"])
+            self.assertEqual(summary[3], self.r["gate"])
+            self.assertEqual(summary[5], "input.limits")
+            self.assertEqual(summary[2], tables["history"]["rows"][-1][5])
+
+    def test_client_release_and_ci_separate(self):
+        self.only(2)
+        view = self.view("CLIENT_REPORT")[0]["groups"][0]["views"][0]
+        values = next(t["rows"][0] for t in view["tables"] if t["name"] == "limits")
+        self.assertEqual(values[4], "HOLD")
+
+    def test_client_extra_group(self):
+        model, images = self.view("CLIENT_REPORT")
+        model["groups"].append(self.view(client="Boreal")[0]["groups"][0])
+        self.assertRaises(ValueError, export, self.out, model, images)
+        self.assertFalse(self.out.exists())
+
+    def test_client_unverified_copy(self):
+        model, images = self.view("CLIENT_REPORT")
+        self.assertRaises(ValueError, export, self.out, dict(model), images)
+
+    def test_client_extra_attachment(self):
+        model, images = self.view("CLIENT_REPORT")
+        self.assertRaises(ValueError, export, self.out, model, [*images, b"PRIVATE_FILE"])
+
+    def test_client_foreign_history(self):
+        self.m["brand"]["history"] = ["Boreal project"]
+        self.assertRaises(ValueError, self.view, "CLIENT_REPORT")
+
+    def test_client_embedded_data(self):
+        self.m["brand"].update(company="10.48.21.64", reviewer="PRIVATE_NAME",
+                               history=["admin.private.lan", "PRIVATE_NAME@example.test"])
+        self.r["input"]["limits"] = "PRIVATE_SCOPE"
+        self.only(1)
+        export(self.out, *self.view("CLIENT_REPORT"))
+        for path in self.out.iterdir():
+            text = text_of(path) + path.name
+            if path.suffix == ".pdf":
+                pdf = PdfReader(path)
+                text += str(pdf.metadata)
+                self.assertFalse(pdf.attachments)
+            self.assertNotRegex(text, r"PRIVATE_|10\.48\.21\.64|admin\.private|Boreal")
+
+    def test_client_unexpected_file(self):
+        from export_guard import verify_package
+        model, images = self.view("CLIENT_REPORT")
+        export(self.out, model, images)
+        (self.out / "PRIVATE_FILE").touch()
+        self.assertRaises(ValueError, verify_package, self.out, model)
+
+    def test_client_hidden_sheet(self):
+        from export_guard import verify_package
+        model, images = self.view("CLIENT_REPORT")
+        export(self.out, model, images)
+        path = self.out / "report.xlsx"
+        book = load_workbook(path)
+        book.create_sheet("private").sheet_state = "veryHidden"
+        book.save(path)
+        book.close()
+        self.assertRaises(ValueError, verify_package, self.out, model)
+
+    def test_strict_internal(self):
+        self.row["owner"] = "PRIVATE_NAME"
+        self.view(kind="technical")
+        model, _ = build(self.path, "PORTFOLIO_REVIEW", "Atlas", "technical", redaction="strict")
+        self.assertNotIn("PRIVATE_NAME", json.dumps(model))
+
+    def test_client_level_requires_scope(self):
+        self.assertRaises(ValueError, build, self.path, "PORTFOLIO_REVIEW", redaction="client")
+
     def test_export_matrix(self):
         for n, model in enumerate(audiences(self.root)):
             lang = LANGUAGES[n % len(LANGUAGES)]
             with self.subTest(kind=model["kind"], lang=lang):
                 folder = self.out/model["kind"]
-                export(folder, dict(model, language=lang), [])
+                if model["kind"] == "client":
+                    export(folder, *self.view("CLIENT_REPORT", language=lang))
+                else:
+                    export(folder, dict(model, language=lang), [])
                 title = labels(lang)[model["kind"]]
                 self.assertEqual(PdfReader(folder/"report.pdf").metadata.title, title)
                 doc = Document(folder/"report.docx")

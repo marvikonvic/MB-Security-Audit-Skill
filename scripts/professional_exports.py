@@ -8,6 +8,7 @@ import json
 from private_io import private_dir, staging, write_new
 from xml.etree import ElementTree as ET
 
+from export_guard import preflight, verify_package
 from professional_pdf import pdf
 from docx import Document
 from docx.oxml import OxmlElement
@@ -214,6 +215,7 @@ def machine(out, model):
 
 
 def export(out, model, images):
+    preflight(model, images)
     t = labels(model["language"])
     require(not out.exists(), "Choose a new directory")
     with staging(out) as folder:
@@ -230,3 +232,5 @@ def export(out, model, images):
                     number += 1
                     single = dict(model, kind="passport", groups=[dict(views=[dict(view, tables=passport)])])
                     pdf(folder/f"passport-{number:03}.pdf", single, images, t)
+        if model["kind"] == "client":
+            verify_package(folder, model)

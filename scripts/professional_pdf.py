@@ -17,7 +17,8 @@ def logo(raw):
     reader.setAutoDetectImageFormat(False)
     size = reader.size()
     require(size.isValid() and size.width()*size.height() <= 4000000, "Invalid logo size")
-    reader.setScaledSize(size.scaled(400, 160, Qt.AspectRatioMode.KeepAspectRatio))
+    if size.width() > 400 or size.height() > 160:
+        reader.setScaledSize(size.scaled(400, 160, Qt.AspectRatioMode.KeepAspectRatio))
     original = reader.read()
     require(not original.isNull(), "Invalid logo")
     image = QImage(original.size(), QImage.Format.Format_ARGB32)

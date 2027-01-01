@@ -14,14 +14,9 @@ TEMPLATES = Path(__file__).resolve().parents[1] / "templates" / "dashboard"
 def logo_uri(path):
     if not path:
         return ""
-    content = read_bytes(path, 512 * 1024)
-    if content.startswith(b"\x89PNG\r\n\x1a\n"):
-        mime = "image/png"
-    elif content.startswith(b"\xff\xd8\xff"):
-        mime = "image/jpeg"
-    else:
-        raise ValueError("Use a PNG or JPEG logo")
-    return "data:" + mime + ";base64," + base64.b64encode(content).decode("ascii")
+    from professional_pdf import logo
+    content = logo(read_bytes(path, 512 * 1024))
+    return "data:image/png;base64," + base64.b64encode(content).decode("ascii")
 
 
 def history_points(previous, current):

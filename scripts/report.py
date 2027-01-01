@@ -1,9 +1,9 @@
 """Offline MB policy report. Input is already reviewed, redacted evidence."""
-import argparse
+from pathlib import Path
 from brief import summarize
 from html import escape
 import json
-from pathlib import Path
+
 import sys
 
 from mb_engine.assessment import DONE, RANK, ROOT, index, require, unique, validate
@@ -13,7 +13,7 @@ import dashboard
 from evidence_trust import conflicts
 from report_languages import labels, language_option, translator
 import release_review
-from reliability import VERSION, CATALOG, check_evidence, group_issues, migrate, redact, update_history
+from reliability import VERSION, CATALOG, ReportParser, check_evidence, group_issues, migrate, redact, redaction_option, update_history
 from precision import evaluate
 from scorecard import narrative, overview
 
@@ -27,11 +27,12 @@ def clean(value):
     return escape(" ".join(str(value).split()), quote=False).replace("|", "&#124;").replace("[", "&#91;")
 
 
-def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, policy_gate=None, denied=False, precision=None, minimum_coverage=0, **preferences):
+def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard_language="en", warnings=None, policy_gate=None, denied=False, precision=None, minimum_coverage=0, redaction='standard', **preferences):
     tr = translator(language)
     if warnings is None:
         warnings = conflicts(result["plan"], result["input"], exceptions=exceptions)
-    result, snapshot, exceptions = redact([result, snapshot, exceptions])
+    result, snapshot, exceptions, warnings, precision, preferences = redact(
+        [result, snapshot, exceptions, warnings, precision, preferences], redaction)
     validate("report", result)
     validate("baseline", snapshot)
     plan, data, cov = result["plan"], result["input"], result["coverage"]
@@ -162,7 +163,7 @@ def write_reports(out, result, snapshot, exceptions, *, language="en", dashboard
 
 
 def main():
-    parser = argparse.ArgumentParser()
+    parser = ReportParser()
     for opt in ("plan","input","out","baseline","exceptions"):
         parser.add_argument("--"+opt, required=opt in ("plan","input","out"),type=Path)
     parser.add_argument("--ci",action="store_true")
@@ -170,6 +171,7 @@ def main():
     parser.add_argument("--organization", default="")
     parser.add_argument("--logo", type=Path)
     language_option(parser)
+    redaction_option(parser)
     language_option(parser, dashboard=True)
     parser.add_argument("--theme", choices=("light", "dark"), default="light")
     args = parser.parse_args()
@@ -182,7 +184,7 @@ def main():
     previous = [read("report", path) for path in args.history]
     with staging(args.out) as pending:
         write_reports(pending, result, snapshot, exceptions or {}, history=previous, precision=precision,
-                      organization=args.organization, logo=args.logo, language=args.language,
+                      redaction=args.redaction, organization=args.organization, logo=args.logo, language=args.language,
                       dashboard_language=args.dashboard_language, theme=args.theme)
     if "release_review" in result:
         decision = result["release_review"]["decision"]
@@ -195,6 +197,6 @@ def main():
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (ValueError,OSError) as error:
-        print(str(error) if type(error) is ValueError else "File or JSON error. Use a new output directory.", file=sys.stderr)
+    except (ValueError, OSError, KeyError, TypeError):
+        print("File or JSON error. Use a new output directory.", file=sys.stderr)
         sys.exit(3)

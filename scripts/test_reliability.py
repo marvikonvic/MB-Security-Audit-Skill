@@ -27,6 +27,56 @@ class ReliabilityTests(unittest.TestCase):
     def assess(self):
         return evaluate(self.plan,self.data)
 
+    def test_sensitive_fields(self):
+        for key in ("apiKey", "session_id", "phpSESSID", "oauthToken", "connection_string",
+                    "user_id", "username", "password", "credentials", "email", "phone", "private_key"):
+            with self.subTest(key=key):
+                self.assertEqual(redact({key: ["PRIVATE_CANARY"]})[key], "[REDACTED]")
+
+    def test_sensitive_text(self):
+        for value in (r"C:\Users\PRIVATE_CANARY\report", "/Users/PRIVATE_CANARY/data",
+                      "/home/PRIVATE_CANARY/report", "PRIVATE_CANARY@example.test",
+                      "postgresql://account:PRIVATE_CANARY@database",
+                      "Server=host;UID=PRIVATE_CANARY;PWD=PRIVATE_CANARY",
+                      "-----BEGIN PRIVATE KEY-----\nPRIVATE_CANARY\n-----END PRIVATE KEY-----",
+                      "Basic PRIVATE_CANARY", "Bearer PRIVATE_CANARY", "session_id=PRIVATE_CANARY",
+                      "userId: PRIVATE_CANARY", "oauth_token=PRIVATE_CANARY", "api-key=PRIVATE_CANARY"):
+            self.assertNotIn("PRIVATE_CANARY", redact(value))
+
+    def test_contact_numbers(self):
+        for number in ("+381 64 123 4567", "(555) 123-4567", "064/123-4567", "+14155550123"):
+            self.assertEqual(redact(number), "[REDACTED]")
+
+    def test_network_scope(self):
+        for address in ("192.168.1.12", "10.20.30.40", "172.31.1.4", "::1", "fd01::12",
+                        "fe80::2", "foo.svc.cluster.local", "host.internal", "localhost"):
+            self.assertEqual(redact(address), address)
+            self.assertEqual(redact(address, "client"), "[REDACTED]")
+            self.assertEqual(redact(address, "strict"), "[REDACTED]")
+
+    def test_public_references(self):
+        value = ["2026-12-28", "3.1.10", "APP.29", "172.32.1.3", "https://example.org", "a1"*32]
+        self.assertEqual(redact(value, "strict"), value)
+
+    def test_collision_rejected(self):
+        self.assertRaises(ValueError, redact, {"one@example.org": 1, "two@example.org": 2})
+
+    def test_invalid_level_rejected(self):
+        self.assertRaises(ValueError, redact, {}, "none")
+
+    def test_private_outputs_and_dashboard(self):
+        result, baseline = self.assess()
+        result["input"]["limits"] = "Only staging checked. PRIVATE_CANARY@example.test 10.10.23.42"
+        write_reports(self.dest, result, baseline, {}, redaction="strict",
+                      organization="PRIVATE_CANARY@example.test", language="sr-Latn")
+        for path in self.dest.iterdir():
+            self.assertNotRegex(path.read_text("utf8"), r"PRIVATE_CANARY|10\.10\.23\.42")
+        clean = read("report", self.dest/"final.json")
+        self.assertIn("Only staging checked.", clean["input"]["limits"])
+        for key in ("coverage", "gate", "decisions", "completion"):
+            self.assertEqual(clean[key], result[key])
+        self.assertIn("PRIVATE_CANARY", result["input"]["limits"])
+
     def age(self,days):
         self.plan["max_age_days"] = {"BACKUP.01":30}
         self.row["observed_on"] = str(date.today()-timedelta(days=days))

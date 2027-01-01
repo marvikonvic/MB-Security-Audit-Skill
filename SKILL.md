@@ -2,7 +2,7 @@
 name: mb-security-audit
 description: "Offline security control reviews using approved evidence for Magento 2, Hyvä, WordPress, WooCommerce, Laravel, Symfony, Laminas, PHP, Adobe Commerce, ERP, SaaS, payments, AI, REST, GraphQL and infrastructure. Use for compliance, threat models, risk, releases, PRs, retests, remediation and client reporting. Excludes vulnerability hunting, penetration testing and routine development."
 ---
-# MB Security Audit · 3.1.9
+# MB Security Audit · 3.1.10
 
 Reply in the user's language. Reports default to English. Set --language and --dashboard-language independently for sr-Latn.
 

@@ -1,5 +1,4 @@
 """Build a scoped view before any rendering or serialization."""
-import argparse
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -11,6 +10,8 @@ from report_languages import LANGUAGES, language_option
 from risk import area_for, score
 from professional_exports import export
 from professional_pdf import logo
+from export_guard import ClientView
+from reliability import ReportParser, redact, redaction_option
 
 MODES = {"PORTFOLIO_REVIEW": "portfolio", "CLIENT_REPORT": "client", "EXECUTIVE_REPORT": "executive"}
 FOCUSED = {
@@ -175,15 +176,27 @@ def project_view(client, project, env, history, kind):
                                 [[counts[k] for k in RANK]]))
     if current["overdue"] and kind not in FOCUSED:
         view["tables"].append(table("overdue", "ID", [[k] for k in current["overdue"]]))
+    if kind == "client":
+        result = current["result"]
+        release = result.get("release_review", {}).get("decision")
+        # Preserve scope qualifications by private reference. Never copy evidence prose.
+        limitation = "input.limits" if result["input"]["limits"].strip() else None
+        view["tables"].append(table("limits", "revision status coverage CI decision limits", [
+            (entry["revision"], result["completion"], current["rating"]["coverage"],
+             result["gate"], release, limitation)]))
+        if result["decisions"]:
+            view["tables"].append(table("decision", "ID decision", result["decisions"].items()))
     details(view, current, kind)
     return view
 
 
-def build(path, mode, client=None, detail=None, language="en"):
+def build(path, mode, client=None, detail=None, language="en", redaction="standard", *, manifest=None):
     require(mode in MODES and language in LANGUAGES, "Unknown mode or language. Use sr-Latn for Serbian.")
     require(not detail or (detail in DETAIL and mode == "PORTFOLIO_REVIEW"), "Invalid report type")
     kind = detail or MODES[mode]
-    manifest = validate("portfolio", decode(local_file(path).decode("utf-8-sig")))
+    require(redaction != "client" or kind == "client", "Use CLIENT_REPORT for client exports")
+    if manifest is None:
+        manifest = validate("portfolio", decode(local_file(path).decode("utf-8-sig")))
     clients = manifest["clients"]
     require(len(set(k.lower() for k in clients)) == len(clients), "Ambiguous clients")
     require(client in clients or (client is None and kind not in DETAIL + ("client",)), "Select one client")
@@ -223,24 +236,34 @@ def build(path, mode, client=None, detail=None, language="en"):
                 if shared:
                     view["tables"].append(table("shared", "component project", shared))
         model["groups"].append(dict(client=account, views=views))
-    return model, images
+    if kind == "client":
+        return ClientView(redact(model, "client"), images, client, clients), images
+    if redaction == "strict":
+        for group in model["groups"]:
+            for view in group["views"]:
+                for block in view["tables"]:
+                    if "owner" in block["columns"]:
+                        for row in block["rows"]:
+                            row[block["columns"].index("owner")] = "[REDACTED]"
+    return redact(model, redaction), images
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = ReportParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, required=True)
     parser.add_argument("--mode", choices=MODES, required=True)
     parser.add_argument("--client")
     parser.add_argument("--type", choices=DETAIL)
     language_option(parser, portfolio=True)
+    redaction_option(parser)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     try:
-        model, images = build(args.manifest, args.mode, args.client, args.type, args.language)
+        model, images = build(args.manifest, args.mode, args.client, args.type, args.language, args.redaction)
         export(args.out, model, images)
     except (ValueError, OSError, KeyError, TypeError, IndexError) as error:
         parser.error("Invalid reporting bundle or output (" + type(error).__name__ + ")")
-    print(model["kind"], model["language"], args.out)
+    print(model["kind"], model["language"])
 
 
 if __name__ == "__main__":
