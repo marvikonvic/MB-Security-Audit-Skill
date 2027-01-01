@@ -1,3 +1,9 @@
+# 3.1.11 · Cross-platform Reliability & Performance
+
+- Exercise source and installed packages on Python 3.11–3.14 across Windows, macOS and Linux. Verify disposable signatures, rollback and platform-specific isolation behavior.
+- Reject linked installer parents and publish verified installations with an exclusive rename. Add 16 filesystem and isolation tests.
+- Record startup, peak memory, full report generation and 10,000 evidence observations with [fixed workloads](docs/performance.md). Existing records and control IDs remain unchanged.
+
 # 3.1.10 · Report Accuracy & Data Minimization
 
 - Apply standard, strict or client masking before rendering. Remove image metadata and keep input paths out of portfolio trails.

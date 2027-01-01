@@ -6,6 +6,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from private_io import checked_path, private_dir, publish
 from skill_inventory import MANIFEST, digest, inspect_files, safe_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ def install(destination, pin):
         raise ValueError("Use a local directory and a trusted manifest digest")
     if destination.exists() or destination.is_symlink():
         raise FileExistsError("Choose a new destination")
-    target = destination.resolve()
+    target = checked_path(destination)
     if target.is_relative_to(ROOT) or not target.parent.is_dir():
         raise ValueError("Choose an existing parent outside the source")
     source = (ROOT / MANIFEST).read_bytes()
@@ -25,7 +26,7 @@ def install(destination, pin):
     record = json.loads(source)
     with TemporaryDirectory(dir=target.parent) as temp:
         candidate = Path(temp) / "skill"
-        candidate.mkdir()
+        private_dir(candidate)
         for name, entry in record["files"].items():
             content = safe_path(ROOT, name).read_bytes()
             if digest(content) != entry["sha256"]:
@@ -42,7 +43,7 @@ def install(destination, pin):
                        cwd=candidate, check=True, timeout=150, stdout=subprocess.DEVNULL)
         if target.exists() or target.is_symlink():
             raise FileExistsError("Destination changed")
-        candidate.rename(target)
+        publish(candidate, target)
     return record["version"]
 
 

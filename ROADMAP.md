@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.10 adds report redaction and client export checks. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.1.11 expands installation rehearsals and benchmarks. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -240,8 +240,10 @@ See [report boundaries](docs/redaction.md) and the [export checks](scripts/expor
 
 **Priority: Medium**
 
-- [ ] Rehearse clean installation, signature verification, upgrades, rollback, strict isolation and safe output creation on Windows, macOS and Linux across supported Python versions. Cover path length, Unicode, permissions, links and interrupted writes.
-- [ ] Benchmark cold and warm startup, peak memory, report generation and large evidence bundles with fixed inputs. Record host details and comparable baselines. Review regressions without dropping tests or silently reducing coverage.
+- [x] Rehearse clean installation, signature verification, upgrades, rollback, strict isolation and safe output creation on Windows, macOS and Linux across supported Python versions. Cover path length, Unicode, permissions, links and interrupted writes.
+- [x] Benchmark cold and warm startup, peak memory, report generation and large evidence bundles with fixed inputs. Record host details and comparable baselines. Review regressions without dropping tests or silently reducing coverage.
+
+See the [platform matrix and performance baseline](docs/performance.md).
 
 ### v3.2.0 · Quality & Security Validation
 

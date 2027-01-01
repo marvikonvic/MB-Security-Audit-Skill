@@ -1,6 +1,6 @@
 # Skill SDK v1 and reviewed plugins
 
-The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.1.10 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
+The standalone Skill exposes a Python interface to the [bundled Engine](engine.md). The API major is 1, the Skill release is 3.1.11 and the Engine pin remains 2.1.0. The public contract consists of mb_sdk.API_VERSION, capabilities, assess and AuditError. Existing fields and their meanings are stable within API v1. Callers should tolerate new response fields. Breaking changes require a new API major.
 
 ## Install and verify
 
@@ -24,9 +24,9 @@ The installer stages inventoried files only, verifies both copies, restores Unix
 
 | CI runtime | Source tests | Installed ZIP, launcher and offline CI |
 |---|---|---|
-| Ubuntu | Python 3.11–3.14 | Python 3.13, ./mb-audit |
-| Windows | Python 3.13 | Python 3.13, mb-audit.cmd |
-| macOS 15 (Intel by default, ARM64 via manual dispatch) | Python 3.13 | Python 3.13, ./mb-audit |
+| Ubuntu | Python 3.11–3.14 | Python 3.11–3.14, ./mb-audit |
+| Windows | Python 3.11–3.14 | Python 3.11–3.14, mb-audit.cmd |
+| macOS 15 (Intel by default, ARM64 via manual dispatch) | Python 3.11–3.14 | Python 3.11–3.14, ./mb-audit |
 
 ## Python interface
 

@@ -91,5 +91,14 @@
       "test_portfolio.Reporting.test_risk_link"
     ],
     "state": "fixed"
+  },
+  {
+    "id": "installer-linked-parent",
+    "category": "security",
+    "expected": "Reject linked installation parents before resolving the destination",
+    "tests": [
+      "test_portability.Portability.test_linked_parent"
+    ],
+    "state": "fixed"
   }
 ]

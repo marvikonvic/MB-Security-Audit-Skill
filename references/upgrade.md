@@ -1,6 +1,6 @@
-# Upgrading to 3.1.10
+# Upgrading to 3.1.11
 
-New managed compliance plans use mapping version 3.1.10. Keep previous artifacts and create a fresh plan in a new directory. Old baselines without a mapping snapshot cannot prove earlier coverage. See [mapping history](../references/compliance.md#mapping-trace).
+New managed compliance plans use mapping version 3.1.11. Keep previous artifacts and create a fresh plan in a new directory. Old baselines without a mapping snapshot cannot prove earlier coverage. See [mapping history](../references/compliance.md#mapping-trace).
 
 ## Changes in 3.1.4
 
