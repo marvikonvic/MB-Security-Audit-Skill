@@ -1,4 +1,4 @@
-# 3.1.9 · Simplified Workflows & User Experience (unreleased)
+# 3.1.9 · Simplified Workflows & User Experience
 
 - Propose profiles from a short task description. Require explicit scope confirmation before preparing a plan and requesting evidence.
 - Add checklist, explain and resume for independently anchored reports. Compare the approved scope, policy, evidence, expiry and prior decisions. See the [walkthrough](docs/workflows.md).

@@ -4,7 +4,7 @@
 
 [![MIT](https://img.shields.io/badge/license-MIT-08776c)](LICENSE)
 ![Windows macOS Linux](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-375779)
-[![v3.1.8](https://img.shields.io/badge/release-v3.1.8-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.8)
+[![v3.1.9](https://img.shields.io/badge/release-v3.1.9-08776c)](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.9)
 ![Python 3.11–3.14](https://img.shields.io/badge/Python-3.11–3.14-275880)
 ![941 tests](https://img.shields.io/badge/SELF__TEST-941_tests-08776c)
 
@@ -57,8 +57,8 @@ Use approved evidence to identify gaps, assign follow-up work and compare releas
 | Professional report types | **18** |
 | Professional export languages | **13** |
 | Automated tests | **941** |
-| Entry instructions in `SKILL.md` | **609 tokens** |
-| Reduction in entry instructions since v3.0.0 | **63%** (1,644 → 609) |
+| Entry instructions in `SKILL.md` | **607 tokens** |
+| Reduction in entry instructions since v3.0.0 | **63%** (1,644 → 607) |
 | Reduction in instructions for four common workflows | **54–71%** |
 | Supported operating systems | **3** |
 | Required external services at runtime | **0** |
@@ -78,7 +78,7 @@ For terminal commands, see [First review](#first-review) and [Usage](#usage).
 
 ### Choose a workflow
 
-This repository contains **standalone Skill v3.1.8**. Once installed, it runs locally without Docker, a database or a web server. The first example uses bundled synthetic records. For your own project, prepare an approved scope, a release identifier and evidence for that release.
+This repository contains **standalone Skill v3.1.9**. Once installed, it runs locally without Docker, a database or a web server. The first example uses bundled synthetic records. For your own project, prepare an approved scope, a release identifier and evidence for that release.
 
 Use `--profiles BUILD API --guidance` for [20 production checks](docs/production.md) with one evidence row per control. Select individual checks such as `BUILD.01` or `API.02` to narrow the scope.
 
@@ -86,7 +86,7 @@ Use `--profiles BUILD API --guidance` for [20 production checks](docs/production
 
 [Verified incremental context](docs/cache.md) keeps changed controls, dependent results and open items visible. An optional current operator grant enables reuse. The synthetic 20-control example reduced the context from 1,096 to 380 tokens (65.3%). Actual savings vary.
 
-The v3.1.9 development branch adds [guided workflows](docs/workflows.md). Try `python mb-audit guide "Review a Magento 2 extension"`. Confirm scope before preparing the plan. Use `checklist` for missing proof, `explain APP.29` for a decision and `resume` to compare verified reviews.
+Version 3.1.9 adds [guided workflows](docs/workflows.md). Try `python mb-audit guide "Review a Magento 2 extension"`. Confirm scope before preparing the plan. Use `checklist` for missing proof, `explain APP.29` for a decision and `resume` to compare verified reviews.
 
 | I want to… | Start here |
 |---|---|
@@ -109,7 +109,7 @@ python mb-audit upgrade-check
 python mb-audit ci
 ~~~
 
-Skill v3.1.8 includes a [verified Engine bundle](docs/engine.md) from the 2.1.0 development snapshot. The engine-check command compares eight synthetic decision cases offline. Existing commands and all 455 controls remain available.
+Skill v3.1.9 includes a [verified Engine bundle](docs/engine.md) from the 2.1.0 development snapshot. The engine-check command compares eight synthetic decision cases offline. Existing commands and all 455 controls remain available.
 
 Use [evidence-review](references/evidence.md) to check a sealed import, inspect six quality factors, flag conflicts and expiry, and record independent decisions. Retention holds apply to all versions. Files stay in place.
 
@@ -426,7 +426,7 @@ Both interactive reports were generated with v2.0.2. Each shows three synthetic 
 ### Upgrading
 
 1. Store the prior installation, approved baseline and private work files separately.
-2. Download the [v3.1.8 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.8), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
+2. Download the [v3.1.9 package](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.9), verify SHA-256 and extract into a new directory. Install dependencies and run SELF_TEST from the root.
 3. Use a v1 or v2 baseline and matching base_ref. Check [migration](references/upgrade.md) before approving a catalog 1.2 snapshot.
 4. Replace the installation only after verification. Restore the saved copy with its original baseline for rollback. Version 1.4 retained previous baseline and plan formats.
 
@@ -456,11 +456,11 @@ Teams can review approved evidence locally and repeat a release decision with th
 
 ### Supported versions and release verification
 
-Use the latest supported 3.1.x patch. Download the ZIP and signed checksums from the [release](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.8). [Verify the signing key and signature](docs/distribution.md) first. Compare the entire ZIP digest with SHA256SUMS before extraction.
+Use the latest supported 3.1.x patch. Download the ZIP and signed checksums from the [release](https://github.com/marvikonvic/MB-Security-Audit-Skill/releases/tag/v3.1.9). [Verify the signing key and signature](docs/distribution.md) first. Compare the entire ZIP digest with SHA256SUMS before extraction.
 
-- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.1.8.zip -Algorithm SHA256`
-- macOS — `shasum -a 256 mb-security-audit-3.1.8.zip`
-- Linux — `sha256sum mb-security-audit-3.1.8.zip`
+- Windows PowerShell — `Get-FileHash .\mb-security-audit-3.1.9.zip -Algorithm SHA256`
+- macOS — `shasum -a 256 mb-security-audit-3.1.9.zip`
+- Linux — `sha256sum mb-security-audit-3.1.9.zip`
 
 ### Contributing and support
 

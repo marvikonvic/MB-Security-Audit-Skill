@@ -45,7 +45,7 @@
       "sha256": "24a38b5a9df8357057384311a9e846a2b34c5f70badcf51d5394677e140f5d16"
     },
     "CHANGELOG.md": {
-      "sha256": "bb22e88979857c34e3b05b14a3760bfac266598e7df018f63ada4267f788c13c"
+      "sha256": "b74bd7393bb0dbf8cfadcace0196b96183abac157a360d746ed584ed6e0984fd"
     },
     "CITATION.cff": {
       "sha256": "b30f693e1c7a3f1f3cc6fdaf5311ece05ebe69ddaeb64d5402e39b7584005113"
@@ -75,13 +75,13 @@
       "sha256": "82b1342a149a4d87533ef20d4a938a830c25a2403e09c37580b4e0e22391908e"
     },
     "README-sr.md": {
-      "sha256": "5c74d0bc89a1a0845faac994adfd8f26ed4673e56b6d706a870819351cf2b2b7"
+      "sha256": "1c7ae9b5a178992561d07b53b3fd804cbc4c878b6137ed33b9e4a0496777e6f7"
     },
     "README.md": {
-      "sha256": "70a857f856c1cef44f9ef925952ac0eed42e1ee0bf8415e6e2b88a709c9ee223"
+      "sha256": "421364f19e2d664f1fa44a703d6ff7c070a451bf54d65d79120a021cdb1318be"
     },
     "ROADMAP.md": {
-      "sha256": "008450890a1860fdb25a0f676a94b95f20e47c4dd749b3c1974d22da4baf2814"
+      "sha256": "b19763f4608620daa26514a54ac44db75b4b82240baf5fe2e97e2f74f3dfe6fe"
     },
     "SECURITY.md": {
       "sha256": "65a9b7f1321c4f036e2ed53aedbf817afe189241144416ad2667ecc88e328de5"
@@ -348,7 +348,7 @@
       "sha256": "8f2e82e83cbb0eac7d6f6b4b8ed213006789de51456bc7c002c8458e838419c0"
     },
     "docs/context-budget.md": {
-      "sha256": "060310c21f6ed05ae282b2b534cc3c54202a571daa7418478a4bb28cd3a2e607"
+      "sha256": "a71000a4cf6909af2640d1c230b122dac502e3c431f4903fd0cd8a0784b006c7"
     },
     "docs/contract.json": {
       "sha256": "db8485bc5e5cbafd6d64ec6c7d99886532e887c148c6ab40cb8b7525ef3b690a"
@@ -357,7 +357,7 @@
       "sha256": "ac4773bab6fae6609ea72474e5f5c62c10a5e52cae55399bae139fbf0aa78146"
     },
     "docs/distribution.md": {
-      "sha256": "fdc3d397aa8b74b08c1e050f36a71f2b2799dd31aa913fac0942b1349dcf5dc1"
+      "sha256": "c540eb3877aa7fd20b910fd30173fb1fdc2c83d1f391bcfdd9fb127b9997d727"
     },
     "docs/draft-only.md": {
       "sha256": "c5516228a0cf1235c4e17d8a085c3a2a6abe684d735ea1055d1f31c8cf8a9128"
