@@ -8,6 +8,7 @@ import random
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(1, str(Path(__file__).resolve().parents[1]))
 from brief import present
@@ -115,7 +116,12 @@ class GoldenTests(unittest.TestCase):
         other = load(manifest)["clients"]["Boreal"]["snapshots"][0]
         with self.assertRaisesRegex(ValueError, GOLD["client"]["reject"]):
             load_snapshot(manifest.parent, "Atlas", dict(other, file="../Boreal/" + other["file"]))
-        model, _ = build(manifest, "CLIENT_REPORT", "Atlas")
+        def selected_only(root, client, entry):
+            self.assertEqual(client, "Atlas", "Client scope must be enforced before reading")
+            return load_snapshot(root, client, entry)
+
+        with patch("portfolio.load_snapshot", selected_only):
+            model, _ = build(manifest, "CLIENT_REPORT", "Atlas")
         self.assertIn("Atlas", str(model))
         self.assertNotIn("Boreal", str(model))
 

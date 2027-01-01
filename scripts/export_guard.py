@@ -1,9 +1,11 @@
 """Client export checks on the scoped model and staged package."""
 from hashlib import sha256
+from io import BytesIO
 import json
 from zipfile import ZipFile
 from xml.etree import ElementTree
 
+from private_io import read_bytes
 from reliability import redact
 
 FILES = {"report." + suffix for suffix in ("md", "html", "json", "pdf", "docx", "xlsx", "csv")}
@@ -66,13 +68,17 @@ def preflight(model, images):
 
 def verify_package(folder, model):
     check({path.name for path in folder.iterdir()} == FILES)
-    check(json.loads((folder / "report.json").read_bytes()) == model)
+    def member(name):
+        return read_bytes(folder / name, limit=64 * 1024 * 1024, root=folder)
+
+    check(json.loads(member("report.json")) == model)
     for suffix in ("xlsx", "docx"):
-        with ZipFile(folder / ("report." + suffix)) as archive:
+        with ZipFile(BytesIO(member("report." + suffix))) as archive:
             for name in archive.namelist():
                 check("/embeddings/" not in name and not name.endswith(".bin"))
                 if name.endswith(".rels"):
-                    check(b'TargetMode="External"' not in archive.read(name))
+                    links = ElementTree.fromstring(archive.read(name))
+                    check(all(link.get("TargetMode") != "External" for link in links))
             if suffix == "xlsx":
                 workbook = ElementTree.fromstring(archive.read("xl/workbook.xml"))
                 check(all(sheet.get("state", "visible") == "visible"

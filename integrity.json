@@ -885,7 +885,7 @@
       "sha256": "8b1ee4f2ffefbd22e6f54fceebd21219786a8ba9c33abf05a3bc2caef1a94e42"
     },
     "scripts/export_guard.py": {
-      "sha256": "8eaecbfa9a5cd3d7d24fae73d694cc51c1d9f0cbe493c7a9172da420c5e6d79b"
+      "sha256": "088fd1c975bcc91287284af6a5e73c584c64c6bc7f882d3a733b4123385e828b"
     },
     "scripts/guided.py": {
       "sha256": "c4aff8914554c20b869ffec69119bd5bd363f92991a8fb75b82efa00b437c80c"
@@ -960,7 +960,7 @@
       "sha256": "752913b79a2a4a4490383c13e1d54fc487f9c377698aeb6abfe915b566c7bdd2"
     },
     "scripts/report.py": {
-      "sha256": "6b6ff030b0e4fcbf44331bad188e151547c297e2dec79dbfe708e777e2bec07d"
+      "sha256": "8b12b716e28295f3fba2fb539fe7a3f34190d5afd9620026131be42467fabe19"
     },
     "scripts/report_languages.py": {
       "sha256": "c5fc824673c6e12a3c1b74009080f29529f9eec4f8f1905ed4cf3113bb0362d2"
@@ -1083,7 +1083,7 @@
       "sha256": "e90eef5251a00713d38de9752f482ea9f032654e5b7878b1cf6c8c43e374c539"
     },
     "scripts/test_regression.py": {
-      "sha256": "d82c893eb8389bdd17b4d28e14aba44560cd813fb6f7e912858167382b2890b0"
+      "sha256": "30ecaf621c79539607ae8fa56d4c7b94dc92156e277dc3300e93ec127d88d9e0"
     },
     "scripts/test_regression_index.py": {
       "sha256": "45c1e85bf9b067c8ddf91962bf38b598a6bb7cbcebba87825e27a381ca1275f7"
@@ -1363,7 +1363,7 @@
     }
   },
   "format": 2,
-  "runtime_sha256": "fef342599aa047716da45b404fb6cbb3401b1efb34b2949a905fde2e2db49a75",
+  "runtime_sha256": "86a77986649aba4ee6c60cbf94077affd56c060fb807b6debfad80fb192f758d",
   "schemas": {
     "schemas/baseline-v1.schema.json": "bbfcfbe3a1f5d47b0befc819982e63574f3bc7efae643f432e94f36d5505f94a",
     "schemas/baseline.schema.json": "dec84c38eb0d1406c9307afcdfefaaf4436c67b6e051deaae7c533251a36a8e4",

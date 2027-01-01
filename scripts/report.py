@@ -1,10 +1,10 @@
 """Offline MB policy report. Input is already reviewed, redacted evidence."""
-from pathlib import Path
-from brief import summarize
 from html import escape
 import json
-
+from pathlib import Path
 import sys
+
+from brief import summarize
 
 from mb_engine.assessment import DONE, RANK, ROOT, index, require, unique, validate
 from private_io import private_dir, read_bytes, staging, write_new
