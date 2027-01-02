@@ -40,19 +40,28 @@ def findings(report):
     return Counter(results)
 
 
+def review_date(value):
+    day = date.fromisoformat(value)
+    if day.isoformat() != value:
+        raise ValueError("Use canonical ISO dates")
+    return day
+
+
+def validate_review(item, today):
+    """Windows start on the review date and expire on the next review date."""
+    if not isinstance(item, dict):
+        raise ValueError("Expected a triage record")
+    for key in ("owner", "reviewed", "review_by", "reason"):
+        if not isinstance(item.get(key), str) or not item[key].strip():
+            raise ValueError("Incomplete triage record")
+    if not review_date(item["reviewed"]) <= today < review_date(item["review_by"]):
+        raise ValueError("Static analysis review required")
+
+
 def approvals(baseline, today):
-    """Review windows start on the review date and expire on the next review date."""
     approved = Counter()
     for item in baseline:
-        if not isinstance(item, dict) or not all(
-                isinstance(item.get(key), str) and item[key].strip()
-                for key in ("owner", "reviewed", "review_by", "reason")):
-            raise ValueError("Incomplete triage record")
-        start, end = (date.fromisoformat(item[key]) for key in ("reviewed", "review_by"))
-        if start.isoformat() != item["reviewed"] or end.isoformat() != item["review_by"]:
-            raise ValueError("Use canonical ISO dates")
-        if not start <= today < end:
-            raise ValueError("Static analysis review required")
+        validate_review(item, today)
         names = item.get("findings")
         if not isinstance(names, list) or not names:
             raise ValueError("Missing findings")
