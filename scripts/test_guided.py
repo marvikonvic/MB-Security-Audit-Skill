@@ -149,6 +149,16 @@ class GuidedReviewTests(unittest.TestCase):
         self.assertIn("APP.29", result["open"])
         self.assertEqual(result["current_gate"], "BLOCK")
 
+    def test_resume_separate_roots(self):
+        (old, anchor), (new, current) = self.reports
+        with self.assertRaisesRegex(ValueError, "private client root"):
+            invoke("resume", "--review", old, "--anchor", anchor,
+                   "--current", new.parent / "Other" / new.name, "--current-anchor", current)
+
+    def test_resume_missing_binding(self):
+        current = dict(self.after, client_scope="a" * 64)
+        self.assertRaisesRegex(guided.WorkflowError, "client bindings", guided.compare, self.before, current)
+
     def test_wrong_anchor(self):
         with self.assertRaisesRegex(ValueError, "anchor"):
             guided.snapshot(self.reports[0][0], "0" * 64)

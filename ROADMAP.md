@@ -2,7 +2,7 @@
 
 ## Quality, precision and security · v3.0.6 through v3.2.0
 
-**Status** — v3.1.11 expands installation rehearsals and benchmarks. Later milestones remain planned against the v3.0.5 baseline. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
+**Status** — v3.2.0 records [acceptance results and remaining gaps](docs/validation.md) against v3.0.5. Command examples illustrate proposed interfaces. Keep the standalone Skill offline, preserve stable IDs and historical decisions, and keep assessment results, policy gates, CI decisions and release recommendations separate. Use synthetic fixtures and previously approved records only.
 
 ### Measurable goals for v3.2.0
 
@@ -187,7 +187,7 @@ See the [evidence guide](docs/production.md), [selectors](standards/production.j
 - [x] Use property-based tests for duplicate and reordered controls, missing evidence, expired approvals and unchanged decisions across languages, report formats and context levels.
 - [x] Preserve a regression fixture for every confirmed bug. Track false positives, false negatives, incorrect scoring, data loss, CLI/SDK divergence, security regressions and token growth. Require scenario coverage alongside the test-count target.
 
-See the [regression guide](docs/regression.md), [expected outcomes](assets/regression.json) and [fixture register](assets/regression-index.json). The 1,000-test target remains scheduled for v3.2.0.
+See the [regression guide](docs/regression.md), [expected outcomes](assets/regression.json) and [fixture register](assets/regression-index.json). See [v3.2.0 validation](docs/validation.md) for the 1,000-test target.
 
 <a id="v316--verified-cache--incremental-context"></a>
 
@@ -249,9 +249,9 @@ See the [platform matrix and performance baseline](docs/performance.md).
 
 **Priority: Critical**
 
-- [ ] Publish a pass, failure or documented gap for each measurable goal above. Reproduce token budgets across all modes and compare minimal, standard and detailed results on the same synthetic evidence.
-- [ ] Verify 455 individual specifications, ID stability, historical reads, score parity, mapping traceability, independent approvals, offline behavior and client isolation. Run the complete local suite, platform matrix, browser checks, static analysis and GitHub CI.
-- [ ] Resolve confirmed security regressions before release. Record remaining tool coverage limits, independently review exceptions and verify reproducible artifacts, signed checksums and rollback. Leave release approval with the owner.
+- [x] Publish a pass, failure or documented gap for each measurable goal above. Reproduce token budgets across all modes and compare minimal, standard and detailed results on the same synthetic evidence.
+- [x] Verify 455 individual specifications, ID stability, historical reads, score parity, mapping traceability, independent approvals, offline behavior and client isolation. Run the complete local suite, platform matrix, browser checks, static analysis and GitHub CI.
+- [x] Resolve confirmed security regressions before release. Record remaining tool coverage limits, independently review exceptions and verify reproducible artifacts, signed checksums and rollback. Leave release approval with the owner.
 
 ### Deferred during this cycle
 

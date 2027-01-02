@@ -22,6 +22,12 @@ def cases(suite):
 def check(index, discovered):
     required = {"test_regression.GoldenTests.test_" + name for name in GOLDEN.split()}
     required.update("test_regression.Invariants.test_" + name for name in PROPERTIES.split())
+    required.update("test_validation.DecisionParity.test_" + suffix for suffix in (
+        "new_required_failure", "known_regression", "confirmed", "retest", "policy_override",
+        "optional_gap", "required_gap", "release_hold", "release_request", "exception_request",
+        "budget_request", "shared_inventory"))
+    required.add("test_validation.Validation.test_historical_ids")
+    required.add("test_validation.Validation.test_required_evidence")
     categories = set()
     identifiers = set()
     for entry in index:
@@ -43,4 +49,7 @@ def check(index, discovered):
 
 def check_suite(suite):
     records = json.loads((ROOT / "assets/regression-index.json").read_text("utf8"))
-    return check(records, set(cases(suite)))
+    tests = list(cases(suite))
+    if len(set(tests)) != len(tests):
+        raise ValueError("Duplicate test identity")
+    return check(records, set(tests))

@@ -221,7 +221,8 @@ def assessment(args, read, inputs):
     if any(value is not None for value in (args.cache_client, args.cache_grant, args.grant_sha256, args.resume_cache)):
         require(args.cache_client and args.cache_grant and args.grant_sha256, "Incomplete cache authorization")
         context = verified_cache.publish(args, inputs, data, response, summary, as_of)
-        events.append(dict(action="context", mode=context["mode"], reused=context["reused"]))
+        events.append(dict(action="context", mode=context["mode"], reused=context["reused"],
+                           client_scope=fingerprint(["resume-client", args.cache_client])))
         print("Context", context["mode"], "reused", context["reused"], "incremental-context.json")
     gate = decision["policy_gate"]
     print("Assessment", result["gate"], "Policy", gate)

@@ -100,5 +100,15 @@
       "test_portability.Portability.test_linked_parent"
     ],
     "state": "fixed"
+  },
+  {
+    "id": "resume-client-scope",
+    "category": "security",
+    "expected": "Refuse different client grants even for sibling reviews with identical plan IDs",
+    "tests": [
+      "test_verified_cache.IncrementalTests.test_resume_distinct_clients_in_same_root",
+      "test_guided.GuidedReviewTests.test_resume_missing_binding"
+    ],
+    "state": "fixed"
   }
 ]

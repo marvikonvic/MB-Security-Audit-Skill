@@ -169,7 +169,9 @@ def snapshot(folder, anchor):
 
     expect(trail[0]["event"]["action"] in ("report", "release-review", "compliance"), "Assessment required")
     decisions = read("accepted-risks.json") + read("false-positives.json")
-    return dict(policy=read("policy.json")["effective"], bindings=read("precision.json").get("bindings", {}),
+    contexts = [item["event"] for item in trail if item["event"].get("action") == "context"]
+    client = contexts[0].get("client_scope") if contexts else None
+    return dict(client_scope=client, policy=read("policy.json")["effective"], bindings=read("precision.json").get("bindings", {}),
                 result=read("final.json"), summary=read("summary.json"), decisions=decisions,
                 instant=datetime.fromisoformat(trail[-1]["time"]), version=trail[-1]["version"])
 
@@ -191,6 +193,8 @@ def expired(record, today):
 def compare(before, after):
     old, new = before["result"], after["result"]
     scope = new["plan"]
+    expect(before.get("client_scope") == after.get("client_scope"),
+           "Different client bindings. Run a fresh assessment")
     compatible = old["plan"] == scope and before["version"] == after["version"] == VERSION
     compatible = compatible and before["policy"] == after["policy"]
     if "criteria" in scope:

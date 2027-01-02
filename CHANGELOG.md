@@ -1,3 +1,10 @@
+# 3.2.0 · Quality & Security Validation
+
+- Compare all shared decision fixtures and local approval denials through the CLI and public SDK. Check scores and saved records across all three context levels.
+- Pin the 455 historical IDs, verify required evidence and reject duplicate test identities. Add 30 tests for a total of 1,010.
+- Refuse different or one-sided client grant fingerprints on resume. Use fresh reviews when previous versions lack compatible bindings.
+- Require dated, unique static review exceptions. Publish [validation results and remaining limitations](docs/validation.md) for all 20 instruction routes. No control IDs or public SDK contracts changed.
+
 # 3.1.11 · Cross-platform Reliability & Performance
 
 - Exercise source and installed packages on Python 3.11–3.14 across Windows, macOS and Linux. Verify disposable signatures, rollback and platform-specific isolation behavior.

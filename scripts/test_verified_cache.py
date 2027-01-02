@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import mb_audit
+import guided
 import verified_cache as cache
 from core.records import digest, verify
 from report import ROOT, read
@@ -193,7 +194,9 @@ class IncrementalTests(unittest.TestCase):
                      "--grant-sha256", write(grant_file, current)])
         with redirect_stdout(StringIO()) as stream:
             code = mb_audit.run(list(map(str, args)))
-        verify(out, stream.getvalue().split("TRAIL ")[-1].strip())
+        self.anchors = getattr(self, "anchors", {})
+        self.anchors[out] = stream.getvalue().split("TRAIL ")[-1].strip()
+        verify(out, self.anchors[out])
         return code, out, load(out / "incremental-context.json")
 
     def test_cold_and_resumed(self):
@@ -217,6 +220,23 @@ class IncrementalTests(unittest.TestCase):
         self.assertEqual(view["reused"], 1)
         for name in ("incremental-context", "context-cache"):
             self.assertNotIn("DISTINCT_PRIVATE_STRING", (folder / (name+".json")).read_text("utf8"))
+
+    def test_resume_distinct_clients_in_same_root(self):
+        _, old, _ = self.run_cli("old")
+        _, new, _ = self.run_cli("new", client="Boreal")
+        self.assertNotIn("Boreal", (new / "trail.json").read_text("utf8"))
+        with redirect_stdout(StringIO()) as output, self.assertRaisesRegex(guided.WorkflowError, "client bindings"):
+            guided.run(SimpleNamespace(command="resume", review=old, current=new,
+                                       anchor=self.anchors[old], current_anchor=self.anchors[new]))
+        self.assertFalse(output.getvalue())
+
+    def test_resume_same_client(self):
+        _, old, _ = self.run_cli("old")
+        _, new, _ = self.run_cli("new")
+        with redirect_stdout(StringIO()) as output:
+            guided.run(SimpleNamespace(command="resume", review=old, current=new,
+                                       anchor=self.anchors[old], current_anchor=self.anchors[new]))
+        self.assertEqual(json.loads(output.getvalue())["changed"], [])
 
     def test_cross_client_fallback(self):
         _, first, _ = self.run_cli("first")

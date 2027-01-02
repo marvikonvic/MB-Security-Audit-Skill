@@ -1,5 +1,6 @@
 """Compare a pinned Skylos JSON-CI scan with individually reviewed findings."""
 from collections import Counter
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -39,14 +40,33 @@ def findings(report):
     return Counter(results)
 
 
+def approvals(baseline, today):
+    """Review windows start on the review date and expire on the next review date."""
+    approved = Counter()
+    for item in baseline:
+        if not isinstance(item, dict) or not all(
+                isinstance(item.get(key), str) and item[key].strip()
+                for key in ("owner", "reviewed", "review_by", "reason")):
+            raise ValueError("Incomplete triage record")
+        start, end = (date.fromisoformat(item[key]) for key in ("reviewed", "review_by"))
+        if start.isoformat() != item["reviewed"] or end.isoformat() != item["review_by"]:
+            raise ValueError("Use canonical ISO dates")
+        if not start <= today < end:
+            raise ValueError("Static analysis review required")
+        names = item.get("findings")
+        if not isinstance(names, list) or not names:
+            raise ValueError("Missing findings")
+        for name in names:
+            if not isinstance(name, str) or not name.strip() or name != name.strip() or name in approved:
+                raise ValueError("Invalid or duplicate finding")
+            approved[name] = 1
+    return approved
+
+
 def main(path):
     actual = findings(json.loads(Path(path).read_bytes()))
     baseline = json.loads(Path(__file__).with_name("skylos_review.json").read_bytes())
-    approved = Counter()
-    for item in baseline:
-        if not all(item.get(key) for key in ("owner", "reviewed", "review_by", "reason", "findings")):
-            raise ValueError("Incomplete triage record")
-        approved.update(item["findings"])
+    approved = approvals(baseline, datetime.now(timezone.utc).date())
     if actual - approved:
         for key in sorted(actual - approved):
             print("Untriaged finding", key)

@@ -7,7 +7,7 @@ import tiktoken
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from procedures import ROUTES, procedure
+from procedures import LEVELS, ROUTES, TASKS, document, procedure
 
 LIMITS = {
     "SELF_TEST": 700, "QUICK": 2500, "FULL": 3500, "COMPLIANCE": 3500,
@@ -42,16 +42,33 @@ def main():
     repeat = len(encoder.encode((ROOT / "SKILL.md").read_text("utf8")))
     failures = []
     combined = 0
-    print("| Mode | Cold | Repeat | Limit | Change since 3.1.6 |")
-    print("|---|---:|---:|---:|---:|")
+    published = document("docs/validation.md").splitlines()
+    print("| Mode | Minimal | Standard | Detailed | Repeat | Standard limit |")
+    print("|---|---:|---:|---:|---:|---:|")
     for mode, limit in LIMITS.items():
-        cold = repeat if mode == "SELF_TEST" else repeat + len(encoder.encode(procedure(mode) + "\n"))
-        print(f"| {mode} | {cold} | {repeat} | {limit} | {cold - PREVIOUS[mode]:+d} |")
+        levels = [repeat if mode == "SELF_TEST" else repeat + len(encoder.encode(procedure(mode, level) + "\n"))
+                  for level in LEVELS]
+        cold = levels[1]
+        row = f"| {mode} | {levels[0]} | {cold} | {levels[2]} | {repeat} | {limit} |"
+        print(row)
+        print(f"Change since 3.1.6 for {mode} {cold - PREVIOUS[mode]:+d}")
+        if row not in published:
+            failures.append(f"Refresh published measurements for {mode}")
+        if not levels[0] <= cold <= levels[2]:
+            failures.append(f"Unexpected expansion order for {mode}")
         if cold > limit:
             failures.append(f"{mode} exceeds budget by {cold - limit}")
         if mode in BASE:
             combined += cold
     print(f"Combined {combined} of {sum(BASE.values())}, reduction {1-combined/sum(BASE.values()):.1%}")
+    if combined * 100 > sum(BASE.values()) * 60:
+        failures.append("Common workflow reduction below 40%")
+    for name in ("catalog", "decisions", "workflows", "safety", "reporting", "compliance"):
+        print(name, len(encoder.encode(document("references/" + name + ".md"))))
+    print("Workflow task range", min(len(encoder.encode(task)) for task in TASKS.values()),
+          max(len(encoder.encode(task)) for task in TASKS.values()))
+    for key in ("APP.29", "MAG.01", "MEX.01"):
+        print(key, len(encoder.encode(procedure("FULL", ids=[key]))) - len(encoder.encode(procedure("FULL"))))
     if failures:
         raise SystemExit("\n".join(failures))
 

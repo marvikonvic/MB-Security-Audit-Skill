@@ -1,6 +1,7 @@
 """Compare exact serialized context bytes for fresh and incremental synthetic runs."""
 from contextlib import redirect_stdout
 from io import StringIO
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -59,6 +60,30 @@ def measure(root):
         raise RuntimeError("No context savings")
 
 
+def compare_views(root):
+    encoder = context_encoder()
+    original = None
+    for level in ("minimal", "standard", "detailed"):
+        out = root / level
+        args = ["report", "--reviewer", "QA", "--plan", ROOT / "assets/plan.json",
+                "--input", ROOT / "assets/input.json", "--out", out, "--context", level]
+        with redirect_stdout(StringIO()) as stream:
+            if mb_audit.run(list(map(str, args))) != 0:
+                raise RuntimeError("Report failed")
+        current = [load(out / (name + ".json")) for name in ("final", "policy", "summary", "baseline")]
+        if original is not None and current != original:
+            raise RuntimeError("Context changed local results")
+        original = current
+        lines = [line for line in stream.getvalue().splitlines() if line.startswith(("{", "["))]
+        view = json.loads(lines[0])
+        if (view["gate"], view["policy_gate"], view["coverage"], view["score"]["value"]) != (
+                "BLOCK", "BLOCK", 66.67, 62.5):
+            raise RuntimeError("Unexpected synthetic decision")
+        print(level, len(encoder.encode("\n".join(lines))), "JSON output tokens")
+    print("Input tokens", len(encoder.encode((ROOT / "assets/input.json").read_text("utf8"))))
+
+
 if __name__ == "__main__":
     with TemporaryDirectory() as directory:
         measure(Path(directory))
+        compare_views(Path(directory))
